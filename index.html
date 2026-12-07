@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<script>if(typeof window.claude==="undefined"){window.claude={use:function(n){
+if(n!=="downloads")return Promise.resolve(null);
+return Promise.resolve({save:function(o){return new Promise(function(res,rej){try{
+var b=o.data instanceof Blob?o.data:new Blob([o.data]);
+var f=new File([b],o.filename,{type:b.type||"application/pdf"});
+if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
+navigator.share({files:[f],title:o.filename}).then(res).catch(function(e){if(e&&e.name==="AbortError"){var x=new Error("declined");x.code="declined";rej(x)}else{dlA(b,o.filename);res()}});return}
+dlA(b,o.filename);res()}catch(e){rej(e)}})}})}};
+function dlA(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEN PLANNING et fiches de leçon</title>
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--tbg:#ffffff;--tfg:#1b2433;--tac:#1f3a5f}
+@media (prefers-color-scheme:dark){:root{--tbg:#1b222c;--tfg:#e8edf5;--tac:#8fb4ea}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:#888}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--tbg)}
+.tabs{display:flex;align-items:center;gap:14px;padding:10px 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--tbg);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+#mb{background:none;border:0;padding:8px;display:flex;flex-direction:column;gap:5px;cursor:pointer}
+#mb span{display:block;width:24px;height:3px;border-radius:2px;background:var(--tac)}
+#mt{font:700 20px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tac)}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50}
+#dr{position:fixed;top:0;bottom:0;left:0;width:78%;max-width:320px;background:var(--tbg);z-index:60;transform:translateX(-105%);transition:transform .2s;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:2px 0 10px rgba(0,0,0,.3)}
+#dr.o{transform:none}#ov.o{display:block}
+#dr .dh{font:700 18px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tac);margin:0 6px 8px}
+#dr .tb{font:inherit;font-weight:600;text-align:left;border:0;background:transparent;color:var(--tfg);border-radius:12px;padding:14px 12px;cursor:pointer}
+#dr .tb.on{background:var(--tac);color:var(--tbg)}
+.pane{display:none;min-height:100vh}.pane.on{display:block}
+@media print{.tabs,body::before{display:none!important}}
+#pl{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#1d6b4f;--ac2:#e3f1ea;--mu:#6b6f76;box-sizing:border-box;box-sizing:border-box}@media (prefers-color-scheme:dark){#pl:not([data-theme="light"]){--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#5fc79b;--ac2:#1f3a2f;--mu:#9aa0a6}}#pl[data-theme="dark"]{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#5fc79b;--ac2:#1f3a2f;--mu:#9aa0a6}#pl *{box-sizing:border-box}#pl{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}#pl main{max-width:1100px;margin:0 auto;padding:12px}#pl h1{font-size:19px;margin:4px 0 10px}#pl .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:10px}#pl .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#pl label{font-size:12px;color:var(--mu);display:block}#pl input,#pl select,#pl textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px}#pl textarea{min-height:52px;resize:vertical}#pl .f{flex:1 1 120px}#pl button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:6px 12px;cursor:pointer}#pl button.on{background:var(--ac);border-color:var(--ac);color:#fff}#pl button.sm{font-size:12px;padding:3px 9px}#pl .wk{border-left:3px solid var(--ac);padding-left:8px;margin:10px 0}#pl .wk h4{margin:0 0 4px;font-size:14px}#pl .wk.ev{background:var(--ac2);border-radius:6px;padding:6px 8px;border-left-width:5px}#pl .sub{font-size:12px;color:var(--mu);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em}#pl .wrap{overflow-x:auto;margin-bottom:14px}#pl table{border-collapse:collapse;width:100%;min-width:820px;font-size:12.5px;background:var(--card)}#pl th,#pl td{font-weight:700;border:1px solid var(--fg);padding:4px 6px;vertical-align:top;text-align:center}#pl th{background:var(--ac2)}#pl td.l{text-align:left}#pl tr.band td{background:var(--ac2);font-weight:700;text-align:left}#pl .idn{overflow:hidden;font-size:12px;margin:10px 0 4px}#pl .il{float:left;text-align:left}#pl .ir{float:right;text-align:right}#pl .ttl{text-align:center;font-weight:700;margin:10px 0 4px;font-size:13px}#pl button[data-dom],#pl .sub{font-weight:700}#pl .hint{color:var(--mu);font-size:12px}@media print{#pl .noprint{display:none}#pl{background:#fff;color:#000}#pl table{min-width:0}#pl{--card:#fff;--fg:#000}}#fi{--bg:#f6f8fb;--card:#fff;--tx:#1b2433;--mu:#5d6b82;--ac:#1f3a5f;--ac2:#e8eef6;--bd:#b9c4d4;--ok:#fff;box-sizing:border-box;box-sizing:border-box}@media (prefers-color-scheme:dark){#fi:not([data-theme="light"]){--bg:#10151d;--card:#19212d;--tx:#e8edf5;--mu:#9aa8bd;--ac:#8fb4ea;--ac2:#243247;--bd:#3a4a62;--ok:#10151d}}#fi[data-theme="dark"]{--bg:#10151d;--card:#19212d;--tx:#e8edf5;--mu:#9aa8bd;--ac:#8fb4ea;--ac2:#243247;--bd:#3a4a62;--ok:#10151d}#fi *{box-sizing:border-box}#fi{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px}#fi h1{font-size:20px;margin:4px 0 2px;color:var(--ac)}#fi h2{font-size:16px;color:var(--ac);margin:18px 0 8px}#fi .sub{color:var(--mu);margin:0 0 12px;font-size:13px}#fi .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}#fi label{display:block;font-weight:600;font-size:13px;margin:10px 0 3px}#fi input,#fi select,#fi textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}#fi textarea{min-height:84px;resize:vertical}#fi .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#fi button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 12px;background:var(--ac);color:var(--ok);cursor:pointer}#fi button.sec{background:var(--ac2);color:var(--ac)}#fi .step{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-top:10px}#fi .step b{color:var(--ac)}#fi .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#fi .note{font-size:13px;color:var(--mu);margin-top:8px}#fi .scroll{overflow-x:auto}#fi .fiche{background:#fff;color:#111;border:1px solid #999;padding:10px;min-width:640px}#fi .fiche h3{text-align:center;color:#1f3a5f;margin:0 0 8px;font-size:15px}#fi .fiche table{border-collapse:collapse;width:100%;font-size:12px;margin-bottom:8px}#fi .fiche td,#fi .fiche th{border:1px solid #6b7a90;padding:4px 6px;vertical-align:top;text-align:left}#fi .fiche th{background:#1f3a5f;color:#fff;text-align:center}#fi .fiche td.l{background:#e8eef6;font-weight:700;width:130px}#fi .fiche tr{break-inside:avoid}@media print{#fi{background:#fff;padding:0}#fi .noprint{display:none!important}#fi .scroll{overflow:visible}#fi .fiche{border:0;min-width:0}@page{size:A4;margin:10mm}}#fi .fiche{margin-bottom:14px;break-after:page}#fi .fiche td[contenteditable]:focus{outline:2px solid #1f3a5f}#fi .lvl{display:flex;gap:6px}#fi .lvl label{flex:1;margin:0;text-align:center;border:1px solid var(--bd);border-radius:8px;padding:8px 4px;font-weight:600}#fi .lvl input{display:none}#fi .lvl input:checked+span{color:var(--ok);background:var(--ac);display:block;margin:-8px -4px;padding:8px 4px;border-radius:7px}#fi #st{color:var(--mu);font-size:13px;margin:8px 0;min-height:18px}#fi .chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0}#fi .chk input{width:auto}#fi .doc{border-top:1px dashed var(--bd);margin-top:10px;padding-top:2px}#fi .drow{display:grid;grid-template-columns:1.5fr 1fr auto;gap:6px;align-items:start;margin-bottom:8px}#fi .drow input[type=file]{font-size:12px;padding:6px}#fi .drow .x{padding:8px 10px}#fi .fiche .c{text-align:center}#fi .err{border-color:#d33!important;box-shadow:0 0 0 1px #d33}#fi .req{color:#d33;font-weight:700;font-size:12px;margin-left:6px}#pm{--bg:#f6f7f4;--card:#fff;--ink:#1d2a24;--mute:#5d6b63;--line:#cfd6d0;--acc:#1f6b4f;--acc2:#e8f1ec;--warn:#b3261e; box-sizing:border-box;box-sizing:border-box}@media (prefers-color-scheme:dark){#pm:not([data-theme="light"]){--bg:#121a16;--card:#1b2620;--ink:#e8efea;--mute:#9fb0a6;--line:#33433a;--acc:#6fcf9f;--acc2:#22332a;--warn:#ff8a80;color-scheme:dark}}#pm[data-theme="dark"]{--bg:#121a16;--card:#1b2620;--ink:#e8efea;--mute:#9fb0a6;--line:#33433a;--acc:#6fcf9f;--acc2:#22332a;--warn:#ff8a80;color-scheme:dark}#pm *{box-sizing:border-box}#pm{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.4;padding:16px}#pm main{max-width:560px;margin:0 auto}#pm h1{font-size:1.5rem;margin:8px 0 14px}#pm h2{font-size:1rem;margin:0 0 10px;color:var(--acc)}#pm .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}#pm .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pm label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:3px;font-family:system-ui,sans-serif}#pm input{width:100%;font-size:1.1rem;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}#pm input:focus{outline:2px solid var(--acc);outline-offset:1px}#pm .full{grid-column:1/-1}#pm .scroll{overflow-x:auto}#pm table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.95rem}#pm th,#pm td{border:1px solid var(--line);padding:9px 6px;text-align:center}#pm th{background:var(--acc2)}#pm td:first-child,#pm th:first-child{text-align:left;font-weight:600}#pm td.c{background:var(--acc2);font-weight:700}#pm .err{color:var(--warn);font-family:system-ui,sans-serif;font-size:.85rem;margin:8px 0 0;min-height:1em}#pm button{font:inherit;font-family:system-ui,sans-serif;padding:10px 14px;border-radius:6px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}#bu{--bg:#f6f8fb;--card:#fff;--tx:#1b2433;--mu:#5d6b82;--ac:#1f3a5f;--ac2:#e8eef6;--bd:#b9c4d4;--ok:#fff;margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px}@media (prefers-color-scheme:dark){#bu{--bg:#10151d;--card:#19212d;--tx:#e8edf5;--mu:#9aa8bd;--ac:#8fb4ea;--ac2:#243247;--bd:#3a4a62;--ok:#10151d}}#bu *{box-sizing:border-box}#bu h2{font-size:20px;color:var(--ac);margin:4px 0 10px}#bu .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}#bu summary{cursor:pointer}#bu .mu{color:var(--mu);font-size:13px}#bu label{display:block;font-weight:600;font-size:13px;margin:8px 0 3px}#bu input,#bu select{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}#bu .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bu .r3{grid-template-columns:1fr 1fr 1fr}#bu .r4{grid-template-columns:1fr 1fr}#bu .bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#bu button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 12px;background:var(--ac);color:var(--ok);cursor:pointer}#bu button.sec{background:var(--ac2);color:var(--ac)}#bu .ln{display:grid;grid-template-columns:1fr 84px 44px;gap:8px;align-items:center;margin:6px 0;font-size:14px}#bu .ln label{margin:0;font-weight:400}#bu #bu_pw{overflow:hidden;margin-top:4px}#bu .pp{position:relative;width:210mm;height:285mm;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;transform-origin:top left;box-shadow:0 0 6px rgba(0,0,0,.35)}#bu .pp div{box-sizing:border-box;line-height:1.15}@media print{#bu .np{display:none!important}#bu{padding:0;background:#fff}#bu #bu_pv{transform:none!important;box-shadow:none}#bu #bu_pw{height:auto!important}}#db{--bg:#eef2f8;--cd:#fff;--tx:#14213d;--mu:#5d6b82;--lb:#e3e9f3;margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px}@media (prefers-color-scheme:dark){#db{--bg:#0b0f16;--cd:#24272c;--tx:#f2f5fa;--mu:#a5afbf;--lb:#14181f}}#db *{box-sizing:border-box}#db .shell{border-radius:24px;overflow:hidden;background:var(--lb);border:1px solid rgba(128,140,160,.3)}#db .hd{background:linear-gradient(135deg,#0d2747,#1a4a7c);color:#fff;padding:22px 20px 24px}#db .top{display:flex;align-items:center;gap:10px}#db .logo{font-size:26px}#db .hd small{font-weight:700;letter-spacing:.5px;font-size:15px;opacity:.85}#db .hd h1{font-size:30px;margin:16px 0 8px;line-height:1.1}#db .hd p{margin:0;opacity:.85}#db .lst{padding:16px;display:flex;flex-direction:column;gap:14px}#db .it{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--cd);color:var(--tx);border:0;border-radius:20px;padding:16px;font:inherit;cursor:pointer}#db .ic{width:60px;height:60px;flex:none;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px}#db .tx{display:flex;flex-direction:column;gap:2px}#db .tx b{font-size:19px}#db .tx span{color:var(--mu);font-size:14px}#db .ch{margin-left:auto;font-size:30px;color:var(--mu)}#bu table{width:100%;border-collapse:collapse;font-size:14px}#bu td,#bu th{border:1px solid var(--bd);padding:6px;text-align:left}#bu th{background:var(--ac2)}#bu tr[data-i]{cursor:pointer}#bu .scroll{overflow-x:auto}#pm .req{color:var(--warn);font-weight:700;font-size:12px;margin-left:6px}#pm input.bad{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}#fi .cmn{color:#d33;font-size:13px;font-weight:600;margin:8px 0;display:none}</style></head><body>
+<div class="tabs noprint"><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
+<div id="ov" class="noprint"></div>
+<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button></nav>
+<div id="db" class="pane on"><div class="shell"><div class="hd"><div class="top"><span class="logo">🎓</span><small>GESTION PÉDAGOGIQUE</small></div><h1>Tableau de bord</h1><p>Votre espace de travail pédagogique</p></div>
+<div class="lst">
+<button class="it" data-go="pl"><span class="ic" style="background:#2b7bd6">📅</span><span class="tx"><b>Planification</b><span>Planification des activités pédagogiques</span></span><span class="ch">›</span></button>
+
+<button class="it" data-go="pm"><span class="ic" style="background:#d89a2b">✅</span><span class="tx"><b>Présences mensuelles</b><span>Calcul et suivi des présences</span></span><span class="ch">›</span></button>
+<button class="it" data-go="bu"><span class="ic" style="background:#8157b8">📊</span><span class="tx"><b>Bulletins des élèves</b><span>Préparation et édition des bulletins</span></span><span class="ch">›</span></button>
+</div></div></div>
+<div id="pl" class="pane"><main>
+<h1 style="display:flex;align-items:center;gap:10px"><svg width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><defs><clipPath id="lc"><rect x="3" y="6" width="38" height="35" rx="7"/></clipPath></defs><rect x="3" y="6" width="38" height="35" rx="7" fill="#fff" stroke="#1f2328" stroke-width="2"/><g clip-path="url(#lc)"><rect x="3" y="6" width="13" height="12" fill="#00853f"/><rect x="16" y="6" width="12" height="12" fill="#fdef42"/><rect x="28" y="6" width="13" height="12" fill="#e31b23"/></g><polygon points="22,8 22.94,10.71 25.8,10.76 23.52,12.49 24.35,15.24 22,13.6 19.65,15.24 20.48,12.49 18.2,10.76 21.06,10.71" fill="#00853f"/><path d="M9 25h26M9 31h26M9 37h26M20 22v17" stroke="#1f2328" stroke-width="1.5" fill="none"/></svg><span>SEN PLANNING<small style="display:block;font-size:11px;font-weight:400;color:var(--mu)">Planification des apprentissages</small></span></h1>
+<div class="card noprint" style="border-color:var(--ac);background:var(--ac2)">⚠️ <b>Notice :</b> il faut enregistrer la saisie avant de quitter la page (bouton <b>💾 Sauvegarde</b>).</div>
+<div id="app"></div>
+<footer style="text-align:center;margin:18px 0 8px;font-size:13px;color:var(--mu)">Application élaborée par <b>Daouda Ndiaye</b><br>Contact : <a href="mailto:devemi40@gmail.com" style="color:var(--ac)">devemi40@gmail.com</a> · <a href="tel:+221782313627" style="color:var(--ac)">+221 78 231 36 27</a></footer>
+</main>
+<div id="msg" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;padding:10px 12px;border-radius:10px;z-index:20;text-align:center"></div>
+</div>
+<div id="pm" class="pane"><main>
+<h1>Présence mensuelle</h1>
+
+<section class="card">
+<h2>Saisie</h2>
+<div class="grid">
+<div class="full"><label for="dj">Nombre de ½ journées du mois <span class="req">* obligatoire</span></label><input id="dj" type="number" inputmode="numeric" min="0"></div>
+<div><label for="eg">Effectif garçons <span class="req">* obligatoire</span></label><input id="eg" type="number" inputmode="numeric" min="0"></div>
+<div><label for="ef">Effectif filles <span class="req">* obligatoire</span></label><input id="ef" type="number" inputmode="numeric" min="0"></div>
+<div><label for="ag">Absences garçons (total ½ j.) <span class="req">* obligatoire</span></label><input id="ag" type="number" inputmode="numeric" min="0"></div>
+<div><label for="af">Absences filles (total ½ j.) <span class="req">* obligatoire</span></label><input id="af" type="number" inputmode="numeric" min="0"></div>
+</div>
+<p class="err" id="err" role="alert"></p>
+<button id="rz" type="button">Tout effacer</button> <button id="pdf" type="button" style="margin-left:6px">Télécharger en PDF</button><p class="err" id="pm_m"></p>
+</section>
+
+<section class="card scroll">
+<table>
+<thead><tr><th></th><th>Garçons</th><th>Filles</th><th>Classe</th></tr></thead>
+<tbody id="tb"></tbody>
+</table>
+</section>
+</main></div>
+<div id="bu" class="pane">
+<h2>Bulletins de notes</h2>
+<details class="card np" id="bu_dh"><summary><b>En-tête de la classe</b> <span class="mu">(à saisir une seule fois)</span></summary>
+<label>École</label><input data-h="ecole">
+<div class="row"><div><label>Maître / Maîtresse</label><input data-h="maitre"></div><div><label>Classe</label><input data-h="classe" placeholder="CE2"></div></div>
+<div class="row"><div><label>Année scolaire</label><input data-h="annee" placeholder="2026-2027"></div><div><label>Évaluation</label><select data-h="trim"><option>1er trimestre</option><option>2ième trimestre</option><option>3ième trimestre</option></select></div></div>
+</details>
+<details class="card np"><summary><b>Barème et appréciation</b></summary>
+<p class="mu">Note maximale de chaque ligne (10 par défaut).</p><div id="bu_max"></div>
+<p class="mu">Moyenne sur 10 : seuils des appréciations (Très satisfaisant, Satisfaisant, Assez satisfaisant, Peu satisfaisant) et seuil d’admission.</p>
+<div class="row r4"><div><label>Très satisf.</label><input inputmode="decimal" data-th="0"></div><div><label>Satisf.</label><input inputmode="decimal" data-th="1"></div><div><label>Assez satisf.</label><input inputmode="decimal" data-th="2"></div><div><label>Peu satisf.</label><input inputmode="decimal" data-th="3"></div></div>
+<label>Admis à partir de</label><input inputmode="decimal" data-adm="1">
+</details>
+<div class="card np"><b>Élèves</b>
+<label>Élève à saisir</label><select id="bu_sel"></select>
+<div class="bar"><button id="bu_add">+ Nouvel élève</button><button class="sec" id="bu_del">Supprimer cet élève</button></div>
+<label>N° d’ordre</label><input data-s="no" inputmode="numeric">
+<label>Prénoms et Nom</label><input data-s="nom">
+<div class="row r3"><div><label>Né(e) le</label><input data-s="dn" placeholder="jj/mm/aaaa"></div><div><label>à</label><input data-s="ln"></div><div><label>Genre</label><select data-s="g"><option value="">—</option><option value="F">Fille</option><option value="M">Garçon</option></select></div></div>
+<p class="mu" style="margin:12px 0 0"><b>Notes</b> (virgule ou point accepté ; une ligne vide n’est pas comptée)</p><div id="bu_notes"></div>
+</div>
+<div class="card np"><b>Bulletin</b><div class="bar"><button id="bu_p1">Télécharger le PDF de l’élève</button><button class="sec" id="bu_pa">Télécharger tous les bulletins (PDF)</button><button class="sec" id="bu_nq">Nouveau trimestre (garder les élèves)</button></div><p class="mu" id="bu_m" style="margin:8px 0 0">Le bulletin se met à jour à chaque saisie. Les données restent enregistrées sur cet appareil.</p></div>
+<div class="card np"><b>Classement de la classe</b><p class="mu" style="margin:4px 0 8px">Touche une ligne pour ouvrir le bulletin de l’élève.</p><div id="bu_rk" class="scroll"></div></div>
+<div id="bu_pw"><div id="bu_pv" class="pp"></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>(function(){
+const D=[
+{n:"ESVS (Éducation à la science et à la vie sociale)",s:[
+ {n:"Sous-domaine 1 : Découverte du monde (DDM)",d:[["hist","Histoire"],["geo","Géographie"],["ist","Initiation scientifique et technologique (IST)"]]},
+ {n:"Sous-domaine 2 : Éducation au développement durable (EDD)",d:[["ve","Vivre ensemble"],["vm","Vivre dans son milieu"]]}]},
+{n:"Langue et communication",s:[
+ {n:"Sous-domaine 1 : Communication écrite",d:[["gram","Grammaire"],["conj","Conjugaison"],["orth","Orthographe"],["voc","Vocabulaire"],["prod","Production d’écrit"],["lec","Lecture"]]},
+ {n:"Sous-domaine 2 : Communication orale",d:[["eo","Expression orale"],["rec","Récitation"]]}]},
+{n:"Mathématiques",s:[{n:"Mathématiques",d:[["num","Activités numériques"],["geom","Activités géométriques"],["rp","Résolution de problèmes"],["mes","Activités de mesure"],["cm","Calcul mental"]]}]},
+{n:"EPSA (Éducation physique, sportive et artistique)",s:[
+ {n:"Sous-domaine 1 : Éducation physique et sportive",d:[["eps","Éducation physique et sportive"]]},
+ {n:"Sous-domaine 2 : Éducation artistique",d:[["ap","Arts plastiques"],["as","Arts scéniques"],["em","Éducation musicale"]]}]}];
+const TR=["1er","2ième","3ième"];
+let S={cls:"CE2",year:"",trim:0,dom:0,disc:"hist",view:"in",per:"t",nw:10,ia:"",ief:"",ecole:"",maitre:"",data:{},start:["","",""],off:{}};
+try{const r=localStorage.getItem("planif_v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("planif_v1",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function wd(i){const s=S.start[S.trim];if(!s)return"";const[y,m,d]=s.split("-").map(Number);const dw=new Date(y,m-1,d).getDay(),sh=dw==0?1:dw==6?2:1-dw;const a=new Date(y,m-1,d+sh+7*i),b=new Date(y,m-1,d+sh+7*i+4);const f=x=>x.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});return`(${f(a)} – ${f(b)})`}
+function ref(t,p){t=(t||"").trim();p=(p||"").trim();return t+(t&&p?"\n":"")+(p?"Cf guide pédagogique page "+p:"")}
+function off(i){return(S.off[S.trim+"|"+i]||"").trim()}
+function calendar(){let h=`<div class="card"><b>Calendrier — ${TR[S.trim]} trimestre</b><p class="hint">Choisissez la date de début de la planification (n’importe quel jour : la semaine 1 commence le lundi de cette semaine) ; les semaines sont datées automatiquement. Pour une semaine sans leçon (congés, fête, examen…), indiquez le motif : elle sera signalée dans le tableau.</p>`;for(let i=0;i<S.nw;i++)h+=`<div class="row" style="margin:6px 0"><div style="flex:0 0 150px"><b>Semaine ${i+1}</b><br><span class="hint">${wd(i)||"date non définie"}</span></div><div class="f"><input data-off="${i}" placeholder="Motif si sans leçon" value="${esc(S.off[S.trim+"|"+i])}"></div></div>`;return h+`</div>`}
+function get(t,id){const k=t+"|"+id;if(!S.data[k])S.data[k]={p:"",w:Array.from({length:14},()=>({o:"",c:"",x:"",s:"",oa:"",oap:"",os:"",osp:""}))};return S.data[k]}
+const discs=d=>D[d].s.flatMap(s=>s.d);
+function render(){
+ const dm=D[S.dom];
+ let h=`<div class="card noprint"><div class="row">
+ <div class="f"><label>Cours</label><input data-g="cls" value="${esc(S.cls)}"></div>
+ <div class="f"><label>Année scolaire</label><input data-g="year" placeholder="2026-2027" value="${esc(S.year)}"></div>
+ <div class="f"><label>Trimestre</label><select data-g="trim">${TR.map((t,i)=>`<option value="${i}" ${i==S.trim?"selected":""}>${t} trimestre</option>`).join("")}</select></div>
+ <div class="f"><label>📅 Date de début de la planification</label><input type="date" data-g="start" value="${S.start[S.trim]||""}"></div>
+ <div class="f"><label>Nombre de semaines</label><input type="number" min="1" max="14" data-g="nw" value="${S.nw}"></div>
+ <div class="f"><label>Type de planification</label><select data-g="per">${[["m","Mensuelle"],["b","Bimestrielle"],["t","Trimestrielle"]].map(x=>`<option value="${x[0]}" ${x[0]==S.per?"selected":""}>${x[1]}</option>`).join("")}</select></div></div>
+ <div class="row" style="margin-top:8px"><div class="f"><label>IA</label><input data-g="ia" value="${esc(S.ia)}"></div><div class="f"><label>IEF</label><input data-g="ief" value="${esc(S.ief)}"></div><div class="f"><label>École</label><input data-g="ecole" value="${esc(S.ecole)}"></div><div class="f"><label>Maître / Maîtresse</label><input data-g="maitre" value="${esc(S.maitre)}"></div></div>
+ <div class="row" style="margin-top:8px"><button class="${S.view=="in"?"on":""}" data-v="in">✏️ Saisie</button><button class="${S.view=="cal"?"on":""}" data-v="cal">📅 Calendrier</button><button class="${S.view=="out"?"on":""}" data-v="out">📊 Planification (tableau)</button></div>
+ <div class="row" style="margin-top:8px"><button class="sm" data-act="pdf">⬇️ Télécharger en PDF</button><button class="sm" data-act="html">⬇️ Télécharger (Word/HTML)</button><button class="sm" data-act="json">💾 Sauvegarde</button><button class="sm" data-act="imp">📂 Importer</button><input type="file" id="imp" accept=".json" hidden></div></div>
+ <div class="row noprint" style="margin-bottom:10px">${D.map((x,i)=>`<button class="${i==S.dom?"on":""}" data-dom="${i}">${esc(x.n.split(" (")[0])}</button>`).join("")}</div>`;
+ h+=S.view=="in"?editor():S.view=="cal"?calendar():output();
+ document.getElementById("app").innerHTML=h;
+}
+function editor(){
+ const dm=D[S.dom];let all=discs(S.dom);if(!all.some(d=>d[0]==S.disc))S.disc=all[0][0];
+ let h=`<div class="card noprint">`;
+ dm.s.forEach(s=>{h+=`<div class="sub">${esc(s.n)}</div><div class="row">${s.d.map(d=>`<button class="${d[0]==S.disc?"on":""}" data-disc="${d[0]}">${esc(d[1])}</button>`).join("")}</div>`});
+ h+=`</div>`;
+ const name=all.find(d=>d[0]==S.disc)[1],d=get(S.trim,S.disc);
+ h+=`<div class="card"><b>${esc(name)}</b> — ${TR[S.trim]} trimestre
+ <label style="margin-top:8px">Palier (compétence de base)</label><textarea data-k="p">${esc(d.p)}</textarea>`;
+ while(d.w.length<14)d.w.push({o:"",c:"",x:"",s:"",oa:"",oap:"",os:"",osp:""});for(let i=0;i<S.nw;i++){const w=d.w[i];
+  if(false)h+=`<div class="wk ev"><h4>Semaine ${i+1} ${wd(i)} ${off(i)?"⛔ "+esc(off(i)):""} — Situation d’intégration</h4><label>Contexte</label><textarea data-k="${i}:x">${esc(w.x)}</textarea><label>Consigne</label><textarea data-k="${i}:s">${esc(w.s)}</textarea></div>`;
+  else h+=`<div class="wk"><h4>Semaine ${i+1} ${wd(i)} ${off(i)?"⛔ "+esc(off(i)):""} ${i?`<button class="sm" data-copy="${i}">↑ comme la précédente</button>`:""}</h4><div class="row"><div class="f"><label>OA (Objectif d’apprentissage)</label><textarea data-k="${i}:oa">${esc(w.oa)}</textarea></div></div><div class="row"><div class="f"><label>OS (Objectif spécifique)</label><textarea data-k="${i}:os">${esc(w.os)}</textarea></div></div><label>Contenu</label><textarea data-k="${i}:c">${esc(w.c)}</textarea></div>`}
+ h+=`<p class="hint">Les données sont enregistrées automatiquement sur cet appareil. Si deux semaines voisines ont le même objectif ou contenu, les cellules sont fusionnées dans le tableau.</p></div>`;
+ return h;
+}
+function merge(a){let o="",i=0,n=a.length;while(i<n){const v=(a[i]||"").trim();let j=i+1;if(v)while(j<n&&(a[j]||"").trim()===v)j++;o+=`<td colspan="${j-i}">${esc(v).replace(/\n/g,"<br>")}</td>`;i=j}return o}
+const isE=i=>false;
+function blocks(){const n=S.nw,k=S.per=="m"?4:S.per=="b"?8:n,r=[];for(let i=0;i<n;i+=k)r.push(Array.from({length:Math.min(k,n-i)},(_,j)=>i+j));return r}
+const BL={m:[[0,1,2,3],[4,5,6,7],[8,9]],b:[[0,1,2,3,4,5,6,7],[8,9]],t:[[0,1,2,3,4,5,6,7,8,9]]};
+function lab(W){const a=W[0]+1,b=W[W.length-1]+1;return S.per=="m"?`MOIS ${Math.floor(W[0]/4)+1} (semaines ${a} à ${b})`:S.per=="b"?`PÉRIODE ${Math.floor(W[0]/8)+1} (semaines ${a} à ${b})`:`${TR[S.trim].toUpperCase()} TRIMESTRE`}
+function idL(){const v=x=>(x||"").trim()||"……………………";return[["IA : "+v(S.ia),"IEF : "+v(S.ief),"École : "+v(S.ecole)],["Année scolaire : "+v(S.year),"Cours : "+v(S.cls),"Maître/sse : "+v(S.maitre)]]}
+function idn(){const[l,r]=idL();return`<div class="idn"><span class="il">${l.map(esc).join("<br>")}</span><span class="ir">${r.map(esc).join("<br>")}</span></div>`}
+function tbl(di,W){
+ const dm=D[di];
+ let h=`${idn()}<div class="ttl">${esc(S.cls)} — PLANIFICATION DES APPRENTISSAGES EN ${esc(dm.n.toUpperCase())} : ${lab(W)}${S.per=="t"?"":" — "+TR[S.trim]+" trimestre"}</div><div class="wrap"><table style="min-width:${300+W.length*130}px"><tr><th colspan="2">Apprentissages</th>`;
+ W.forEach(i=>{h+=`<th>${i+1}${i?"e":"ère"} semaine<br><small>${wd(i)}</small>${off(i)?"<br><small>⛔ "+esc(off(i))+"</small>":""}</th>`});
+ h+=`</tr>`;
+ const cells=(fn,first,d)=>{let o="",k=0;while(k<W.length){const i=W[k];if(isE(i)){if(first){const e=d.w[i];o+=`<td rowspan="4" class="l"><b><u>Contexte :</u></b> ${esc(e.x).replace(/\n/g,"<br>")}<br><b><u>Consigne :</u></b> ${esc(e.s).replace(/\n/g,"<br>")}</td>`}k++;continue}let j=k;const v=[];while(j<W.length&&!isE(W[j])){v.push(fn(W[j]));j++}o+=merge(v);k=j}return o};
+ dm.s.forEach(sd=>{
+  if(dm.s.length>1)h+=`<tr class="band"><td colspan="${2+W.length}">${esc(sd.n)}</td></tr>`;
+  sd.d.forEach(([id,nm])=>{
+   const d=get(S.trim,id),X=i=>off(i)?"⛔ "+off(i):null;
+   h+=`<tr><th rowspan="4">${esc(nm)}</th><td>Palier</td>${cells(i=>d.p,true,d)}</tr>`;
+   h+=`<tr><td>OA</td>${cells(i=>X(i)||ref(d.w[i].oa,d.w[i].oap),false,d)}</tr><tr><td>OS</td>${cells(i=>X(i)||ref(d.w[i].os,d.w[i].osp),false,d)}</tr><tr><td>Contenu</td>${cells(i=>X(i)||d.w[i].c,false,d)}</tr>`;
+  })});
+ return h+`</table></div>`;
+}
+function output(){
+ return `<p class="hint noprint">Pour imprimer ou enregistrer en PDF : menu de l’artefact → Export → PDF.</p>`+blocks().map(W=>tbl(S.dom,W)).join("");
+}
+function msg(t){const m=document.getElementById("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",4500)}
+async function saveF(name,data){try{const d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible ici. Utilisez Export → PDF dans le menu de l’artefact.");return}await d.save({filename:name,data})}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible ("+((e&&e.code)||"erreur")+").")}}
+function act(a){
+ if(a=="json")return saveF("planification-sauvegarde.json",JSON.stringify(S));
+ if(a=="imp")return document.getElementById("imp").click();
+ if(a=="html"){const t=blocks().map(W=>tbl(S.dom,W)).join("<br>");return saveF("planification.html","<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Planification</title><style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:10pt;text-align:center;vertical-align:top}.idn{overflow:hidden;margin:10px 0 4px}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0}tr.band td{background:#e3f1ea;font-weight:bold;text-align:left}</style></head><body>"+t+"</body></html>")}
+ if(a=="pdf"){
+  const J=window.jspdf;if(!J){msg("Le module PDF n’a pas pu se charger.");return}
+  const doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});let first=true;
+  blocks().forEach(W=>{
+   const box=document.createElement("div");box.innerHTML=tbl(S.dom,W).replace(/⛔ /g,"Sans leçon : ");
+   if(!first)doc.addPage();first=false;
+   const[IL,IR]=idL();doc.setFont("helvetica","bold");doc.setFontSize(9);IL.forEach((t,k)=>doc.text(t,8,8+k*4.5));IR.forEach((t,k)=>doc.text(t,289,8+k*4.5,{align:"right"}));doc.setFontSize(10);doc.text(doc.splitTextToSize(box.querySelector(".ttl").textContent,270),148.5,24,{align:"center"});
+   doc.autoTable({html:box.querySelector("table"),startY:28,theme:"grid",styles:{fontStyle:"bold",fontSize:7,cellPadding:1,textColor:0,lineColor:0,lineWidth:.1,halign:"center",valign:"top"},margin:{left:8,right:8,top:12}});
+  });
+  saveF("planification.pdf",doc.output("arraybuffer"));
+ }
+}
+const app=document.getElementById("app");
+app.addEventListener("change",e=>{if(e.target.id!="imp"||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.data){S=Object.assign(S,o);save();render();msg("Sauvegarde importée.")}else msg("Fichier non valide.")}catch(x){msg("Fichier non valide.")}};r.readAsText(e.target.files[0])});
+app.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.off!==undefined){S.off[S.trim+"|"+t.dataset.off]=t.value;save();return}
+ if(t.dataset.g=="nw")return;
+ if(t.dataset.g=="start"){S.start[S.trim]=t.value;save();return}
+ if(t.dataset.g){S[t.dataset.g]=t.value;save();return}
+ if(t.dataset.k){const d=get(S.trim,S.disc),k=t.dataset.k;
+  if(k=="p")d.p=t.value;else{const[i,f]=k.split(":");d.w[+i][f]=t.value}save()}});
+app.addEventListener("change",e=>{if(e.target.dataset.g=="trim"){S.trim=+e.target.value;save();render()}if(e.target.dataset.g=="nw"){S.nw=Math.max(1,Math.min(14,+e.target.value||10));save();render()}if(e.target.dataset.g=="per"){S.per=e.target.value;save();render()}if(e.target.dataset.g=="start"){S.start[S.trim]=e.target.value;save();render()}});
+app.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ const ds=t.dataset;if(ds.act){act(ds.act);return}
+ if(ds.v){S.view=ds.v}else if(ds.dom!==undefined){S.dom=+ds.dom;S.disc=discs(S.dom)[0][0]}
+ else if(ds.disc){S.disc=ds.disc}
+ else if(ds.copy){const d=get(S.trim,S.disc),i=+ds.copy;d.w[i].o=d.w[i-1].o;d.w[i].c=d.w[i-1].c}
+ else return;
+ save();render();window.scrollTo(0,0)});
+render();
+
+window.PLAN={s:()=>S,d:D};})();</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ids=["dj","eg","ef","ag","af"];var last=[];
+function n(i){var v=parseFloat($(i).value);return isNaN(v)?0:v}
+function f(x){return Number.isFinite(x)?String(Math.round(x*100)/100).replace(".",","):"–"}
+function pc(a,b){return b>0?f(a/b*100)+" %":"–"}
+function render(){
+var dj=n("dj"),eg=n("eg"),ef=n("ef"),ag=n("ag"),af=n("af");
+var ec=eg+ef,ac=ag+af;
+var pg=eg*dj,pf=ef*dj,pcl=ec*dj;
+var rg=pg-ag,rf=pf-af,rc=pcl-ac;
+var err="";
+if(ag>pg||af>pf)err="Les absences dépassent la présence possible : vérifiez la saisie.";
+$("err").textContent=err;
+var rows=[
+["Effectif",f(eg),f(ef),f(ec)],
+["Nombre de ½ journées",f(dj),f(dj),f(dj)],
+["Absences",f(ag),f(af),f(ac)],
+["Présence possible",f(pg),f(pf),f(pcl)],
+["Présence effective",f(rg),f(rf),f(rc)],
+["% Présences",pc(rg,pg),pc(rf,pf),pc(rc,pcl)],
+["% Absences",pc(ag,pg),pc(af,pf),pc(ac,pcl)]
+];
+last=rows;$("tb").innerHTML=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td class=\"c\">"+r[3]+"</td></tr>"}).join("");
+}
+ids.forEach(function(i){$(i).addEventListener("input",render)});
+$("rz").addEventListener("click",function(){ids.forEach(function(i){$(i).value="";$(i).classList.remove("bad")});$("pm_m").textContent="";render()});
+var NOMS={dj:"Nombre de ½ journées",eg:"Effectif garçons",ef:"Effectif filles",ag:"Absences garçons",af:"Absences filles"};
+$("pdf").addEventListener("click",async function(){
+var m=$("pm_m"),bad=ids.filter(function(i){return $(i).value.trim()===""});
+ids.forEach(function(i){$(i).classList.toggle("bad",$(i).value.trim()==="")});
+if(bad.length){m.textContent="Champs obligatoires à remplir : "+bad.map(function(i){return NOMS[i]}).join(", ")+".";return}
+var d=await claude.use("downloads");if(!d){m.textContent="Le téléchargement n’est pas disponible dans cette vue.";return}
+try{var J=window.jspdf;if(!(J&&J.jsPDF)){m.textContent="Le module PDF n’a pas pu se charger (connexion ?).";return}
+render();var doc=new J.jsPDF({unit:"mm",format:"a4"});
+var S=function(t){return String(t).replace(/[–—−]/g,"-").replace(/[’‘]/g,"'").replace(/œ/g,"oe")};
+var H={};try{H=(JSON.parse(localStorage.getItem("bulletins_v1"))||{}).h||{}}catch(x){}
+doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("PRESENCE MENSUELLE",105,20,{align:"center"});
+doc.setFont("helvetica","normal");doc.setFontSize(10);var y=30;
+[["Ecole",H.ecole],["Classe",H.classe],["Maitre / Maitresse",H.maitre]].forEach(function(p){if(p[1]){doc.text(S(p[0]+" : "+p[1]),15,y);y+=6}});
+doc.text(S("Nombre de ½ journées du mois : "+$("dj").value),15,y);y+=10;
+var W=[62,42,42,42],X=15,hd=["","Garçons","Filles","Classe"],rows=[hd].concat(last);
+rows.forEach(function(r,ri){var x=X,h=9;r.forEach(function(c,ci){var w=W[ci];
+if(ri===0||ci===3){doc.setFillColor(232,241,236);doc.rect(x,y,w,h,"FD")}else doc.rect(x,y,w,h);
+doc.setFont("helvetica",(ri===0||ci===0||ci===3)?"bold":"normal");doc.setFontSize(10);doc.setTextColor(20);
+if(ci===0)doc.text(S(c),x+2,y+6);else doc.text(S(c),x+w/2,y+6,{align:"center"});x+=w});y+=9});
+if($("err").textContent){doc.setTextColor(179,38,30);doc.setFontSize(9);doc.text(S($("err").textContent),15,y+8)}
+await d.save({filename:"presence_mensuelle.pdf",data:doc.output("blob")});m.textContent="PDF prêt : presence_mensuelle.pdf"}
+catch(x){m.textContent=(x&&x.code==="declined")?"Téléchargement annulé.":"Échec du téléchargement ("+((x&&x.message)||"erreur")+")."}});
+
+render();
+})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);
+const KEY="bulletins_v1";
+const L=[["lcR","Langue et communication · Ressources"],["lcC","Langue et communication · Compétence"],["maR","Mathématiques · Ressources"],["maC","Mathématiques · Compétence"],["ddR","Découverte du monde · Ressources"],["ddC","Découverte du monde · Compétence"],["edR","EDD · Ressources"],["edC","EDD · Compétence"],["eps","Éducation physique et sportive"],["ap","Arts plastiques"],["em","Éducation musicale"],["ar","Arabe / LC Comp (facultatif)"]];
+let ST={h:{ecole:"",maitre:"",classe:"",annee:"",trim:"1er trimestre",ing:"",inf:"",pg:"",pf:"",max:{},seuil:[8,6.5,5,3.5],adm:5},e:[],cur:0};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);Object.assign(ST.h,o.h||{});ST.e=o.e||[];ST.cur=o.cur||0}}catch(x){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(x){}};
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const num=v=>{const t=String(v==null?"":v).replace(",",".").trim();if(t==="")return null;const n=parseFloat(t);return isNaN(n)?null:n};
+const f2=n=>String(Math.round(n*100)/100).replace(".",",");
+const newEl=()=>({no:"",nt:"",nom:"",dn:"",ln:"",g:"",n:{}});
+if(!ST.e.length)ST.e.push(newEl());
+if(ST.cur>=ST.e.length||ST.cur<0)ST.cur=0;
+const mxOf=k=>{const m=num(ST.h.max&&ST.h.max[k]);return m==null||m<=0?10:m};
+function calc(el){let s=0,m=0,miss=0;L.forEach(([k])=>{const v=num(el.n[k]);if(v==null){if(k!=="ar")miss++}else{s+=v;m+=mxOf(k)}});return{sum:s,max:m,moy:m?s/m*10:null,miss}}
+function rk(i){const me=calc(ST.e[i]).moy;if(me==null)return null;let r=1,n=0;ST.e.forEach((x,j)=>{const q=calc(x).moy;if(q!=null){n++;if(j!==i&&q>me)r++}});return[r,n]}
+const APP=["Très satisfaisant","Satisfaisant","Assez satisfaisant","Peu satisfaisant","Pas du tout satisfaisant"];
+function lay(i){const H=ST.h,el=ST.e[i],c=calc(el),I=[],RK=rk(i);
+const A=(x,y,w,h,t,o)=>I.push(Object.assign({x,y,w,h,t:t==null?"":String(t),al:"c",b:0,fs:9,box:1},o||{}));
+const nt=k=>{const v=num(el.n[k]);return(v==null?"":f2(v))+" / "+f2(mxOf(k))};
+const cnt=g=>ST.e.filter(x=>x.g===g).length;
+const has=v=>v!==""&&v!=null;
+const ig=has(H.ing)?String(H.ing):String(cnt("M")),inf=has(H.inf)?String(H.inf):String(cnt("F"));
+const tot=(a,b)=>(!has(a)&&!has(b))?"":String((num(a)||0)+(num(b)||0));
+const F="#e8eef6";
+A(12,8,26,12,"École",{box:0,b:1,fs:13,al:"l"});A(40,8,160,12,H.ecole,{b:1,fs:11});
+A(12,24,110,5,"M/MME : "+(H.maitre||"……………………"),{box:0,al:"l",fs:8});
+A(12,29,110,5,"CLASSE : "+(H.classe||"……………"),{box:0,al:"l",fs:8});
+A(12,38,50,6,"N° d’ordre de l’élève :",{box:0,al:"l",fs:8});A(62,38,38,6,el.no||String(i+1));
+A(10,54,190,8,"BULLETIN DE NOTES   "+(H.trim||"........")+"   ÉVALUATION TRIMESTRIELLE"+(H.annee?"   ("+H.annee+")":""),{box:0,b:1,fs:12});
+A(12,66,186,6,"Prénoms et Nom de l’élève : "+(el.nom||"……………………………………………"),{box:0,al:"l",fs:10});
+A(12,72,186,6,"né(e) le "+(el.dn||"…… / …… / ……")+"   à "+(el.ln||"……………………"),{box:0,al:"l",fs:10});
+A(12,78,22,5,"Genre :  F",{box:0,al:"l",fs:10});A(34,78,6,5,el.g==="F"?"X":"",{b:1});A(58,78,6,5,"M",{box:0,fs:10});A(66,78,6,5,el.g==="M"?"X":"",{b:1});
+A(10,86,86,7,"Domaines",{b:1,f:F});A(96,86,34,7,"Matières",{b:1,f:F});A(130,86,70,7,"Notes",{b:1,f:F});
+A(10,93,86,16,"LANGUE ET COMMUNICATION",{fs:8.5,b:1});A(96,93,34,8,"Ressources",{fs:8,b:1});A(130,93,70,8,nt("lcR"));A(96,101,34,8,"Compétence",{fs:8,b:1});A(130,101,70,8,nt("lcC"));
+A(10,109,86,16,"MATHÉMATIQUES",{fs:8.5,b:1});A(96,109,34,8,"Ressources",{fs:8,b:1});A(130,109,70,8,nt("maR"));A(96,117,34,8,"Compétence",{fs:8,b:1});A(130,117,70,8,nt("maC"));
+A(10,125,50,32,"ÉDUCATION À LA SCIENCE ET À LA VIE SOCIALE",{fs:8.5,b:1});
+A(60,125,36,16,"Découverte du monde",{fs:8.5,b:1});A(96,125,34,8,"Ressources",{fs:8,b:1});A(130,125,70,8,nt("ddR"));A(96,133,34,8,"Compétence",{fs:8,b:1});A(130,133,70,8,nt("ddC"));
+A(60,141,36,16,"Éducation au développement durable",{fs:8,b:1});A(96,141,34,8,"Ressources",{fs:8,b:1});A(130,141,70,8,nt("edR"));A(96,149,34,8,"Compétence",{fs:8,b:1});A(130,149,70,8,nt("edC"));
+A(10,157,50,24,"ÉDUCATION PHYSIQUE, SPORTIVE ET ARTISTIQUE",{fs:8.5,b:1});
+A(60,157,70,8,"Éducation physique et sportive",{fs:8.5,b:1});A(130,157,70,8,nt("eps"));
+A(60,165,36,16,"Éducation artistique",{fs:8.5,b:1});A(96,165,34,8,"Arts plastiques",{fs:8,b:1});A(130,165,70,8,nt("ap"));A(96,173,34,8,"Éducation musicale",{fs:8,b:1});A(130,173,70,8,nt("em"));
+A(10,181,120,8,"Arabe / LC Comp",{fs:8.5,b:1});A(130,181,70,8,nt("ar"));
+A(10,189,120,8,"Total",{b:1});A(130,189,70,8,c.max?f2(c.sum)+" / "+f2(c.max):"",{b:1});
+A(10,197,120,8,"Moyenne",{b:1});A(130,197,70,8,c.moy==null?"":f2(c.moy)+" / 10",{b:1});
+A(10,205,120,8,"Rang",{b:1});A(130,205,70,8,RK?RK[0]+(RK[0]===1?"er":"e")+" / "+RK[1]:"",{b:1});
+const th=ST.h.seuil.map(num),m=c.moy;
+const ai=m==null?-1:m>=th[0]?0:m>=th[1]?1:m>=th[2]?2:m>=th[3]?3:4;
+A(10,213,45,32.5,"APPRÉCIATION",{it:1,fs:9});
+APP.forEach((t,k)=>{A(55,213+k*6.5,75,6.5,t,{fs:8.5});A(130,213+k*6.5,25,6.5,k===ai?"X":"",{b:1})});
+A(155,213,45,32.5,"");
+const adm=num(ST.h.adm),ok=m!=null&&m>=(adm==null?5:adm);
+A(10,245.5,190,8,"",{});
+A(12,246.5,40,6,"Délibération",{box:0,al:"l",fs:9});A(52,246.5,22,6,"Admis (e)",{box:0,al:"l",fs:9});A(74,247,8,5,m!=null&&ok?"X":"",{b:1});A(110,246.5,16,6,"échec",{box:0,al:"l",fs:9});A(126,247,8,5,m!=null&&!ok?"X":"",{b:1});
+A(12,262,50,7,"LE MAÎTRE",{box:0,al:"l",fs:9,u:1,b:1});A(78,262,50,7,"LE DIRECTEUR",{box:0,fs:9,u:1,b:1});A(145,262,50,7,"Parent (e)",{box:0,fs:9,u:1,b:1});
+return I}
+function html(o){const j=o.al==="l"?"flex-start":o.al==="r"?"flex-end":"center";return `<div style="position:absolute;left:${o.x}mm;top:${o.y}mm;width:${o.w}mm;height:${o.h}mm;${o.box?"border:.28mm solid #222;":""}${o.f?"background:"+o.f+";":""}display:flex;align-items:center;justify-content:${j};padding:0 1.2mm;overflow:hidden;font-size:${o.fs}pt;text-align:${o.al==="l"?"left":o.al==="r"?"right":"center"};${o.b?"font-weight:700;":""}${o.it?"font-style:italic;":""}${o.u?"text-decoration:underline;":""}">${esc(o.t)}</div>`}
+const S=t=>String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/œ/g,"oe").replace(/Œ/g,"Oe").replace(/…/g,"...").replace(/·/g,"-").replace(/\u00a0/g," ");
+function drawPage(doc,I){I.forEach(o=>{
+if(o.box){doc.setDrawColor(40);doc.setLineWidth(.25);if(o.f){doc.setFillColor(232,238,246);doc.rect(o.x,o.y,o.w,o.h,"FD")}else doc.rect(o.x,o.y,o.w,o.h)}
+if(!o.t)return;
+doc.setFont("helvetica",o.b&&o.it?"bolditalic":o.b?"bold":o.it?"italic":"normal");doc.setFontSize(o.fs);doc.setTextColor(20);
+const lh=o.fs*0.3528*1.15,ls=doc.splitTextToSize(S(o.t),o.w-2.4),top=o.y+(o.h-ls.length*lh)/2+lh*0.78;
+ls.forEach((l,k)=>{const yy=top+k*lh;if(o.al==="l")doc.text(l,o.x+1.2,yy);else if(o.al==="r")doc.text(l,o.x+o.w-1.2,yy,{align:"right"});else doc.text(l,o.x+o.w/2,yy,{align:"center"});
+if(o.u){const tw=doc.getTextWidth(l),sx=o.al==="l"?o.x+1.2:o.x+o.w/2-tw/2;doc.line(sx,yy+0.7,sx+tw,yy+0.7)}})})}
+function drawSel(){$("bu_sel").innerHTML=ST.e.map((e,i)=>`<option value="${i}">${i+1}. ${esc(e.nom||"(sans nom)")}</option>`).join("");$("bu_sel").value=String(ST.cur)}
+function drawNotes(){const e=ST.e[ST.cur];$("bu_notes").innerHTML=L.map(([k,n])=>`<div class="ln"><label>${n}</label><input inputmode="decimal" data-k="${k}" value="${esc(e.n[k]||"")}"><span class="mu">/ ${f2(mxOf(k))}</span></div>`).join("")}
+function drawForm(){const e=ST.e[ST.cur];document.querySelectorAll("#bu [data-s]").forEach(t=>{t.value=e[t.dataset.s]||""});drawNotes()}
+function drawHead(){document.querySelectorAll("#bu [data-h]").forEach(t=>{const v=ST.h[t.dataset.h];t.value=v==null?"":v});
+$("bu_max").innerHTML=L.map(([k,n])=>`<div class="ln"><label>${n}</label><input inputmode="decimal" data-max="${k}" value="${esc((ST.h.max||{})[k]||"")}" placeholder="10"><span></span></div>`).join("");
+document.querySelectorAll("#bu [data-th]").forEach(t=>{t.value=ST.h.seuil[+t.dataset.th]});document.querySelector("#bu [data-adm]").value=ST.h.adm;$("bu_dh").open=!ST.h.ecole}
+function fit(){const w=$("bu_pw").clientWidth;if(!w)return;const s=Math.min(1,w/(210*3.7795));$("bu_pv").style.transform="scale("+s+")";$("bu_pw").style.height=(285*3.7795*s)+"px"}
+function rankList(){const R=ST.e.map((e,i)=>({i,nom:e.nom||"(sans nom)",m:calc(e).moy,r:rk(i)})).sort((a,b)=>(a.r?a.r[0]:1e9)-(b.r?b.r[0]:1e9)||a.i-b.i);
+$("bu_rk").innerHTML="<table><tr><th>Rang</th><th>Élève</th><th>Moyenne</th></tr>"+R.map(x=>`<tr data-i="${x.i}"><td>${x.r?x.r[0]+(x.r[0]===1?"er":"e"):"–"}</td><td>${esc(x.nom)}</td><td>${x.m==null?"–":f2(x.m)+" / 10"}</td></tr>`).join("")+"</table>"}
+$("bu_rk").addEventListener("click",e=>{const tr=e.target.closest("tr[data-i]");if(tr){ST.cur=+tr.dataset.i;drawSel();drawForm();prev();save()}});
+function prev(){$("bu_pv").innerHTML=lay(ST.cur).map(html).join("");fit();rankList()}
+$("bu").addEventListener("input",e=>{const t=e.target,d=t.dataset;
+if(d.h!==undefined)ST.h[d.h]=t.value;
+else if(d.max!==undefined){ST.h.max=ST.h.max||{};ST.h.max[d.max]=t.value;drawNotes()}
+else if(d.th!==undefined)ST.h.seuil[+d.th]=t.value;
+else if(d.adm!==undefined)ST.h.adm=t.value;
+else if(d.s!==undefined){ST.e[ST.cur][d.s]=t.value;if(d.s==="nom"){const o=$("bu_sel").options[ST.cur];if(o)o.textContent=(ST.cur+1)+". "+(t.value||"(sans nom)")}}
+else if(d.k!==undefined)ST.e[ST.cur].n[d.k]=t.value;
+else return;
+save();prev()});
+$("bu_sel").onchange=()=>{ST.cur=+$("bu_sel").value;drawForm();prev();save()};
+$("bu_add").onclick=()=>{ST.e.push(newEl());ST.cur=ST.e.length-1;drawSel();drawForm();prev();save();$("bu").querySelector('[data-s="nom"]').focus()};
+let dt=null;
+$("bu_del").onclick=()=>{const b=$("bu_del");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la suppression";clearTimeout(dt);dt=setTimeout(()=>{b.dataset.c="";b.textContent="Supprimer cet élève"},4000);return}
+clearTimeout(dt);b.dataset.c="";b.textContent="Supprimer cet élève";ST.e.splice(ST.cur,1);if(!ST.e.length)ST.e.push(newEl());ST.cur=Math.min(ST.cur,ST.e.length-1);drawSel();drawForm();prev();save()};
+const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,40)||"bulletin";
+async function dl(all){const m=$("bu_m");const d=await claude.use("downloads");
+if(!d){m.textContent="Le téléchargement n’est pas disponible dans cette vue.";return}
+try{const J=window.jspdf;if(!(J&&J.jsPDF)){m.textContent="Le module PDF n’a pas pu se charger (connexion ?).";return}
+m.textContent="Préparation du PDF…";const doc=new J.jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+const idx=all?ST.e.map((_,i)=>i):[ST.cur];idx.forEach((i,k)=>{if(k)doc.addPage();drawPage(doc,lay(i))});
+const nom=all?"bulletins_"+(ST.h.classe||"classe"):"bulletin_"+(ST.e[ST.cur].nom||"eleve");
+await d.save({filename:slug(nom)+".pdf",data:doc.output("blob")});m.textContent="PDF prêt : "+slug(nom)+".pdf"}
+catch(x){m.textContent=(x&&x.code==="declined")?"Téléchargement annulé.":"Échec du téléchargement ("+((x&&x.message)||"erreur")+")."}}
+let nq=null;
+$("bu_nq").onclick=()=>{const b=$("bu_nq");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer : effacer toutes les notes";clearTimeout(nq);nq=setTimeout(()=>{b.dataset.c="";b.textContent="Nouveau trimestre (garder les élèves)"},4000);return}
+clearTimeout(nq);b.dataset.c="";b.textContent="Nouveau trimestre (garder les élèves)";ST.e.forEach(e=>{e.n={}});const T=["1er trimestre","2ième trimestre","3ième trimestre"],k=T.indexOf(ST.h.trim);if(k>=0&&k<2)ST.h.trim=T[k+1];drawHead();drawNotes();prev();save();$("bu_m").textContent="Notes effacées : les élèves et l’en-tête sont conservés."};
+$("bu_p1").onclick=()=>dl(false);$("bu_pa").onclick=()=>dl(true);
+window.addEventListener("resize",fit);window.BU_REFRESH=fit;
+drawHead();drawSel();drawForm();prev();
+})();
+</script>
+<script>document.querySelectorAll("#db [data-go]").forEach(b=>b.onclick=()=>{const t=document.querySelector('.tb[data-t="'+b.dataset.go+'"]');if(t)t.click()});</script>
+<script>const mb=document.getElementById("mb"),dr=document.getElementById("dr"),ov=document.getElementById("ov"),mt=document.getElementById("mt");
+const closeM=()=>{dr.classList.remove("o");ov.classList.remove("o");mb.setAttribute("aria-expanded","false");dr.setAttribute("aria-hidden","true")};
+mb.onclick=()=>{const o=!dr.classList.contains("o");dr.classList.toggle("o",o);ov.classList.toggle("o",o);mb.setAttribute("aria-expanded",String(o));dr.setAttribute("aria-hidden",String(!o))};
+ov.onclick=closeM;
+document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"GESTION PÉDAGOGIQUE",pl:"Planification",fi:"Fiches pédagogiques",pm:"Présences mensuelles",bu:"Bulletins des élèves"})[b.dataset.t]||"GESTION PÉDAGOGIQUE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();closeM();window.scrollTo(0,0)});</script>
+</body></html>
