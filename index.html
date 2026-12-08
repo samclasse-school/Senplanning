@@ -198,8 +198,10 @@ msg("Chargement…",true);
 var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
 load(B+"firebase-app-compat.js").then(function(){spl(50);return load(B+"firebase-auth-compat.js")}).then(function(){spl(80);msg("");boot()}).catch(function(){gt.style.display="block";document.body.classList.remove("gtw");msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.")});
 })();</script>
-<div class="tabs noprint"><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
+<div class="tabs noprint"><button id="bk" type="button" aria-label="Retour au tableau de bord"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
 <div id="ov" class="noprint"></div>
+<nav id="bn" class="noprint" aria-label="Navigation principale"><button type="button" data-n="db" class="on"><span class="ic">🏠</span>Accueil</button><button type="button" data-n="pl"><span class="ic">📅</span>Planif.</button><button type="button" data-n="pm"><span class="ic">✅</span>Présences</button><button type="button" data-n="bu"><span class="ic">📊</span>Bulletins</button><button type="button" data-n="gd"><span class="ic">📖</span>Guide</button></nav>
+<button id="fb" type="button" class="noprint" aria-label="Retour au tableau de bord"><span aria-hidden="true">‹</span> Retour</button>
 <nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb" id="uh" data-t="pr" type="button"><span id="lav">?</span><span class="ut"><b id="lu"></b><small id="lus"></small><em>Mon profil ›</em></span></button><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><button id="lo" type="button">🚪 Se déconnecter</button></nav>
 <style>
 .qt{margin:0 16px 16px;padding:14px 16px;border-radius:16px;background:var(--cd);color:var(--tx);text-align:center}
@@ -212,6 +214,15 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #pl h1,#ca h1,#pr h1,#fi h1,#bu h2,#fi h2,#ca h2,#pl h4{font-weight:500}
 #pl .sub,#ca .hint,#fi .sub,#bu .mu{text-transform:none;letter-spacing:0}
 #dr .tb{font-weight:500}
+#bk{display:none;flex:none;background:none;border:0;padding:6px;color:var(--tac);cursor:pointer;line-height:0}
+#bn{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,1fr);background:var(--tbg);border-top:1px solid #b9c4d4;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#bn button{background:none;border:0;color:#5d6b82;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;font:inherit;font-size:11px;cursor:pointer}
+#bn button .ic{font-size:20px;line-height:1.2}
+#bn button.on{color:#1f3a5f;font-weight:500}
+#fb{display:none;position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:26;padding:10px 16px;border-radius:12px;border:1px solid var(--tac);background:var(--tbg);color:var(--tac);font:500 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;align-items:center;gap:6px;cursor:pointer;box-shadow:none}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+body.gd-on #bn,body.gd-on #fb{display:none!important}
+@media print{#bn,#fb{display:none!important}}
 </style>
 <div id="db" class="pane on"><div class="shell">
 <div style="padding:18px 16px 4px">
@@ -961,5 +972,17 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
 const closeM=()=>{dr.classList.remove("o");ov.classList.remove("o");mb.setAttribute("aria-expanded","false");dr.setAttribute("aria-hidden","true")};
 mb.onclick=()=>{const o=!dr.classList.contains("o");dr.classList.toggle("o",o);ov.classList.toggle("o",o);mb.setAttribute("aria-expanded",String(o));dr.setAttribute("aria-hidden",String(!o))};
 ov.onclick=closeM;
-document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"GESTION PÉDAGOGIQUE",pl:"Planification",fi:"Fiches pédagogiques",pr:"Mon profil",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique"})[b.dataset.t]||"GESTION PÉDAGOGIQUE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();closeM();window.scrollTo(0,0)});</script>
+function syncBack(){var d=document.querySelector(".pane.on"),home=!d||d.id==="db";document.getElementById("bk").style.display=home?"none":"flex";document.getElementById("mb").style.display=home?"":"none"}
+document.getElementById("bk").onclick=function(){var t=document.querySelector('.tb[data-t="db"]');if(t)t.click()};
+function syncNav(){var d=document.querySelector(".pane.on"),t=d?d.id:"db",home=t==="db",gd=t==="gd";document.body.classList.toggle("gd-on",gd);document.querySelectorAll("#bn button").forEach(function(x){x.classList.toggle("on",x.dataset.n===t)});document.getElementById("fb").style.display=(!home&&!gd)?"flex":"none"}
+document.querySelectorAll("#bn button").forEach(function(x){x.onclick=function(){var t=document.querySelector('.tb[data-t="'+x.dataset.n+'"]');if(t)t.click()}});
+document.getElementById("fb").onclick=function(){var t=document.querySelector('.tb[data-t="db"]');if(t)t.click()};
+var navBusy=false;
+function goTo(t){var b=document.querySelector('.tb[data-t="'+t+'"]');if(b){navBusy=true;b.click();navBusy=false}}
+function histNav(t){if(navBusy)return;var cur=history.state&&history.state.pane;
+if(t==="db"){if(cur)history.back()}
+else if(cur)history.replaceState({pane:t},"");
+else history.pushState({pane:t},"")}
+window.addEventListener("popstate",function(e){goTo((e.state&&e.state.pane)||"db")});
+document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"GESTION PÉDAGOGIQUE",pl:"Planification",fi:"Fiches pédagogiques",pr:"Mon profil",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique"})[b.dataset.t]||"GESTION PÉDAGOGIQUE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
 </body></html>
