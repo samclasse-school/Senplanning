@@ -434,6 +434,48 @@ body.gd-on #bn{display:none!important}
 <div class="sx" id="fx_tabs"></div>
 <div id="fx_list"></div>
 </main></div>
+<style>
+#dm main{max-width:900px;margin:0 auto;padding:12px;color:var(--tx)}
+#dm .dm_title{font-size:19px;font-weight:600;margin:4px 0 6px}
+#dm .cap{color:var(--mu);font-size:13px;margin:0 0 10px}
+#dm .dm_h{font-size:16px;margin:16px 0 8px;color:var(--ac)}
+#dm .dm_box{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
+#dm .dm_box summary{cursor:pointer;font-weight:600}
+#dm .dm_grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#dm .dm_grid label{display:flex;flex-direction:column;font-size:13px;color:var(--mu);gap:4px}
+#dm .dm_grid .full{grid-column:1/-1}
+#dm input,#dm select,#dm textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;box-sizing:border-box;width:100%}
+#dm textarea{min-height:90px}
+#dm .dm_list{display:grid;gap:8px;margin-bottom:10px}
+#dm .dm_type{text-align:left;padding:12px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-weight:600;font-size:15px}
+#dm .dm_type small{display:block;color:var(--mu);font-weight:400;font-size:12px;margin-top:2px}
+#dm .dm_type.on{border-color:var(--ac);box-shadow:inset 4px 0 0 var(--ac)}
+#dm .dm_btn{padding:10px 14px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600;font-size:14px}
+#dm .dm_btn.main{background:var(--ac);color:var(--ok);border-color:var(--ac)}
+#dm .dm_btn.danger{color:#b93535}
+#dm .dm_actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#dm .dm_warn{color:#b93535;font-size:13px;margin:6px 0}
+#dm .dm_ok{color:#2e8b57;font-size:13px;margin:6px 0}
+#dm .dm_hint{color:var(--mu);font-size:13px}
+#dm .dm_letter{background:#fff;color:#111;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.55;padding:18px;border:1px solid var(--bd);border-radius:8px;margin-top:6px}
+#dm .dm_top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#dm .dm_lieu{text-align:right;white-space:nowrap}
+#dm .dm_dest{text-align:center;margin:16px 0}
+#dm .dm_letter p{margin:8px 0}
+#dm .dm_sign{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:20px 0 10px;font-weight:700;text-decoration:underline}
+#dm .dm_pj ol{margin:4px 0 0;padding-left:20px;font-size:13px}
+#dm .dm_tokens{font-size:12px;color:var(--mu);line-height:1.5}
+@media print{body *{visibility:hidden!important}#dm_print_area,#dm_print_area *{visibility:visible!important}#dm_print_area{position:absolute;left:0;top:0;width:100%;border:none!important;padding:0!important;border-radius:0!important}}
+</style>
+<div id="dm" class="pane"><main>
+<h1 class="dm_title">Demandes administratives</h1>
+<p class="cap">Renseignez vos informations une seule fois : elles sont conservées pour les demandes suivantes.</p>
+<details class="dm_box" open><summary>Mes informations</summary><div id="dm_profil" class="dm_grid"></div></details>
+<h2 class="dm_h">Choisir une demande</h2>
+<div id="dm_list" class="dm_list"></div>
+<button id="dm_new" class="dm_btn">+ Nouveau type de demande</button>
+<div id="dm_work"></div>
+</main></div>
 <div id="da" class="pane"><main>
 <h1>🗂️ Documents administratifs</h1>
 <p class="cap">Les documents administratifs utiles pour la classe et l’école.</p>
@@ -1044,6 +1086,7 @@ drawFx();drawDa();
 {id:"gd",label:"📖 Guide pédagogique",title:"Guide pédagogique"},
 {id:"fx",label:"📄 Exemplaires de fiche",title:"Exemplaires de fiche"},
 {id:"da",label:"🗂️ Documents administratifs",title:"Documents administratifs"},
+{id:"dm",label:"✉️ Demandes",title:"Demandes administratives"},
 {id:"fi",label:null,title:"Fiches pédagogiques"},
 {id:"pr",label:null,title:"Mon profil"}
 ];
@@ -1090,5 +1133,260 @@ window.EX_PL=function(){
  })();
 };
 })();
+</script>
+<script>
+(function(){
+var DM_KEY="dm_types_v1",PROF_KEY="dm_profil_v1";
+var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+var PROFIL=[["prenom","Prénom"],["nom","Nom"],["genre","Genre"],["ecole","École"],["grade","Grade"],["matricule","Matricule"],["tel","Téléphone"],["email","E-mail"],["ief","I.E.F. (ville)"],["ia","I.A. (ville)"],["lieu","Lieu d’envoi (ville)"]];
+var OBLIG=["prenom","nom","ecole","matricule","lieu"];
+var TOKENS="{nom_complet} {enseignant} {interesse} {nomme} {titularise} {mis} {instituteur} {un_instituteur} {prenom} {nom} {ecole} {grade} {matricule} {tel} {email} {ief} {ia} {lieu} {date}";
+
+function eh(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function frDate(iso){if(!iso)return "";var p=String(iso).split("-");if(p.length!==3)return String(iso);return (+p[2])+" "+MOIS[+p[1]-1]+" "+p[0]}
+function todayIso(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function slug(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")}
+function lines(s){return String(s||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+
+var BUILTIN=[
+{id:"cap",titre:"Nomination et titularisation (CAP)",dest:"Madame Le Ministre de la Fonction Publique et du Renouveau du service public",salut:"Madame Le Ministre,",objet:"Nomination et titularisation",
+corps:["Je viens solliciter auprès de vous mon intégration dans la fonction publique.",
+"En effet, je suis titulaire du Certificat d’aptitude pédagogique (session {cap_session}).",
+"Conformément à l’arrêté d’admission définitive au Certificat d’aptitude pédagogique n° {arrete_num} du {arrete_date}, ci-joint.",
+"Par conséquent, je souhaite être {nomme} et {titularise} dans le corps des {corps}.",
+"Espérant une suite favorable à ma demande, je vous prie d’agréer, Madame Le Ministre, l’expression de ma parfaite considération."],
+pieces:["Arrêté d’admission au CAP","Copie légalisée de la CNI","Copie légalisée du certificat de nationalité","État des services effectués"],
+sign:["L’{interesse}","Le Directeur","L’IEF","L’IA"],
+champs:[{k:"cap_session",l:"Session du CAP (année)",t:"text"},{k:"arrete_num",l:"N° de l’arrêté d’admission",t:"text"},{k:"arrete_date",l:"Date de l’arrêté",t:"date"},{k:"corps",l:"Corps",t:"text",v:"instituteurs"}]},
+{id:"solde",titre:"Mise en solde",dest:"Monsieur Le Ministre des Finances et du Budget",salut:"Monsieur Le Ministre,",objet:"Mise en solde",
+corps:["Je viens solliciter auprès de vous ma mise en solde.",
+"En effet, je viens de recevoir mon acte de nomination et de titularisation dans la fonction publique et je désire être {mis} en solde.",
+"Je joins à cette demande toutes les pièces nécessaires.",
+"Espérant une suite favorable à ma demande, je vous prie d’agréer, Monsieur Le Ministre, l’expression de ma parfaite considération."],
+pieces:["Fiche de renseignements","État des sommes perçues","Copie légalisée de la CNI","Acte de nomination et de titularisation","Domiciliation de salaire"],
+sign:["L’{interesse}","Le Directeur","L’IEF","L’IA"],champs:[]},
+{id:"contrat",titre:"Validation des années de contractualisation",dest:"Madame Le Ministre de la Fonction Publique et du Renouveau du service public",salut:"Madame Le Ministre,",objet:"Validation des années de contractualisation",
+corps:["Je viens solliciter auprès de vous la validation de mes années de contractualisation (période : {periode}).",
+"A cet effet, je joins à cette demande toutes les pièces nécessaires.",
+"Espérant une suite favorable à ma demande, je vous prie d’agréer, Madame Le Ministre, l’expression de ma parfaite considération."],
+pieces:["Acte de nomination et de titularisation","Premier ordre de service","Bulletin de salaire"],
+sign:["L’{interesse}","Le Directeur","L’IEF","L’IA"],
+champs:[{k:"periode",l:"Période (ex. 2010 à 2016)",t:"text"}]},
+{id:"prise",titre:"Prise en charge (Direction de la Solde)",dest:"Monsieur Le Directeur de la Solde",salut:"Monsieur Le Directeur,",objet:"Prise en charge",
+corps:["Je viens solliciter auprès de vous la prise en charge de mon certificat de mariage et des extraits de naissance de mes enfants.",
+"A cet effet, je joins à cette demande toutes les pièces nécessaires.",
+"Espérant une suite favorable à ma demande, je vous prie d’agréer, Monsieur Le Directeur, l’expression de ma parfaite considération."],
+pieces:["Certificat de mariage","Extrait de naissance du ou des enfant(s)","Certificat de vie individuel ou collectif (si plusieurs enfants)","Certificat de non-inscription à la caisse de sécurité sociale ou de radiation","Bulletin de salaire","Acte de nomination et de titularisation","Certificat de scolarité (si l’enfant est à l’école)"],
+sign:["L’{interesse}"],champs:[]},
+{id:"avancement",titre:"Avancement d’échelon",dest:"Madame Le Ministre de la Fonction Publique et du Renouveau du service public",salut:"Madame Le Ministre,",objet:"Avancement",
+corps:["Je viens solliciter auprès de vous mon avancement d’échelon.",
+"En effet, je vous transmets ci-joint ma dernière situation administrative, c’est-à-dire mon acte {acte_actuel}. Par conséquent, je souhaite bénéficier d’un nouvel avancement.",
+"Espérant une suite favorable à ma demande, je vous prie d’agréer, Madame Le Ministre, l’expression de ma parfaite considération."],
+pieces:["Dernier acte d’avancement","Bulletin de salaire"],
+sign:["L’{interesse}","Le Directeur","L’IEF","L’IA"],
+champs:[{k:"acte_actuel",l:"Dernier acte (ex. I 2/3)",t:"text"}]},
+{id:"prenatal",titre:"Congé de maternité prénatal",dest:"Monsieur L’Inspecteur de l’Éducation et de la Formation de {ief}",salut:"Monsieur L’Inspecteur,",objet:"Demande de congé de maternité prénatal",
+corps:["Je viens, par cette lettre, solliciter un congé de maternité prénatal.",
+"En effet, je joins à cette demande mon certificat de grossesse.",
+"Veuillez agréer, Monsieur L’Inspecteur, l’expression de ma parfaite considération."],
+pieces:["Certificat de grossesse"],
+sign:["L’{interesse}","Le Directeur","L’IEF"],champs:[]},
+{id:"postnatal",titre:"Congé de maternité postnatal",dest:"Monsieur L’Inspecteur de l’Éducation et de la Formation de {ief}",salut:"Monsieur L’Inspecteur,",objet:"Demande de congé de maternité postnatal",
+corps:["Je viens, par cette lettre, solliciter un congé de maternité postnatal.",
+"En effet, je joins à cette demande mon certificat d’accouchement.",
+"Veuillez agréer, Monsieur L’Inspecteur, l’expression de ma parfaite considération."],
+pieces:["Certificat d’accouchement"],
+sign:["L’{interesse}","Le Directeur","L’IEF"],champs:[]},
+{id:"chargé",titre:"Chargé de cours",dest:"Monsieur l’Inspecteur d’académie de {ia}.",salut:"Monsieur l’Inspecteur,",objet:"Demande de chargé de cours",
+corps:["Je viens auprès de votre haute personnalité solliciter ma mutation (ou mon affectation) en qualité de professeur (chargé de cours) en {matiere} dans votre inspection d’académie (I.A.).",
+"En effet, je suis {un_instituteur} titulaire du Certificat d’Aptitude Pédagogique (C.A.P.) et d’un {diplome}.",
+"Je vous prie d’agréer, Monsieur l’Inspecteur d’Académie, l’expression de mes sentiments déférents et dévoués."],
+pieces:["Attestation de Master 2 légalisée","Arrêté d’admission du C.A.P.","Ordre de service","État des services effectués"],
+sign:["L’{interesse}","Le Directeur","L’I.E.F.","L’I.A."],
+champs:[{k:"matiere",l:"Matière",t:"text",v:"histoire-géographie (H.G)"},{k:"diplome",l:"Diplôme",t:"text",v:"Master II en Géographie"}]}
+];
+
+var prof=load(PROF_KEY,{});
+var custom=load(DM_KEY,[]);
+var sel=null, mode="form", form={}, editId=null, showPreview=false;
+
+function pick(a,b,n){return prof.genre==="Féminin"?a:prof.genre==="Masculin"?b:n}
+function computed(){return {
+  nom_complet:((prof.prenom||"")+" "+(prof.nom||"")).trim(),
+  enseignant:pick("Enseignante","Enseignant","Enseignant(e)"),
+  interesse:pick("Intéressée","Intéressé","Intéressé(e)"),
+  nomme:pick("nommée","nommé","nommé(e)"),
+  titularise:pick("titularisée","titularisé","titularisé(e)"),
+  mis:pick("mise","mis","mis(e)"),
+  instituteur:pick("institutrice","instituteur","instituteur(trice)"),
+  un_instituteur:pick("une institutrice","un instituteur","un instituteur(trice)")
+}}
+function allTypes(){return BUILTIN.concat(custom)}
+function getType(id){var a=allTypes();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+
+function vals(t){
+  var V={};
+  Object.keys(prof).forEach(function(k){V[k]=prof[k]||""});
+  var C=computed();Object.keys(C).forEach(function(k){V[k]=C[k]});
+  V.date=frDate(form.__date||todayIso());
+  (t.champs||[]).forEach(function(c){
+    var raw=form[c.k]!==undefined?form[c.k]:(c.v||"");
+    V[c.k]=c.t==="date"?frDate(raw):raw;
+  });
+  return V;
+}
+function fill(s,V){return String(s).replace(/\{([^{}]+)\}/g,function(m,k){var v=V[k.trim()];return (v===undefined||v==="")?"……":v})}
+function missing(t,V){
+  var out=[];
+  PROFIL.forEach(function(p){if(OBLIG.indexOf(p[0])>=0&&!prof[p[0]])out.push(p[1])});
+  (t.champs||[]).forEach(function(c){if(!V[c.k])out.push(c.l)});
+  return out;
+}
+function letter(t,V){
+  var L=[];
+  if(V.nom_complet)L.push("<b>"+eh(V.nom_complet)+"</b>");
+  if(V.ecole)L.push(eh(V.enseignant)+" en service à l’école "+eh(V.ecole));
+  var g=[];if(V.grade)g.push("Grade : "+eh(V.grade));if(V.matricule)g.push("Matricule : "+eh(V.matricule));
+  if(g.length)L.push(g.join(" ; "));
+  if(V.tel)L.push("Tél : "+eh(V.tel));
+  if(V.email)L.push("E-mail : "+eh(V.email));
+  if(V.ief)L.push("I.E.F. : "+eh(V.ief));
+  if(V.ia)L.push("I.A. : "+eh(V.ia));
+  return '<div class="dm_top"><div>'+L.join("<br>")+'</div><div class="dm_lieu">'+eh(fill("{lieu}",V))+', le '+eh(V.date)+'</div></div>'
+   +'<div class="dm_dest">À<br><b>'+eh(fill(t.dest,V))+'</b></div>'
+   +'<p><b>Objet :</b> '+eh(fill(t.objet,V))+'</p>'
+   +'<p>'+eh(fill(t.salut,V))+'</p>'
+   +t.corps.map(function(p){return '<p>'+eh(fill(p,V))+'</p>'}).join("")
+   +'<div class="dm_sign">'+t.sign.map(function(s){return '<span>'+eh(fill(s,V))+'</span>'}).join("")+'</div>'
+   +'<div class="dm_pj"><b>PIÈCES JOINTES :</b><ol>'+t.pieces.map(function(p){return '<li>'+eh(p)+'</li>'}).join("")+'</ol></div>';
+}
+function plain(t,V){
+  var h=[];
+  if(V.nom_complet)h.push(V.nom_complet);
+  if(V.ecole)h.push(V.enseignant+" en service à l’école "+V.ecole);
+  if(V.grade)h.push("Grade : "+V.grade);
+  if(V.matricule)h.push("Matricule : "+V.matricule);
+  if(V.tel)h.push("Tél : "+V.tel);
+  if(V.email)h.push("E-mail : "+V.email);
+  h.push(fill("{lieu}",V)+", le "+V.date,"");
+  h.push("À\n"+fill(t.dest,V),"");
+  h.push("Objet : "+fill(t.objet,V),"",fill(t.salut,V),"");
+  t.corps.forEach(function(p){h.push(fill(p,V),"")});
+  h.push(t.sign.map(function(s){return fill(s,V)}).join("     "),"");
+  h.push("PIÈCES JOINTES :");
+  t.pieces.forEach(function(p,i){h.push((i+1)+". "+p)});
+  return h.join("\n");
+}
+
+function renderProfil(){
+  document.getElementById("dm_profil").innerHTML=PROFIL.map(function(p){
+    if(p[0]==="genre")return '<label>'+eh(p[1])+'<select data-p="genre"><option value="">—</option><option'+(prof.genre==="Féminin"?' selected':'')+'>Féminin</option><option'+(prof.genre==="Masculin"?' selected':'')+'>Masculin</option></select></label>';
+    return '<label>'+eh(p[1])+'<input data-p="'+p[0]+'" value="'+eh(prof[p[0]]||"")+'"></label>';
+  }).join("");
+}
+function renderList(){
+  document.getElementById("dm_list").innerHTML=allTypes().map(function(t){
+    return '<button class="dm_type'+(sel===t.id?' on':'')+'" data-id="'+eh(t.id)+'">'+eh(t.titre)+'<small>'+(t.custom?"Mon modèle":"Modèle")+'</small></button>';
+  }).join("");
+}
+function renderForm(){
+  var w=document.getElementById("dm_work");
+  if(mode==="edit")return renderEditor();
+  var t=getType(sel);
+  if(!t){showPreview=false;w.innerHTML='<p class="dm_hint">Choisissez une demande ci-dessus. Ses champs apparaîtront ici.</p>';return}
+  if(showPreview){
+    w.innerHTML='<h2 class="dm_h">Vérifiez votre demande</h2>'
+     +'<p class="dm_hint">Relisez la lettre. Si une information est fausse, revenez à la saisie pour la corriger avant d’imprimer.</p>'
+     +'<div id="dm_status"></div>'
+     +'<div class="dm_actions"><button class="dm_btn" id="dm_back">← Modifier la saisie</button><button class="dm_btn main" id="dm_print">Imprimer / Enregistrer en PDF</button><button class="dm_btn" id="dm_copy">Copier le texte</button></div>'
+     +'<div id="dm_print_area" class="dm_letter"></div>';
+    updatePreview();return;
+  }
+  var fields=(t.champs||[]).map(function(c){
+    var v=form[c.k]!==undefined?form[c.k]:(c.v||"");
+    return '<label>'+eh(c.l)+'<input data-k="'+eh(c.k)+'" type="'+(c.t==="date"?"date":"text")+'" value="'+eh(v)+'"></label>';
+  }).join("");
+  w.innerHTML='<h2 class="dm_h">'+eh(t.titre)+'</h2>'
+   +'<div class="dm_grid">'+fields+'<label>Date de la lettre<input data-k="__date" type="date" value="'+eh(form.__date||todayIso())+'"></label></div>'
+   +'<div id="dm_status"></div>'
+   +'<div class="dm_actions"><button class="dm_btn main" id="dm_preview">Voir la lettre avant impression</button>'
+   +(t.custom?'<button class="dm_btn" id="dm_edit">Modifier le modèle</button><button class="dm_btn danger" id="dm_del">Supprimer</button>':'<button class="dm_btn" id="dm_dup">Créer une copie modifiable</button>')
+   +'</div>';
+  updatePreview();
+}
+function updatePreview(){
+  var t=getType(sel);
+  var area=document.getElementById("dm_print_area"), st=document.getElementById("dm_status");
+  if(!t)return;
+  var V=vals(t),miss=missing(t,V);
+  if(area)area.innerHTML=letter(t,V);
+  if(st)st.innerHTML=miss.length?'<p class="dm_warn">À compléter : '+eh(miss.join(", "))+'</p>':'<p class="dm_ok">Tous les champs sont remplis.</p>';
+}
+function renderEditor(){
+  var t=editId?getType(editId):{titre:"",dest:"",salut:"",objet:"",corps:[],pieces:[],sign:[],champs:[]};
+  var champsTxt=(t.champs||[]).map(function(c){return c.t==="date"?c.l+" (date)":c.l}).join("\n");
+  document.getElementById("dm_work").innerHTML='<h2 class="dm_h">'+(editId?"Modifier la demande":"Nouveau type de demande")+'</h2>'
+   +'<div class="dm_grid">'
+   +'<label class="full">Titre<input id="ed_titre" value="'+eh(t.titre)+'"></label>'
+   +'<label class="full">Destinataire<input id="ed_dest" value="'+eh(t.dest)+'"></label>'
+   +'<label>Formule d’appel<input id="ed_salut" value="'+eh(t.salut)+'"></label>'
+   +'<label>Objet<input id="ed_objet" value="'+eh(t.objet)+'"></label>'
+   +'<label class="full">Texte de la lettre (un paragraphe par ligne)<textarea id="ed_corps">'+eh(t.corps.join("\n"))+'</textarea></label>'
+   +'<label class="full">Pièces jointes (une par ligne)<textarea id="ed_pieces">'+eh(t.pieces.join("\n"))+'</textarea></label>'
+   +'<label class="full">Signatures (une par ligne)<textarea id="ed_sign">'+eh(t.sign.join("\n"))+'</textarea></label>'
+   +'<label class="full">Champs à remplir (un par ligne, ex. Session du CAP)<textarea id="ed_champs">'+eh(champsTxt)+'</textarea></label>'
+   +'</div>'
+   +'<p class="dm_tokens">Pour insérer la réponse d’un champ, écrivez son libellé entre accolades, par exemple {Nombre de jours}. Ajoutez (date) à la fin d’un champ pour choisir une date. Informations automatiques : '+eh(TOKENS)+'</p>'
+   +'<div class="dm_actions"><button class="dm_btn main" id="dm_save">Enregistrer</button><button class="dm_btn" id="dm_cancel">Annuler</button></div>';
+}
+function saveEditor(){
+  var titre=document.getElementById("ed_titre").value.trim();
+  if(!titre){alert("Donnez un titre à la demande.");return}
+  var champs=[],used={};
+  lines(document.getElementById("ed_champs").value).forEach(function(l){
+    var isDate=/\(date\)\s*$/i.test(l);var k=l.replace(/\s*\(date\)\s*$/i,"").trim();if(!k||used[k])return;used[k]=1;champs.push({k:k,l:k,t:isDate?"date":"text",v:""});
+  });
+  var obj={id:editId||("c"+Date.now()),custom:true,titre:titre,
+    dest:document.getElementById("ed_dest").value.trim(),
+    salut:document.getElementById("ed_salut").value.trim(),
+    objet:document.getElementById("ed_objet").value.trim(),
+    corps:lines(document.getElementById("ed_corps").value),
+    pieces:lines(document.getElementById("ed_pieces").value),
+    sign:lines(document.getElementById("ed_sign").value),
+    champs:champs};
+  if(editId){custom=custom.map(function(x){return x.id===editId?obj:x})}else{custom.push(obj)}
+  store(DM_KEY,custom);
+  sel=obj.id;mode="form";editId=null;form={};showPreview=false;
+  renderList();renderForm();
+}
+
+var root=document.getElementById("dm");
+root.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("dm_type")){sel=b.dataset.id;mode="form";form={};showPreview=false;renderList();renderForm();return}
+  if(b.id==="dm_new"){editId=null;mode="edit";showPreview=false;renderForm();return}
+  if(b.id==="dm_preview"){showPreview=true;renderForm();return}
+  if(b.id==="dm_back"){showPreview=false;renderForm();return}
+  if(b.id==="dm_print"){updatePreview();window.print();return}
+  if(b.id==="dm_copy"){var t=getType(sel);if(!t)return;var txt=plain(t,vals(t));
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert("Texte copié.")},function(){alert("Copie impossible sur cet appareil.")})}else{alert("Copie impossible sur cet appareil.")}return}
+  if(b.id==="dm_dup"){var o=getType(sel);if(!o)return;var c=JSON.parse(JSON.stringify(o));c.id="c"+Date.now();c.custom=true;c.titre=o.titre+" (copie)";custom.push(c);store(DM_KEY,custom);sel=c.id;editId=c.id;mode="edit";renderList();renderForm();return}
+  if(b.id==="dm_edit"){editId=sel;mode="edit";showPreview=false;renderForm();return}
+  if(b.id==="dm_del"){if(!window.confirm("Supprimer ce modèle ?"))return;custom=custom.filter(function(x){return x.id!==sel});store(DM_KEY,custom);sel=null;mode="form";showPreview=false;renderList();renderForm();return}
+  if(b.id==="dm_save"){saveEditor();return}
+  if(b.id==="dm_cancel"){mode="form";editId=null;renderForm();return}
+});
+function onInput(e){
+  var el=e.target;
+  if(el.dataset.p){prof[el.dataset.p]=el.value;store(PROF_KEY,prof);updatePreview();return}
+  if(el.dataset.k){if(el.dataset.k==="__date"){form.__date=el.value}else{form[el.dataset.k]=el.value}updatePreview();return}
+}
+root.addEventListener("input",onInput);
+root.addEventListener("change",onInput);
+renderProfil();renderList();renderForm();
+})();
+
 </script>
 </body></html>
