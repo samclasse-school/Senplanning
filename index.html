@@ -103,6 +103,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 #pr .m{min-height:18px;font-size:13px;margin-top:6px;color:#c0392b}#pr .m.ok{color:#1b8a4b}
 </style>
+<style>
+#fx,#da{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
+@media (prefers-color-scheme:dark){#fx,#da{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
+#fx main,#da main{max-width:900px;margin:0 auto;padding:12px}
+#fx h1,#da h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
+#fx .cap,#da .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
+#fx .sx{display:flex;gap:8px;margin:0 0 12px}
+#fx .sx button{flex:1;font:inherit;font-weight:600;font-size:13px;line-height:1.25;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:9px 4px;cursor:pointer}
+#fx .sx button small{display:block;font-weight:400;font-size:11px;opacity:.8}
+#fx .sx button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+#fx .ix,#da .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
+#fx .ix b,#da .ix b{color:var(--mu);font-weight:400}
+#fx .em,#da .em{border:1px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mu);font-size:14px;background:var(--card)}
+#da .sh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+</style>
 </head><body class="gtw">
 <style>
 @keyframes dp{0%,80%,100%{opacity:.25}40%{opacity:1}}
@@ -202,7 +217,7 @@ load(B+"firebase-app-compat.js").then(function(){spl(50);return load(B+"firebase
 <div id="ov" class="noprint"></div>
 <nav id="bn" class="noprint" aria-label="Navigation principale"><button type="button" data-n="db" class="on"><span class="ic">🏠</span>Accueil</button><button type="button" data-n="pl"><span class="ic">📅</span>Planif.</button><button type="button" data-n="pm"><span class="ic">✅</span>Présences</button><button type="button" data-n="bu"><span class="ic">📊</span>Bulletins</button><button type="button" data-n="gd"><span class="ic">📖</span>Guide</button></nav>
 <button id="fb" type="button" class="noprint" aria-label="Retour au tableau de bord"><span aria-hidden="true">‹</span> Retour</button>
-<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb" id="uh" data-t="pr" type="button"><span id="lav">?</span><span class="ut"><b id="lu"></b><small id="lus"></small><em>Mon profil ›</em></span></button><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><button id="lo" type="button">🚪 Se déconnecter</button></nav>
+<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb" id="uh" data-t="pr" type="button"><span id="lav">?</span><span class="ut"><b id="lu"></b><small id="lus"></small><em>Mon profil ›</em></span></button><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><button class="tb" data-t="fx">📄 Exemplaires de fiche</button><button class="tb" data-t="da">🗂️ Documents administratifs</button><button id="lo" type="button">🚪 Se déconnecter</button></nav>
 <style>
 .qt{margin:0 16px 16px;padding:14px 16px;border-radius:16px;background:var(--cd);color:var(--tx);text-align:center}
 .qt .qq{font-style:italic;font-size:15px;line-height:1.5}
@@ -247,6 +262,11 @@ body.gd-on #bn{display:none!important}
 <button type="button" class="kp" data-go="ca"><i>👥</i><b>Jeudi</b><small>Prochaine cellule</small></button>
 <button type="button" class="kp" data-go="pm"><i>✅</i><b>94 %</b><small>Présence du mois</small></button>
 <button type="button" class="kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button>
+</div>
+<p class="sec">Ressources</p>
+<div class="dl" style="margin:8px 16px 0">
+<button type="button" data-go="fx"><b>📄</b><span>Exemplaires de fiche, par étape</span></button>
+<button type="button" data-go="da"><b>🗂️</b><span>Documents administratifs</span></button>
 </div>
 <p class="sec">Prochaines échéances</p>
 <div class="dl" style="margin:8px 16px 0">
@@ -394,6 +414,17 @@ body.gd-on #bn{display:none!important}
 </div>
 </div>
 
+<div id="fx" class="pane"><main>
+<h1>📄 Exemplaires de fiche</h1>
+<p class="cap">Choisis l’étape pour afficher les exemplaires de fiche correspondants.</p>
+<div class="sx" id="fx_tabs"></div>
+<div id="fx_list"></div>
+</main></div>
+<div id="da" class="pane"><main>
+<h1>🗂️ Documents administratifs</h1>
+<p class="cap">Les documents administratifs utiles pour la classe et l’école.</p>
+<div id="da_list"></div>
+</main></div>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -957,6 +988,31 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
 });
 })();</script>
 <script>document.querySelectorAll("#db [data-go]").forEach(b=>b.onclick=()=>{const t=document.querySelector('.tb[data-t="'+b.dataset.go+'"]');if(t)t.click()});</script>
+<script>(function(){
+/* ===== CONTENUS À AJOUTER =====
+   Une ligne par document : {t:"Titre affiché", f:"nom-du-fichier.pdf"}
+   Les fichiers sont à placer dans le dépôt GitHub, à côté de index.html.
+   Exemple fiches : FICHES.e2 = [{t:"Fiche de lecture – CE1",f:"fiches/lecture-ce1.pdf"}]
+   Exemple documents : DOCS = [{c:"Rentrée",t:"Liste de classe",f:"docs/liste.pdf"}]  (c = catégorie, facultatif) */
+var FICHES={e1:[],e2:[],e3:[]};
+var DOCS=[];
+/* =============================== */
+var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]];
+var cur="e1";try{var sv=localStorage.getItem("fx_etape");if(sv&&FICHES[sv])cur=sv}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function item(x){return"<a class=\"ix\" href=\""+esc(encodeURI(x.f||"#"))+"\" target=\"_blank\" rel=\"noopener\"><span>📄 "+esc(x.t)+"</span><b>›</b></a>"}
+function drawFx(){
+$("fx_tabs").innerHTML=ET.map(function(e){return"<button type=\"button\" data-e=\""+e[0]+"\""+(e[0]===cur?" class=\"on\"":"")+">"+e[1]+"<small>"+e[2]+"</small></button>"}).join("");
+var l=FICHES[cur]||[];
+$("fx_list").innerHTML=l.length?l.map(item).join(""):"<div class=\"em\">Aucun exemplaire de fiche pour la "+ET.filter(function(e){return e[0]===cur})[0][1]+" pour le moment.</div>"}
+function drawDa(){
+if(!DOCS.length){$("da_list").innerHTML="<div class=\"em\">Aucun document pour le moment.</div>";return}
+var g={},o=[];DOCS.forEach(function(x){var c=x.c||"";if(!g[c]){g[c]=[];o.push(c)}g[c].push(x)});
+$("da_list").innerHTML=o.map(function(c){return(c?"<p class=\"sh\">"+esc(c)+"</p>":"")+g[c].map(item).join("")}).join("")}
+$("fx_tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-e]");if(!b)return;cur=b.dataset.e;try{localStorage.setItem("fx_etape",cur)}catch(x){}drawFx()});
+drawFx();drawDa();
+})();</script>
 <script>const mb=document.getElementById("mb"),dr=document.getElementById("dr"),ov=document.getElementById("ov"),mt=document.getElementById("mt");
 const closeM=()=>{dr.classList.remove("o");ov.classList.remove("o");mb.setAttribute("aria-expanded","false");dr.setAttribute("aria-hidden","true")};
 mb.onclick=()=>{const o=!dr.classList.contains("o");dr.classList.toggle("o",o);ov.classList.toggle("o",o);mb.setAttribute("aria-expanded",String(o));dr.setAttribute("aria-hidden",String(!o))};
@@ -973,5 +1029,5 @@ if(t==="db"){if(cur)history.back()}
 else if(cur)history.replaceState({pane:t},"");
 else history.pushState({pane:t},"")}
 window.addEventListener("popstate",function(e){goTo((e.state&&e.state.pane)||"db")});
-document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"SAMA CLASSE",pl:"Planification",fi:"Fiches pédagogiques",pr:"Mon profil",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique"})[b.dataset.t]||"SAMA CLASSE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
+document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"SAMA CLASSE",pl:"Planification",fi:"Fiches pédagogiques",pr:"Mon profil",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique",fx:"Exemplaires de fiche",da:"Documents administratifs"})[b.dataset.t]||"SAMA CLASSE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
 </body></html>
