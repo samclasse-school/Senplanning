@@ -86,6 +86,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #ca .hi{border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:6px;background:var(--bg)}#ca .hi b{display:block;font-size:13px;margin-bottom:6px}
 #ca_m{font-size:13px;color:var(--ac);min-height:18px;margin:6px 0}
 </style>
+<style>
+.eyew{position:relative}.eyew input{padding-right:84px!important}
+.eyew .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none!important;border:0!important;padding:8px 10px!important;font-size:13px;font-weight:700;line-height:1;cursor:pointer;color:#2b7bd6!important;text-decoration:underline}
+@media (prefers-color-scheme:dark){.eyew .eye{color:#8fb4ea!important}}
+#pr{--bg:#f6f8fb;--fg:#1b2433;--card:#fff;--bd:#c9d3e3;--ac:#1f3a5f;--mu:#5d6b82;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){#pr{--bg:#10151d;--fg:#e8edf5;--card:#19212d;--bd:#3a4a62;--ac:#8fb4ea;--mu:#9aa8bd}}
+#pr *{box-sizing:border-box}#pr main{max-width:520px;margin:0 auto;padding:12px}#pr h1{font-size:19px;margin:4px 0 10px}#pr h2{font-size:15px;margin:0 0 8px;color:var(--ac)}
+#pr .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+#pr dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}#pr dt{color:var(--mu)}#pr dd{margin:0;font-weight:600;word-break:break-word}
+#pr label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+#pr input{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px}
+#pr button.b{font:inherit;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:9px 14px;cursor:pointer;margin-top:10px}
+#pr button.p{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+#pr .av{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;background:var(--ac);color:var(--bg);overflow:hidden;border:2px solid var(--bd)}#pr .av img{width:100%;height:100%;object-fit:cover;display:block}#pr .row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#pr .row2 .b{margin-top:0}
+#lav{display:none;width:44px;height:44px;border-radius:50%;overflow:hidden;margin:0 12px 6px;border:2px solid var(--tac)}#lav img{width:100%;height:100%;object-fit:cover;display:block}
+#pr .m{min-height:18px;font-size:13px;margin-top:6px;color:#c0392b}#pr .m.ok{color:#1b8a4b}
+</style>
 </head><body>
 <style>
 #gt{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
@@ -125,8 +142,8 @@ function load(u){return new Promise(function(res,rej){var x=document.createEleme
 function who(u){var l=$("lu");if(l)l.textContent=u?("👤 "+(u.displayName||u.email||"")):""}
 function lo(){var b=$("lo");if(!b)return;b.onclick=function(){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}b.dataset.c="";b.textContent="🚪 Se déconnecter";auth.signOut()}}
 function boot(){
-firebase.initializeApp(FB);auth=firebase.auth();
-auth.onAuthStateChanged(function(u){var b=$("lo");
+firebase.initializeApp(FB);auth=firebase.auth();window.__gt={auth:auth,who:who};
+auth.onAuthStateChanged(function(u){window.__gtUser=u;try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
 if(u){gt.style.display="none";who(u);if(b)b.style.display="block";$("gt_p").value="";$("gt_c").value=""}
 else{gt.style.display="block";if(b)b.style.display="none";msg("")}});
 $("gt_go").onclick=function(){var e=$("gt_e").value.trim(),p=$("gt_p").value;
@@ -148,7 +165,7 @@ load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-co
 })();</script>
 <div class="tabs noprint"><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
 <div id="ov" class="noprint"></div>
-<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><div id="lu" style="font-size:13px;opacity:.75;padding:0 12px;margin-top:auto"></div><button id="lo" type="button">🚪 Se déconnecter</button></nav>
+<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="pr">👤 Mon profil</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><div id="lav"></div><div id="lu" style="font-size:13px;opacity:.75;padding:0 12px;margin-top:auto"></div><button id="lo" type="button">🚪 Se déconnecter</button></nav>
 <div id="db" class="pane on"><div class="shell"><div class="hd"><div class="top"><span class="logo">🎓</span><small>GESTION PÉDAGOGIQUE</small></div><h1>Tableau de bord</h1><p>Votre espace de travail pédagogique</p></div>
 <div class="lst">
 <button class="it" data-go="pl"><span class="ic" style="background:#2b7bd6">📅</span><span class="tx"><b>Planification</b><span>Planification des activités pédagogiques</span></span><span class="ch">›</span></button>
@@ -189,6 +206,26 @@ load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-co
 <p class="hint">La saisie en cours est enregistrée automatiquement sur cet appareil.</p>
 <div class="card"><h2>📚 Historique des exemplaires</h2><button id="ca_keep" class="sm" style="margin-bottom:8px">➕ Garder un exemplaire maintenant</button><div id="ca_hist"></div><p class="hint">Les exemplaires restent sur l’appareil jusqu’à ce que vous les supprimiez.</p></div>
 </main></div>
+<div id="pr" class="pane"><main>
+<h1>👤 Mon profil</h1>
+<div id="pr_off" class="card" style="display:none">La connexion n’est pas activée sur cette version : aucun profil à afficher.</div>
+<div id="pr_on">
+<div class="card"><h2>Photo de profil</h2><div class="av" id="pr_av">?</div>
+<div class="row2"><button id="pr_ph" class="b p" type="button">📷 Choisir une photo</button><button id="pr_phx" class="b" type="button" style="display:none">Supprimer</button></div>
+<input id="pr_f" type="file" accept="image/*" style="display:none">
+<div id="pr_m0" class="m" style="text-align:center"></div><p style="font-size:12px;color:var(--mu);margin:6px 0 0;text-align:center">La photo est gardée sur cet appareil uniquement.</p></div>
+<div class="card"><h2>Informations</h2><dl><dt>Nom</dt><dd id="pr_n">–</dd><dt>École</dt><dd id="pr_s">–</dd><dt>E-mail</dt><dd id="pr_e">–</dd><dt>Compte créé</dt><dd id="pr_c">–</dd><dt>Dernière connexion</dt><dd id="pr_l">–</dd></dl></div>
+<div class="card"><h2>Modifier mon nom et mon école</h2>
+<label for="pr_in">Nom et prénom</label><input id="pr_in" autocomplete="name">
+<label for="pr_is">École</label><input id="pr_is" autocomplete="organization">
+<button id="pr_sv" class="b p" type="button">Enregistrer</button><div id="pr_m1" class="m"></div></div>
+<div class="card"><h2>Changer mon mot de passe</h2>
+<label for="pr_p0">Mot de passe actuel</label><input id="pr_p0" type="password" autocomplete="current-password">
+<label for="pr_p1">Nouveau mot de passe</label><input id="pr_p1" type="password" autocomplete="new-password">
+<label for="pr_p2">Confirmer le nouveau mot de passe</label><input id="pr_p2" type="password" autocomplete="new-password">
+<button id="pr_pw" class="b p" type="button">Changer le mot de passe</button><div id="pr_m2" class="m"></div></div>
+<div class="card"><h2>Session</h2><button id="pr_lo" class="b" type="button" style="margin-top:0">🚪 Se déconnecter</button></div>
+</div></main></div>
 <div id="pm" class="pane"><main>
 <h1>Présence mensuelle</h1>
 
@@ -735,11 +772,65 @@ else if(k.x!=null){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirme
 HS.splice(+k.x,1);hsave();hdraw()}});
 head();rows();prev();hdraw();
 })();</script>
+<script>(function(){
+function $(i){return document.getElementById(i)}
+function eye(inp){if(!inp||inp.dataset.eye)return;inp.dataset.eye=1;var w=document.createElement("div");w.className="eyew";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+var b=document.createElement("button");b.type="button";b.className="eye";b.textContent="Afficher";b.setAttribute("aria-label","Afficher le mot de passe");
+b.onclick=function(){var h=inp.type==="password";inp.type=h?"text":"password";b.textContent=h?"Masquer":"Afficher";b.setAttribute("aria-label",h?"Masquer le mot de passe":"Afficher le mot de passe")};w.appendChild(b)}
+["gt_p","gt_c","pr_p0","pr_p1","pr_p2"].forEach(function(i){eye($(i))});
+var ERR={"auth/wrong-password":"Mot de passe actuel incorrect.","auth/invalid-credential":"Mot de passe actuel incorrect.","auth/weak-password":"Nouveau mot de passe trop court (6 caractères minimum).","auth/too-many-requests":"Trop de tentatives. Réessayez plus tard.","auth/network-request-failed":"Pas de connexion internet.","auth/requires-recent-login":"Reconnectez-vous puis réessayez."};
+function fr(e){return ERR[e&&e.code]||"Erreur ("+((e&&e.code)||"inconnue")+")."}
+function msg(id,t,ok){var m=$(id);m.textContent=t||"";m.className="m"+(ok?" ok":"")}
+function fd(t){if(!t)return"–";var d=new Date(t);return isNaN(d)?"–":d.toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"short"})}
+function split(n){var i=(n||"").indexOf(" – ");return i<0?[n||"",""]:[n.slice(0,i),n.slice(i+3)]}
+function pk(u){return"photo_"+(u&&u.uid||"local")}
+function getPh(u){try{return localStorage.getItem(pk(u))||""}catch(e){return""}}
+function ini(n){var w=(n||"").trim().split(/\s+/).filter(Boolean);return(w.length?(w[0][0]+(w[1]?w[1][0]:"")):"?").toUpperCase()}
+function paintPh(u){
+var ph=u?getPh(u):"",nm=u?(split(u.displayName)[0]||u.email||""):"";
+var av=$("pr_av");av.textContent="";if(ph){var im=document.createElement("img");im.src=ph;im.alt="Photo de profil";av.appendChild(im)}else av.textContent=ini(nm);
+$("pr_phx").style.display=ph?"inline-block":"none";$("pr_ph").textContent=ph?"📷 Changer la photo":"📷 Choisir une photo";
+var d=$("lav");d.innerHTML="";if(ph){var i2=document.createElement("img");i2.src=ph;i2.alt="";d.appendChild(i2);d.style.display="block"}else d.style.display="none"}
+$("pr_ph").onclick=function(){$("pr_f").click()};
+$("pr_f").onchange=function(){var f=this.files&&this.files[0],u=window.__gtUser;this.value="";if(!f||!u)return;
+if(!/^image\//.test(f.type)){msg("pr_m0","Choisissez une image.");return}
+msg("pr_m0","Traitement de la photo…",true);
+var rd=new FileReader();rd.onerror=function(){msg("pr_m0","Lecture impossible.")};
+rd.onload=function(){var im=new Image();im.onerror=function(){msg("pr_m0","Format d’image non pris en charge. Essayez une photo JPG ou PNG.")};
+im.onload=function(){try{var S=192,c=document.createElement("canvas");c.width=c.height=S;var x=c.getContext("2d"),m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;x.drawImage(im,sx,sy,m,m,0,0,S,S);
+var data=c.toDataURL("image/jpeg",.82);localStorage.setItem(pk(u),data);paintPh(u);msg("pr_m0","Photo enregistrée.",true)}catch(e){msg("pr_m0","Impossible d’enregistrer la photo.")}};im.src=rd.result};
+rd.readAsDataURL(f)};
+$("pr_phx").onclick=function(){var b=this,u=window.__gtUser;if(!u)return;
+if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer";setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
+b.dataset.c="";b.textContent="Supprimer";try{localStorage.removeItem(pk(u))}catch(e){}paintPh(u);msg("pr_m0","Photo supprimée.",true)};
+function draw(){
+var u=window.__gtUser,on=!!(window.__gt&&u);paintPh(on?u:null);
+$("pr_off").style.display=window.__gt?"none":"block";$("pr_on").style.display=on?"block":"none";
+if(!on)return;
+var a=split(u.displayName);
+$("pr_n").textContent=a[0]||"–";$("pr_s").textContent=a[1]||"–";$("pr_e").textContent=u.email||"–";
+var md=u.metadata||{};$("pr_c").textContent=fd(md.creationTime);$("pr_l").textContent=fd(md.lastSignInTime);
+$("pr_in").value=a[0];$("pr_is").value=a[1]}
+window.addEventListener("gtauth",draw);
+document.querySelectorAll('.tb[data-t="pr"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(draw,0)})});
+$("pr_sv").onclick=function(){var u=window.__gtUser,n=$("pr_in").value.trim(),e=$("pr_is").value.trim();
+if(!u)return;if(!n||!e){msg("pr_m1","Entrez votre nom et votre école.");return}
+msg("pr_m1","Enregistrement…",true);
+u.updateProfile({displayName:n+" – "+e}).then(function(){draw();if(window.__gt.who)window.__gt.who(u);msg("pr_m1","Profil mis à jour.",true)}).catch(function(x){msg("pr_m1",fr(x))})};
+$("pr_pw").onclick=function(){var u=window.__gtUser,p0=$("pr_p0").value,p1=$("pr_p1").value,p2=$("pr_p2").value;
+if(!u)return;if(!p0||!p1){msg("pr_m2","Remplissez les champs.");return}
+if(p1!==p2){msg("pr_m2","Les nouveaux mots de passe ne correspondent pas.");return}
+msg("pr_m2","Veuillez patienter…",true);
+var cred=firebase.auth.EmailAuthProvider.credential(u.email,p0);
+u.reauthenticateWithCredential(cred).then(function(){return u.updatePassword(p1)}).then(function(){["pr_p0","pr_p1","pr_p2"].forEach(function(i){$(i).value=""});msg("pr_m2","Mot de passe modifié.",true)}).catch(function(x){msg("pr_m2",fr(x))})};
+$("pr_lo").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}
+b.dataset.c="";b.textContent="🚪 Se déconnecter";if(window.__gt)window.__gt.auth.signOut()};
+})();</script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
 <script>document.querySelectorAll("#db [data-go]").forEach(b=>b.onclick=()=>{const t=document.querySelector('.tb[data-t="'+b.dataset.go+'"]');if(t)t.click()});</script>
 <script>const mb=document.getElementById("mb"),dr=document.getElementById("dr"),ov=document.getElementById("ov"),mt=document.getElementById("mt");
 const closeM=()=>{dr.classList.remove("o");ov.classList.remove("o");mb.setAttribute("aria-expanded","false");dr.setAttribute("aria-hidden","true")};
 mb.onclick=()=>{const o=!dr.classList.contains("o");dr.classList.toggle("o",o);ov.classList.toggle("o",o);mb.setAttribute("aria-expanded",String(o));dr.setAttribute("aria-hidden",String(!o))};
 ov.onclick=closeM;
-document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"GESTION PÉDAGOGIQUE",pl:"Planification",fi:"Fiches pédagogiques",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique"})[b.dataset.t]||"GESTION PÉDAGOGIQUE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();closeM();window.scrollTo(0,0)});</script>
+document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"GESTION PÉDAGOGIQUE",pl:"Planification",fi:"Fiches pédagogiques",pr:"Mon profil",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique"})[b.dataset.t]||"GESTION PÉDAGOGIQUE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();closeM();window.scrollTo(0,0)});</script>
 </body></html>
