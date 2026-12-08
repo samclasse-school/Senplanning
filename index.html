@@ -863,7 +863,33 @@ u.reauthenticateWithCredential(cred).then(function(){return u.updatePassword(p1)
 $("pr_lo").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}
 b.dataset.c="";b.textContent="🚪 Se déconnecter";if(window.__gt)window.__gt.auth.signOut()};
 })();</script>
-<script>if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+<style>
+#upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:70;background:#1f3a5f;color:#fff;padding:12px 14px;border-radius:12px;font:14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#upd.o{display:flex}
+#upd span{flex:1}
+#upd button{border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;background:#fff;color:#1f3a5f;cursor:pointer}
+#upd .later{background:transparent;color:#fff;text-decoration:underline}
+#upd:not(.o){display:none}
+</style>
+<div id="upd" role="status"><span>🔄 Une nouvelle version est prête. Rechargez la page (↻) pour l’installer.</span><button id="upd_no" class="later" type="button">Compris</button></div>
+<script>(function(){
+if(!("serviceWorker" in navigator))return;
+var bar=document.getElementById("upd");
+function show(){
+bar.classList.add("o");
+document.getElementById("upd_no").onclick=function(){bar.classList.remove("o")};
+}
+window.addEventListener("load",function(){
+navigator.serviceWorker.register("sw.js").then(function(reg){
+if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
+reg.addEventListener("updatefound",function(){
+var nw=reg.installing;
+nw.addEventListener("statechange",function(){if(nw.state==="installed"&&navigator.serviceWorker.controller)show(nw)});
+});
+setInterval(function(){reg.update().catch(function(){})},60*60*1000);
+}).catch(function(){});
+});
+})();</script>
 <script>document.querySelectorAll("#db [data-go]").forEach(b=>b.onclick=()=>{const t=document.querySelector('.tb[data-t="'+b.dataset.go+'"]');if(t)t.click()});</script>
 <script>const mb=document.getElementById("mb"),dr=document.getElementById("dr"),ov=document.getElementById("ov"),mt=document.getElementById("mt");
 const closeM=()=>{dr.classList.remove("o");ov.classList.remove("o");mb.setAttribute("aria-expanded","false");dr.setAttribute("aria-hidden","true")};
