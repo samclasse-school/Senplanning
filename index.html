@@ -103,8 +103,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 #pr .m{min-height:18px;font-size:13px;margin-top:6px;color:#c0392b}#pr .m.ok{color:#1b8a4b}
 </style>
-</head><body>
+</head><body class="gtw">
 <style>
+body.gtw .tabs,body.gtw .pane{visibility:hidden}
 #gt{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
 #gt .bx{max-width:380px;margin:6vh auto 0;background:#fff;border:1px solid #c9d3e3;border-radius:16px;padding:20px}
 #gt h1{font-size:20px;margin:0 0 4px;text-align:center}#gt p.s{margin:0 0 14px;text-align:center;font-size:13px;opacity:.7}
@@ -139,8 +140,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ====== CONFIGURATION FIREBASE : remplacez par les valeurs de votre projet ====== */
 var FB={apiKey:"AIzaSyBl7GRDA3AEdul1EJ-wWvujxXRUcBH4wCo",authDomain:"sama-classe-1a901.firebaseapp.com",projectId:"sama-classe-1a901",appId:"1:1039683620189:web:b9e31f6b491d16528b6cb4"};
 /* ================================================================================ */
-if(!FB.apiKey||FB.apiKey.indexOf("VOTRE")===0){console.warn("Firebase non configuré : accès libre.");return}
-var gt=document.getElementById("gt");gt.style.display="block";
+if(!FB.apiKey||FB.apiKey.indexOf("VOTRE")===0){console.warn("Firebase non configuré : accès libre.");document.body.classList.remove("gtw");return}
+var gt=document.getElementById("gt");
 function $(i){return document.getElementById(i)}
 var mode="in",auth=null;
 function msg(t,ok){var m=$("gt_m");m.textContent=t||"";m.className="er"+(ok?" ok":"")}
@@ -153,7 +154,7 @@ function who(u){var l=$("lu"),sc=$("lus"),h=$("uh");if(h)h.style.display=u?"flex
 function lo(){var b=$("lo");if(!b)return;b.onclick=function(){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}b.dataset.c="";b.textContent="🚪 Se déconnecter";auth.signOut()}}
 function boot(){
 firebase.initializeApp(FB);auth=firebase.auth();window.__gt={auth:auth,who:who};
-auth.onAuthStateChanged(function(u){window.__gtUser=u;try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
+auth.onAuthStateChanged(function(u){document.body.classList.remove("gtw");window.__gtUser=u;try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
 if(u){gt.style.display="none";who(u);if(b)b.style.display="block";$("gt_p").value="";$("gt_c").value=""}
 else{gt.style.display="block";if(b)b.style.display="none";msg("")}});
 $("gt_go").onclick=function(){var e=$("gt_e").value.trim(),p=$("gt_p").value;
@@ -171,11 +172,16 @@ lo();
 setMode("in");
 msg("Chargement…",true);
 var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
-load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-compat.js")}).then(function(){msg("");boot()}).catch(function(){msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.")});
+load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-compat.js")}).then(function(){msg("");boot()}).catch(function(){gt.style.display="block";document.body.classList.remove("gtw");msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.")});
 })();</script>
 <div class="tabs noprint"><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
 <div id="ov" class="noprint"></div>
 <nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb" id="uh" data-t="pr" type="button"><span id="lav">?</span><span class="ut"><b id="lu"></b><small id="lus"></small><em>Mon profil ›</em></span></button><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><button id="lo" type="button">🚪 Se déconnecter</button></nav>
+<style>
+.qt{margin:0 16px 16px;padding:14px 16px;border-radius:16px;background:var(--cd);color:var(--tx);text-align:center}
+.qt .qq{font-style:italic;font-size:15px;line-height:1.5}
+.qt .qa{margin-top:8px;font-size:12px;font-weight:600;color:var(--mu)}
+</style>
 <div id="db" class="pane on"><div class="shell"><div class="hd"><div class="top"><span class="logo">🎓</span><small>GESTION PÉDAGOGIQUE</small></div><h1>Tableau de bord</h1><p>Votre espace de travail pédagogique</p></div>
 <div class="lst">
 <button class="it" data-go="pl"><span class="ic" style="background:#2b7bd6">📅</span><span class="tx"><b>Planification</b><span>Planification des activités pédagogiques</span></span><span class="ch">›</span></button>
@@ -185,6 +191,27 @@ load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-co
 <button class="it" data-go="bu"><span class="ic" style="background:#8157b8">📊</span><span class="tx"><b>Bulletins des élèves</b><span>Préparation et édition des bulletins</span></span><span class="ch">›</span></button>
 <button class="it" data-go="gd"><span class="ic" style="background:#1f9d8b">📖</span><span class="tx"><b>Guide pédagogique</b><span>Accès rapide aux pages du guide</span></span><span class="ch">›</span></button>
 </div>
+<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div>
+<script>(function(){var Q=[
+{t:"« L'éducation est l'arme la plus puissante que vous puissiez utiliser pour changer le monde. »",a:"Nelson Mandela"},
+{t:"« Ouvrez une école, vous fermerez une prison. »",a:"Victor Hugo"},
+{t:"« Personne n'éduque personne, personne ne s'éduque seul : les hommes s'éduquent ensemble, par l'intermédiaire du monde. »",a:"Paulo Freire, Pédagogie des opprimés"},
+{t:"« L'éducation est le passeport pour l'avenir, car demain appartient à ceux qui se préparent aujourd'hui. »",a:"attribué à Malcolm X"},
+{t:"« Il faut tout un village pour éduquer un enfant. »",a:"Proverbe africain"},
+{t:"« Les racines de l'éducation sont amères, mais les fruits en sont doux. »",a:"attribué à Aristote"},
+{t:"« Mieux vaut une tête bien faite que bien pleine. »",a:"Montaigne, Essais"},
+{t:"« Science sans conscience n'est que ruine de l'âme. »",a:"Rabelais, Pantagruel"},
+{t:"« L'homme ne peut devenir homme que par l'éducation. »",a:"Emmanuel Kant, Réflexions sur l'éducation"},
+{t:"« Aide-moi à faire seul. »",a:"Maria Montessori"},
+{t:"« Le but principal de l'éducation est de créer des hommes capables de faire des choses nouvelles. »",a:"Jean Piaget"},
+{t:"« Enseigner, ce n'est pas transférer des connaissances, mais créer les possibilités de leur production ou de leur construction. »",a:"Paulo Freire, Pédagogie de l'autonomie"},
+{t:"« En Afrique, quand un vieillard meurt, c'est une bibliothèque qui brûle. »",a:"attribué à Amadou Hampâté Bâ"},
+{t:"« Je ne peux rien vous apprendre, je peux seulement vous faire réfléchir. »",a:"attribué à Socrate"},
+{t:"« Ce que j'entends, je l'oublie ; ce que je vois, je m'en souviens ; ce que je fais, je le comprends. »",a:"attribué à Confucius"},
+{t:"« L'éducation est ce qui reste lorsqu'on a tout oublié de ce qu'on a appris à l'école. »",a:"attribué à Albert Einstein"},
+{t:"« Investir dans la connaissance rapporte le meilleur intérêt. »",a:"attribué à Benjamin Franklin"},
+{t:"« Le bon sens est la chose du monde la mieux partagée. »",a:"René Descartes, Discours de la méthode"}
+];var q=Q[Math.floor(Math.random()*Q.length)];document.querySelector("#qt .qq").textContent=q.t;document.querySelector("#qt .qa").textContent="— "+q.a})();</script>
 <div class="ct">Application élaborée par <b>Daouda Ndiaye</b><br>✉️ <a href="mailto:devemi40@gmail.com">devemi40@gmail.com</a><br>📞 <a href="tel:+221782313627">+221 78 231 36 27</a></div></div></div>
 <div id="pl" class="pane"><main>
 <h1 style="display:flex;align-items:center;gap:10px"><svg width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><defs><clipPath id="lc"><rect x="3" y="6" width="38" height="35" rx="7"/></clipPath></defs><rect x="3" y="6" width="38" height="35" rx="7" fill="#fff" stroke="#1f2328" stroke-width="2"/><g clip-path="url(#lc)"><rect x="3" y="6" width="13" height="12" fill="#00853f"/><rect x="16" y="6" width="12" height="12" fill="#fdef42"/><rect x="28" y="6" width="13" height="12" fill="#e31b23"/></g><polygon points="22,8 22.94,10.71 25.8,10.76 23.52,12.49 24.35,15.24 22,13.6 19.65,15.24 20.48,12.49 18.2,10.76 21.06,10.71" fill="#00853f"/><path d="M9 25h26M9 31h26M9 37h26M20 22v17" stroke="#1f2328" stroke-width="1.5" fill="none"/></svg><span>SEN PLANNING<small style="display:block;font-size:11px;font-weight:400;color:var(--mu)">Planification des apprentissages</small></span></h1>
