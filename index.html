@@ -314,6 +314,7 @@ body.gd-on #bn{display:none!important}
 <div id="pl" class="pane"><main>
 <h1 style="display:flex;align-items:center;gap:10px"><svg width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><defs><clipPath id="lc"><rect x="3" y="6" width="38" height="35" rx="7"/></clipPath></defs><rect x="3" y="6" width="38" height="35" rx="7" fill="#fff" stroke="#1f2328" stroke-width="2"/><g clip-path="url(#lc)"><rect x="3" y="6" width="13" height="12" fill="#00853f"/><rect x="16" y="6" width="12" height="12" fill="#fdef42"/><rect x="28" y="6" width="13" height="12" fill="#e31b23"/></g><polygon points="22,8 22.94,10.71 25.8,10.76 23.52,12.49 24.35,15.24 22,13.6 19.65,15.24 20.48,12.49 18.2,10.76 21.06,10.71" fill="#00853f"/><path d="M9 25h26M9 31h26M9 37h26M20 22v17" stroke="#1f2328" stroke-width="1.5" fill="none"/></svg><span>SEN PLANNING<small style="display:block;font-size:11px;font-weight:400;color:var(--mu)">Planification des apprentissages</small></span></h1>
 <div class="card noprint" style="border-color:var(--ac);background:var(--ac2)">⚠️ <b>Notice :</b> il faut enregistrer la saisie avant de quitter la page (bouton <b>💾 Sauvegarde</b>).</div>
+<details id="ex_det" class="card noprint" style="border-color:var(--ac);background:var(--card);padding:0"><summary style="cursor:pointer;padding:12px;font-weight:600;color:var(--ac)">📘 Voir l’exemple de planification</summary><div style="padding:0 12px 12px"><span style="font-size:13px;color:var(--mu)">Document réel, réalisé avec cette application (CE2, 1er trimestre, mois 1).</span><div id="ex_msg" style="font-size:13px;color:var(--mu);margin:8px 0">Chargement de l’exemple…</div><div id="ex_sc" style="background:#fff;border:1px solid var(--bd);border-radius:8px;padding:6px;overflow:hidden"></div></div></details>
 <div id="app"></div>
 <footer style="text-align:center;margin:18px 0 8px;font-size:13px;color:var(--mu)">Application élaborée par <b>Daouda Ndiaye</b><br>Contact : <a href="mailto:devemi40@gmail.com" style="color:var(--ac)">devemi40@gmail.com</a> · <a href="tel:+221782313627" style="color:var(--ac)">+221 78 231 36 27</a></footer>
 </main>
@@ -1065,4 +1066,29 @@ else if(cur)history.replaceState({pane:t},"");
 else history.pushState({pane:t},"")}
 window.addEventListener("popstate",function(e){goTo((e.state&&e.state.pane)||"db")});
 document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===(b.dataset.pane||b.dataset.t)));mt.textContent=titleOf(b.dataset.t);if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
+<script>
+(function(){
+var URL_EX="Exemple_planification_CE2.pdf",WK="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",done=false;
+function fail(){var m=document.getElementById("ex_msg");if(m)m.innerHTML='Impossible d’afficher l’exemple. <a href="'+URL_EX+'" target="_blank" rel="noopener">Ouvrir le PDF</a>'}
+document.getElementById("ex_det").addEventListener("toggle",function(){if(this.open&&window.EX_PL)window.EX_PL()});
+window.EX_PL=function(){
+ if(done)return;done=true;
+ var box=document.getElementById("ex_sc"),msg=document.getElementById("ex_msg"),tries=0;
+ (function wait(){
+  if(!window.pdfjsLib){if(++tries>40){fail();return}return setTimeout(wait,250)}
+  pdfjsLib.GlobalWorkerOptions.workerSrc=WK;
+  pdfjsLib.getDocument({url:URL_EX}).promise.then(function(doc){
+   msg.textContent="";
+   var w=box.clientWidth||360,dpr=Math.min(window.devicePixelRatio||1,2),chain=Promise.resolve();
+   for(var i=1;i<=doc.numPages;i++)(function(n){chain=chain.then(function(){return doc.getPage(n).then(function(pg){
+    var v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:(w/v1.width)*dpr});
+    var cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
+    cv.style.width="100%";cv.style.display="block";cv.style.marginBottom="6px";
+    box.appendChild(cv);return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise})})})(i);
+   return chain;
+  }).catch(fail);
+ })();
+};
+})();
+</script>
 </body></html>
