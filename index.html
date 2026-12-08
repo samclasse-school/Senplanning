@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<script>if(typeof window.claude==="undefined"){window.claude={use:function(n){
+<script>function $(i){return document.getElementById(i)}
+if(typeof window.claude==="undefined"){window.claude={use:function(n){
 if(n!=="downloads")return Promise.resolve(null);
 return Promise.resolve({save:function(o){return new Promise(function(res,rej){try{
 var ty=/\.json$/i.test(o.filename)?"application/json":/\.html$/i.test(o.filename)?"text/html":"application/pdf";var b=o.data instanceof Blob?o.data:new Blob([o.data],{type:ty});
@@ -180,7 +181,6 @@ var FB={apiKey:"AIzaSyBl7GRDA3AEdul1EJ-wWvujxXRUcBH4wCo",authDomain:"sama-classe
 /* ================================================================================ */
 if(!FB.apiKey||FB.apiKey.indexOf("VOTRE")===0){console.warn("Firebase non configuré : accès libre.");document.body.classList.remove("gtw");return}
 var gt=document.getElementById("gt");
-function $(i){return document.getElementById(i)}
 var mode="in",auth=null;
 function spl(p){var e=document.getElementById("spl_pct");if(e)e.textContent=p+" %"}
 function msg(t,ok){var m=$("gt_m");m.textContent=t||"";m.className="er"+(ok?" ok":"")}
@@ -217,7 +217,8 @@ load(B+"firebase-app-compat.js").then(function(){spl(50);return load(B+"firebase
 <div id="ov" class="noprint"></div>
 <nav id="bn" class="noprint" aria-label="Navigation principale"><button type="button" data-n="db" class="on"><span class="ic">🏠</span>Accueil</button><button type="button" data-n="pl"><span class="ic">📅</span>Planif.</button><button type="button" data-n="pm"><span class="ic">✅</span>Présences</button><button type="button" data-n="bu"><span class="ic">📊</span>Bulletins</button><button type="button" data-n="gd"><span class="ic">📖</span>Guide</button></nav>
 <button id="fb" type="button" class="noprint" aria-label="Retour au tableau de bord"><span aria-hidden="true">‹</span> Retour</button>
-<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb" id="uh" data-t="pr" type="button"><span id="lav">?</span><span class="ut"><b id="lu"></b><small id="lus"></small><em>Mon profil ›</em></span></button><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><button class="tb" data-t="fx">📄 Exemplaires de fiche</button><button class="tb" data-t="ps">👶 Préscolaire</button><button class="tb" data-t="da">🗂️ Documents administratifs</button><button id="lo" type="button">🚪 Se déconnecter</button></nav>
+<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb" id="uh" data-t="pr" type="button"><span id="lav">?</span><span class="ut"><b id="lu"></b><small id="lus"></small><em>Mon profil ›</em></span></button><div id="dtabs"></div>
+<button id="lo" type="button">🚪 Se déconnecter</button></nav>
 <style>
 .qt{margin:0 16px 16px;padding:14px 16px;border-radius:16px;background:var(--cd);color:var(--tx);text-align:center}
 .qt .qq{font-style:italic;font-size:15px;line-height:1.5}
@@ -420,20 +421,6 @@ body.gd-on #bn{display:none!important}
 <div class="sx" id="fx_tabs"></div>
 <div id="fx_list"></div>
 </main></div>
-<style>
-#ps{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
-@media (prefers-color-scheme:dark){#ps:not([data-theme="light"]){--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
-#ps main{max-width:900px;margin:0 auto;padding:12px}
-#ps h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
-#ps .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
-#ps .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
-#ps .ix b{color:var(--mu);font-weight:400}
-</style>
-<div id="ps" class="pane"><main>
-<h1>👶 Préscolaire</h1>
-<p class="cap">Les guides pédagogiques de maternelle : petite, moyenne et grande section.</p>
-<div id="ps_list"></div>
-</main></div>
 <div id="da" class="pane"><main>
 <h1>🗂️ Documents administratifs</h1>
 <p class="cap">Les documents administratifs utiles pour la classe et l’école.</p>
@@ -560,7 +547,7 @@ render();
 window.PLAN={s:()=>S,d:D};})();</script>
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
+
 var ids=["dj","eg","ef","ag","af"];var last=[];
 function n(i){var v=parseFloat($(i).value);return isNaN(v)?0:v}
 function f(x){return Number.isFinite(x)?String(Math.round(x*100)/100).replace(".",","):"–"}
@@ -613,7 +600,7 @@ render();
 })();
 </script>
 <script>(function(){
-const $=id=>document.getElementById(id);
+
 const KEY="bulletins_v1";
 const L=[["lcR","Langue et communication · Ressources"],["lcC","Langue et communication · Compétence"],["maR","Mathématiques · Ressources"],["maC","Mathématiques · Compétence"],["ddR","Découverte du monde · Ressources"],["ddC","Découverte du monde · Compétence"],["edR","EDD · Ressources"],["edC","EDD · Compétence"],["eps","Éducation physique et sportive"],["ap","Arts plastiques"],["em","Éducation musicale"],["ar","Arabe / LC Comp (facultatif)"]];
 let ST={h:{ecole:"",maitre:"",classe:"",annee:"",trim:"1er trimestre",ing:"",inf:"",pg:"",pf:"",max:{},seuil:[8,6.5,5,3.5],adm:5},e:[],cur:0};
@@ -720,7 +707,7 @@ drawHead();drawSel();drawForm();prev();
 })();
 </script>
 <script>(function(){
-var $=function(i){return document.getElementById(i)};
+
 var FILE="guide.pdf",WORKER="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",KEY="guide_last";
 var T=[[0,"Préface",5],[0,"Sommaire",7],[0,"Partie 1 – Cadre théorique",9],[0,"Partie 2 – Cadre pratique",23],[0,"Partie 3 – Développement des apprentissages",43],
 [0,"Domaine : Langue et communication",45],[1,"Tableau de correspondance des activités planifiées CE1",50],[1,"Tableau de correspondance des activités planifiées CE2",53],[1,"Sous-domaine 1 : Communication orale",59],[1,"Sous-domaine 2 : Communication écrite",77],
@@ -737,7 +724,10 @@ $("gd_toc").innerHTML=g.toc.map(function(t){return '<button class="gi l'+t[0]+'"
 $("gd_n").value="";showRes()}
 var GUIDES=[
 {name:"Guide 2ème étape",file:"guide.pdf",N:368,key:"guide_last",toc:T,desc:"2ème étape CE1 – CE2. Touche un titre du sommaire pour ouvrir la page."},
-{name:"Guide 3ème étape",file:"guide2.pdf",N:400,key:"guide2_last",toc:[[0,"Préface",5],[0,"Sommaire",7],[0,"Introduction",9],[1,"Les éléments de base de l’APC",16],[1,"L’évaluation et la remédiation",27],[1,"De la remédiation",42],[0,"Domaine : Langue et communication",49],[1,"Schéma intégrateur",51],[1,"Planification des apprentissages au CM1",54],[1,"Sous-domaine 1 : Communication orale",65],[1,"Sous-domaine 2 : Communication écrite – Lecture",86],[1,"Sous-domaine 2 : Production d’écrits",123],[0,"Domaine : Mathématiques",169],[1,"A. Activités numériques",178],[1,"B. Activités géométriques",195],[1,"C. Activités de mesure",206],[1,"D. Résolution de problèmes",223],[0,"Domaine : Éducation à la science et à la vie sociale",237],[1,"Schéma intégrateur",239],[1,"Tableau de compétences",240],[1,"Sous-domaine 1 : Découverte du monde",249],[2,"Histoire",251],[2,"Géographie",265],[2,"Initiation scientifique et technologique",277],[1,"Sous-domaine 2 : Éducation au développement durable",296],[2,"Vivre dans son milieu",298],[2,"Vivre ensemble",312],[0,"Domaine : Éducation physique, sportive et artistique",333],[1,"Schéma intégrateur",334],[1,"Tableau de planification annuelle",341],[1,"Sous-domaine 1 : Éducation physique et sportive",345],[1,"Sous-domaine 2 : Éducation artistique",358],[2,"Arts plastiques",358],[2,"Éducation musicale",368],[2,"Arts scéniques",380],[0,"Modèle de planification des apprentissages",392]],desc:"3ème étape CM1 – CM2. Touche un titre du sommaire pour ouvrir la page."}
+{name:"Guide 3ème étape",file:"guide2.pdf",N:400,key:"guide2_last",toc:[[0,"Préface",5],[0,"Sommaire",7],[0,"Introduction",9],[1,"Les éléments de base de l’APC",16],[1,"L’évaluation et la remédiation",27],[1,"De la remédiation",42],[0,"Domaine : Langue et communication",49],[1,"Schéma intégrateur",51],[1,"Planification des apprentissages au CM1",54],[1,"Sous-domaine 1 : Communication orale",65],[1,"Sous-domaine 2 : Communication écrite – Lecture",86],[1,"Sous-domaine 2 : Production d’écrits",123],[0,"Domaine : Mathématiques",169],[1,"A. Activités numériques",178],[1,"B. Activités géométriques",195],[1,"C. Activités de mesure",206],[1,"D. Résolution de problèmes",223],[0,"Domaine : Éducation à la science et à la vie sociale",237],[1,"Schéma intégrateur",239],[1,"Tableau de compétences",240],[1,"Sous-domaine 1 : Découverte du monde",249],[2,"Histoire",251],[2,"Géographie",265],[2,"Initiation scientifique et technologique",277],[1,"Sous-domaine 2 : Éducation au développement durable",296],[2,"Vivre dans son milieu",298],[2,"Vivre ensemble",312],[0,"Domaine : Éducation physique, sportive et artistique",333],[1,"Schéma intégrateur",334],[1,"Tableau de planification annuelle",341],[1,"Sous-domaine 1 : Éducation physique et sportive",345],[1,"Sous-domaine 2 : Éducation artistique",358],[2,"Arts plastiques",358],[2,"Éducation musicale",368],[2,"Arts scéniques",380],[0,"Modèle de planification des apprentissages",392]],desc:"3ème étape CM1 – CM2. Touche un titre du sommaire pour ouvrir la page."},
+{name:"PS – Petite section",file:"GuidepetiteSection.pdf",N:148,key:"ps_petite_last",toc:[],desc:"Guide pédagogique du préscolaire, petite section. Saisis un numéro de page pour l’ouvrir."},
+{name:"MS – Moyenne section",file:"GuidemoyenneSection.pdf",N:149,key:"ps_moyenne_last",toc:[],desc:"Guide pédagogique du préscolaire, moyenne section. Saisis un numéro de page pour l’ouvrir."},
+{name:"GS – Grande section",file:"GuidegrandeSection.pdf",N:155,key:"ps_grande_last",toc:[],desc:"Guide pédagogique du préscolaire, grande section. Saisis un numéro de page pour l’ouvrir."}
 ];
 var gi=0;try{gi=Math.min(GUIDES.length-1,Math.max(0,parseInt(localStorage.getItem("guide_sel"),10)||0))}catch(e){}
 var PARTS=[{f:GUIDES[gi].file,a:1,b:GUIDES[gi].N||99999}];
@@ -813,7 +803,7 @@ document.querySelectorAll("[data-t=gd],[data-go=gd]").forEach(function(b){b.addE
 })();
 </script>
 <script>(function(){
-var KEY="cellules_v1",$=function(i){return document.getElementById(i)};
+var KEY="cellules_v1";
 var COLS=[["act","Activités"],["cours","Cours"],["lieu","Lieux"],["date","Dates"],["prest","Prénom et NOM du prestataire, École"],["sec","Secrétaire de séance, École"],["mod","Modérateur de séance, École"]];
 var TT=["Planning des activités des cellules d’animation pédagogique pour la 1ère étape","Planning des activités des cellules d’animation pédagogique pour les 2ème et 3ème étapes"];
 function blank(){return{act:"",cours:"",lieu:"",date:"",prest:"",sec:"",mod:""}}
@@ -921,7 +911,6 @@ HS.splice(+k.x,1);hsave();hdraw()}});
 head();rows();prev();hdraw();
 })();</script>
 <script>(function(){
-function $(i){return document.getElementById(i)}
 function eye(inp){if(!inp||inp.dataset.eye)return;inp.dataset.eye=1;var w=document.createElement("div");w.className="eyew";inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
 var b=document.createElement("button");b.type="button";b.className="eye";b.textContent="Afficher";b.setAttribute("aria-label","Afficher le mot de passe");
 b.onclick=function(){var h=inp.type==="password";inp.type=h?"text":"password";b.textContent=h?"Masquer":"Afficher";b.setAttribute("aria-label",h?"Masquer le mot de passe":"Afficher le mot de passe")};w.appendChild(b)}
@@ -1013,7 +1002,6 @@ var DOCS=[];
 /* =============================== */
 var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]];
 var cur="e1";try{var sv=localStorage.getItem("fx_etape");if(sv&&FICHES[sv])cur=sv}catch(e){}
-function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function item(x){return"<a class=\"ix\" href=\""+esc(encodeURI(x.f||"#"))+"\" target=\"_blank\" rel=\"noopener\"><span>📄 "+esc(x.t)+"</span><b>›</b></a>"}
 function drawFx(){
@@ -1025,11 +1013,23 @@ if(!DOCS.length){$("da_list").innerHTML="<div class=\"em\">Aucun document pour l
 var g={},o=[];DOCS.forEach(function(x){var c=x.c||"";if(!g[c]){g[c]=[];o.push(c)}g[c].push(x)});
 $("da_list").innerHTML=o.map(function(c){return(c?"<p class=\"sh\">"+esc(c)+"</p>":"")+g[c].map(item).join("")}).join("")}
 $("fx_tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-e]");if(!b)return;cur=b.dataset.e;try{localStorage.setItem("fx_etape",cur)}catch(x){}drawFx()});
-var PS=[{t:"Guide pédagogique – Petite section",f:"GuidepetiteSection.pdf",i:"🧸"},{t:"Guide pédagogique – Moyenne section",f:"GuidemoyenneSection.pdf",i:"🎨"},{t:"Guide pédagogique – Grande section",f:"GuidegrandeSection.pdf",i:"✏️"}];
-function drawPs(){$("ps_list").innerHTML=PS.map(function(x){return"<a class=\"ix\" href=\""+esc(encodeURI(x.f))+"\" target=\"_blank\" rel=\"noopener\"><span>"+x.i+" "+esc(x.t)+"</span><b>›</b></a>"}).join("")}
-drawFx();drawDa();drawPs();
+drawFx();drawDa();
 })();</script>
-<script>const mb=document.getElementById("mb"),dr=document.getElementById("dr"),ov=document.getElementById("ov"),mt=document.getElementById("mt");
+<script>const TABS=[
+{id:"db",label:"🏠 Tableau de bord",title:"SAMA CLASSE"},
+{id:"pl",label:"📅 Planification",title:"Planification"},
+{id:"ca",label:"🧑‍🏫 Cellules d’animation",title:"Cellules d’animation"},
+{id:"pm",label:"✅ Présences mensuelles",title:"Présences mensuelles"},
+{id:"bu",label:"📊 Bulletins des élèves",title:"Bulletins des élèves"},
+{id:"gd",label:"📖 Guide pédagogique",title:"Guide pédagogique"},
+{id:"fx",label:"📄 Exemplaires de fiche",title:"Exemplaires de fiche"},
+{id:"da",label:"🗂️ Documents administratifs",title:"Documents administratifs"},
+{id:"fi",label:null,title:"Fiches pédagogiques"},
+{id:"pr",label:null,title:"Mon profil"}
+];
+function titleOf(id){var t=TABS.find(function(x){return x.id===id});return t?t.title:"SAMA CLASSE"}
+document.getElementById("dtabs").innerHTML=TABS.filter(function(t){return t.label}).map(function(t){return '<button class="tb'+(t.id==="db"?" on":"")+'" data-t="'+t.id+'" type="button">'+t.label+"</button>"}).join("");
+const mb=document.getElementById("mb"),dr=document.getElementById("dr"),ov=document.getElementById("ov"),mt=document.getElementById("mt");
 const closeM=()=>{dr.classList.remove("o");ov.classList.remove("o");mb.setAttribute("aria-expanded","false");dr.setAttribute("aria-hidden","true")};
 mb.onclick=()=>{const o=!dr.classList.contains("o");dr.classList.toggle("o",o);ov.classList.toggle("o",o);mb.setAttribute("aria-expanded",String(o));dr.setAttribute("aria-hidden",String(!o))};
 ov.onclick=closeM;
@@ -1045,5 +1045,5 @@ if(t==="db"){if(cur)history.back()}
 else if(cur)history.replaceState({pane:t},"");
 else history.pushState({pane:t},"")}
 window.addEventListener("popstate",function(e){goTo((e.state&&e.state.pane)||"db")});
-document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"SAMA CLASSE",pl:"Planification",fi:"Fiches pédagogiques",pr:"Mon profil",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique",fx:"Exemplaires de fiche",da:"Documents administratifs",ps:"Préscolaire"})[b.dataset.t]||"SAMA CLASSE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
+document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=titleOf(b.dataset.t);if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
 </body></html>
