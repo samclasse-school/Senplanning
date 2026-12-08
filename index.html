@@ -105,6 +105,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </style>
 </head><body class="gtw">
 <style>
+@keyframes dp{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#spl{display:none;position:fixed;inset:0;z-index:90;background:#0d2747;color:#fff;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;box-sizing:border-box;text-align:center;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body.gtw #spl{display:flex}
+#spl .lg{width:84px;height:84px;border-radius:20px;background:#1a4a7c;display:flex;align-items:center;justify-content:center;font-size:44px}
+#spl h1{font-size:22px;font-weight:500;margin:20px 0 0;color:#fff}
+#spl .sub{font-size:13px;color:#a9bcd6;margin:6px 0 0}
+#spl .dts{display:flex;gap:8px;margin-top:28px}
+#spl .dts i{width:8px;height:8px;border-radius:50%;background:#8fb4ea;animation:dp 1.2s infinite ease-in-out}
+#spl .dts i:nth-child(2){animation-delay:.2s}
+#spl .dts i:nth-child(3){animation-delay:.4s}
+#spl .pc{margin:12px 0 0;font-size:14px;font-weight:700;color:#8fb4ea}
+#spl .au{margin-top:auto;font-size:11px;color:#7f98b8}
+</style>
+<div id="spl" aria-live="polite"><div class="lg">🎓</div><h1>Gestion pédagogique</h1><p class="sub">Votre espace de travail pédagogique</p><div class="dts"><i></i><i></i><i></i></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div></div>
+<style>
 body.gtw .tabs,body.gtw .pane{visibility:hidden}
 #gt{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
 #gt .bx{max-width:380px;margin:6vh auto 0;background:#fff;border:1px solid #c9d3e3;border-radius:16px;padding:20px}
@@ -144,6 +159,7 @@ if(!FB.apiKey||FB.apiKey.indexOf("VOTRE")===0){console.warn("Firebase non config
 var gt=document.getElementById("gt");
 function $(i){return document.getElementById(i)}
 var mode="in",auth=null;
+function spl(p){var e=document.getElementById("spl_pct");if(e)e.textContent=p+" %"}
 function msg(t,ok){var m=$("gt_m");m.textContent=t||"";m.className="er"+(ok?" ok":"")}
 function setMode(m){mode=m;$("gt_a").classList.toggle("on",m=="in");$("gt_b").classList.toggle("on",m=="up");$("gt_cw").style.display=m=="up"?"block":"none";$("gt_nw").style.display=m=="up"?"block":"none";$("gt_go").textContent=m=="up"?"Créer mon compte":"Se connecter";$("gt_p").autocomplete=m=="up"?"new-password":"current-password";$("gt_fp").style.display=m=="in"?"block":"none";msg("")}
 $("gt_a").onclick=function(){setMode("in")};$("gt_b").onclick=function(){setMode("up")};
@@ -154,7 +170,7 @@ function who(u){var l=$("lu"),sc=$("lus"),h=$("uh");if(h)h.style.display=u?"flex
 function lo(){var b=$("lo");if(!b)return;b.onclick=function(){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}b.dataset.c="";b.textContent="🚪 Se déconnecter";auth.signOut()}}
 function boot(){
 firebase.initializeApp(FB);auth=firebase.auth();window.__gt={auth:auth,who:who};
-auth.onAuthStateChanged(function(u){document.body.classList.remove("gtw");window.__gtUser=u;try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
+auth.onAuthStateChanged(function(u){spl(100);document.body.classList.remove("gtw");window.__gtUser=u;try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
 if(u){gt.style.display="none";who(u);if(b)b.style.display="block";$("gt_p").value="";$("gt_c").value=""}
 else{gt.style.display="block";if(b)b.style.display="none";msg("")}});
 $("gt_go").onclick=function(){var e=$("gt_e").value.trim(),p=$("gt_p").value;
@@ -172,7 +188,7 @@ lo();
 setMode("in");
 msg("Chargement…",true);
 var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
-load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-compat.js")}).then(function(){msg("");boot()}).catch(function(){gt.style.display="block";document.body.classList.remove("gtw");msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.")});
+load(B+"firebase-app-compat.js").then(function(){spl(50);return load(B+"firebase-auth-compat.js")}).then(function(){spl(80);msg("");boot()}).catch(function(){gt.style.display="block";document.body.classList.remove("gtw");msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.")});
 })();</script>
 <div class="tabs noprint"><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
 <div id="ov" class="noprint"></div>
@@ -182,14 +198,49 @@ load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-co
 .qt .qq{font-style:italic;font-size:15px;line-height:1.5}
 .qt .qa{margin-top:8px;font-size:12px;font-weight:600;color:var(--mu)}
 </style>
-<div id="db" class="pane on"><div class="shell"><div class="hd"><div class="top"><span class="logo">🎓</span><small>GESTION PÉDAGOGIQUE</small></div><h1>Tableau de bord</h1><p>Votre espace de travail pédagogique</p></div>
-<div class="lst">
-<button class="it" data-go="pl"><span class="ic" style="background:#2b7bd6">📅</span><span class="tx"><b>Planification</b><span>Planification des activités pédagogiques</span></span><span class="ch">›</span></button>
-
-<button class="it" data-go="ca"><span class="ic" style="background:#c8553d">🧑‍🏫</span><span class="tx"><b>Cellules d’animation</b><span>Planning des cellules d’animation pédagogique</span></span><span class="ch">›</span></button>
-<button class="it" data-go="pm"><span class="ic" style="background:#d89a2b">✅</span><span class="tx"><b>Présences mensuelles</b><span>Calcul et suivi des présences</span></span><span class="ch">›</span></button>
-<button class="it" data-go="bu"><span class="ic" style="background:#8157b8">📊</span><span class="tx"><b>Bulletins des élèves</b><span>Préparation et édition des bulletins</span></span><span class="ch">›</span></button>
-<button class="it" data-go="gd"><span class="ic" style="background:#1f9d8b">📖</span><span class="tx"><b>Guide pédagogique</b><span>Accès rapide aux pages du guide</span></span><span class="ch">›</span></button>
+<div id="db" class="pane on"><div class="shell">
+<div style="padding:18px 16px 4px">
+<p style="margin:0;font-size:13px;color:var(--mu)">Bonjour</p>
+<h1 style="margin:2px 0 0;font-size:22px;font-weight:700;color:var(--tx)">Mon tableau de bord</h1>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 16px 0">
+<div style="background:var(--cd);border:1px solid var(--bd,#b9c4d4);border-radius:12px;padding:12px">
+<p style="margin:0;font-size:12px;color:var(--mu)">Séances prévues</p>
+<p style="margin:4px 0 0;font-size:24px;font-weight:700;color:var(--tx)">12</p>
+<p style="margin:2px 0 0;font-size:12px;color:var(--mu)">Cette semaine</p>
+</div>
+<div style="background:var(--cd);border:1px solid #b9c4d4;border-radius:12px;padding:12px">
+<p style="margin:0;font-size:12px;color:var(--mu)">Présence moyenne</p>
+<p style="margin:4px 0 0;font-size:24px;font-weight:700;color:var(--tx)">94 %</p>
+<p style="margin:2px 0 0;font-size:12px;color:var(--mu)">Ce mois-ci</p>
+</div>
+</div>
+<p style="margin:14px 16px 0;font-size:12px;font-weight:700;color:var(--mu)">Accès rapide</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 16px 0">
+<button type="button" data-go="pl" style="background:var(--cd);color:var(--tx);border:1px solid #b9c4d4;border-radius:12px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:10px;font:inherit;cursor:pointer">
+<span style="width:36px;height:36px;border-radius:10px;background:#2b7bd6;display:flex;align-items:center;justify-content:center;font-size:18px">📅</span>
+<span style="font-size:15px;font-weight:700">Planification</span>
+<span style="font-size:12px;color:var(--mu)">Activités pédagogiques</span>
+</button>
+<button type="button" data-go="ca" style="background:var(--cd);color:var(--tx);border:1px solid #b9c4d4;border-radius:12px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:10px;font:inherit;cursor:pointer">
+<span style="width:36px;height:36px;border-radius:10px;background:#c8553d;display:flex;align-items:center;justify-content:center;font-size:18px">🧑‍🏫</span>
+<span style="font-size:15px;font-weight:700">Cellules</span>
+<span style="font-size:12px;color:var(--mu)">Animation pédagogique</span>
+</button>
+<button type="button" data-go="pm" style="background:var(--cd);color:var(--tx);border:1px solid #b9c4d4;border-radius:12px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:10px;font:inherit;cursor:pointer">
+<span style="width:36px;height:36px;border-radius:10px;background:#d89a2b;display:flex;align-items:center;justify-content:center;font-size:18px">✅</span>
+<span style="font-size:15px;font-weight:700">Présences</span>
+<span style="font-size:12px;color:var(--mu)">Calcul mensuel</span>
+</button>
+<button type="button" data-go="bu" style="background:var(--cd);color:var(--tx);border:1px solid #b9c4d4;border-radius:12px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:10px;font:inherit;cursor:pointer">
+<span style="width:36px;height:36px;border-radius:10px;background:#8157b8;display:flex;align-items:center;justify-content:center;font-size:18px">📊</span>
+<span style="font-size:15px;font-weight:700">Bulletins</span>
+<span style="font-size:12px;color:var(--mu)">Édition des bulletins</span>
+</button>
+<button type="button" data-go="gd" style="grid-column:1/-1;background:var(--cd);color:var(--tx);border:1px solid #b9c4d4;border-radius:12px;padding:12px;text-align:left;display:flex;align-items:center;gap:12px;font:inherit;cursor:pointer">
+<span style="width:36px;height:36px;border-radius:10px;background:#1f9d8b;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none">📖</span>
+<span style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:700">Guide pédagogique</span><span style="font-size:12px;color:var(--mu)">Accès rapide aux pages du guide</span></span>
+</button>
 </div>
 <div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div>
 <script>(function(){var Q=[
