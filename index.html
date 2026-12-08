@@ -10,7 +10,7 @@ navigator.share({files:[f],title:o.filename}).then(res).catch(function(e){if(e&&
 dlA(b,o.filename);res()}catch(e){rej(e)}})}})}};
 function dlA(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SEN PLANNING et fiches de leçon</title>
+<title>Sama classe</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d2747"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--tbg:#ffffff;--tfg:#1b2433;--tac:#1f3a5f}
 @media (prefers-color-scheme:dark){:root{--tbg:#1b222c;--tfg:#e8edf5;--tac:#8fb4ea}}
@@ -118,7 +118,7 @@ body.gtw #spl{display:flex}
 #spl .pc{margin:12px 0 0;font-size:14px;font-weight:700;color:#8fb4ea}
 #spl .au{margin-top:auto;font-size:11px;color:#7f98b8}
 </style>
-<div id="spl" aria-live="polite"><div class="lg">🎓</div><h1>Gestion pédagogique</h1><p class="sub">Votre espace de travail pédagogique</p><div class="dts"><i></i><i></i><i></i></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div></div>
+<div id="spl" aria-live="polite"><div class="lg">🎓</div><h1>Sama classe</h1><p class="sub">Votre espace de travail pédagogique</p><div class="dts"><i></i><i></i><i></i></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div></div>
 <style>
 body.gtw .tabs,body.gtw .pane{visibility:hidden}
 #gt{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
@@ -150,7 +150,7 @@ body.gtw .tabs,body.gtw .pane{visibility:hidden}
 #gt .sw button{border-radius:12px;font-weight:500}
 #gt input{border:1px solid #b9c4d4;border-radius:12px}
 </style>
-<div id="gt"><div class="bx"><div class="lgo">🎓</div><h1>Gestion pédagogique</h1><p class="s">Connectez-vous ou créez un compte pour accéder à l’application</p>
+<div id="gt"><div class="bx"><div class="lgo">🎓</div><h1>Sama classe</h1><p class="s">Connectez-vous ou créez un compte pour accéder à l’application</p>
 <div class="sw"><button id="gt_a" class="on" type="button">Connexion</button><button id="gt_b" type="button">Inscription</button></div>
 <div id="gt_nw" style="display:none"><label for="gt_n">Nom et prénom</label><input id="gt_n" autocomplete="name"><label for="gt_s">École</label><input id="gt_s" autocomplete="organization"></div>
 <label for="gt_e">Adresse e-mail</label><input id="gt_e" type="email" autocomplete="email" inputmode="email">
@@ -198,7 +198,7 @@ msg("Chargement…",true);
 var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
 load(B+"firebase-app-compat.js").then(function(){spl(50);return load(B+"firebase-auth-compat.js")}).then(function(){spl(80);msg("");boot()}).catch(function(){gt.style.display="block";document.body.classList.remove("gtw");msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.")});
 })();</script>
-<div class="tabs noprint"><button id="bk" type="button" aria-label="Retour au tableau de bord"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
+<div class="tabs noprint"><button id="bk" type="button" aria-label="Retour au tableau de bord"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">SAMA CLASSE</div></div>
 <div id="ov" class="noprint"></div>
 <nav id="bn" class="noprint" aria-label="Navigation principale"><button type="button" data-n="db" class="on"><span class="ic">🏠</span>Accueil</button><button type="button" data-n="pl"><span class="ic">📅</span>Planif.</button><button type="button" data-n="pm"><span class="ic">✅</span>Présences</button><button type="button" data-n="bu"><span class="ic">📊</span>Bulletins</button><button type="button" data-n="gd"><span class="ic">📖</span>Guide</button></nav>
 <button id="fb" type="button" class="noprint" aria-label="Retour au tableau de bord"><span aria-hidden="true">‹</span> Retour</button>
@@ -973,5 +973,5 @@ if(t==="db"){if(cur)history.back()}
 else if(cur)history.replaceState({pane:t},"");
 else history.pushState({pane:t},"")}
 window.addEventListener("popstate",function(e){goTo((e.state&&e.state.pane)||"db")});
-document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"GESTION PÉDAGOGIQUE",pl:"Planification",fi:"Fiches pédagogiques",pr:"Mon profil",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique"})[b.dataset.t]||"GESTION PÉDAGOGIQUE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
+document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));mt.textContent=({db:"SAMA CLASSE",pl:"Planification",fi:"Fiches pédagogiques",pr:"Mon profil",ca:"Cellules d’animation",pm:"Présences mensuelles",bu:"Bulletins des élèves",gd:"Guide pédagogique"})[b.dataset.t]||"SAMA CLASSE";if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
 </body></html>
