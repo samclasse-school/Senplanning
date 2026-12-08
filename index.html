@@ -100,7 +100,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #pr button.b{font:inherit;font-weight:700;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:20px;padding:9px 14px;cursor:pointer;margin-top:10px}
 #pr button.p{background:var(--ac);border-color:var(--ac);color:var(--bg)}
 #pr .av{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;background:var(--ac);color:var(--bg);overflow:hidden;border:2px solid var(--bd)}#pr .av img{width:100%;height:100%;object-fit:cover;display:block}#pr .row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#pr .row2 .b{margin-top:0}
-#lav{display:none;width:44px;height:44px;border-radius:50%;overflow:hidden;margin:0 12px 6px;border:2px solid var(--tac)}#lav img{width:100%;height:100%;object-fit:cover;display:block}
+
 #pr .m{min-height:18px;font-size:13px;margin-top:6px;color:#c0392b}#pr .m.ok{color:#1b8a4b}
 </style>
 </head><body>
@@ -114,7 +114,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #gt .lk{display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-size:13px;color:#2b7bd6;text-decoration:underline;cursor:pointer}
 #gt .er{min-height:20px;margin-top:10px;font-size:13px;color:#c0392b;text-align:center}#gt .er.ok{color:#1b8a4b}
 @media (prefers-color-scheme:dark){#gt{background:#0b0f16;color:#f2f5fa}#gt .bx{background:#19212d;border-color:#3a4a62}#gt input{background:#10151d;color:#f2f5fa;border-color:#3a4a62}#gt .sw button{background:#19212d;color:#f2f5fa;border-color:#3a4a62}#gt .sw button.on{background:#8fb4ea;border-color:#8fb4ea;color:#0b0f16}#gt .go{background:#8fb4ea;color:#0b0f16}#gt .lk{color:#8fb4ea}}
-#lo{display:none;font:inherit;font-weight:600;text-align:left;border:0;background:transparent;color:var(--tfg);border-radius:12px;padding:14px 12px;cursor:pointer}
+#dr #uh{display:none;align-items:center;gap:12px;padding:10px 12px;margin:0 0 6px;border-bottom:1px solid rgba(128,140,160,.35);border-radius:12px}
+#dr #uh.on{background:var(--tac);color:var(--tbg)}
+#lav{flex:0 0 56px;width:56px;height:56px;border-radius:50%;overflow:hidden;border:2px solid var(--tac);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;background:var(--tac);color:var(--tbg)}
+#uh.on #lav{border-color:var(--tbg);background:var(--tbg);color:var(--tac)}
+#lav img{width:100%;height:100%;object-fit:cover;display:block}
+#uh .ut{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+#uh .ut b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#uh .ut small{font-size:12px;font-weight:500;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#uh .ut em{font-style:normal;font-size:12px;font-weight:600;color:var(--tac);margin-top:2px}
+#uh.on .ut em{color:var(--tbg)}
+#lo{margin-top:auto;display:none;font:inherit;font-weight:600;text-align:left;border:0;background:transparent;color:var(--tfg);border-radius:12px;padding:14px 12px;cursor:pointer}
 </style>
 <div id="gt"><div class="bx"><h1>🎓 GESTION PÉDAGOGIQUE</h1><p class="s">Connectez-vous ou créez un compte pour accéder à l’application</p>
 <div class="sw"><button id="gt_a" class="on" type="button">Connexion</button><button id="gt_b" type="button">Inscription</button></div>
@@ -139,7 +149,7 @@ $("gt_a").onclick=function(){setMode("in")};$("gt_b").onclick=function(){setMode
 var ERR={"auth/invalid-email":"Adresse e-mail invalide.","auth/missing-password":"Entrez votre mot de passe.","auth/weak-password":"Mot de passe trop court (6 caractères minimum).","auth/email-already-in-use":"Un compte existe déjà avec cet e-mail.","auth/invalid-credential":"E-mail ou mot de passe incorrect.","auth/wrong-password":"E-mail ou mot de passe incorrect.","auth/user-not-found":"E-mail ou mot de passe incorrect.","auth/user-disabled":"Ce compte a été désactivé.","auth/too-many-requests":"Trop de tentatives. Réessayez plus tard.","auth/network-request-failed":"Pas de connexion internet.","auth/operation-not-allowed":"Inscription non activée dans Firebase."};
 function fr(e){return ERR[e&&e.code]||"Erreur ("+((e&&e.code)||"inconnue")+")."}
 function load(u){return new Promise(function(res,rej){var x=document.createElement("script");x.src=u;x.crossOrigin="anonymous";x.onload=res;x.onerror=function(){rej(new Error("load"))};document.head.appendChild(x)})}
-function who(u){var l=$("lu");if(l)l.textContent=u?("👤 "+(u.displayName||u.email||"")):""}
+function who(u){var l=$("lu"),sc=$("lus"),h=$("uh");if(h)h.style.display=u?"flex":"none";if(!l)return;var n=u?(u.displayName||u.email||""):"",i=n.indexOf(" – ");l.textContent=i<0?n:n.slice(0,i);if(sc)sc.textContent=i<0?"":n.slice(i+3)}
 function lo(){var b=$("lo");if(!b)return;b.onclick=function(){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}b.dataset.c="";b.textContent="🚪 Se déconnecter";auth.signOut()}}
 function boot(){
 firebase.initializeApp(FB);auth=firebase.auth();window.__gt={auth:auth,who:who};
@@ -165,7 +175,7 @@ load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-co
 })();</script>
 <div class="tabs noprint"><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
 <div id="ov" class="noprint"></div>
-<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="pr">👤 Mon profil</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><div id="lav"></div><div id="lu" style="font-size:13px;opacity:.75;padding:0 12px;margin-top:auto"></div><button id="lo" type="button">🚪 Se déconnecter</button></nav>
+<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb" id="uh" data-t="pr" type="button"><span id="lav">?</span><span class="ut"><b id="lu"></b><small id="lus"></small><em>Mon profil ›</em></span></button><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><button id="lo" type="button">🚪 Se déconnecter</button></nav>
 <div id="db" class="pane on"><div class="shell"><div class="hd"><div class="top"><span class="logo">🎓</span><small>GESTION PÉDAGOGIQUE</small></div><h1>Tableau de bord</h1><p>Votre espace de travail pédagogique</p></div>
 <div class="lst">
 <button class="it" data-go="pl"><span class="ic" style="background:#2b7bd6">📅</span><span class="tx"><b>Planification</b><span>Planification des activités pédagogiques</span></span><span class="ch">›</span></button>
@@ -790,7 +800,7 @@ function paintPh(u){
 var ph=u?getPh(u):"",nm=u?(split(u.displayName)[0]||u.email||""):"";
 var av=$("pr_av");av.textContent="";if(ph){var im=document.createElement("img");im.src=ph;im.alt="Photo de profil";av.appendChild(im)}else av.textContent=ini(nm);
 $("pr_phx").style.display=ph?"inline-block":"none";$("pr_ph").textContent=ph?"📷 Changer la photo":"📷 Choisir une photo";
-var d=$("lav");d.innerHTML="";if(ph){var i2=document.createElement("img");i2.src=ph;i2.alt="";d.appendChild(i2);d.style.display="block"}else d.style.display="none"}
+var d=$("lav");d.textContent="";if(ph){var i2=document.createElement("img");i2.src=ph;i2.alt="";d.appendChild(i2)}else d.textContent=ini(nm)}
 $("pr_ph").onclick=function(){$("pr_f").click()};
 $("pr_f").onchange=function(){var f=this.files&&this.files[0],u=window.__gtUser;this.value="";if(!f||!u)return;
 if(!/^image\//.test(f.type)){msg("pr_m0","Choisissez une image.");return}
