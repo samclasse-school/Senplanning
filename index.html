@@ -87,9 +87,68 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #ca_m{font-size:13px;color:var(--ac);min-height:18px;margin:6px 0}
 </style>
 </head><body>
+<style>
+#gt{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
+@media (prefers-color-scheme:dark){#gt{background:#0b0f16;color:#f2f5fa}#gt .bx{background:#19212d;border-color:#3a4a62}#gt input{background:#10151d;color:#f2f5fa;border-color:#3a4a62}#gt .sw button{background:#19212d;color:#f2f5fa;border-color:#3a4a62}}
+#gt .bx{max-width:380px;margin:6vh auto 0;background:#fff;border:1px solid #c9d3e3;border-radius:16px;padding:20px}
+#gt h1{font-size:20px;margin:0 0 4px;text-align:center}#gt p.s{margin:0 0 14px;text-align:center;font-size:13px;opacity:.7}
+#gt .sw{display:flex;gap:8px;margin-bottom:12px}#gt .sw button{flex:1;font:inherit;font-weight:600;border:1px solid #c9d3e3;background:#fff;border-radius:10px;padding:9px;cursor:pointer}#gt .sw button.on{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
+#gt label{display:block;font-size:12px;opacity:.75;margin:10px 0 3px}#gt input{width:100%;font:inherit;border:1px solid #c9d3e3;border-radius:10px;padding:10px;background:#fff;color:#14213d}
+#gt .go{width:100%;margin-top:14px;font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px;background:#1f3a5f;color:#fff;cursor:pointer}
+#gt .lk{display:block;margin:12px auto 0;background:none;border:0;font:inherit;font-size:13px;color:#2b7bd6;text-decoration:underline;cursor:pointer}
+#gt .er{min-height:20px;margin-top:10px;font-size:13px;color:#c0392b;text-align:center}#gt .er.ok{color:#1b8a4b}
+#lo{display:none;font:inherit;font-weight:600;text-align:left;border:0;background:transparent;color:var(--tfg);border-radius:12px;padding:14px 12px;cursor:pointer}
+</style>
+<div id="gt"><div class="bx"><h1>🎓 GESTION PÉDAGOGIQUE</h1><p class="s">Connectez-vous ou créez un compte pour accéder à l’application</p>
+<div class="sw"><button id="gt_a" class="on" type="button">Connexion</button><button id="gt_b" type="button">Inscription</button></div>
+<div id="gt_nw" style="display:none"><label for="gt_n">Nom et prénom</label><input id="gt_n" autocomplete="name"><label for="gt_s">École</label><input id="gt_s" autocomplete="organization"></div>
+<label for="gt_e">Adresse e-mail</label><input id="gt_e" type="email" autocomplete="email" inputmode="email">
+<label for="gt_p">Mot de passe</label><input id="gt_p" type="password" autocomplete="current-password">
+<div id="gt_cw" style="display:none"><label for="gt_c">Confirmer le mot de passe</label><input id="gt_c" type="password" autocomplete="new-password"></div>
+<button id="gt_go" class="go" type="button">Se connecter</button>
+<button id="gt_fp" class="lk" type="button">Mot de passe oublié ?</button>
+<div id="gt_m" class="er"></div></div></div>
+<script>(function(){
+/* ====== CONFIGURATION FIREBASE : remplacez par les valeurs de votre projet ====== */
+var FB={apiKey:"AIzaSyBl7GRDA3AEdul1EJ-wWvujxXRUcBH4wCo",authDomain:"sama-classe-1a901.firebaseapp.com",projectId:"sama-classe-1a901",appId:"1:1039683620189:web:b9e31f6b491d16528b6cb4"};
+/* ================================================================================ */
+if(!FB.apiKey||FB.apiKey.indexOf("VOTRE")===0){console.warn("Firebase non configuré : accès libre.");return}
+var gt=document.getElementById("gt");gt.style.display="block";
+function $(i){return document.getElementById(i)}
+var mode="in",auth=null;
+function msg(t,ok){var m=$("gt_m");m.textContent=t||"";m.className="er"+(ok?" ok":"")}
+function setMode(m){mode=m;$("gt_a").classList.toggle("on",m=="in");$("gt_b").classList.toggle("on",m=="up");$("gt_cw").style.display=m=="up"?"block":"none";$("gt_nw").style.display=m=="up"?"block":"none";$("gt_go").textContent=m=="up"?"Créer mon compte":"Se connecter";$("gt_p").autocomplete=m=="up"?"new-password":"current-password";$("gt_fp").style.display=m=="in"?"block":"none";msg("")}
+$("gt_a").onclick=function(){setMode("in")};$("gt_b").onclick=function(){setMode("up")};
+var ERR={"auth/invalid-email":"Adresse e-mail invalide.","auth/missing-password":"Entrez votre mot de passe.","auth/weak-password":"Mot de passe trop court (6 caractères minimum).","auth/email-already-in-use":"Un compte existe déjà avec cet e-mail.","auth/invalid-credential":"E-mail ou mot de passe incorrect.","auth/wrong-password":"E-mail ou mot de passe incorrect.","auth/user-not-found":"E-mail ou mot de passe incorrect.","auth/user-disabled":"Ce compte a été désactivé.","auth/too-many-requests":"Trop de tentatives. Réessayez plus tard.","auth/network-request-failed":"Pas de connexion internet.","auth/operation-not-allowed":"Inscription non activée dans Firebase."};
+function fr(e){return ERR[e&&e.code]||"Erreur ("+((e&&e.code)||"inconnue")+")."}
+function load(u){return new Promise(function(res,rej){var x=document.createElement("script");x.src=u;x.crossOrigin="anonymous";x.onload=res;x.onerror=function(){rej(new Error("load"))};document.head.appendChild(x)})}
+function who(u){var l=$("lu");if(l)l.textContent=u?("👤 "+(u.displayName||u.email||"")):""}
+function lo(){var b=$("lo");if(!b)return;b.onclick=function(){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}b.dataset.c="";b.textContent="🚪 Se déconnecter";auth.signOut()}}
+function boot(){
+firebase.initializeApp(FB);auth=firebase.auth();
+auth.onAuthStateChanged(function(u){var b=$("lo");
+if(u){gt.style.display="none";who(u);if(b)b.style.display="block";$("gt_p").value="";$("gt_c").value=""}
+else{gt.style.display="block";if(b)b.style.display="none";msg("")}});
+$("gt_go").onclick=function(){var e=$("gt_e").value.trim(),p=$("gt_p").value;
+if(!e||!p){msg("Entrez votre e-mail et votre mot de passe.");return}
+var nm=$("gt_n").value.trim(),ec=$("gt_s").value.trim();
+if(mode=="up"&&(!nm||!ec)){msg("Entrez votre nom et prénom et votre école.");return}
+if(mode=="up"&&p!==$("gt_c").value){msg("Les mots de passe ne correspondent pas.");return}
+msg("Veuillez patienter…",true);$("gt_go").disabled=true;
+(mode=="up"?auth.createUserWithEmailAndPassword(e,p).then(function(c){var nmx=nm+" – "+ec;return c.user.updateProfile({displayName:nmx}).catch(function(){}).then(function(){who(c.user)})}):auth.signInWithEmailAndPassword(e,p)).then(function(){msg("")}).catch(function(x){msg(fr(x))}).then(function(){$("gt_go").disabled=false})};
+$("gt_fp").onclick=function(){var e=$("gt_e").value.trim();if(!e){msg("Entrez d’abord votre adresse e-mail.");return}
+auth.sendPasswordResetEmail(e).then(function(){msg("Si ce compte existe, un e-mail de réinitialisation a été envoyé.",true)}).catch(function(x){msg(fr(x))})};
+["gt_e","gt_p","gt_c"].forEach(function(i){$(i).addEventListener("keydown",function(ev){if(ev.key==="Enter")$("gt_go").click()})});
+lo();
+}
+setMode("in");
+msg("Chargement…",true);
+var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
+load(B+"firebase-app-compat.js").then(function(){return load(B+"firebase-auth-compat.js")}).then(function(){msg("");boot()}).catch(function(){msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.")});
+})();</script>
 <div class="tabs noprint"><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div id="mt">GESTION PÉDAGOGIQUE</div></div>
 <div id="ov" class="noprint"></div>
-<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button></nav>
+<nav id="dr" class="noprint" aria-hidden="true"><div class="dh">Menu</div><button class="tb on" data-t="db">🏠 Tableau de bord</button><button class="tb" data-t="pl">📅 Planification</button><button class="tb" data-t="ca">🧑‍🏫 Cellules d’animation</button><button class="tb" data-t="pm">✅ Présences mensuelles</button><button class="tb" data-t="bu">📊 Bulletins des élèves</button><button class="tb" data-t="gd">📖 Guide pédagogique</button><div id="lu" style="font-size:13px;opacity:.75;padding:0 12px;margin-top:auto"></div><button id="lo" type="button">🚪 Se déconnecter</button></nav>
 <div id="db" class="pane on"><div class="shell"><div class="hd"><div class="top"><span class="logo">🎓</span><small>GESTION PÉDAGOGIQUE</small></div><h1>Tableau de bord</h1><p>Votre espace de travail pédagogique</p></div>
 <div class="lst">
 <button class="it" data-go="pl"><span class="ic" style="background:#2b7bd6">📅</span><span class="tx"><b>Planification</b><span>Planification des activités pédagogiques</span></span><span class="ch">›</span></button>
