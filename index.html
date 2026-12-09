@@ -116,8 +116,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #pr .m{min-height:18px;font-size:13px;margin-top:6px;color:#c0392b}#pr .m.ok{color:#1b8a4b}
 </style>
 <style>
-#fx,#da{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
-@media (prefers-color-scheme:dark){#fx,#da{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
+#fx,#da,#cz{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
+@media (prefers-color-scheme:dark){#fx,#da,#cz{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
 #fx main,#da main{max-width:900px;margin:0 auto;padding:12px}
 #fx h1,#da h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
 #fx .cap,#da .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
@@ -279,6 +279,7 @@ body.gd-on #bn{display:none!important}
 <div class="dl" style="margin:8px 16px 0">
 <button type="button" data-go="fx"><b>📄</b><span>Exemplaires de fiche, par étape</span></button>
 <button type="button" data-go="da"><b>🗂️</b><span>Documents administratifs</span></button>
+<button type="button" data-go="cz"><b>🗜️</b><span>Compresser des documents</span></button>
 </div>
 <p class="sec">Prochaines échéances</p>
 <div class="dl" style="margin:8px 16px 0">
@@ -485,6 +486,78 @@ body.gd-on #bn{display:none!important}
 <p class="cap">Les documents administratifs utiles pour la classe et l’école.</p>
 <div id="da_list"></div>
 </main></div>
+<div id="cz" class="pane"><main>
+<h1>🗜️ Compresseur de documents</h1>
+<p class="cap">Tout se fait sur ton appareil : les fichiers ne sont envoyés nulle part.</p>
+<div class="cz_panel">
+<label for="cz_target">Taille cible (optionnel)</label>
+<div class="cz_row"><input type="number" id="cz_target" min="1" step="any" placeholder="ex. 500"><select id="cz_unit"><option value="Ko">Ko</option><option value="Mo" selected>Mo</option></select></div>
+<div class="cz_help">Laisse vide pour une compression automatique maximale. Si tu indiques une taille, chaque image sera réduite jusqu’à passer sous cette taille. Les autres fichiers (PDF, Word, texte) sont compressés sans perte, donc la cible ne peut pas toujours être atteinte.</div>
+</div>
+<label id="cz_drop" for="cz_file"><strong>Ajoute tes fichiers</strong>Touche ici pour choisir, ou glisse-dépose des fichiers</label>
+<input type="file" id="cz_file" multiple hidden>
+<div id="cz_list"></div>
+<p class="cz_hint">Les images (JPG, PNG, WebP) sont converties en JPEG. Les autres fichiers sont compressés au format .gz. Pour ouvrir un .gz, utilise 7-Zip (Windows), Archive Utility (Mac), ZArchiver (Android) ou l’application Fichiers (iPhone).</p>
+</main></div>
+<style>
+#cz main{max-width:640px;margin:0 auto;padding:12px 12px 48px;color:var(--fg)}
+#cz .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
+#cz .cz_panel,#cz .cz_card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+#cz .cz_card{margin:12px 0 0}
+#cz .cz_panel label{font-weight:600;display:block;margin-bottom:8px}
+#cz .cz_row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#cz .cz_row input,#cz .cz_row select{padding:9px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-size:16px}
+#cz .cz_row input{width:120px}
+#cz .cz_help,#cz .cz_hint{color:var(--mu);font-size:13px;margin-top:8px;line-height:1.45}
+#cz .cz_hint{margin-top:20px}
+#cz_drop{display:block;border:2px dashed var(--bd);border-radius:14px;padding:30px 16px;text-align:center;background:var(--card);cursor:pointer;color:var(--mu)}
+#cz_drop.over,#cz_drop:hover{border-color:var(--ac);color:var(--ac)}
+#cz_drop strong{display:block;font-size:16px;margin-bottom:6px}
+#cz .cz_name{font-weight:600;word-break:break-all}
+#cz .cz_meta{color:var(--mu);font-size:14px;margin-top:4px}
+#cz .cz_ok{color:#15803d;font-weight:600}
+@media (prefers-color-scheme:dark){#cz .cz_ok{color:#4ade80}}
+#cz .cz_warn{color:#b45309;font-size:14px;margin-top:6px;line-height:1.4}
+#cz .cz_err{color:#dc2626}
+#cz .cz_act{margin-top:10px}
+#cz a.cz_btn{display:inline-block;background:var(--ac);color:var(--bg);text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:600;font-size:15px}
+</style>
+<script>(function(){
+var drop=document.getElementById("cz_drop"),input=document.getElementById("cz_file"),list=document.getElementById("cz_list"),tIn=document.getElementById("cz_target"),uIn=document.getElementById("cz_unit");
+drop.addEventListener("dragover",function(e){e.preventDefault();drop.classList.add("over")});
+drop.addEventListener("dragleave",function(){drop.classList.remove("over")});
+drop.addEventListener("drop",function(e){e.preventDefault();drop.classList.remove("over");handle(e.dataTransfer.files)});
+input.addEventListener("change",function(){handle(input.files);input.value=""});
+function tgt(){var v=parseFloat(tIn.value);if(!v||v<=0)return 0;return Math.round(v*(uIn.value==="Mo"?1048576:1024))}
+function fmt(b){if(b<1024)return b+" o";if(b<1048576)return(b/1024).toFixed(1)+" Ko";return(b/1048576).toFixed(2)+" Mo"}
+function base(n){var i=n.lastIndexOf(".");return i>0?n.slice(0,i):n}
+async function gz(blob){return new Response(blob.stream().pipeThrough(new CompressionStream("gzip"))).blob()}
+async function jpeg(bm,sc,q){var c=document.createElement("canvas");c.width=Math.max(1,Math.round(bm.width*sc));c.height=Math.max(1,Math.round(bm.height*sc));var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,"image/jpeg",q)})}
+async function toTarget(file,t){var bm=await createImageBitmap(file),sc=1,sm=null;
+for(var st=0;st<6;st++){var lo=.1,hi=.92,f=null;
+for(var i=0;i<7;i++){var m=(lo+hi)/2,b=await jpeg(bm,sc,m);if(!sm||b.size<sm.size)sm=b;if(b.size<=t){f=b;lo=m}else hi=m}
+if(f){bm.close&&bm.close();return{blob:f,scale:sc}}sc*=.8}
+bm.close&&bm.close();return{blob:sm,scale:sc}}
+function div(cls,txt){var d=document.createElement("div");d.className=cls;if(txt!=null)d.textContent=txt;return d}
+function handle(files){var t=tgt();Array.prototype.forEach.call(files,function(file){
+var card=div("cz_card"),meta=div("cz_meta","Taille d’origine : "+fmt(file.size)+" — compression en cours…");
+card.append(div("cz_name",file.name),meta);list.prepend(card);one(file,t,card,meta)})}
+async function one(file,target,card,meta){try{
+var isImg=/^image\/(jpeg|png|webp)$/.test(file.type),best=null,name=file.name,note="",missed=false;
+if(target&&file.size<=target){best=file;note="Ce fichier est déjà sous la taille cible."}
+else if(isImg){
+if(target){var r=await toTarget(file,target);best=r.blob;missed=best.size>target;name=base(file.name)+"_compresse.jpg";if(r.scale<1)note="Dimensions réduites à "+Math.round(r.scale*100)+" % pour atteindre la cible."}
+else{var g=await gz(file),j=await jpeg(await createImageBitmap(file),1,.7),c=[{blob:j,name:base(file.name)+"_compresse.jpg"},{blob:g,name:file.name+".gz"}].sort(function(a,b){return a.blob.size-b.blob.size});
+best=c[0].blob;name=c[0].name;if(best.size>=file.size){best=file;name=file.name;note="Ce fichier est déjà optimisé : le fichier d’origine est proposé."}}}
+else{var g2=await gz(file);best=g2.size<file.size?g2:file;name=best===g2?file.name+".gz":file.name;if(best===file)note="Ce fichier est déjà optimisé : le fichier d’origine est proposé.";if(target&&best.size>target)missed=true}
+var gain=Math.round((1-best.size/file.size)*100);
+meta.textContent="";var gs=document.createElement("span");gs.className=gain>0?"cz_ok":"cz_meta";gs.textContent=gain>0?"(−"+gain+" %)":"(aucun gain)";
+meta.append(document.createTextNode(fmt(file.size)+" → "+fmt(best.size)+"  "),gs);
+if(target)card.append(div(missed?"cz_warn":"cz_ok",missed?"Cible de "+fmt(target)+" non atteinte. Pour un PDF ou un Word, réduis les images qu’il contient, ou utilise un outil de compression dédié.":"Cible de "+fmt(target)+" atteinte."));
+var act=div("cz_act"),a=document.createElement("a");a.className="cz_btn";a.href=URL.createObjectURL(best);a.download=name;a.textContent="Télécharger";act.append(a);card.append(act);
+if(note)card.append(div("cz_meta",note))
+}catch(err){meta.className="cz_meta cz_err";meta.textContent="Erreur : impossible de compresser ce fichier ("+err.message+")."}}
+})();</script>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -1091,6 +1164,7 @@ drawFx();drawDa();
 {id:"gd",label:"📖 Guide pédagogique",title:"Guide pédagogique"},
 {id:"fx",label:"📄 Exemplaires de fiche",title:"Exemplaires de fiche"},
 {id:"da",label:"🗂️ Documents administratifs",title:"Documents administratifs"},
+{id:"cz",label:"🗜️ Compresseur",title:"Compresseur de documents"},
 {id:"dm",label:"✉️ Demandes",title:"Demandes administratives"},
 {id:"fi",label:null,title:"Fiches pédagogiques"},
 {id:"pr",label:null,title:"Mon profil"}
