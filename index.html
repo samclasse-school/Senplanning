@@ -492,15 +492,15 @@ body.gd-on #bn{display:none!important}
 <div class="cz_panel">
 <label for="cz_target">Taille cible (optionnel)</label>
 <div class="cz_row"><input type="number" id="cz_target" min="1" step="any" placeholder="ex. 500"><select id="cz_unit"><option value="Ko">Ko</option><option value="Mo" selected>Mo</option></select></div>
-<div class="cz_help">Laisse vide pour une compression automatique maximale. Si tu indiques une taille, chaque image sera réduite jusqu’à passer sous cette taille. Les autres fichiers (PDF, Word, texte) sont compressés sans perte, donc la cible ne peut pas toujours être atteinte.</div>
+<div class="cz_help">Laisse vide pour une compression automatique maximale. Si tu indiques une taille, chaque image sera réduite jusqu’à passer sous cette taille. Les PDF sont reconstruits avec des pages en images plus légères (le texte n’est alors plus sélectionnable). Les autres fichiers (Word, texte) sont compressés sans perte, donc la cible ne peut pas toujours être atteinte.</div>
 </div>
 <label id="cz_drop" for="cz_file"><strong>Ajoute tes fichiers</strong>Touche ici pour choisir, ou glisse-dépose des fichiers</label>
 <input type="file" id="cz_file" multiple hidden>
 <div id="cz_list"></div>
-<p class="cz_hint">Les images (JPG, PNG, WebP) sont converties en JPEG. Les autres fichiers sont compressés au format .gz. Pour ouvrir un .gz, utilise 7-Zip (Windows), Archive Utility (Mac), ZArchiver (Android) ou l’application Fichiers (iPhone).</p>
+<p class="cz_hint">Les images (JPG, PNG, WebP) sont converties en JPEG. Les PDF lourds sont rendus plus légers en gardant le format PDF. Les autres fichiers sont compressés au format .gz. Pour ouvrir un .gz, utilise 7-Zip (Windows), Archive Utility (Mac), ZArchiver (Android) ou l’application Fichiers (iPhone).</p>
 </main></div>
 <style>
-#cz main{max-width:640px;margin:0 auto;padding:12px 12px 48px;color:var(--fg)}
+#cz main{max-width:640px;margin:0 auto;padding:12px 12px 160px;color:var(--fg)}
 #cz .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
 #cz .cz_panel,#cz .cz_card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:14px}
 #cz .cz_card{margin:12px 0 0}
@@ -538,6 +538,31 @@ for(var st=0;st<6;st++){var lo=.1,hi=.92,f=null;
 for(var i=0;i<7;i++){var m=(lo+hi)/2,b=await jpeg(bm,sc,m);if(!sm||b.size<sm.size)sm=b;if(b.size<=t){f=b;lo=m}else hi=m}
 if(f){bm.close&&bm.close();return{blob:f,scale:sc}}sc*=.8}
 bm.close&&bm.close();return{blob:sm,scale:sc}}
+async function pdfRebuild(file,target,meta){
+var lib=window.pdfjsLib,J=window.jspdf&&window.jspdf.jsPDF;if(!lib||!J)return null;
+if(!lib.GlobalWorkerOptions.workerSrc)lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+var pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise,n=pdf.numPages,budget=target?target*.92/n:0,doc=null;
+for(var i=1;i<=n;i++){
+meta.textContent="Compression du PDF… page "+i+" / "+n;
+await new Promise(function(r){setTimeout(r,0)});
+var pg=await pdf.getPage(i),v1=pg.getViewport({scale:1}),sc=Math.min(1.5,2200/Math.max(v1.width,v1.height)),vp=pg.getViewport({scale:sc});
+var cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(vp.width));cv.height=Math.max(1,Math.round(vp.height));
+var cx=cv.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
+await pg.render({canvasContext:cx,viewport:vp}).promise;
+var url=null;
+if(target){var smallest=null;
+for(var d=0;d<6&&!url;d++){var lo=.25,hi=.85,found=null;
+for(var k=0;k<5;k++){var m=(lo+hi)/2,u=cv.toDataURL("image/jpeg",m);if(!smallest||u.length<smallest.length)smallest=u;if(u.length*.75<=budget){found=u;lo=m}else hi=m}
+if(found){url=found;break}
+var nc=document.createElement("canvas");nc.width=Math.max(1,Math.round(cv.width*.8));nc.height=Math.max(1,Math.round(cv.height*.8));
+var nx=nc.getContext("2d");nx.fillStyle="#fff";nx.fillRect(0,0,nc.width,nc.height);nx.drawImage(cv,0,0,nc.width,nc.height);cv.width=cv.height=0;cv=nc}
+if(!url)url=smallest}
+else url=cv.toDataURL("image/jpeg",.6);
+var w=v1.width,h=v1.height,o=w>h?"l":"p";
+if(!doc)doc=new J({orientation:o,unit:"pt",format:[w,h],compress:true});else doc.addPage([w,h],o);
+doc.addImage(url,"JPEG",0,0,w,h,undefined,"FAST");
+pg.cleanup();cv.width=cv.height=0}
+return doc.output("blob")}
 function div(cls,txt){var d=document.createElement("div");d.className=cls;if(txt!=null)d.textContent=txt;return d}
 function handle(files){var t=tgt();Array.prototype.forEach.call(files,function(file){
 var card=div("cz_card"),meta=div("cz_meta","Taille d’origine : "+fmt(file.size)+" — compression en cours…");
@@ -549,7 +574,15 @@ else if(isImg){
 if(target){var r=await toTarget(file,target);best=r.blob;missed=best.size>target;name=base(file.name)+"_compresse.jpg";if(r.scale<1)note="Dimensions réduites à "+Math.round(r.scale*100)+" % pour atteindre la cible."}
 else{var g=await gz(file),j=await jpeg(await createImageBitmap(file),1,.7),c=[{blob:j,name:base(file.name)+"_compresse.jpg"},{blob:g,name:file.name+".gz"}].sort(function(a,b){return a.blob.size-b.blob.size});
 best=c[0].blob;name=c[0].name;if(best.size>=file.size){best=file;name=file.name;note="Ce fichier est déjà optimisé : le fichier d’origine est proposé."}}}
-else{var g2=await gz(file);best=g2.size<file.size?g2:file;name=best===g2?file.name+".gz":file.name;if(best===file)note="Ce fichier est déjà optimisé : le fichier d’origine est proposé.";if(target&&best.size>target)missed=true}
+else{var g2=await gz(file);best=g2.size<file.size?g2:file;name=best===g2?file.name+".gz":file.name;if(best===file)note="Ce fichier est déjà optimisé : le fichier d’origine est proposé.";
+var isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name);
+if(isPdf&&((target&&best.size>target)||(!target&&file.size>1048576))){
+try{var rb=await pdfRebuild(file,target,meta);
+if(rb===null)note="Les outils PDF ne sont pas encore chargés (connexion nécessaire une première fois). Compression simple utilisée.";
+else if(rb.size<best.size&&(target||rb.size<=file.size*.8)){best=rb;name=base(file.name)+"_compresse.pdf";note="PDF reconstruit avec des pages en images plus légères : le texte n’est plus sélectionnable ni copiable."}
+else if(best===file)note="Ce PDF est déjà optimisé : le fichier d’origine est proposé."}
+catch(e2){note="Compression du PDF impossible ("+e2.message+"). Compression simple utilisée."}}
+if(target&&best.size>target)missed=true}
 var gain=Math.round((1-best.size/file.size)*100);
 meta.textContent="";var gs=document.createElement("span");gs.className=gain>0?"cz_ok":"cz_meta";gs.textContent=gain>0?"(−"+gain+" %)":"(aucun gain)";
 meta.append(document.createTextNode(fmt(file.size)+" → "+fmt(best.size)+"  "),gs);
