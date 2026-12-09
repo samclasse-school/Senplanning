@@ -822,13 +822,20 @@ A(12,262,50,7,"LE MAÎTRE",{box:0,al:"l",fs:9,u:1,b:1});A(78,262,50,7,"LE DIRECT
 return I}
 function html(o){const j=o.al==="l"?"flex-start":o.al==="r"?"flex-end":"center";return `<div style="position:absolute;left:${o.x}mm;top:${o.y}mm;width:${o.w}mm;height:${o.h}mm;${o.box?"border:.28mm solid #222;":""}${o.f?"background:"+o.f+";":""}display:flex;align-items:center;justify-content:${j};padding:0 1.2mm;overflow:hidden;font-size:${o.fs}pt;text-align:${o.al==="l"?"left":o.al==="r"?"right":"center"};${o.b?"font-weight:700;":""}${o.it?"font-style:italic;":""}${o.u?"text-decoration:underline;":""}">${esc(o.t)}</div>`}
 const S=t=>String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/œ/g,"oe").replace(/Œ/g,"Oe").replace(/…/g,"...").replace(/·/g,"-").replace(/\u00a0/g," ");
-function drawPage(doc,I){I.forEach(o=>{
-if(o.box){doc.setDrawColor(40);doc.setLineWidth(.25);if(o.f){doc.setFillColor(232,238,246);doc.rect(o.x,o.y,o.w,o.h,"FD")}else doc.rect(o.x,o.y,o.w,o.h)}
+function drawPage(doc,I,ox=0,oy=0,s=1){I.forEach(o=>{
+const X=ox+o.x*s,Y=oy+o.y*s,W=o.w*s,H=o.h*s;
+if(o.box){doc.setDrawColor(40);doc.setLineWidth(.25*s);if(o.f){doc.setFillColor(232,238,246);doc.rect(X,Y,W,H,"FD")}else doc.rect(X,Y,W,H)}
 if(!o.t)return;
-doc.setFont("helvetica",o.b&&o.it?"bolditalic":o.b?"bold":o.it?"italic":"normal");doc.setFontSize(o.fs);doc.setTextColor(20);
-const lh=o.fs*0.3528*1.15,ls=doc.splitTextToSize(S(o.t),o.w-2.4),top=o.y+(o.h-ls.length*lh)/2+lh*0.78;
-ls.forEach((l,k)=>{const yy=top+k*lh;if(o.al==="l")doc.text(l,o.x+1.2,yy);else if(o.al==="r")doc.text(l,o.x+o.w-1.2,yy,{align:"right"});else doc.text(l,o.x+o.w/2,yy,{align:"center"});
-if(o.u){const tw=doc.getTextWidth(l),sx=o.al==="l"?o.x+1.2:o.x+o.w/2-tw/2;doc.line(sx,yy+0.7,sx+tw,yy+0.7)}})})}
+doc.setFont("helvetica",o.b&&o.it?"bolditalic":o.b?"bold":o.it?"italic":"normal");doc.setFontSize(o.fs*s);doc.setTextColor(20);
+const lh=o.fs*s*0.3528*1.15,ls=doc.splitTextToSize(S(o.t),W-2.4*s),top=Y+(H-ls.length*lh)/2+lh*0.78;
+ls.forEach((l,k)=>{const yy=top+k*lh;if(o.al==="l")doc.text(l,X+1.2*s,yy);else if(o.al==="r")doc.text(l,X+W-1.2*s,yy,{align:"right"});else doc.text(l,X+W/2,yy,{align:"center"});
+if(o.u){const tw=doc.getTextWidth(l),sx=o.al==="l"?X+1.2*s:X+W/2-tw/2;doc.line(sx,yy+0.7*s,sx+tw,yy+0.7*s)}})})}
+// Feuille A4 paysage : 2 bulletins côte à côte, réduits pour tenir chacun dans une moitié
+function drawSheet(doc,pair){
+const s=0.68,bw=210*s,bh=285*s,slot=148.5,oy=(210-bh)/2;
+pair.forEach((i,k)=>{const ox=k*slot+(slot-bw)/2;drawPage(doc,lay(i),ox,oy,s)});
+doc.setDrawColor(150);doc.setLineWidth(.2);doc.setLineDashPattern([2,2],0);doc.line(slot,0,slot,210);doc.setLineDashPattern([],0);
+}
 function drawSel(){$("bu_sel").innerHTML=ST.e.map((e,i)=>`<option value="${i}">${i+1}. ${esc(e.nom||"(sans nom)")}</option>`).join("");$("bu_sel").value=String(ST.cur)}
 function drawNotes(){const e=ST.e[ST.cur];$("bu_notes").innerHTML=L.map(([k,n])=>`<div class="ln"><label>${n}</label><input inputmode="decimal" data-k="${k}" value="${esc(e.n[k]||"")}"><span class="mu">/ ${f2(mxOf(k))}</span></div>`).join("")}
 function drawForm(){const e=ST.e[ST.cur];document.querySelectorAll("#bu [data-s]").forEach(t=>{t.value=e[t.dataset.s]||""});drawNotes()}
@@ -858,10 +865,10 @@ const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/
 async function dl(all){const m=$("bu_m");const d=await claude.use("downloads");
 if(!d){m.textContent="Le téléchargement n’est pas disponible dans cette vue.";return}
 try{const J=window.jspdf;if(!(J&&J.jsPDF)){m.textContent="Le module PDF n’a pas pu se charger (connexion ?).";return}
-m.textContent="Préparation du PDF…";const doc=new J.jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-const idx=all?ST.e.map((_,i)=>i):[ST.cur];idx.forEach((i,k)=>{if(k)doc.addPage();drawPage(doc,lay(i))});
+m.textContent="Préparation du PDF…";const doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+const idx=all?ST.e.map((_,i)=>i):[ST.cur];for(let k=0;k<idx.length;k+=2){if(k)doc.addPage();drawSheet(doc,idx.slice(k,k+2))}
 const nom=all?"bulletins_"+(ST.h.classe||"classe"):"bulletin_"+(ST.e[ST.cur].nom||"eleve");
-await d.save({filename:slug(nom)+".pdf",data:doc.output("blob")});m.textContent="PDF prêt : "+slug(nom)+".pdf"}
+await d.save({filename:slug(nom)+".pdf",data:doc.output("blob")});m.textContent="PDF prêt : "+slug(nom)+".pdf (2 bulletins par feuille A4)"}
 catch(x){m.textContent=(x&&x.code==="declined")?"Téléchargement annulé.":"Échec du téléchargement ("+((x&&x.message)||"erreur")+")."}}
 let nq=null;
 $("bu_nq").onclick=()=>{const b=$("bu_nq");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer : effacer toutes les notes";clearTimeout(nq);nq=setTimeout(()=>{b.dataset.c="";b.textContent="Nouveau trimestre (garder les élèves)"},4000);return}
