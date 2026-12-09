@@ -395,7 +395,7 @@ body.gd-on #bn{display:none!important}
 </details>
 <details class="card np"><summary><b>Barème et appréciation</b></summary>
 <p class="mu">Note maximale de chaque ligne (10 par défaut).</p><div id="bu_max"></div>
-<p class="mu">Moyenne sur 10 : seuils des appréciations (Très satisfaisant, Satisfaisant, Assez satisfaisant, Peu satisfaisant) et seuil d’admission.</p>
+<label>Moyenne sur (échelle de l’école)</label><input inputmode="decimal" data-h="echelle" placeholder="10"><p class="mu">Seuils des appréciations (Très satisfaisant, Satisfaisant, Assez satisfaisant, Peu satisfaisant) et seuil d’admission.</p>
 <div class="row r4"><div><label>Très satisf.</label><input inputmode="decimal" data-th="0"></div><div><label>Satisf.</label><input inputmode="decimal" data-th="1"></div><div><label>Assez satisf.</label><input inputmode="decimal" data-th="2"></div><div><label>Peu satisf.</label><input inputmode="decimal" data-th="3"></div></div>
 <label>Admis à partir de</label><input inputmode="decimal" data-adm="1">
 </details>
@@ -778,7 +778,8 @@ const newEl=()=>({no:"",nt:"",nom:"",dn:"",ln:"",g:"",n:{}});
 if(!ST.e.length)ST.e.push(newEl());
 if(ST.cur>=ST.e.length||ST.cur<0)ST.cur=0;
 const mxOf=k=>{const m=num(ST.h.max&&ST.h.max[k]);return m==null||m<=0?10:m};
-function calc(el){let s=0,m=0,miss=0;L.forEach(([k])=>{const v=num(el.n[k]);if(v==null){if(k!=="ar")miss++}else{s+=v;m+=mxOf(k)}});return{sum:s,max:m,moy:m?s/m*10:null,miss}}
+const echOf=()=>{const v=num(ST.h.echelle);return v==null||v<=0?10:v};
+function calc(el){let s=0,m=0,miss=0;L.forEach(([k])=>{const v=num(el.n[k]);if(v==null){if(k!=="ar")miss++}else{s+=v;m+=mxOf(k)}});return{sum:s,max:m,moy:m?s/m*echOf():null,miss}}
 function rk(i){const me=calc(ST.e[i]).moy;if(me==null)return null;let r=1,n=0;ST.e.forEach((x,j)=>{const q=calc(x).moy;if(q!=null){n++;if(j!==i&&q>me)r++}});return[r,n]}
 const APP=["Très satisfaisant","Satisfaisant","Assez satisfaisant","Peu satisfaisant","Pas du tout satisfaisant"];
 function lay(i){const H=ST.h,el=ST.e[i],c=calc(el),I=[],RK=rk(i);
@@ -808,7 +809,7 @@ A(60,157,70,8,"Éducation physique et sportive",{fs:8.5,b:1});A(130,157,70,8,nt(
 A(60,165,36,16,"Éducation artistique",{fs:8.5,b:1});A(96,165,34,8,"Arts plastiques",{fs:8,b:1});A(130,165,70,8,nt("ap"));A(96,173,34,8,"Éducation musicale",{fs:8,b:1});A(130,173,70,8,nt("em"));
 A(10,181,120,8,"Arabe / LC Comp",{fs:8.5,b:1});A(130,181,70,8,nt("ar"));
 A(10,189,120,8,"Total",{b:1});A(130,189,70,8,c.max?f2(c.sum)+" / "+f2(c.max):"",{b:1});
-A(10,197,120,8,"Moyenne",{b:1});A(130,197,70,8,c.moy==null?"":f2(c.moy)+" / 10",{b:1});
+A(10,197,120,8,"Moyenne",{b:1});A(130,197,70,8,c.moy==null?"":f2(c.moy)+" / "+f2(echOf()),{b:1});
 A(10,205,120,8,"Rang",{b:1});A(130,205,70,8,RK?RK[0]+(RK[0]===1?"er":"e")+" / "+RK[1]:"",{b:1});
 const th=ST.h.seuil.map(num),m=c.moy;
 const ai=m==null?-1:m>=th[0]?0:m>=th[1]?1:m>=th[2]?2:m>=th[3]?3:4;
@@ -844,7 +845,7 @@ $("bu_max").innerHTML=L.map(([k,n])=>`<div class="ln"><label>${n}</label><input 
 document.querySelectorAll("#bu [data-th]").forEach(t=>{t.value=ST.h.seuil[+t.dataset.th]});document.querySelector("#bu [data-adm]").value=ST.h.adm;$("bu_dh").open=!ST.h.ecole}
 function fit(){const w=$("bu_pw").clientWidth;if(!w)return;const s=Math.min(1,w/(210*3.7795));$("bu_pv").style.transform="scale("+s+")";$("bu_pw").style.height=(285*3.7795*s)+"px"}
 function rankList(){const R=ST.e.map((e,i)=>({i,nom:e.nom||"(sans nom)",m:calc(e).moy,r:rk(i)})).sort((a,b)=>(a.r?a.r[0]:1e9)-(b.r?b.r[0]:1e9)||a.i-b.i);
-$("bu_rk").innerHTML="<table><tr><th>Rang</th><th>Élève</th><th>Moyenne</th></tr>"+R.map(x=>`<tr data-i="${x.i}"><td>${x.r?x.r[0]+(x.r[0]===1?"er":"e"):"–"}</td><td>${esc(x.nom)}</td><td>${x.m==null?"–":f2(x.m)+" / 10"}</td></tr>`).join("")+"</table>"}
+$("bu_rk").innerHTML="<table><tr><th>Rang</th><th>Élève</th><th>Moyenne</th></tr>"+R.map(x=>`<tr data-i="${x.i}"><td>${x.r?x.r[0]+(x.r[0]===1?"er":"e"):"–"}</td><td>${esc(x.nom)}</td><td>${x.m==null?"–":f2(x.m)+" / "+f2(echOf())}</td></tr>`).join("")+"</table>"}
 $("bu_rk").addEventListener("click",e=>{const tr=e.target.closest("tr[data-i]");if(tr){ST.cur=+tr.dataset.i;drawSel();drawForm();prev();save()}});
 function prev(){$("bu_pv").innerHTML=lay(ST.cur).map(html).join("");fit();rankList()}
 $("bu").addEventListener("input",e=>{const t=e.target,d=t.dataset;
