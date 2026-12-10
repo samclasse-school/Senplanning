@@ -1846,4 +1846,20 @@ if(fb)fb.onclick=function(){
   .pane button.on,.pane button.pri{background:#2b7bd6 !important;color:#ffffff !important}
 }
 </style>
+<style>
+/* Ordinateur : les côtés de la page prennent la même couleur que l'application */
+@media (min-width:900px){
+  html,body{background:#0c1f3a !important}
+}
+</style>
+<style>
+/* Ordinateur : l'application occupe toute la largeur de l'écran */
+@media (min-width:900px){
+  .pane{max-width:none !important;margin:0 !important;width:100%}
+  .pane main,#gt .bx{max-width:none !important;margin:0 !important;padding-left:24px;padding-right:24px}
+  #db .shell{width:100%;max-width:none}
+  #db .hm-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  #db .hm-kps{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+}
+</style>
 </body></html>
