@@ -267,8 +267,8 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #bn button{background:none;border:0;color:#5d6b82;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;font:inherit;font-size:11px;cursor:pointer}
 #bn button .ic{font-size:20px;line-height:1.2}
 #bn button.on{color:#1f3a5f;font-weight:500}
-#fb{display:none;position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:26;padding:10px 16px;border-radius:12px;border:1px solid var(--tac);background:var(--tbg);color:var(--tac);font:500 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;align-items:center;gap:6px;cursor:pointer;box-shadow:none}
-body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+#fb{display:none;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:26;padding:10px 16px;border-radius:12px;border:1px solid var(--tac);background:var(--tbg);color:var(--tac);font:500 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;align-items:center;gap:6px;cursor:pointer;box-shadow:none}
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
 body.gd-on #bn{display:none!important}
 @media print{#bn,#fb{display:none!important}}
 </style>
