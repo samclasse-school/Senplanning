@@ -166,7 +166,7 @@ body.gtw #spl{display:flex}
 #spl .pc{margin:12px 0 0;font-size:14px;font-weight:700;color:#8fb4ea}
 #spl .au{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));font-size:11px;color:#7f98b8}
 </style>
-<div id="spl" aria-live="polite"><div class="lg">🎓</div><h1>Sama classe</h1><p class="sub">Votre espace de travail pédagogique</p><video class="bk3" src="loader_livre.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.style.display='none';document.getElementById('spl_bk').style.display='block'"></video><div class="bk2" id="spl_bk" aria-hidden="true" style="display:none"><div class="board"></div><div class="lp"></div><div class="rp"></div><div class="pg"></div><div class="pg"></div><div class="pg"></div></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div></div>
+<div id="spl" aria-live="polite"><div class="lg">🎓</div><h1>Sama classe</h1><p class="sub">Votre espace de travail pédagogique</p><video class="bk3" style="position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;margin:0;border-radius:0;box-shadow:none;z-index:0" src="loader_livre.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.style.display='none';document.getElementById('spl_bk').style.display='block'"></video><div class="bk2" id="spl_bk" aria-hidden="true" style="display:none"><div class="board"></div><div class="lp"></div><div class="rp"></div><div class="pg"></div><div class="pg"></div><div class="pg"></div></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div><script>window.__t0=Date.now();</script><script>window.__unlockSpl=function(){var d=Math.max(0,5000-(Date.now()-(window.__t0||0)));setTimeout(function(){document.body.classList.remove("gtw")},d)};</script></div>
 <style>
 body.gtw .tabs,body.gtw .pane{visibility:hidden}
 #gt{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
@@ -211,7 +211,7 @@ body.gtw .tabs,body.gtw .pane{visibility:hidden}
 /* ====== CONFIGURATION FIREBASE : remplacez par les valeurs de votre projet ====== */
 var FB={apiKey:"AIzaSyBl7GRDA3AEdul1EJ-wWvujxXRUcBH4wCo",authDomain:"sama-classe-1a901.firebaseapp.com",projectId:"sama-classe-1a901",appId:"1:1039683620189:web:b9e31f6b491d16528b6cb4"};
 /* ================================================================================ */
-if(!FB.apiKey||FB.apiKey.indexOf("VOTRE")===0){console.warn("Firebase non configuré : accès libre.");document.body.classList.remove("gtw");return}
+if(!FB.apiKey||FB.apiKey.indexOf("VOTRE")===0){console.warn("Firebase non configuré : accès libre.");window.__unlockSpl();return}
 var gt=document.getElementById("gt");
 var mode="in",auth=null;
 function spl(p){var e=document.getElementById("spl_pct");if(e)e.textContent=p+" %"}
@@ -225,7 +225,7 @@ function who(u){var l=$("lu"),sc=$("lus"),h=$("uh");if(h)h.style.display=u?"flex
 function lo(){var b=$("lo");if(!b)return;b.onclick=function(){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}b.dataset.c="";b.textContent="🚪 Se déconnecter";auth.signOut()}}
 function boot(){
 firebase.initializeApp(FB);auth=firebase.auth();window.__gt={auth:auth,who:who};
-auth.onAuthStateChanged(function(u){spl(100);document.body.classList.remove("gtw");window.__gtUser=u;try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
+auth.onAuthStateChanged(function(u){spl(100);window.__unlockSpl();window.__gtUser=u;try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
 if(u){gt.style.display="none";who(u);if(b)b.style.display="block";$("gt_p").value="";$("gt_c").value=""}
 else{gt.style.display="block";if(b)b.style.display="none";msg("")}});
 $("gt_go").onclick=function(){var e=$("gt_e").value.trim(),p=$("gt_p").value;
@@ -243,7 +243,7 @@ lo();
 setMode("in");
 msg("Chargement…",true);
 var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
-function hideSpl(){spl(100);document.body.classList.remove("gtw");if(!(auth&&auth.currentUser))gt.style.display="block"}
+function hideSpl(){spl(100);window.__unlockSpl();if(!(auth&&auth.currentUser))gt.style.display="block"}
 setTimeout(function(){if(document.body.classList.contains("gtw"))hideSpl()},12000);
 load(B+"firebase-app-compat.js").then(function(){spl(40);return load(B+"firebase-auth-compat.js")}).then(function(){spl(70);msg("");try{boot()}catch(e){hideSpl()}}).catch(function(){msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.");hideSpl()});
 })();</script>
