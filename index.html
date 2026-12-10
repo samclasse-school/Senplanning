@@ -1811,4 +1811,39 @@ if(fb)fb.onclick=function(){
   var t=document.querySelector('.tb[data-t="db"]');if(t)t.click();
 };
 })();</script>
+<style>
+/* Ordinateur (écran large) : thème bleu nuit, moins de blanc. Téléphone inchangé. */
+@media (min-width:900px){
+  .tabs{background:#0a1a30 !important;border-bottom:1px solid #1d3f72 !important;box-shadow:none !important}
+  #mt{color:#ffffff !important}
+  #mb span{background:#8fb4ea !important}
+  #mb .mbl{color:#8fb4ea !important}
+  #db{background:#0c1f3a !important}
+  #db .shell{background:#0c1f3a !important;border-color:#1d3f72 !important}
+  #db .hm-prof,#db .hm-kp,#db .hm-grid,#db .nwt{background:#16325c !important;color:#ffffff !important;border-color:#2a5390 !important}
+  #db .hm-tile{background:#1d3f72 !important;border-color:#2a5390 !important}
+  #db .hm-tile span,#db .hm-kp b,#db .hm-prof .n,#db .nwx .nwi,#db .nwx .nwi span{color:#ffffff !important}
+  #db .hm-kp small,#db .hm-prof .s{color:#b7c7e0 !important}
+  #db .hm-prof button{color:#8fb4ea !important}
+  #db .hm-av{background:#2b7bd6 !important}
+  #db .hm-bar{background:#2b7bd6 !important;color:#ffffff !important}
+  #db .nwx .nwi{border-bottom-color:#2a5390 !important}
+  #db .nwi b{color:#8fb4ea !important}
+  #db .sec{color:#b7c7e0 !important}
+}
+</style>
+<style>
+/* Ordinateur : tous les textes lisibles sur le thème bleu nuit (téléphone inchangé) */
+@media (min-width:900px){
+  .pane,#pl,#ca,#fi,#pr,#bu,#fx,#da,#cz,#pm,#dm,#gd,#bu,#pm{--bg:#0c1f3a !important;--fg:#ffffff !important;--tx:#ffffff !important;--cd:#16325c !important;--card:#16325c !important;--bd:#2a5390 !important;--mu:#b7c7e0 !important;--ac:#8fb4ea !important;--ac2:#1d3f72 !important;--tbg:#0c1f3a !important;--tfg:#ffffff !important}
+  .pane{background:#0c1f3a !important;color:#ffffff !important}
+  .pane h1,.pane h2,.pane h3,.pane h4,.pane label,.pane p,.pane li,.pane span,.pane b,.pane strong,.pane small,.pane em,.pane td,.pane th,.pane legend,.pane summary,.pane button{color:#ffffff !important}
+  .pane .card,.pane section,.pane fieldset,.pane .kp,.pane .lc,.pane .dl button,.pane details{background:#16325c !important;border-color:#2a5390 !important}
+  .pane table,.pane td,.pane th{border-color:#2a5390 !important}
+  .pane input,.pane select,.pane textarea{background:#0c1f3a !important;color:#ffffff !important;border-color:#2a5390 !important}
+  .pane input::placeholder,.pane textarea::placeholder{color:#8fa6c8 !important}
+  .pane button{background:#1d3f72 !important;border-color:#2a5390 !important}
+  .pane button.on,.pane button.pri{background:#2b7bd6 !important;color:#ffffff !important}
+}
+</style>
 </body></html>
