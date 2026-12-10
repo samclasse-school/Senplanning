@@ -298,7 +298,7 @@ body.gd-on #bn{display:none!important}
 @keyframes nwl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.nwk{animation:none}.nwt{overflow-x:auto}}
 .nwk{animation:none!important;width:auto!important;display:block!important}
-.nwx{padding:0 12px}.nwx .nwi{display:block;white-space:normal;font-size:15px;line-height:1.45;padding:2px 0}.nwx .nwi b{display:inline-block;margin-right:6px}
+.nwx{padding:0 12px}#db_nw{max-height:360px;overflow-y:auto!important;overflow-x:hidden!important}.nwx .nwi{border-bottom:1px solid #d5dce8;padding:8px 0!important}.nwx .nwi:last-child{border-bottom:0}.nwx .nwi{display:block;white-space:normal;font-size:15px;line-height:1.45;padding:2px 0}.nwx .nwi b{display:inline-block;margin-right:6px}
 </style>
 <div id="db" class="pane on"><div class="shell">
 <div style="padding:18px 16px 4px">
@@ -315,8 +315,9 @@ body.gd-on #bn{display:none!important}
 <div class="nwt" id="db_nw" role="region" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
 /* À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
-   d = date AAAA-MM-JJ, t = titre court, x = détail. Elles défilent toutes, à la suite, en continu. */
+   d = date AAAA-MM-JJ, t = titre court, x = détail, e = date d’expiration AAAA-MM-JJ (facultatif, invisible). Sans e, l’annonce reste visible 24 heures à partir du jour d. Elles défilent toutes, à la suite, en continu. */
 var NEWS=[
+{d:"2026-12-10",t:"Exemplaires de fiche : écriture de A à Z",x:"Nouveau document pour les étapes 2 et 3 : 26 fiches d’écriture, une par lettre, dans la rubrique Exemplaires de fiche."},
 {d:"2026-12-10",t:"Absence : jours de rattrapage au choix",x:"Dans l’autorisation d’absence, ajoutez des jours de rattrapage avec + et corrigez une erreur avec − ou « Retirer ce jour »."},
 {d:"2026-12-10",t:"Demandes : autorisation d’absence",x:"Nouveau modèle dans Demandes administratives : renseignez les dates, le motif et les heures de rattrapage, puis imprimez ou enregistrez en PDF."},
 {d:"2026-12-10",t:"Les nouveautés s’affichent ici",x:"Chaque mise à jour de l’application sera annoncée sur cet écran d’accueil."}
@@ -337,7 +338,7 @@ function fillSet(set){NEWS.slice(0,1).forEach(function(n){set.appendChild(item(n
 function layout(){
  trk.innerHTML="";
  var A=document.createElement("div");A.className="nwx";
- NEWS.slice(0,1).forEach(function(n){A.appendChild(item(n))});
+ NEWS.filter(function(n){return n.e?Date.now()<=new Date(n.e+"T23:59:59").getTime():Date.now()<new Date(n.d+"T00:00:00").getTime()+864e5}).forEach(function(n){A.appendChild(item(n))});
  trk.appendChild(A)}
 layout();
 if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.addEventListener("resize",layout);
