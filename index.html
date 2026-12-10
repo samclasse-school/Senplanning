@@ -263,6 +263,7 @@ body.gd-on #bn{display:none!important}
 .dl b{color:#2b7bd6;font-size:12px;min-width:56px}
 .lc{border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px}
 .sec{margin:14px 16px 0;font-size:12px;font-weight:700;color:var(--mu)}
+.nw span{flex:1;text-align:left}.nw small{display:none;font-size:12px;color:var(--mu);margin-top:3px;line-height:1.35}.nw.o small{display:block}.nw em{font-style:normal;font-size:10px;font-weight:700;background:#2b7bd6;color:#fff;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:1px}
 </style>
 <div id="db" class="pane on"><div class="shell">
 <div style="padding:18px 16px 4px">
@@ -275,6 +276,30 @@ body.gd-on #bn{display:none!important}
 <button type="button" class="kp" data-go="pm"><i>✅</i><b>94 %</b><small>Présence du mois</small></button>
 <button type="button" class="kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button>
 </div>
+<p class="sec">Nouveautés</p>
+<div class="dl" id="db_nw" style="margin:8px 16px 0"></div>
+<script>(function(){
+/* À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
+   d = date AAAA-MM-JJ, t = titre court, x = détail affiché au toucher. */
+var NEWS=[
+{d:"2026-12-10",t:"Les nouveautés s’affichent ici",x:"Chaque mise à jour de l’application sera annoncée sur cet écran d’accueil."}
+];
+var box=document.getElementById("db_nw");if(!box)return;
+var MAX=3,all=false;
+function draw(){
+box.innerHTML="";
+NEWS.slice(0,all?NEWS.length:MAX).forEach(function(n){
+var b=document.createElement("button");b.type="button";b.className="nw";
+var d=document.createElement("b");d.textContent=new Date(n.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+var sp=document.createElement("span"),t=document.createElement("span");t.textContent=n.t;
+if(Date.now()-new Date(n.d+"T12:00:00").getTime()<14*864e5){var e=document.createElement("em");e.textContent="NOUVEAU";t.appendChild(e)}
+var x=document.createElement("small");x.textContent=n.x;
+sp.appendChild(t);sp.appendChild(x);b.appendChild(d);b.appendChild(sp);
+b.onclick=function(){b.classList.toggle("o")};box.appendChild(b)});
+if(NEWS.length>MAX){var m=document.createElement("button");m.type="button";
+m.innerHTML="<span style=\"color:#2b7bd6;font-size:13px\">"+(all?"Voir moins":"Voir toutes les nouveautés ("+NEWS.length+")")+"</span>";
+m.onclick=function(){all=!all;draw()};box.appendChild(m)}}
+draw()})();</script>
 <p class="sec">Ressources</p>
 <div class="dl" style="margin:8px 16px 0">
 <button type="button" data-go="fx"><b>📄</b><span>Exemplaires de fiche, par étape</span></button>
