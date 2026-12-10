@@ -297,6 +297,8 @@ body.gd-on #bn{display:none!important}
 @keyframes nwr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes nwl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.nwk{animation:none}.nwt{overflow-x:auto}}
+.nwk{animation:none!important;width:auto!important;display:block!important}
+.nwx{padding:0 12px}.nwx .nwi{display:block;white-space:normal;font-size:15px;line-height:1.45;padding:2px 0}.nwx .nwi b{display:inline-block;margin-right:6px}
 </style>
 <div id="db" class="pane on"><div class="shell">
 <div style="padding:18px 16px 4px">
@@ -310,7 +312,7 @@ body.gd-on #bn{display:none!important}
 <button type="button" class="kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button>
 </div>
 <p class="sec">Nouveautés</p>
-<div class="nwt" id="db_nw" role="marquee" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
+<div class="nwt" id="db_nw" role="region" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
 /* À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
    d = date AAAA-MM-JJ, t = titre court, x = détail. Elles défilent toutes, à la suite, en continu. */
@@ -333,13 +335,10 @@ function item(n){
  return e}
 function fillSet(set){NEWS.slice(0,1).forEach(function(n){set.appendChild(item(n))})}
 function layout(){
- var w=box.clientWidth;if(!w||w===lastW)return;lastW=w;
  trk.innerHTML="";
- var A=document.createElement("div");A.className="nws";fillSet(A);trk.appendChild(A);
- var g=0;while(A.offsetWidth>0&&A.offsetWidth<w&&g++<30)fillSet(A);
- var sw=A.offsetWidth;if(!sw)return;
- var B=A.cloneNode(true);B.setAttribute("aria-hidden","true");trk.appendChild(B);
- trk.style.animationDuration=(sw/SPEED)+"s"}
+ var A=document.createElement("div");A.className="nwx";
+ NEWS.slice(0,1).forEach(function(n){A.appendChild(item(n))});
+ trk.appendChild(A)}
 layout();
 if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.addEventListener("resize",layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
