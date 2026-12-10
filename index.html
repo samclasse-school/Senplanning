@@ -317,11 +317,11 @@ body.gd-on #bn{display:none!important}
 #db .hm-kp i{font-style:normal;font-size:20px}
 #db .hm-kp b{font-size:16px;color:var(--tx,#0f2a4d)}
 #db .hm-kp small{font-size:10.5px;color:var(--mu,#6b7a90);line-height:1.2}
-#db .hm-bar{margin:18px 16px 0;background:#0f2a4d;color:#fff;border-radius:16px 16px 0 0;padding:12px 16px;font-weight:700;font-size:16px}
-#db .hm-grid{margin:0 16px;background:var(--cd,#fff);border:1px solid var(--bd,#dbe3ef);border-top:0;border-radius:0 0 16px 16px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#db .hm-tile{background:#f6f9fd;border:1px solid var(--bd,#dbe3ef);border-radius:14px;padding:12px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px}
-#db .hm-tile i{font-style:normal;font-size:24px}
-#db .hm-tile span{font-size:12px;font-weight:600;color:var(--tx,#0f2a4d);line-height:1.25;text-align:center}
+#db .hm-bar{margin:12px 16px 0;background:#0f2a4d;color:#fff;border-radius:14px 14px 0 0;padding:8px 14px;font-weight:700;font-size:14px}
+#db .hm-grid{margin:0 16px;background:var(--cd,#fff);border:1px solid var(--bd,#dbe3ef);border-top:0;border-radius:0 0 14px 14px;padding:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#db .hm-tile{background:#f6f9fd;border:1px solid var(--bd,#dbe3ef);border-radius:12px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px}
+#db .hm-tile i{font-style:normal;font-size:19px;line-height:1}
+#db .hm-tile span{font-size:11px;font-weight:600;color:var(--tx,#0f2a4d);line-height:1.2;text-align:center}
 #db .nwt{max-height:150px;overflow-y:auto;padding:4px 0;margin:6px 16px 0}
 #db .nwx{padding:0 10px}
 #db .nwx .nwi{font-size:12.5px;line-height:1.3;padding:4px 0!important}
@@ -331,7 +331,7 @@ body.gd-on #bn{display:none!important}
 <div class="hm-prof"><div class="hm-av" id="db_av">?</div><div style="min-width:0"><div class="n" id="db_nm">Enseignant</div><div class="s" id="db_ns"></div><button type="button" onclick="document.querySelector('.tb[data-t=&quot;pr&quot;]').click()">Mon profil ›</button></div><button type="button" class="hm-bell" aria-label="Nouveautés" onclick="document.getElementById('db_nw').scrollIntoView({behavior:'smooth'})" style="color:#0f2a4d">🔔<b>3</b></button></div>
 <div class="hm-kps"><button type="button" class="hm-kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button><button type="button" class="hm-kp" data-go="pm"><i>✅</i><b>94 %</b><small>Présence du mois</small></button><button type="button" class="hm-kp" data-go="pl"><i>📅</i><b>5</b><small>Activités cette semaine</small></button><button type="button" class="hm-kp" data-go="ca"><i>👥</i><b>Jeudi</b><small>Prochaine cellule</small></button></div>
 <div class="hm-bar">Menu principal</div>
-<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes</span></button></div>
+<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
 <p class="sec">Nouveautés</p>
 <div class="nwt" id="db_nw" role="region" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
@@ -1302,7 +1302,7 @@ drawFx();drawDa();
 {id:"fx",label:"📄 Exemplaires de fiche",title:"Exemplaires de fiche"},
 {id:"da",label:"🗂️ Documents administratifs",title:"Documents administratifs"},
 {id:"cz",label:"🗜️ Compresseur",title:"Compresseur de documents"},
-{id:"dm",label:"✉️ Demandes",title:"Demandes administratives"},
+{id:"dm",label:"✉️ Demandes administratives",title:"Demandes administratives"},
 {id:"fi",label:null,title:"Fiches pédagogiques"},
 {id:"pr",label:null,title:"Mon profil"}
 ];
@@ -1671,6 +1671,7 @@ renderProfil();renderList();renderForm();
 #cs .mo{width:100%;text-align:left;background:#f6f9fd;border:1px solid var(--bd,#dbe3ef);border-radius:12px;padding:12px;margin-bottom:8px;font-size:15px;font-weight:600;color:var(--tx,#0f2a4d);cursor:pointer}
 #cs .sm{font-size:12px;color:var(--mu,#6b7a90);margin:-4px 0 10px 12px;line-height:1.5}
 #bn button.cat-on{color:#1e6fd9;font-weight:700}
+body:has(#db.on) #bn{display:none}
 </style>
 <div id="cs_bg"></div><div id="cs" role="dialog" aria-modal="true"></div>
 <script>(function(){
