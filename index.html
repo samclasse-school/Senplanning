@@ -319,7 +319,7 @@ var NEWS=[
 {d:"2026-12-10",t:"Demandes : autorisation d’absence",x:"Nouveau modèle dans Demandes administratives : renseignez les dates, le motif et les heures de rattrapage, puis imprimez ou enregistrez en PDF."},
 {d:"2026-12-10",t:"Les nouveautés s’affichent ici",x:"Chaque mise à jour de l’application sera annoncée sur cet écran d’accueil."}
 ];
-var SENS="gauche-droite";  /* "gauche-droite" ou "droite-gauche" */
+var SENS="droite-gauche";  /* "gauche-droite" ou "droite-gauche" */
 var SPEED=45;              /* vitesse en pixels par seconde */
 var box=document.getElementById("db_nw"),trk=document.getElementById("db_nk"),lastW=0;
 if(!box||!trk)return;
@@ -331,7 +331,7 @@ function item(n){
  if(Date.now()-new Date(n.d+"T12:00:00").getTime()<14*864e5){var g=document.createElement("em");g.textContent="NOUVEAU";e.appendChild(g)}
  var t=document.createElement("span");t.textContent=n.t+(n.x?" : "+n.x:"");e.appendChild(t);
  return e}
-function fillSet(set){NEWS.forEach(function(n){set.appendChild(item(n))})}
+function fillSet(set){NEWS.slice(0,1).forEach(function(n){set.appendChild(item(n))})}
 function layout(){
  var w=box.clientWidth;if(!w||w===lastW)return;lastW=w;
  trk.innerHTML="";
