@@ -1798,4 +1798,17 @@ nav.querySelector("button").classList.add("cat-on");
 #db .nwi b{color:#2b7bd6 !important}
 #db .nwx .nwi{border-bottom-color:#d5dce8 !important}
 </style>
+<style>
+/* Bouton Retour : toujours visible (téléphone et ordinateur) */
+#fb{display:flex !important;align-items:center;gap:6px}
+@media print{#fb{display:none !important}}
+</style>
+<script>(function(){
+var fb=document.getElementById("fb");
+if(fb)fb.onclick=function(){
+  var home=document.getElementById("db");
+  if(home&&home.classList.contains("on")){var mb=document.getElementById("mb");if(mb)mb.click();return}
+  var t=document.querySelector('.tb[data-t="db"]');if(t)t.click();
+};
+})();</script>
 </body></html>
