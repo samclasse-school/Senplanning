@@ -282,6 +282,7 @@ body.gd-on #bn{display:none!important}
 /* À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
    d = date AAAA-MM-JJ, t = titre court, x = détail affiché au toucher. */
 var NEWS=[
+{d:"2026-12-10",t:"Demandes : autorisation d’absence",x:"Nouveau modèle dans Demandes administratives : renseignez les dates, le motif et les heures de rattrapage, puis imprimez ou enregistrez en PDF."},
 {d:"2026-12-10",t:"Les nouveautés s’affichent ici",x:"Chaque mise à jour de l’application sera annoncée sur cet écran d’accueil."}
 ];
 var box=document.getElementById("db_nw");if(!box)return;
@@ -1289,6 +1290,7 @@ var TOKENS="{nom_complet} {enseignant} {interesse} {nomme} {titularise} {mis} {i
 
 function eh(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function frDate(iso){if(!iso)return "";var p=String(iso).split("-");if(p.length!==3)return String(iso);return (+p[2])+" "+MOIS[+p[1]-1]+" "+p[0]}
+function frHeure(h){if(!h)return "";var p=String(h).split(":");return (+p[0])+"h"+(+p[1]?p[1]:"")}
 function todayIso(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -1350,7 +1352,16 @@ corps:["Je viens auprès de votre haute personnalité solliciter ma mutation (ou
 "Je vous prie d’agréer, Monsieur l’Inspecteur d’Académie, l’expression de mes sentiments déférents et dévoués."],
 pieces:["Attestation de Master 2 légalisée","Arrêté d’admission du C.A.P.","Ordre de service","État des services effectués"],
 sign:["L’{interesse}","Le Directeur","L’I.E.F.","L’I.A."],
-champs:[{k:"matiere",l:"Matière",t:"text",v:"histoire-géographie (H.G)"},{k:"diplome",l:"Diplôme",t:"text",v:"Master II en Géographie"}]}
+champs:[{k:"matiere",l:"Matière",t:"text",v:"histoire-géographie (H.G)"},{k:"diplome",l:"Diplôme",t:"text",v:"Master II en Géographie"}]},
+{id:"absence",fmt:"absence",titre:"Autorisation d’absence",dest:"",salut:"",objet:"",corps:[],pieces:[],
+sign:["L’{interesse}","Le Directeur","L’Inspecteur"],
+champs:[{k:"fonction",l:"Fonction",t:"text",v:"Enseignant"},{k:"cours",l:"Cours tenu (ex. CE2)",t:"text"},
+{k:"du",l:"Absence du",t:"date"},{k:"au",l:"Absence au",t:"date"},
+{k:"nb",l:"Nombre de jours (calculé si vide)",t:"text",opt:1},{k:"motif",l:"Motif",t:"text"},
+{k:"lun_d",l:"Rattrapage lundi : date",t:"date",opt:1},{k:"lun_de",l:"Lundi : de (heure)",t:"heure",opt:1},{k:"lun_a",l:"Lundi : à (heure)",t:"heure",opt:1},
+{k:"mer_d",l:"Rattrapage mercredi : date",t:"date",opt:1},{k:"mer_de",l:"Mercredi : de (heure)",t:"heure",opt:1},{k:"mer_a",l:"Mercredi : à (heure)",t:"heure",opt:1},
+{k:"ven_d",l:"Rattrapage vendredi : date",t:"date",opt:1},{k:"ven_de",l:"Vendredi : de (heure)",t:"heure",opt:1},{k:"ven_a",l:"Vendredi : à (heure)",t:"heure",opt:1},
+{k:"sam_d",l:"Rattrapage samedi : date",t:"date",opt:1},{k:"sam_de",l:"Samedi : de (heure)",t:"heure",opt:1},{k:"sam_a",l:"Samedi : à (heure)",t:"heure",opt:1}]}
 ];
 
 var prof=load(PROF_KEY,{});
@@ -1378,18 +1389,44 @@ function vals(t){
   V.date=frDate(form.__date||todayIso());
   (t.champs||[]).forEach(function(c){
     var raw=form[c.k]!==undefined?form[c.k]:(c.v||"");
-    V[c.k]=c.t==="date"?frDate(raw):raw;
+    V[c.k]=c.t==="date"?frDate(raw):c.t==="heure"?frHeure(raw):raw;
   });
+  if(t.fmt==="absence"&&!V.nb&&form.du&&form.au){var a1=new Date(form.du+"T12:00:00"),b1=new Date(form.au+"T12:00:00"),n1=Math.round((b1-a1)/864e5)+1;if(n1>0)V.nb=String(n1)}
   return V;
 }
 function fill(s,V){return String(s).replace(/\{([^{}]+)\}/g,function(m,k){var v=V[k.trim()];return (v===undefined||v==="")?"……":v})}
 function missing(t,V){
   var out=[];
   PROFIL.forEach(function(p){if(OBLIG.indexOf(p[0])>=0&&!prof[p[0]])out.push(p[1])});
-  (t.champs||[]).forEach(function(c){if(!V[c.k])out.push(c.l)});
+  (t.champs||[]).forEach(function(c){if(!c.opt&&!V[c.k])out.push(c.l)});
   return out;
 }
+function absHtml(t,V){
+  var d=function(k){return eh(fill("{"+k+"}",V))};
+  var rows=[["Lundi","lun"],["Mercredi","mer"],["Vendredi","ven"],["Samedi","sam"]].map(function(r){
+    return '<p>'+r[0]+' le <b>'+d(r[1]+"_d")+'</b> de <b>'+d(r[1]+"_de")+'</b> à <b>'+d(r[1]+"_a")+'</b></p>'}).join("");
+  return '<div>IA : <b>'+d("ia")+'</b><br>IEF : <b>'+d("ief")+'</b><br>ÉCOLE DE : <b>'+d("ecole")+'</b></div>'
+   +'<h3 style="text-align:center;text-decoration:underline;margin:18px 0 12px;font-size:16px">DEMANDE D’AUTORISATION D’ABSENCE</h3>'
+   +'<p>PRÉNOMS : <b>'+d("prenom")+'</b></p><p>NOM : <b>'+d("nom")+'</b></p>'
+   +'<p>MATRICULE DE SOLDE : <b>'+d("matricule")+'</b></p><p>GRADE : <b>'+d("grade")+'</b></p>'
+   +'<p>FONCTION : <b>'+d("fonction")+'</b></p><p>COURS TENU : <b>'+d("cours")+'</b></p>'
+   +'<p style="margin-top:14px">Je sollicite une autorisation d’absence de : <b>'+d("nb")+'</b> jour(s) valable du <b>'+d("du")+'</b> au <b>'+d("au")+'</b>.</p>'
+   +'<p>Motif : <b>'+d("motif")+'</b></p>'
+   +'<p>Je m’engage à restituer le temps perdu et à dispenser les leçons non réalisées aux jours et heures suivants :</p>'+rows
+   +'<p style="text-align:right">'+d("lieu")+', le '+eh(V.date)+'</p>'
+   +'<div class="dm_sign">'+t.sign.map(function(x){return '<span>'+eh(fill(x,V))+'</span>'}).join("")+'</div>';
+}
+function absPlain(t,V){
+  var f=function(k){return fill("{"+k+"}",V)},h=["IA : "+f("ia"),"IEF : "+f("ief"),"ÉCOLE DE : "+f("ecole"),"","DEMANDE D’AUTORISATION D’ABSENCE","",
+   "PRÉNOMS : "+f("prenom"),"NOM : "+f("nom"),"MATRICULE DE SOLDE : "+f("matricule"),"GRADE : "+f("grade"),"FONCTION : "+f("fonction"),"COURS TENU : "+f("cours"),"",
+   "Je sollicite une autorisation d’absence de : "+f("nb")+" jour(s) valable du "+f("du")+" au "+f("au")+".","Motif : "+f("motif"),"",
+   "Je m’engage à restituer le temps perdu et à dispenser les leçons non réalisées aux jours et heures suivants :"];
+  [["Lundi","lun"],["Mercredi","mer"],["Vendredi","ven"],["Samedi","sam"]].forEach(function(r){h.push(r[0]+" le "+f(r[1]+"_d")+" de "+f(r[1]+"_de")+" à "+f(r[1]+"_a"))});
+  h.push("",f("lieu")+", le "+V.date,"",t.sign.map(function(x){return fill(x,V)}).join("     "));
+  return h.join("\n");
+}
 function letter(t,V){
+  if(t.fmt==="absence")return absHtml(t,V);
   var L=[];
   if(V.nom_complet)L.push("<b>"+eh(V.nom_complet)+"</b>");
   if(V.ecole)L.push(eh(V.enseignant)+" en service à l’école "+eh(V.ecole));
@@ -1408,6 +1445,7 @@ function letter(t,V){
    +'<div class="dm_pj"><b>PIÈCES JOINTES :</b><ol>'+t.pieces.map(function(p){return '<li>'+eh(p)+'</li>'}).join("")+'</ol></div>';
 }
 function plain(t,V){
+  if(t.fmt==="absence")return absPlain(t,V);
   var h=[];
   if(V.nom_complet)h.push(V.nom_complet);
   if(V.ecole)h.push(V.enseignant+" en service à l’école "+V.ecole);
@@ -1454,13 +1492,13 @@ function renderForm(){
   }
   var fields=(t.champs||[]).map(function(c){
     var v=form[c.k]!==undefined?form[c.k]:(c.v||"");
-    return '<label>'+eh(c.l)+'<input data-k="'+eh(c.k)+'" type="'+(c.t==="date"?"date":"text")+'" value="'+eh(v)+'"></label>';
+    return '<label>'+eh(c.l)+'<input data-k="'+eh(c.k)+'" type="'+(c.t==="date"?"date":c.t==="heure"?"time":"text")+'" value="'+eh(v)+'"></label>';
   }).join("");
   w.innerHTML='<h2 class="dm_h">'+eh(t.titre)+'</h2>'
    +'<div class="dm_form"><div class="dm_grid">'+fields+'<label>Date de la lettre<input data-k="__date" type="date" value="'+eh(form.__date||todayIso())+'"></label></div></div>'
    +'<div id="dm_status"></div>'
    +'<div class="dm_actions"><button class="dm_btn main" id="dm_preview">Voir la lettre avant impression</button>'
-   +(t.custom?'<button class="dm_btn" id="dm_edit">Modifier le modèle</button><button class="dm_btn danger" id="dm_del">Supprimer</button>':'<button class="dm_btn" id="dm_dup">Créer une copie modifiable</button>')
+   +(t.custom?'<button class="dm_btn" id="dm_edit">Modifier le modèle</button><button class="dm_btn danger" id="dm_del">Supprimer</button>':(t.fmt?'':'<button class="dm_btn" id="dm_dup">Créer une copie modifiable</button>'))
    +'</div>';
   updatePreview();
 }
