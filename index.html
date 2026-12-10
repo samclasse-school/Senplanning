@@ -263,7 +263,19 @@ body.gd-on #bn{display:none!important}
 .dl b{color:#2b7bd6;font-size:12px;min-width:56px}
 .lc{border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px}
 .sec{margin:14px 16px 0;font-size:12px;font-weight:700;color:var(--mu)}
-.nw span{flex:1;text-align:left}.nw small{display:none;font-size:12px;color:var(--mu);margin-top:3px;line-height:1.35}.nw.o small{display:block}.nw em{font-style:normal;font-size:10px;font-weight:700;background:#2b7bd6;color:#fff;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.nwt{border:1px solid #b9c4d4;border-radius:12px;overflow:hidden;margin:8px 16px 0;padding:12px 0;color:var(--tx)}
+.nwk{display:flex;width:max-content;animation:nwr 30s linear infinite}
+.nwk.g{animation-name:nwl}
+.nwt:active .nwk{animation-play-state:paused}
+@media (hover:hover){.nwt:hover .nwk{animation-play-state:paused}}
+.nws{display:flex;flex:none;align-items:center;white-space:nowrap}
+.nwi{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.nwi:after{content:"•";margin:0 28px;color:#2b7bd6}
+.nwi b{color:#2b7bd6;font-size:12px}
+.nwi em{font-style:normal;font-size:10px;font-weight:700;background:#2b7bd6;color:#fff;border-radius:6px;padding:1px 5px}
+@keyframes nwr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes nwl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.nwk{animation:none}.nwt{overflow-x:auto}}
 </style>
 <div id="db" class="pane on"><div class="shell">
 <div style="padding:18px 16px 4px">
@@ -277,30 +289,39 @@ body.gd-on #bn{display:none!important}
 <button type="button" class="kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button>
 </div>
 <p class="sec">Nouveautés</p>
-<div class="dl" id="db_nw" style="margin:8px 16px 0"></div>
+<div class="nwt" id="db_nw" role="marquee" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
 /* À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
-   d = date AAAA-MM-JJ, t = titre court, x = détail affiché au toucher. */
+   d = date AAAA-MM-JJ, t = titre court, x = détail. Elles défilent toutes, à la suite, en continu. */
 var NEWS=[
 {d:"2026-12-10",t:"Demandes : autorisation d’absence",x:"Nouveau modèle dans Demandes administratives : renseignez les dates, le motif et les heures de rattrapage, puis imprimez ou enregistrez en PDF."},
 {d:"2026-12-10",t:"Les nouveautés s’affichent ici",x:"Chaque mise à jour de l’application sera annoncée sur cet écran d’accueil."}
 ];
-var box=document.getElementById("db_nw");if(!box)return;
-var MAX=3,all=false;
-function draw(){
-box.innerHTML="";
-NEWS.slice(0,all?NEWS.length:MAX).forEach(function(n){
-var b=document.createElement("button");b.type="button";b.className="nw";
-var d=document.createElement("b");d.textContent=new Date(n.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
-var sp=document.createElement("span"),t=document.createElement("span");t.textContent=n.t;
-if(Date.now()-new Date(n.d+"T12:00:00").getTime()<14*864e5){var e=document.createElement("em");e.textContent="NOUVEAU";t.appendChild(e)}
-var x=document.createElement("small");x.textContent=n.x;
-sp.appendChild(t);sp.appendChild(x);b.appendChild(d);b.appendChild(sp);
-b.onclick=function(){b.classList.toggle("o")};box.appendChild(b)});
-if(NEWS.length>MAX){var m=document.createElement("button");m.type="button";
-m.innerHTML="<span style=\"color:#2b7bd6;font-size:13px\">"+(all?"Voir moins":"Voir toutes les nouveautés ("+NEWS.length+")")+"</span>";
-m.onclick=function(){all=!all;draw()};box.appendChild(m)}}
-draw()})();</script>
+var SENS="gauche-droite";  /* "gauche-droite" ou "droite-gauche" */
+var SPEED=45;              /* vitesse en pixels par seconde */
+var box=document.getElementById("db_nw"),trk=document.getElementById("db_nk"),lastW=0;
+if(!box||!trk)return;
+if(SENS==="droite-gauche")trk.classList.add("g");
+function item(n){
+ var e=document.createElement("span");e.className="nwi";
+ var d=document.createElement("b");d.textContent=new Date(n.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+ e.appendChild(d);
+ if(Date.now()-new Date(n.d+"T12:00:00").getTime()<14*864e5){var g=document.createElement("em");g.textContent="NOUVEAU";e.appendChild(g)}
+ var t=document.createElement("span");t.textContent=n.t+(n.x?" : "+n.x:"");e.appendChild(t);
+ return e}
+function fillSet(set){NEWS.forEach(function(n){set.appendChild(item(n))})}
+function layout(){
+ var w=box.clientWidth;if(!w||w===lastW)return;lastW=w;
+ trk.innerHTML="";
+ var A=document.createElement("div");A.className="nws";fillSet(A);trk.appendChild(A);
+ var g=0;while(A.offsetWidth>0&&A.offsetWidth<w&&g++<30)fillSet(A);
+ var sw=A.offsetWidth;if(!sw)return;
+ var B=A.cloneNode(true);B.setAttribute("aria-hidden","true");trk.appendChild(B);
+ trk.style.animationDuration=(sw/SPEED)+"s"}
+layout();
+if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.addEventListener("resize",layout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
+})();</script>
 <p class="sec">Ressources</p>
 <div class="dl" style="margin:8px 16px 0">
 <button type="button" data-go="fx"><b>📄</b><span>Exemplaires de fiche, par étape</span></button>
