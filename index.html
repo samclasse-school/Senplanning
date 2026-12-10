@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<script>function $(i){return document.getElementById(i)}
+<script>var SLS=(function(){var mem={},ok=null,warned=false;
+function test(){if(ok!==null)return ok;try{window.localStorage.setItem("__t","1");window.localStorage.removeItem("__t");ok=true}catch(e){ok=false}return ok}
+function warn(){if(warned)return;warned=true;var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:100;background:#7a1f1f;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:10px 12px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.3)";d.textContent="Stockage du navigateur indisponible : vos données restent ouvertes tant que cette page n’est pas fermée. Évitez de la quitter sans avoir enregistré.";function add(){document.body.appendChild(d)}if(document.body)add();else document.addEventListener("DOMContentLoaded",add)}
+return{
+getItem:function(k){if(Object.prototype.hasOwnProperty.call(mem,k))return mem[k];if(test()){try{return window.localStorage.getItem(k)}catch(e){ok=false}}return null},
+setItem:function(k,v){v=String(v);if(test()){try{window.localStorage.setItem(k,v);delete mem[k];return}catch(e){}}mem[k]=v;warn()},
+removeItem:function(k){delete mem[k];if(test()){try{window.localStorage.removeItem(k)}catch(e){}}}
+}})();
+(function(){
+var NO={gt_p:1,gt_c:1};
+function ok(el){return !!el&&!!el.id&&!NO[el.id]&&el.type!=="password"&&el.type!=="file"&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.tagName==="SELECT")}
+function isBox(el){return el.type==="checkbox"||el.type==="radio"}
+function keep(e){var el=e.target;if(!ok(el))return;SLS.setItem("draft:"+el.id,isBox(el)?(el.checked?"1":"0"):el.value)}
+function restore(){var all=document.querySelectorAll("input,textarea,select");for(var i=0;i<all.length;i++){var el=all[i];if(!ok(el))continue;var v=SLS.getItem("draft:"+el.id);if(v===null)continue;if(isBox(el))el.checked=v==="1";else if(el.value==="")el.value=v}}
+window.SLSClear=function(ids){for(var i=0;i<ids.length;i++)SLS.removeItem("draft:"+ids[i])};
+document.addEventListener("input",keep,true);
+document.addEventListener("change",keep,true);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",restore);else restore();
+})();
+window.PDF_WORKER="vendor/pdf.worker.min.js";
+fetch("vendor/pdf.worker.min.js",{method:"HEAD",cache:"no-store"}).then(function(r){if(!r.ok)window.PDF_WORKER=window.PDF_WORKER},function(){window.PDF_WORKER=window.PDF_WORKER});
+function $(i){return document.getElementById(i)}
 if(typeof window.claude==="undefined"){window.claude={use:function(n){
 if(n!=="downloads")return Promise.resolve(null);
 return Promise.resolve({save:function(o){return new Promise(function(res,rej){try{
@@ -263,7 +284,19 @@ body.gd-on #bn{display:none!important}
 .dl b{color:#2b7bd6;font-size:12px;min-width:56px}
 .lc{border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px}
 .sec{margin:14px 16px 0;font-size:12px;font-weight:700;color:var(--mu)}
-.nw span{flex:1;text-align:left}.nw small{display:none;font-size:12px;color:var(--mu);margin-top:3px;line-height:1.35}.nw.o small{display:block}.nw em{font-style:normal;font-size:10px;font-weight:700;background:#2b7bd6;color:#fff;border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.nwt{border:1px solid #b9c4d4;border-radius:12px;overflow:hidden;margin:8px 16px 0;padding:12px 0;color:var(--tx)}
+.nwk{display:flex;width:max-content;animation:nwr 30s linear infinite}
+.nwk.g{animation-name:nwl}
+.nwt:active .nwk{animation-play-state:paused}
+@media (hover:hover){.nwt:hover .nwk{animation-play-state:paused}}
+.nws{display:flex;flex:none;align-items:center;white-space:nowrap}
+.nwi{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.nwi:after{content:"•";margin:0 28px;color:#2b7bd6}
+.nwi b{color:#2b7bd6;font-size:12px}
+.nwi em{font-style:normal;font-size:10px;font-weight:700;background:#2b7bd6;color:#fff;border-radius:6px;padding:1px 5px}
+@keyframes nwr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes nwl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.nwk{animation:none}.nwt{overflow-x:auto}}
 </style>
 <div id="db" class="pane on"><div class="shell">
 <div style="padding:18px 16px 4px">
@@ -277,30 +310,40 @@ body.gd-on #bn{display:none!important}
 <button type="button" class="kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button>
 </div>
 <p class="sec">Nouveautés</p>
-<div class="dl" id="db_nw" style="margin:8px 16px 0"></div>
+<div class="nwt" id="db_nw" role="marquee" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
 /* À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
-   d = date AAAA-MM-JJ, t = titre court, x = détail affiché au toucher. */
+   d = date AAAA-MM-JJ, t = titre court, x = détail. Elles défilent toutes, à la suite, en continu. */
 var NEWS=[
+{d:"2026-12-10",t:"Absence : jours de rattrapage au choix",x:"Dans l’autorisation d’absence, ajoutez des jours de rattrapage avec + et corrigez une erreur avec − ou « Retirer ce jour »."},
 {d:"2026-12-10",t:"Demandes : autorisation d’absence",x:"Nouveau modèle dans Demandes administratives : renseignez les dates, le motif et les heures de rattrapage, puis imprimez ou enregistrez en PDF."},
 {d:"2026-12-10",t:"Les nouveautés s’affichent ici",x:"Chaque mise à jour de l’application sera annoncée sur cet écran d’accueil."}
 ];
-var box=document.getElementById("db_nw");if(!box)return;
-var MAX=3,all=false;
-function draw(){
-box.innerHTML="";
-NEWS.slice(0,all?NEWS.length:MAX).forEach(function(n){
-var b=document.createElement("button");b.type="button";b.className="nw";
-var d=document.createElement("b");d.textContent=new Date(n.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
-var sp=document.createElement("span"),t=document.createElement("span");t.textContent=n.t;
-if(Date.now()-new Date(n.d+"T12:00:00").getTime()<14*864e5){var e=document.createElement("em");e.textContent="NOUVEAU";t.appendChild(e)}
-var x=document.createElement("small");x.textContent=n.x;
-sp.appendChild(t);sp.appendChild(x);b.appendChild(d);b.appendChild(sp);
-b.onclick=function(){b.classList.toggle("o")};box.appendChild(b)});
-if(NEWS.length>MAX){var m=document.createElement("button");m.type="button";
-m.innerHTML="<span style=\"color:#2b7bd6;font-size:13px\">"+(all?"Voir moins":"Voir toutes les nouveautés ("+NEWS.length+")")+"</span>";
-m.onclick=function(){all=!all;draw()};box.appendChild(m)}}
-draw()})();</script>
+var SENS="gauche-droite";  /* "gauche-droite" ou "droite-gauche" */
+var SPEED=45;              /* vitesse en pixels par seconde */
+var box=document.getElementById("db_nw"),trk=document.getElementById("db_nk"),lastW=0;
+if(!box||!trk)return;
+if(SENS==="droite-gauche")trk.classList.add("g");
+function item(n){
+ var e=document.createElement("span");e.className="nwi";
+ var d=document.createElement("b");d.textContent=new Date(n.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+ e.appendChild(d);
+ if(Date.now()-new Date(n.d+"T12:00:00").getTime()<14*864e5){var g=document.createElement("em");g.textContent="NOUVEAU";e.appendChild(g)}
+ var t=document.createElement("span");t.textContent=n.t+(n.x?" : "+n.x:"");e.appendChild(t);
+ return e}
+function fillSet(set){NEWS.forEach(function(n){set.appendChild(item(n))})}
+function layout(){
+ var w=box.clientWidth;if(!w||w===lastW)return;lastW=w;
+ trk.innerHTML="";
+ var A=document.createElement("div");A.className="nws";fillSet(A);trk.appendChild(A);
+ var g=0;while(A.offsetWidth>0&&A.offsetWidth<w&&g++<30)fillSet(A);
+ var sw=A.offsetWidth;if(!sw)return;
+ var B=A.cloneNode(true);B.setAttribute("aria-hidden","true");trk.appendChild(B);
+ trk.style.animationDuration=(sw/SPEED)+"s"}
+layout();
+if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.addEventListener("resize",layout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
+})();</script>
 <p class="sec">Ressources</p>
 <div class="dl" style="margin:8px 16px 0">
 <button type="button" data-go="fx"><b>📄</b><span>Exemplaires de fiche, par étape</span></button>
@@ -489,6 +532,7 @@ draw()})();</script>
 #dm .dm_warn{color:#b93535;font-size:13px;margin:6px 0}
 #dm .dm_ok{color:#2e8b57;font-size:13px;margin:6px 0}
 #dm .dm_hint{color:var(--mu);font-size:13px}
+.dm_rat{margin-top:16px;border-top:1px solid var(--bd);padding-top:12px}.dm_rr{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:10px}.dm_rr .dm_btn{margin-top:10px;padding:6px 10px;font-size:13px}
 #dm .dm_letter{background:#fff;color:#111;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.55;padding:18px;border:1px solid var(--bd);border-radius:8px;margin-top:6px}
 #dm .dm_top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #dm .dm_lieu{text-align:right;white-space:nowrap}
@@ -566,7 +610,7 @@ if(f){bm.close&&bm.close();return{blob:f,scale:sc}}sc*=.8}
 bm.close&&bm.close();return{blob:sm,scale:sc}}
 async function pdfRebuild(file,target,meta){
 var lib=window.pdfjsLib,J=window.jspdf&&window.jspdf.jsPDF;if(!lib||!J)return null;
-if(!lib.GlobalWorkerOptions.workerSrc)lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+if(!lib.GlobalWorkerOptions.workerSrc)lib.GlobalWorkerOptions.workerSrc=window.PDF_WORKER;
 var pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise,n=pdf.numPages,budget=target?target*.92/n:0,doc=null;
 for(var i=1;i<=n;i++){
 meta.textContent="Compression du PDF… page "+i+" / "+n;
@@ -617,9 +661,9 @@ var act=div("cz_act"),a=document.createElement("a");a.className="cz_btn";a.href=
 if(note)card.append(div("cz_meta",note))
 }catch(err){meta.className="cz_meta cz_err";meta.textContent="Erreur : impossible de compresser ce fichier ("+err.message+")."}}
 })();</script>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><script defer crossorigin="anonymous" src="vendor/pdf.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'"></script>
+<script defer crossorigin="anonymous" src="vendor/jspdf.umd.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'"></script>
+<script defer crossorigin="anonymous" src="vendor/jspdf.plugin.autotable.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'"></script>
 <script>(function(){
 const D=[
 {n:"ESVS (Éducation à la science et à la vie sociale)",s:[
@@ -634,8 +678,8 @@ const D=[
  {n:"Sous-domaine 2 : Éducation artistique",d:[["ap","Arts plastiques"],["as","Arts scéniques"],["em","Éducation musicale"]]}]}];
 const TR=["1er","2ième","3ième"];
 let S={cls:"CE2",year:"",trim:0,dom:0,disc:"hist",view:"in",per:"t",nw:10,ia:"",ief:"",ecole:"",maitre:"",data:{},start:["","",""],off:{}};
-try{const r=localStorage.getItem("planif_v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem("planif_v1",JSON.stringify(S))}catch(e){}};
+try{const r=SLS.getItem("planif_v1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{SLS.setItem("planif_v1",JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function wd(i){const s=S.start[S.trim];if(!s)return"";const[y,m,d]=s.split("-").map(Number);const dw=new Date(y,m-1,d).getDay(),sh=dw==0?1:dw==6?2:1-dw;const a=new Date(y,m-1,d+sh+7*i),b=new Date(y,m-1,d+sh+7*i+4);const f=x=>x.toLocaleDateString("fr-FR",{day:"numeric",month:"short"});return`(${f(a)} – ${f(b)})`}
 function ref(t,p){t=(t||"").trim();p=(p||"").trim();return t+(t&&p?"\n":"")+(p?"Cf guide pédagogique page "+p:"")}
@@ -773,7 +817,7 @@ var d=await claude.use("downloads");if(!d){m.textContent="Le téléchargement n�
 try{var J=window.jspdf;if(!(J&&J.jsPDF)){m.textContent="Le module PDF n’a pas pu se charger (connexion ?).";return}
 render();var doc=new J.jsPDF({unit:"mm",format:"a4"});
 var S=function(t){return String(t).replace(/[–—−]/g,"-").replace(/[’‘]/g,"'").replace(/œ/g,"oe")};
-var H={};try{H=(JSON.parse(localStorage.getItem("bulletins_v1"))||{}).h||{}}catch(x){}
+var H={};try{H=(JSON.parse(SLS.getItem("bulletins_v1"))||{}).h||{}}catch(x){}
 doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("PRESENCE MENSUELLE",105,20,{align:"center"});
 doc.setFont("helvetica","normal");doc.setFontSize(10);var y=30;
 [["Ecole",H.ecole],["Classe",H.classe],["Maitre / Maitresse",H.maitre]].forEach(function(p){if(p[1]){doc.text(S(p[0]+" : "+p[1]),15,y);y+=6}});
@@ -795,8 +839,8 @@ render();
 const KEY="bulletins_v1";
 const L=[["lcR","Langue et communication · Ressources"],["lcC","Langue et communication · Compétence"],["maR","Mathématiques · Ressources"],["maC","Mathématiques · Compétence"],["ddR","Découverte du monde · Ressources"],["ddC","Découverte du monde · Compétence"],["edR","EDD · Ressources"],["edC","EDD · Compétence"],["eps","Éducation physique et sportive"],["ap","Arts plastiques"],["em","Éducation musicale"],["ar","Arabe / LC Comp (facultatif)"]];
 let ST={h:{ecole:"",maitre:"",classe:"",annee:"",trim:"1er trimestre",ing:"",inf:"",pg:"",pf:"",max:{},seuil:[8,6.5,5,3.5],adm:5},e:[],cur:0};
-try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);Object.assign(ST.h,o.h||{});ST.e=o.e||[];ST.cur=o.cur||0}}catch(x){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(x){}};
+try{const r=SLS.getItem(KEY);if(r){const o=JSON.parse(r);Object.assign(ST.h,o.h||{});ST.e=o.e||[];ST.cur=o.cur||0}}catch(x){}
+const save=()=>{try{SLS.setItem(KEY,JSON.stringify(ST))}catch(x){}};
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const num=v=>{const t=String(v==null?"":v).replace(",",".").trim();if(t==="")return null;const n=parseFloat(t);return isNaN(n)?null:n};
 const f2=n=>String(Math.round(n*100)/100).replace(".",",");
@@ -907,7 +951,7 @@ drawHead();drawSel();drawForm();prev();
 </script>
 <script>(function(){
 
-var FILE="guide.pdf",WORKER="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",KEY="guide_last";
+var FILE="guide.pdf",WORKER=window.PDF_WORKER,KEY="guide_last";
 var T=[[0,"Préface",5],[0,"Sommaire",7],[0,"Partie 1 – Cadre théorique",9],[0,"Partie 2 – Cadre pratique",23],[0,"Partie 3 – Développement des apprentissages",43],
 [0,"Domaine : Langue et communication",45],[1,"Tableau de correspondance des activités planifiées CE1",50],[1,"Tableau de correspondance des activités planifiées CE2",53],[1,"Sous-domaine 1 : Communication orale",59],[1,"Sous-domaine 2 : Communication écrite",77],
 [0,"Domaine : Mathématiques",151],[1,"A. Activités numériques",172],[1,"B. Activités géométriques",189],[1,"C. Activités de mesure",199],[1,"D. Résolution de problèmes",212],
@@ -916,7 +960,7 @@ var T=[[0,"Préface",5],[0,"Sommaire",7],[0,"Partie 1 – Cadre théorique",9],[
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 function setGuide(i){
 gi=i;var g=GUIDES[i];KEY=g.key;FILE=g.file;N=g.N||99999;PARTS=[{f:g.file,a:1,b:N}];
-try{localStorage.setItem("guide_sel",String(i))}catch(e){}
+try{SLS.setItem("guide_sel",String(i))}catch(e){}
 $("gd_sub").innerHTML=GUIDES.map(function(x,k){if(x.grp!==SCOPE)return"";return '<button data-g="'+k+'"'+(k===i?' class="on"':'')+'>'+esc(x.name)+'</button>'}).join("");
 $("gd_desc").textContent=g.desc;
 $("gd_toc").innerHTML=g.toc.map(function(t){return '<button class="gi l'+t[0]+'" data-p="'+t[2]+'"><span>'+esc(t[1])+'</span><b>p. '+t[2]+'</b></button>'}).join("");
@@ -929,11 +973,11 @@ var GUIDES=[
 {grp:"ps",name:"GS – Grande section",file:"GuidegrandeSection.pdf",N:155,key:"ps_grande_last",toc:[[0, "INTRODUCTION", 6], [1, "I. FONDEMENTS THEORIQUES DU CURRICULUM RÉNOVÉ", 7], [1, "II. ORIENTATIONS DU CURRICULUM RÉNOVÉ", 10], [1, "III. ÉLÉMENTS CONSTITUTIFS DU CURRICULUM", 12], [1, "IV. STRUCTURATION DU CURRICULUM RÉNOVÉ", 12], [0, "DOMAINE 1. LANGUE ET COMMUNICATION", 15], [1, "SOUS DOMAINE 1. ACTIVITÉS LANGAGIÈRES ORALES", 15], [2, "Activité 1 : LANGAGE", 15], [2, "Activité 2 : CONTE", 19], [2, "Activité 3 : VOCABULAIRE", 22], [1, "SOUS DOMAINE 2. ACTIVITÉS LANGAGIÈRES ÈCRITES", 24], [2, "Activité 1 : LECTURE", 24], [2, "Activité 2 : GRAPHISME/ÈCRITURE", 31], [0, "DOMAINE 2. MATHEMATIQUES", 35], [2, "Activité 1 : ACTIVITÈS NUMÈRIQUES", 35], [2, "Activité 2 : ACTIVITÈS GÈOMETRIQUES", 44], [2, "Activité 3 : ACTIVITÈS DE MESURE", 46], [0, "DOMAINE 3. DÉCOUVERTE DU MONDE", 49], [2, "Activité 1 : INITIATION SCIENTIFIQUE ET TECHNOLOGIQUE", 49], [2, "Activité 2 : HYGIÈNE ET BIEN-ÈTRE", 56], [0, "DOMAINE 4. DEVELOPPEMENT SOCIO-AFFECTIF ET BIEN-ETRE GLOBAL", 59], [1, "SOUS DOMAINE 1. VIVRE ENSEMBLE", 59], [2, "Activité 1 : ÉDUCATION AUX VALEURS MORALES ET CIVIQUES", 59], [1, "SOUS DOMAINE 2. VIVRE DANS SON MILIEU", 62], [2, "Activité 1 : ÉDUCATION ENVIRONNEMENTALE", 62], [0, "DOMAINE 5. ÉDUCATION PSYCHOMOTRICE ET ARTISTIQUE", 66], [2, "Activité 1 : PSYCHOMOTRICITÉ", 66], [2, "Activité 2 : ARTS MUSICAUX – ARTS SCÈNIQUES", 69], [2, "Activité 3 : ARTS PLASTIQUES", 72], [0, "ANNEXES", 75], [1, "I. LES PARTICULARITÉS DE LA CLASSE PRÉSCOLAIRE..........................................", 76], [2, "L’ACCUEIL DU MATIN", 76], [2, "LES RITUELS", 79], [2, "LE REGROUPEMENT", 81], [2, "LA RÉCRÉATION", 85], [2, "AMÉNAGEMENT DE L’ESPACE", 87], [2, "CONSTRUCTION DE L’AUTONOMIE DES ÉLÈVES", 99], [2, "L’EMPLOI DU TEMPS AU PRÉSCOLAIRE", 104], [0, "BIBLIOGRAPHIE", 107], [1, "II. LES INFORMATIONS DIDACTIQUES", 108], [2, "LE JEU COMME MOYEN D’APPRENTISSAGE", 108], [2, "L’ENSEIGNEMENT EXPLICITE COMME OPTION D’APPRENTISSAGE", 112], [1, "III. LE CADRE D’EVALUATION", 148], [0, "INTRODUCTION", 148], [2, "POURQUOI ÉVALUER AU PRÉSCOLAIRE ?", 148], [2, "QUE FAUT-IL ÉVALUER ?", 149], [2, "QUAND ÉVALUER ?", 149], [2, "COMMENT ÉVALUER ?", 149], [2, "QUELS OUTILS POUR ÉVALUER ?", 150]],desc:"Guide pédagogique du préscolaire, grande section. Saisis un numéro de page pour l’ouvrir."},
 {grp:"mh",name:"Guide Seereer CI",file:"guide_seereer.pdf",N:360,key:"seereer_last",toc:[],desc:"Guide de l’enseignant(e) CI, Seereer. Saisis un numéro de page pour l’ouvrir."}
 ];
-var gi=0;try{gi=Math.min(GUIDES.length-1,Math.max(0,parseInt(localStorage.getItem("guide_sel"),10)||0))}catch(e){}
+var gi=0;try{gi=Math.min(GUIDES.length-1,Math.max(0,parseInt(SLS.getItem("guide_sel"),10)||0))}catch(e){}
 var PARTS=[{f:GUIDES[gi].file,a:1,b:GUIDES[gi].N||99999}];
 var docs={},loads={},N=GUIDES[gi].N||99999,cur=1,zoom=1,seq=0,task=null;
 function partOf(p){for(var i=PARTS.length-1;i>=0;i--)if(p>=PARTS[i].a)return PARTS[i];return PARTS[0]}
-function last(){try{return parseInt(localStorage.getItem(KEY),10)||0}catch(e){return 0}}
+function last(){try{return parseInt(SLS.getItem(KEY),10)||0}catch(e){return 0}}
 function showRes(){var p=last(),b=$("gd_res");if(p>0){b.hidden=false;b.textContent="Reprendre à la page "+p;b.dataset.p=p}else b.hidden=true}
 function load(pt){
 if(docs[pt.f])return Promise.resolve(docs[pt.f]);
@@ -955,7 +999,7 @@ function warm(){if(window.pdfjsLib)load(partOf(last()||1)).catch(function(){})}
 function show(p){
 p=Math.max(1,Math.min(N,Math.round(p)||1));cur=p;
 var pt=partOf(p),lp=p-pt.a+1;FILE=pt.f;
-try{localStorage.setItem(KEY,String(p))}catch(e){}
+try{SLS.setItem(KEY,String(p))}catch(e){}
 $("gd_home").hidden=true;$("gd_view").hidden=false;
 $("gd_pg").textContent=N>=99999?String(p):p+" / "+N;
 $("gd_msg").textContent="Chargement de la page "+p+"…";
@@ -964,7 +1008,7 @@ if(task){try{task.cancel()}catch(e){}task=null}
 load(pt).then(function(d){
 if(tk!==seq)return;
 dd=d;
-if(lp>d.numPages){lp=d.numPages;p=cur=pt.a+lp-1;try{localStorage.setItem(KEY,String(p))}catch(e){}}
+if(lp>d.numPages){lp=d.numPages;p=cur=pt.a+lp-1;try{SLS.setItem(KEY,String(p))}catch(e){}}
 $("gd_pg").textContent=N>=99999?String(p):p+" / "+N;
 return d.getPage(lp)}).then(function(page){
 if(!page||tk!==seq)return;
@@ -1016,8 +1060,8 @@ var TT=["Planning des activités des cellules d’animation pédagogique pour la
 function blank(){return{act:"",cours:"",lieu:"",date:"",prest:"",sec:"",mod:""}}
 function init(){var r=[];for(var i=0;i<8;i++)r.push(blank());r[7].act="Bilan";return r}
 var S={ia:"",ief:"",an:"",cap:"",resp:"",qt:"Médina",tel:"33 949 83 86",em:"iefdiofior@education.sn",e:[init(),init()]},cur=0;
-try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.e&&o.e.length==2)S=o}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+try{var raw=SLS.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.e&&o.e.length==2)S=o}}catch(e){}
+function save(){try{SLS.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmtD(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+"/"+m[2]+"/"+m[1]:(v||"")}
 function head(){["ia","ief","an","cap","resp","qt","tel","em"].forEach(function(k){$("ca_"+k).value=S[k]||""})}
@@ -1053,7 +1097,7 @@ function msg(t){$("ca_m").textContent=t}
 async function dl(name,data){try{var d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible dans cette vue.");return}await d.save({filename:name,data:data});msg("")}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible.")}}
 $("ca_json").onclick=function(){dl("cellules-animation-sauvegarde.json",JSON.stringify(S))};
 $("ca_rst").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer l’effacement";setTimeout(function(){b.dataset.c="";b.textContent="🗑️ Tout effacer"},3500);return}
-b.dataset.c="";b.textContent="🗑️ Tout effacer";S={ia:"",ief:"",an:"",cap:"",resp:"",qt:"Médina",tel:"33 949 83 86",em:"iefdiofior@education.sn",e:[init(),init()]};save();head();rows();prev()};
+b.dataset.c="";b.textContent="🗑️ Tout effacer";SLSClear(["ca_ia","ca_ief","ca_an","ca_cap","ca_qt","ca_tel","ca_em","ca_resp"]);S={ia:"",ief:"",an:"",cap:"",resp:"",qt:"Médina",tel:"33 949 83 86",em:"iefdiofior@education.sn",e:[init(),init()]};save();head();rows();prev()};
 async function gen(){
 var J=window.jspdf;if(!(J&&J.jsPDF)){msg("Le module PDF n’a pas pu se charger (connexion ?).");return}
 var X=function(t){return String(t==null?"":t).replace(/[–—−]/g,"-").replace(/[’‘]/g,"'").replace(/œ/g,"oe")};
@@ -1097,8 +1141,8 @@ doc.setTextColor(0,0,0)}
 await dl("planning-cellules-animation.pdf",doc.output("blob"));
 return true}
 var HK="cellules_hist_v1",HS=[];
-try{var hr=localStorage.getItem(HK);if(hr)HS=JSON.parse(hr)||[]}catch(e){}
-function hsave(){try{localStorage.setItem(HK,JSON.stringify(HS))}catch(e){msg("Espace de stockage plein : impossible de garder l’exemplaire.")}}
+try{var hr=SLS.getItem(HK);if(hr)HS=JSON.parse(hr)||[]}catch(e){}
+function hsave(){try{SLS.setItem(HK,JSON.stringify(HS))}catch(e){msg("Espace de stockage plein : impossible de garder l’exemplaire.")}}
 function stamp(t){var d=new Date(t),z=function(n){return(n<10?"0":"")+n};return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes())}
 function hdraw(){
 if(!HS.length){$("ca_hist").innerHTML='<p class="hint">Aucun exemplaire gardé pour le moment.</p>';return}
@@ -1128,7 +1172,7 @@ function msg(id,t,ok){var m=$(id);m.textContent=t||"";m.className="m"+(ok?" ok":
 function fd(t){if(!t)return"–";var d=new Date(t);return isNaN(d)?"–":d.toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"short"})}
 function split(n){var i=(n||"").indexOf(" – ");return i<0?[n||"",""]:[n.slice(0,i),n.slice(i+3)]}
 function pk(u){return"photo_"+(u&&u.uid||"local")}
-function getPh(u){try{return localStorage.getItem(pk(u))||""}catch(e){return""}}
+function getPh(u){try{return SLS.getItem(pk(u))||""}catch(e){return""}}
 function ini(n){var w=(n||"").trim().split(/\s+/).filter(Boolean);return(w.length?(w[0][0]+(w[1]?w[1][0]:"")):"?").toUpperCase()}
 function paintPh(u){
 var ph=u?getPh(u):"",nm=u?(split(u.displayName)[0]||u.email||""):"";
@@ -1142,11 +1186,11 @@ msg("pr_m0","Traitement de la photo…",true);
 var rd=new FileReader();rd.onerror=function(){msg("pr_m0","Lecture impossible.")};
 rd.onload=function(){var im=new Image();im.onerror=function(){msg("pr_m0","Format d’image non pris en charge. Essayez une photo JPG ou PNG.")};
 im.onload=function(){try{var S=192,c=document.createElement("canvas");c.width=c.height=S;var x=c.getContext("2d"),m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;x.drawImage(im,sx,sy,m,m,0,0,S,S);
-var data=c.toDataURL("image/jpeg",.82);localStorage.setItem(pk(u),data);paintPh(u);msg("pr_m0","Photo enregistrée.",true)}catch(e){msg("pr_m0","Impossible d’enregistrer la photo.")}};im.src=rd.result};
+var data=c.toDataURL("image/jpeg",.82);SLS.setItem(pk(u),data);paintPh(u);msg("pr_m0","Photo enregistrée.",true)}catch(e){msg("pr_m0","Impossible d’enregistrer la photo.")}};im.src=rd.result};
 rd.readAsDataURL(f)};
 $("pr_phx").onclick=function(){var b=this,u=window.__gtUser;if(!u)return;
 if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer";setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
-b.dataset.c="";b.textContent="Supprimer";try{localStorage.removeItem(pk(u))}catch(e){}paintPh(u);msg("pr_m0","Photo supprimée.",true)};
+b.dataset.c="";b.textContent="Supprimer";try{SLS.removeItem(pk(u))}catch(e){}paintPh(u);msg("pr_m0","Photo supprimée.",true)};
 function draw(){
 var u=window.__gtUser,on=!!(window.__gt&&u);paintPh(on?u:null);
 $("pr_off").style.display=window.__gt?"none":"block";$("pr_on").style.display=on?"block":"none";
@@ -1160,7 +1204,7 @@ document.querySelectorAll('.tb[data-t="pr"]').forEach(function(b){b.addEventList
 $("pr_sv").onclick=function(){var u=window.__gtUser,n=$("pr_in").value.trim(),e=$("pr_is").value.trim();
 if(!u)return;if(!n||!e){msg("pr_m1","Entrez votre nom et votre école.");return}
 msg("pr_m1","Enregistrement…",true);
-u.updateProfile({displayName:n+" – "+e}).then(function(){draw();if(window.__gt.who)window.__gt.who(u);msg("pr_m1","Profil mis à jour.",true)}).catch(function(x){msg("pr_m1",fr(x))})};
+u.updateProfile({displayName:n+" – "+e}).then(function(){SLSClear(["pr_in","pr_is"]);draw();if(window.__gt.who)window.__gt.who(u);msg("pr_m1","Profil mis à jour.",true)}).catch(function(x){msg("pr_m1",fr(x))})};
 $("pr_pw").onclick=function(){var u=window.__gtUser,p0=$("pr_p0").value,p1=$("pr_p1").value,p2=$("pr_p2").value;
 if(!u)return;if(!p0||!p1){msg("pr_m2","Remplissez les champs.");return}
 if(p1!==p2){msg("pr_m2","Les nouveaux mots de passe ne correspondent pas.");return}
@@ -1208,7 +1252,7 @@ var FICHES={e1:[],e2:[{t:"Intégration – Mathématiques : Activités de mesure
 var DOCS=[];
 /* =============================== */
 var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]];
-var cur="e1";try{var sv=localStorage.getItem("fx_etape");if(sv&&FICHES[sv])cur=sv}catch(e){}
+var cur="e1";try{var sv=SLS.getItem("fx_etape");if(sv&&FICHES[sv])cur=sv}catch(e){}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function item(x){return"<a class=\"ix\" href=\""+esc(encodeURI(x.f||"#"))+"\" target=\"_blank\" rel=\"noopener\"><span>📄 "+esc(x.t)+"</span><b>›</b></a>"}
 function drawFx(){
@@ -1219,7 +1263,7 @@ function drawDa(){
 if(!DOCS.length){$("da_list").innerHTML="<div class=\"em\">Aucun document pour le moment.</div>";return}
 var g={},o=[];DOCS.forEach(function(x){var c=x.c||"";if(!g[c]){g[c]=[];o.push(c)}g[c].push(x)});
 $("da_list").innerHTML=o.map(function(c){return(c?"<p class=\"sh\">"+esc(c)+"</p>":"")+g[c].map(item).join("")}).join("")}
-$("fx_tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-e]");if(!b)return;cur=b.dataset.e;try{localStorage.setItem("fx_etape",cur)}catch(x){}drawFx()});
+$("fx_tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-e]");if(!b)return;cur=b.dataset.e;try{SLS.setItem("fx_etape",cur)}catch(x){}drawFx()});
 drawFx();drawDa();
 })();</script>
 <script>const TABS=[
@@ -1257,7 +1301,7 @@ window.addEventListener("popstate",function(e){goTo((e.state&&e.state.pane)||"db
 document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===(b.dataset.pane||b.dataset.t)));mt.textContent=titleOf(b.dataset.t);if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
 <script>
 (function(){
-var URL_EX="Exemple_planification_CE2.pdf",WK="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",done=false;
+var URL_EX="Exemple_planification_CE2.pdf",WK=window.PDF_WORKER,done=false;
 function fail(){var m=document.getElementById("ex_msg");if(m)m.innerHTML='Impossible d’afficher l’exemple. <a href="'+URL_EX+'" target="_blank" rel="noopener">Ouvrir le PDF</a>'}
 document.getElementById("ex_det").addEventListener("toggle",function(){if(this.open&&window.EX_PL)window.EX_PL()});
 window.EX_PL=function(){
@@ -1292,8 +1336,8 @@ function eh(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&
 function frDate(iso){if(!iso)return "";var p=String(iso).split("-");if(p.length!==3)return String(iso);return (+p[2])+" "+MOIS[+p[1]-1]+" "+p[0]}
 function frHeure(h){if(!h)return "";var p=String(h).split(":");return (+p[0])+"h"+(+p[1]?p[1]:"")}
 function todayIso(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function load(k,d){try{var v=JSON.parse(SLS.getItem(k));return v==null?d:v}catch(e){return d}}
+function store(k,v){try{SLS.setItem(k,JSON.stringify(v))}catch(e){}}
 function slug(s){return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")}
 function lines(s){return String(s||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
 
@@ -1357,11 +1401,7 @@ champs:[{k:"matiere",l:"Matière",t:"text",v:"histoire-géographie (H.G)"},{k:"d
 sign:["L’{interesse}","Le Directeur","L’Inspecteur"],
 champs:[{k:"fonction",l:"Fonction",t:"text",v:"Enseignant"},{k:"cours",l:"Cours tenu (ex. CE2)",t:"text"},
 {k:"du",l:"Absence du",t:"date"},{k:"au",l:"Absence au",t:"date"},
-{k:"nb",l:"Nombre de jours (calculé si vide)",t:"text",opt:1},{k:"motif",l:"Motif",t:"text"},
-{k:"lun_d",l:"Rattrapage lundi : date",t:"date",opt:1},{k:"lun_de",l:"Lundi : de (heure)",t:"heure",opt:1},{k:"lun_a",l:"Lundi : à (heure)",t:"heure",opt:1},
-{k:"mer_d",l:"Rattrapage mercredi : date",t:"date",opt:1},{k:"mer_de",l:"Mercredi : de (heure)",t:"heure",opt:1},{k:"mer_a",l:"Mercredi : à (heure)",t:"heure",opt:1},
-{k:"ven_d",l:"Rattrapage vendredi : date",t:"date",opt:1},{k:"ven_de",l:"Vendredi : de (heure)",t:"heure",opt:1},{k:"ven_a",l:"Vendredi : à (heure)",t:"heure",opt:1},
-{k:"sam_d",l:"Rattrapage samedi : date",t:"date",opt:1},{k:"sam_de",l:"Samedi : de (heure)",t:"heure",opt:1},{k:"sam_a",l:"Samedi : à (heure)",t:"heure",opt:1}]}
+{k:"nb",l:"Nombre de jours (calculé si vide)",t:"text",opt:1},{k:"motif",l:"Motif",t:"text"}]}
 ];
 
 var prof=load(PROF_KEY,{});
@@ -1379,6 +1419,8 @@ function computed(){return {
   instituteur:pick("institutrice","instituteur","instituteur(trice)"),
   un_instituteur:pick("une institutrice","un instituteur","un instituteur(trice)")
 }}
+var RAT0=["Lundi","Mercredi","Vendredi","Samedi"],JOURS=["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+function ratRows(){if(!form.__rat)form.__rat=RAT0.map(function(j){return {j:j,d:"",de:"",a:""}});return form.__rat}
 function allTypes(){return BUILTIN.concat(custom)}
 function getType(id){var a=allTypes();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
 
@@ -1391,6 +1433,7 @@ function vals(t){
     var raw=form[c.k]!==undefined?form[c.k]:(c.v||"");
     V[c.k]=c.t==="date"?frDate(raw):c.t==="heure"?frHeure(raw):raw;
   });
+  if(t.fmt==="absence")V.__rat=ratRows().map(function(r){return {j:r.j,d:frDate(r.d),de:frHeure(r.de),a:frHeure(r.a)}});
   if(t.fmt==="absence"&&!V.nb&&form.du&&form.au){var a1=new Date(form.du+"T12:00:00"),b1=new Date(form.au+"T12:00:00"),n1=Math.round((b1-a1)/864e5)+1;if(n1>0)V.nb=String(n1)}
   return V;
 }
@@ -1403,8 +1446,7 @@ function missing(t,V){
 }
 function absHtml(t,V){
   var d=function(k){return eh(fill("{"+k+"}",V))};
-  var rows=[["Lundi","lun"],["Mercredi","mer"],["Vendredi","ven"],["Samedi","sam"]].map(function(r){
-    return '<p>'+r[0]+' le <b>'+d(r[1]+"_d")+'</b> de <b>'+d(r[1]+"_de")+'</b> à <b>'+d(r[1]+"_a")+'</b></p>'}).join("");
+  var rows=(V.__rat||[]).map(function(r){return '<p>'+eh(r.j||"……")+' le <b>'+eh(r.d||"……")+'</b> de <b>'+eh(r.de||"……")+'</b> à <b>'+eh(r.a||"……")+'</b></p>'}).join("");
   return '<div>IA : <b>'+d("ia")+'</b><br>IEF : <b>'+d("ief")+'</b><br>ÉCOLE DE : <b>'+d("ecole")+'</b></div>'
    +'<h3 style="text-align:center;text-decoration:underline;margin:18px 0 12px;font-size:16px">DEMANDE D’AUTORISATION D’ABSENCE</h3>'
    +'<p>PRÉNOMS : <b>'+d("prenom")+'</b></p><p>NOM : <b>'+d("nom")+'</b></p>'
@@ -1421,7 +1463,7 @@ function absPlain(t,V){
    "PRÉNOMS : "+f("prenom"),"NOM : "+f("nom"),"MATRICULE DE SOLDE : "+f("matricule"),"GRADE : "+f("grade"),"FONCTION : "+f("fonction"),"COURS TENU : "+f("cours"),"",
    "Je sollicite une autorisation d’absence de : "+f("nb")+" jour(s) valable du "+f("du")+" au "+f("au")+".","Motif : "+f("motif"),"",
    "Je m’engage à restituer le temps perdu et à dispenser les leçons non réalisées aux jours et heures suivants :"];
-  [["Lundi","lun"],["Mercredi","mer"],["Vendredi","ven"],["Samedi","sam"]].forEach(function(r){h.push(r[0]+" le "+f(r[1]+"_d")+" de "+f(r[1]+"_de")+" à "+f(r[1]+"_a"))});
+  (V.__rat||[]).forEach(function(r){h.push((r.j||"……")+" le "+(r.d||"……")+" de "+(r.de||"……")+" à "+(r.a||"……"))});
   h.push("",f("lieu")+", le "+V.date,"",t.sign.map(function(x){return fill(x,V)}).join("     "));
   return h.join("\n");
 }
@@ -1477,6 +1519,19 @@ function renderList(){
     +(custom.length?'<optgroup label="Mes modèles">'+custom.map(opt).join("")+'</optgroup>':'')
     +'</select></label>';
 }
+function ratBlock(){
+  var rows=ratRows().map(function(r,i){
+    var o='<option value="">(choisir)</option>'+JOURS.map(function(j){return '<option'+(r.j===j?' selected':'')+'>'+j+'</option>'}).join("");
+    return '<div class="dm_rr" data-i="'+i+'"><div class="dm_grid"><label>Jour<select data-r="j">'+o+'</select></label>'
+     +'<label>Date<input data-r="d" type="date" value="'+eh(r.d)+'"></label>'
+     +'<label>De<input data-r="de" type="time" value="'+eh(r.de)+'"></label>'
+     +'<label>À<input data-r="a" type="time" value="'+eh(r.a)+'"></label></div>'
+     +'<button type="button" class="dm_btn danger" data-rdel="'+i+'">Retirer ce jour</button></div>';
+  }).join("");
+  return '<div class="dm_rat"><p class="dm_hint"><b>Jours de rattrapage</b> : ajoutez autant de jours que nécessaire.</p>'+rows
+   +'<div class="dm_actions"><button type="button" class="dm_btn main" id="dm_radd">+ Ajouter un jour</button>'
+   +'<button type="button" class="dm_btn danger" id="dm_rrem"'+(ratRows().length?'':' disabled')+'>− Retirer le dernier jour</button></div></div>';
+}
 function renderForm(){
   var w=document.getElementById("dm_work");
   if(mode==="edit")return renderEditor();
@@ -1495,7 +1550,7 @@ function renderForm(){
     return '<label>'+eh(c.l)+'<input data-k="'+eh(c.k)+'" type="'+(c.t==="date"?"date":c.t==="heure"?"time":"text")+'" value="'+eh(v)+'"></label>';
   }).join("");
   w.innerHTML='<h2 class="dm_h">'+eh(t.titre)+'</h2>'
-   +'<div class="dm_form"><div class="dm_grid">'+fields+'<label>Date de la lettre<input data-k="__date" type="date" value="'+eh(form.__date||todayIso())+'"></label></div></div>'
+   +'<div class="dm_form"><div class="dm_grid">'+fields+'<label>Date de la lettre<input data-k="__date" type="date" value="'+eh(form.__date||todayIso())+'"></label></div>'+(t.fmt==="absence"?ratBlock():"")+'</div>'
    +'<div id="dm_status"></div>'
    +'<div class="dm_actions"><button class="dm_btn main" id="dm_preview">Voir la lettre avant impression</button>'
    +(t.custom?'<button class="dm_btn" id="dm_edit">Modifier le modèle</button><button class="dm_btn danger" id="dm_del">Supprimer</button>':(t.fmt?'':'<button class="dm_btn" id="dm_dup">Créer une copie modifiable</button>'))
@@ -1551,6 +1606,9 @@ function saveEditor(){
 var root=document.getElementById("dm");
 root.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
+  if(b.id==="dm_rrem"){ratRows().pop();renderForm();return}
+  if(b.id==="dm_radd"){ratRows().push({j:"",d:"",de:"",a:""});renderForm();return}
+  if(b.dataset.rdel!==undefined){ratRows().splice(+b.dataset.rdel,1);renderForm();return}
   if(b.id==="dm_new"){editId=null;mode="edit";showPreview=false;renderForm();return}
   if(b.id==="dm_preview"){showPreview=true;renderForm();return}
   if(b.id==="dm_back"){showPreview=false;renderForm();return}
@@ -1570,6 +1628,7 @@ function onInput(e){
     var w=document.getElementById("dm_work");if(w&&w.scrollIntoView)w.scrollIntoView({behavior:"smooth",block:"start"});
     return;
   }
+  if(el.dataset.r){var rw=el.closest(".dm_rr");if(rw){ratRows()[+rw.dataset.i][el.dataset.r]=el.value;updatePreview()}return}
   if(el.dataset.p){prof[el.dataset.p]=el.value;store(PROF_KEY,prof);updatePreview();return}
   if(el.dataset.k){if(el.dataset.k==="__date"){form.__date=el.value}else{form[el.dataset.k]=el.value}updatePreview();return}
 }
