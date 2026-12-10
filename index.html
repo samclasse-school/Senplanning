@@ -166,7 +166,7 @@ body.gtw #spl{display:flex}
 #spl .pc{margin:12px 0 0;font-size:14px;font-weight:700;color:#8fb4ea}
 #spl .au{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));font-size:11px;color:#7f98b8}
 </style>
-<div id="spl" aria-live="polite"><div class="lg">🎓</div><h1>Sama classe</h1><p class="sub">Votre espace de travail pédagogique</p><div class="dts"><i></i><i></i><i></i></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div></div>
+<div id="spl" aria-live="polite"><div class="lg">🎓</div><h1>Sama classe</h1><p class="sub">Votre espace de travail pédagogique</p><video class="bk3" src="loader_livre.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.style.display='none';document.getElementById('spl_bk').style.display='block'"></video><div class="bk2" id="spl_bk" aria-hidden="true" style="display:none"><div class="board"></div><div class="lp"></div><div class="rp"></div><div class="pg"></div><div class="pg"></div><div class="pg"></div></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div></div>
 <style>
 body.gtw .tabs,body.gtw .pane{visibility:hidden}
 #gt{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
@@ -243,7 +243,9 @@ lo();
 setMode("in");
 msg("Chargement…",true);
 var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
-load(B+"firebase-app-compat.js").then(function(){spl(50);return load(B+"firebase-auth-compat.js")}).then(function(){spl(80);msg("");boot()}).catch(function(){gt.style.display="block";document.body.classList.remove("gtw");msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.")});
+function hideSpl(){spl(100);document.body.classList.remove("gtw");if(!(auth&&auth.currentUser))gt.style.display="block"}
+setTimeout(function(){if(document.body.classList.contains("gtw"))hideSpl()},12000);
+load(B+"firebase-app-compat.js").then(function(){spl(40);return load(B+"firebase-auth-compat.js")}).then(function(){spl(70);msg("");try{boot()}catch(e){hideSpl()}}).catch(function(){msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.");hideSpl()});
 })();</script>
 <div class="tabs noprint"><button id="bk" type="button" aria-label="Retour au tableau de bord"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span><em class="mbl">Menu</em></button><div id="mt">SAMA CLASSE</div></div>
 <div id="ov" class="noprint"></div>
@@ -1275,7 +1277,7 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
    Les fichiers sont à placer dans le dépôt GitHub, à côté de index.html.
    Exemple fiches : FICHES.e2 = [{t:"Fiche de lecture – CE1",f:"fiches/lecture-ce1.pdf"}]
    Exemple documents : DOCS = [{c:"Rentrée",t:"Liste de classe",f:"docs/liste.pdf"}]  (c = catégorie, facultatif) */
-var FICHES={e1:[],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}]};
+var FICHES={e1:[],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"},{t:"Conjugaison (CE2) : fiches de conjugaison",f:"conjugaison_CE2.pdf"},{t:"Vocabulaire (CE2) : fiches de vocabulaire",f:"vocabulaire_CE2.pdf"},{t:"Grammaire (CE2) : fiches de grammaire",f:"grammaire_CE2.pdf"},{t:"Orthographe (CE1) : homophones ou/où et a/à, accord sujet-verbe",f:"orthographe_CE1.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}]};
 var DOCS=[];
 /* =============================== */
 var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]];
@@ -1735,5 +1737,36 @@ nav.querySelector("button").classList.add("cat-on");
 #dr .tb{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600;color:#0f2a4d}
 #dr .tb.on{background:#0f2a4d;color:#fff;border-color:#0f2a4d}
 #dr #lo{margin-top:14px;background:#0f2a4d;color:#fff;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:15px;text-align:center}
+</style>
+<style>
+#spl .bk{position:relative;width:76px;height:52px;margin:26px auto 14px;perspective:400px}
+#spl .bk:before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:0 0 6px 6px;background:#3d6fa8}
+#spl .bk i{position:absolute;left:50%;top:2px;width:36px;height:44px;margin-left:-1px;background:#eaf2fc;border-radius:0 5px 5px 0;transform-origin:left center;animation:pgturn 1.8s ease-in-out infinite}
+#spl .bk i:nth-child(2){animation-delay:.6s}
+#spl .bk i:nth-child(3){animation-delay:1.2s}
+@keyframes pgturn{0%{transform:rotateY(0deg);opacity:1}45%{transform:rotateY(-170deg);opacity:.7}60%{transform:rotateY(-180deg);opacity:0}100%{transform:rotateY(0deg);opacity:0}}
+</style>
+<style>
+/* Chargement : livre ouvert dont les pages réelles tournent */
+#spl .bk2{position:relative;width:156px;height:104px;margin:24px auto 14px;perspective:900px}
+#spl .bk2 .board{position:absolute;left:-4px;right:-4px;top:-2px;bottom:-4px;background:#1a4a7c;border-radius:6px;box-shadow:0 8px 16px rgba(0,0,0,.35)}
+#spl .bk2 .lp,#spl .bk2 .rp,#spl .bk2 .pg{position:absolute;top:6px;width:72px;height:92px;background-color:#fbfcfe;background-image:linear-gradient(to right,rgba(0,0,0,.10),rgba(0,0,0,0) 14%),repeating-linear-gradient(to bottom,transparent 0 12px,#c3cfe0 12px 13px);border-radius:2px}
+#spl .bk2 .lp{left:6px}
+#spl .bk2 .rp{left:78px;background-image:linear-gradient(to left,rgba(0,0,0,.10),rgba(0,0,0,0) 14%),repeating-linear-gradient(to bottom,transparent 0 12px,#c3cfe0 12px 13px)}
+#spl .bk2 .pg{left:78px;transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:pgflip 2.8s ease-in-out infinite}
+#spl .bk2 .pg:nth-child(4){animation-delay:0s}
+#spl .bk2 .pg:nth-child(5){animation-delay:.9s}
+#spl .bk2 .pg:nth-child(6){animation-delay:1.8s}
+@keyframes pgflip{0%{transform:rotateY(0deg)}60%,100%{transform:rotateY(-180deg)}}
+@media (prefers-reduced-motion:reduce){#spl .bk2 .pg{animation:none;opacity:0}}
+</style>
+<style>#spl .bk3{display:block;width:220px;max-width:72vw;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin:24px auto 14px;box-shadow:0 8px 20px rgba(0,0,0,.4)}</style>
+<style>
+/* Chargement en plein écran : vidéo en fond, contenu par-dessus */
+#spl video.bk3{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;margin:0;border-radius:0;box-shadow:none;z-index:0}
+#spl::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,39,71,.45),rgba(13,39,71,.75));z-index:1;pointer-events:none}
+#spl>*:not(video):not(.au){position:relative;z-index:2}
+#spl .au{z-index:2}
+#spl .bk2{z-index:2}
 </style>
 </body></html>
