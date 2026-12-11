@@ -597,17 +597,24 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div id="gu" class="pane"><main>
 <style>#gu details{border:1px solid var(--bd,#b9c4d4);border-radius:10px;background:var(--card,#fff);color:var(--fg,#1b2433);margin:0 0 8px;padding:10px 14px}#gu summary{font-weight:700;cursor:pointer;color:var(--tac,#1f3a5f)}#gu details p,#gu details li{font-size:15px;line-height:1.5}#gu details ol,#gu details ul{padding-left:20px}</style>
 <h1>❓ Guide d’utilisation</h1>
-<p class="cap">Ce guide explique à quoi sert chaque onglet et comment l’utiliser. Touchez un onglet pour l’ouvrir. Version du guide : 2.</p>
+<p class="cap">Ce guide explique à quoi sert chaque onglet et comment l’utiliser. Touchez un onglet pour l’ouvrir. Version du guide : 3.</p>
 <p><b>Principes à connaître</b></p>
 <ul>
 <li>Vos données sont enregistrées sur cet appareil. Pour les garder, utilisez les fonctions de sauvegarde ou de téléchargement en PDF.</li>
+<li>Après un rechargement, l’application rouvre le dernier onglet utilisé, à la même position.</li>
 <li>Le bouton <b>‹ Retour</b> ramène au tableau de bord.</li>
 <li>Le menu ☰ (en haut à gauche) regroupe tous les onglets par thème.</li>
+<li>L’application fonctionne sur téléphone et sur ordinateur.</li>
 </ul>
 
 <details><summary>🏠 Tableau de bord</summary>
 <p>C’est la page d’accueil. Elle donne accès rapidement aux principaux outils par des boutons, et affiche les dernières nouveautés de l’application.</p>
-<p>Touchez une tuile pour ouvrir l’outil correspondant.</p>
+<p><b>Rechercher dans l’application</b> : tapez un mot dans la barre <b>🔍 Rechercher dans l’application</b> (deux lettres au moins). Les résultats s’affichent en liste, avec le nom de l’onglet où le mot se trouve.</p>
+<ol>
+<li>Touchez un résultat : l’onglet s’ouvre et l’application va jusqu’au passage trouvé, qui est surligné quelques secondes.</li>
+<li>Touchez la flèche ↖ pour reprendre ce mot dans la barre de recherche et affiner la recherche.</li>
+</ol>
+<p>La recherche ne porte pas sur les textes saisis dans les champs des formulaires, ni sur les fichiers PDF ou Word eux-mêmes.</p>
 </details>
 
 <details><summary>📅 Planification</summary>
@@ -623,14 +630,14 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 </details>
 
 <details><summary>🗓️ Emplois du temps</summary>
-<p>Contient les emplois du temps de référence (classes multigrades, emplois du temps du CI au CM2, écoles franco-arabes CP).</p>
+<p>Contient les emplois du temps de référence : classes multigrades, emplois du temps du CI au CM2, et emploi du temps des écoles franco-arabes (CP).</p>
 <p>Touchez le document voulu pour l’ouvrir en PDF. Les fichiers PDF doivent rester dans le même dossier que l’application.</p>
 </details>
 
 <details><summary>🧑‍🏫 Cellules d’animation</summary>
 <p>Sert à rédiger les comptes rendus des cellules d’animation pédagogique.</p>
 <ol>
-<li>Remplissez l’en-tête (IA, IEF, année, circonscription, etc.).</li>
+<li>Remplissez l’en-tête.</li>
 <li>Complétez les informations de chaque exemplaire et vérifiez l’aperçu.</li>
 <li>Touchez <b>Garder dans l’historique</b> pour retrouver l’exemplaire plus tard, puis téléchargez-le en PDF.</li>
 </ol>
@@ -665,13 +672,24 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <details><summary>✍️ Rédiger une fiche</summary>
 <p>Sert à écrire votre propre fiche pédagogique.</p>
 <ol>
-<li>Remplissez l’en-tête : classe, numéro, date, durée, école, enseignant, titre de la leçon.</li>
-<li>Choisissez le domaine, le sous-domaine et l’activité en touchant les boutons. Pour certaines activités, les étapes de la démarche se remplissent automatiquement.</li>
-<li>Pour les autres activités, écrivez les étapes dans la zone <b>Étapes de la démarche</b> (une par ligne), puis touchez <b>🧩 Créer les étapes</b>.</li>
-<li>Complétez les compétences, les objectifs, le contenu, les moyens et la documentation, puis la part du maître et la part des élèves pour chaque étape.</li>
+<li><b>En-tête</b> : classe, numéro de fiche, date, durée, école, enseignant(e) et titre de la leçon.</li>
+<li><b>Domaine</b> : touchez le domaine, le sous-domaine puis l’activité. Pour certaines activités, les étapes de la démarche se remplissent automatiquement.</li>
+<li><b>Compétences et objectifs</b> : CB, palier, OA, OS, contenu, objectif de séance (la phrase d’introduction est déjà écrite, vous la complétez), puis l’évaluation si besoin.</li>
+<li><b>Moyens et documentation</b> : matériels, moyens pédagogiques et documentation.</li>
+<li><b>Étapes de la démarche</b> : pour une activité sans démarche pré-remplie, écrivez les étapes une par ligne dans la zone prévue, puis touchez <b>🧩 Créer les étapes</b>.</li>
+<li>Pour chaque étape, remplissez la <b>part du maître</b> et la <b>part des élèves</b>.</li>
 <li>Vérifiez l’aperçu, puis touchez <b>Télécharger le PDF</b>.</li>
 <li>Touchez <b>Garder dans l’historique</b> pour conserver la fiche. Elle se rouvre depuis la liste de l’historique.</li>
 <li><b>Tout effacer</b> vide le formulaire (il faut confirmer).</li>
+</ol>
+</details>
+
+<details><summary>📝 Épreuves de composition</summary>
+<p>Regroupe les épreuves de composition, classées par étape : CI et CP, CE1 et CE2, CM1 et CM2.</p>
+<ol>
+<li>Dans la section <b>2e étape : CE1 et CE2</b>, les compositions sont classées par classe, puis par trimestre.</li>
+<li>Touchez une épreuve pour l’ouvrir.</li>
+<li>Pour ajouter vos propres épreuves, utilisez <b>📥 Mes documents</b> dans l’étape concernée : choisissez la classe, puis le fichier. Il reste sur cet appareil.</li>
 </ol>
 </details>
 
@@ -709,7 +727,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <h1>📝 Épreuves de composition</h1>
 <p class="cap">Les épreuves de composition, classées par étape. Ajoutez un fichier dans l’étape concernée ; il reste sur cet appareil.</p>
 <p class="sh">1re étape : CI et CP</p><div id="ep1"></div>
-<p class="sh">2e étape : CE1 et CE2</p><style>#ep .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;background:var(--card,#fff);color:var(--fg,#1b2433);text-decoration:none;font-weight:600}#ep .ix b{color:var(--mu,#6b7a90);font-weight:400}</style><p style="margin:10px 0 4px;font-weight:700">CE2</p><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">1er trimestre</p><a class="ix" href="COMPOSITION_PREMIER_TRIMESTRE_CE2.pdf" target="_blank" rel="noopener"><span>📄 Composition du 1er trimestre 2023-2024 (IEF Sangalkam)</span><b>›</b></a><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">2e trimestre</p><a class="ix" href="CE2_Comp_2%C3%A8me___Trimestre_2018.docx" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2018</span><b>›</b></a><a class="ix" href="COMP_2eme_trim_CE2-converted.pdf" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2018-2019 (IEF Matam)</span><b>›</b></a><a class="ix" href="4-_valid%C3%A9_CE2_COMPOSITION_2EM_TRIMESTRE.pdf" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2020-2021 (IEF Bignona 2, validée)</span><b>›</b></a><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">3e trimestre</p><a class="ix" href="3e_compo_CE_2.pdf" target="_blank" rel="noopener"><span>📄 Composition du 3e trimestre 2017 (avec corrigé)</span><b>›</b></a><p style="margin:10px 0 4px;font-weight:700">CE1</p><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">2e trimestre</p><a class="ix" href="Epreuves_composition_CE1_T2_2023.docx" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre mars 2023</span><b>›</b></a><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">3e trimestre</p><a class="ix" href="3eme_composition_ce1.docx" target="_blank" rel="noopener"><span>📄 Composition du 3e trimestre 2022-2023 (IEF Bakel)</span><b>›</b></a><p class="sh">Ajouts de l’appareil</p><div id="ep2"></div>
+<p class="sh">2e étape : CE1 et CE2</p><style>#ep .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;background:var(--card,#fff);color:var(--fg,#1b2433);text-decoration:none;font-weight:600}#ep .ix b{color:var(--mu,#6b7a90);font-weight:400}</style><p style="margin:10px 0 4px;font-weight:700;color:var(--tfg,#1b2433)">CE2</p><p style="margin:6px 0 2px;color:#4a5568;font-size:14px;font-weight:600">1er trimestre</p><a class="ix" href="COMPOSITION_PREMIER_TRIMESTRE_CE2.pdf" target="_blank" rel="noopener"><span>📄 Composition du 1er trimestre 2023-2024 (IEF Sangalkam)</span><b>›</b></a><p style="margin:6px 0 2px;color:#4a5568;font-size:14px;font-weight:600">2e trimestre</p><a class="ix" href="CE2_Comp_2%C3%A8me___Trimestre_2018.docx" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2018</span><b>›</b></a><a class="ix" href="COMP_2eme_trim_CE2-converted.pdf" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2018-2019 (IEF Matam)</span><b>›</b></a><a class="ix" href="4-_valid%C3%A9_CE2_COMPOSITION_2EM_TRIMESTRE.pdf" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2020-2021 (IEF Bignona 2, validée)</span><b>›</b></a><p style="margin:6px 0 2px;color:#4a5568;font-size:14px;font-weight:600">3e trimestre</p><a class="ix" href="3e_compo_CE_2.pdf" target="_blank" rel="noopener"><span>📄 Composition du 3e trimestre 2017 (avec corrigé)</span><b>›</b></a><p style="margin:10px 0 4px;font-weight:700;color:var(--tfg,#1b2433)">CE1</p><p style="margin:6px 0 2px;color:#4a5568;font-size:14px;font-weight:600">2e trimestre</p><a class="ix" href="Epreuves_composition_CE1_T2_2023.docx" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre mars 2023</span><b>›</b></a><p style="margin:6px 0 2px;color:#4a5568;font-size:14px;font-weight:600">3e trimestre</p><a class="ix" href="3eme_composition_ce1.docx" target="_blank" rel="noopener"><span>📄 Composition du 3e trimestre 2022-2023 (IEF Bakel)</span><b>›</b></a><p class="sh">Ajouts de l’appareil</p><div id="ep2"></div>
 <p class="sh">3e étape : CM1 et CM2</p><div id="ep3"></div>
 </main></div>
 <div id="et" class="pane"><main>
@@ -2098,8 +2116,8 @@ if(!window.pdfjsLib){alert("Le lecteur PDF n’est pas encore chargé. Réessaye
 var v=el("div",null,"position:fixed;inset:0;z-index:2100;background:#e9edf4;display:flex;flex-direction:column"),area=el("div",null,"flex:1;overflow:auto"),cv=el("canvas",null,"display:block;margin:auto"),bar=el("div",null,"display:flex;gap:6px;justify-content:space-between;align-items:center;padding:8px;background:#fff"),num=el("span","…","color:#12294a;font:14px sans-serif");
 var pdf,p=1,z=1,task;
 function draw(){if(!pdf)return;pdf.getPage(p).then(function(pg){if(task)task.cancel();var w=area.clientWidth/pg.getViewport({scale:1}).width*z,vp=pg.getViewport({scale:w}),r=Math.min(window.devicePixelRatio||1,2);cv.width=vp.width*r;cv.height=vp.height*r;cv.style.width=vp.width+"px";num.textContent=p+" / "+pdf.numPages;task=pg.render({canvasContext:cv.getContext("2d"),viewport:vp,transform:[r,0,0,r,0,0]});task.promise.catch(function(){})})}
-function go(n){if(pdf&&n>=1&&n<=pdf.numPages){p=n;area.scrollTop=0;draw()}}
-bar.append(el("button","‹ Retour",B,function(){v.remove();if(pdf)pdf.destroy()}),el("button","◀",B,function(){go(p-1)}),num,el("button","▶",B,function(){go(p+1)}),el("button","−",B,function(){z=Math.max(1,z-.25);draw()}),el("button","+",B,function(){z=Math.min(3,z+.25);draw()}));
+function goPage(n){if(pdf&&n>=1&&n<=pdf.numPages){p=n;area.scrollTop=0;draw()}}
+bar.append(el("button","‹ Retour",B,function(){v.remove();if(pdf)pdf.destroy()}),el("button","◀",B,function(){goPage(p-1)}),num,el("button","▶",B,function(){goPage(p+1)}),el("button","−",B,function(){z=Math.max(1,z-.25);draw()}),el("button","+",B,function(){z=Math.min(3,z+.25);draw()}));
 area.appendChild(cv);v.append(area,bar);document.body.appendChild(v);
 area.style.touchAction="pan-x pan-y";var d0=0,k=1;
 function gap(e){return Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}
@@ -2243,6 +2261,9 @@ form();prev();hdraw();
 })();
 </script>
 <style>
+/* Fond des onglets : le gris de la page ne doit plus apparaître derrière le contenu */
+.pane{background:var(--tbg,#fff);color:var(--tfg,#1b2433)}
+#et main,#ep main,#gu main{min-height:100vh}
 /* Affichage sur ordinateur : contenu centré et barre d’onglets défilante */
 @media (min-width:700px){.pane>main{max-width:980px;margin:0 auto}#dtabs{overflow-x:auto;white-space:nowrap}}
 </style>
@@ -2295,7 +2316,7 @@ function search(q){
   up.style.cssText="flex:0 0 auto;border:0;background:none;font-size:20px;color:var(--mu,#6b7a90);padding:6px;cursor:pointer";
   up.onclick=function(e){e.stopPropagation();Q.value=r.t.slice(r.i,r.i+r.len);search(Q.value)};
   row.appendChild(ic);row.appendChild(col);row.appendChild(up);
-  row.onclick=function(){R.textContent="";Q.value="";go(r.id);setTimeout(function(){locate(r.id,r.nq,r.occ)},250)};
+  row.onclick=function(){R.textContent="";Q.value="";var tb=document.querySelector('.tb[data-t="'+r.id+'"]');if(tb)tb.click();setTimeout(function(){locate(r.id,r.nq,r.occ)},300)};
   R.appendChild(row);
  });
 }
