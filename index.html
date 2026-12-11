@@ -705,6 +705,13 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 
 <p class="cap" style="margin-top:14px">Ce guide est mis à jour à chaque nouvelle version de l’application.</p>
 </main></div>
+<div id="ep" class="pane"><main>
+<h1>📝 Épreuves de composition</h1>
+<p class="cap">Les épreuves de composition, classées par étape. Ajoutez un fichier dans l’étape concernée ; il reste sur cet appareil.</p>
+<p class="sh">1re étape : CI et CP</p><div id="ep1"></div>
+<p class="sh">2e étape : CE1 et CE2</p><style>#ep .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;background:var(--card,#fff);color:var(--fg,#1b2433);text-decoration:none;font-weight:600}#ep .ix b{color:var(--mu,#6b7a90);font-weight:400}</style><p style="margin:10px 0 4px;font-weight:700">CE2</p><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">1er trimestre</p><a class="ix" href="COMPOSITION_PREMIER_TRIMESTRE_CE2.pdf" target="_blank" rel="noopener"><span>📄 Composition du 1er trimestre 2023-2024 (IEF Sangalkam)</span><b>›</b></a><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">2e trimestre</p><a class="ix" href="CE2_Comp_2%C3%A8me___Trimestre_2018.docx" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2018</span><b>›</b></a><a class="ix" href="COMP_2eme_trim_CE2-converted.pdf" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2018-2019 (IEF Matam)</span><b>›</b></a><a class="ix" href="4-_valid%C3%A9_CE2_COMPOSITION_2EM_TRIMESTRE.pdf" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre 2020-2021 (IEF Bignona 2, validée)</span><b>›</b></a><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">3e trimestre</p><a class="ix" href="3e_compo_CE_2.pdf" target="_blank" rel="noopener"><span>📄 Composition du 3e trimestre 2017 (avec corrigé)</span><b>›</b></a><p style="margin:10px 0 4px;font-weight:700">CE1</p><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">2e trimestre</p><a class="ix" href="Epreuves_composition_CE1_T2_2023.docx" target="_blank" rel="noopener"><span>📄 Composition du 2e trimestre mars 2023</span><b>›</b></a><p style="margin:6px 0 2px;color:var(--mu,#6b7a90);font-size:13px">3e trimestre</p><a class="ix" href="3eme_composition_ce1.docx" target="_blank" rel="noopener"><span>📄 Composition du 3e trimestre 2022-2023 (IEF Bakel)</span><b>›</b></a><p class="sh">Ajouts de l’appareil</p><div id="ep2"></div>
+<p class="sh">3e étape : CM1 et CM2</p><div id="ep3"></div>
+</main></div>
 <div id="et" class="pane"><main>
 <style>#et .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;background:var(--card,#fff);color:var(--fg,#1b2433);text-decoration:none;font-weight:600}#et .ix b{color:var(--mu,#6b7a90);font-weight:400}</style>
 <h1>🗓️ Emplois du temps</h1>
@@ -1442,6 +1449,7 @@ drawFx();drawDa();
 {id:"pl",label:"📅 Planification",title:"Planification"},
 {id:"et",label:"🗓️ Emplois du temps",title:"Emplois du temps"},
 {id:"gu",label:"❓ Guide d’utilisation",title:"Guide d’utilisation"},
+{id:"ep",label:"📝 Épreuves de composition",title:"Épreuves de composition"},
 {id:"ca",label:"🧑‍🏫 Cellules d’animation",title:"Cellules d’animation"},
 {id:"pm",label:"✅ Présences mensuelles",title:"Présences mensuelles"},
 {id:"bu",label:"📊 Bulletins des élèves",title:"Bulletins des élèves"},
@@ -1828,6 +1836,7 @@ var MENU=[
    {id:"pl",titre:"Planification des apprentissages"},
    {id:"et",titre:"Emplois du temps"},
    {id:"fx",titre:"Exemplaires de fiches",sousMenus:["CI - CP","CE1 - CE2","CM1 - CM2"]},
+   {id:"ep",titre:"Épreuves de composition"},
    {id:"fi",titre:"Rédiger une fiche"},
    {id:"gd",titre:"Guide pédagogique"},
    {id:"ca",titre:"Cellules d’animation"}]},
@@ -2256,6 +2265,10 @@ function nz(c){var b=c.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCa
 function norm(t){var o="";for(var i=0;i<t.length;i++)o+=nz(t[i]);return o}
 function clean(el){var c=el.cloneNode(true);c.querySelectorAll("script,style").forEach(function(x){x.remove()});return c.textContent.replace(/\s+/g," ")}
 function ttl(id){var t=TABS.filter(function(x){return x.id===id})[0];return t?t.title:id}
+function locate(id,nq,k){var p=document.getElementById(id);if(!p)return;
+ var w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement&&n.parentElement.closest("script,style")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+ var c=0,n;while((n=w.nextNode())){var t=norm(n.textContent.replace(/\s+/g," ")),j=t.indexOf(nq);
+  while(j>=0){if(c===k){var el=n.parentElement;el.scrollIntoView({block:"center",behavior:"smooth"});el.style.transition="background .3s";el.style.background="#fff3a0";setTimeout(function(){el.style.background=""},2500);return}c++;j=t.indexOf(nq,j+nq.length)}}}
 function search(q){
  var nq=norm(q.trim());R.textContent="";if(nq.length<2)return;
  var rows=[];
@@ -2263,7 +2276,7 @@ function search(q){
   if(p.id==="db")return;
   var t=clean(p),n=norm(t),hits=[],i=n.indexOf(nq);
   while(i>=0&&hits.length<200){hits.push(i);i=n.indexOf(nq,i+nq.length)}
-  hits.slice(0,3).forEach(function(k){rows.push({id:p.id,t:t,i:k,len:nq.length,count:hits.length})});
+  hits.slice(0,3).forEach(function(k){rows.push({id:p.id,t:t,i:k,len:nq.length,count:hits.length,nq:nq,occ:hits.indexOf(k)})});
  });
  if(!rows.length){var e=document.createElement("div");e.textContent="Aucun résultat dans l’application.";e.style.cssText="padding:14px 4px;color:var(--mu,#6b7a90)";R.appendChild(e);return}
  rows.slice(0,12).forEach(function(r){
@@ -2282,12 +2295,21 @@ function search(q){
   up.style.cssText="flex:0 0 auto;border:0;background:none;font-size:20px;color:var(--mu,#6b7a90);padding:6px;cursor:pointer";
   up.onclick=function(e){e.stopPropagation();Q.value=r.t.slice(r.i,r.i+r.len);search(Q.value)};
   row.appendChild(ic);row.appendChild(col);row.appendChild(up);
-  row.onclick=function(){R.textContent="";Q.value="";go(r.id)};
+  row.onclick=function(){R.textContent="";Q.value="";go(r.id);setTimeout(function(){locate(r.id,r.nq,r.occ)},250)};
   R.appendChild(row);
  });
 }
 R.style.cssText="margin-top:6px;background:var(--card,#fff);border-radius:14px;padding:0 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)";
 Q.addEventListener("input",function(){clearTimeout(T);T=setTimeout(function(){search(Q.value)},200)});
 })();
+</script>
+<script>
+/* Épreuves de composition : chaque étape a son espace « Mes documents » */
+document.addEventListener("DOMContentLoaded",function(){
+ if(!window.mesDocs)return;
+ mesDocs(document.getElementById("ep1"),"ep",["CI–CP"]);
+ mesDocs(document.getElementById("ep2"),"ep",["CE1","CE2"]);
+ mesDocs(document.getElementById("ep3"),"ep",["CM1","CM2"]);
+});
 </script>
 </body></html>
