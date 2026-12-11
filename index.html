@@ -1876,7 +1876,10 @@ function title(t,ref){var h=document.createElement("h2");h.className="sp_t";h.te
 title("1. Accueil",prof);
 var bar=document.querySelector("#db .hm-bar");if(bar)bar.style.display="none";
 function tile(icon,text,f){var b=document.createElement("button");b.type="button";b.className="hm-tile";b.innerHTML="<i>"+icon+"</i><span>"+text+"</span>";b.onclick=f;return b}
-var doc=tile("📚","Documentation",function(){alert("Documentation : aucun document pour le moment.")});
+var doc=tile("📚","Documentation",function(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:2000;background:#fff;color:#12294a;overflow:auto;padding:16px;font:15px sans-serif";
+function l(f,t){return '<a href="'+f+'" target="_blank" rel="noopener" style="display:block;padding:12px;margin:6px 0;border:1px solid #d8dfea;border-radius:10px;color:inherit;text-decoration:none">📄 '+t+'</a>'}
+o.innerHTML='<button type="button" style="padding:8px 14px">‹ Retour</button><h2>📚 Documentation</h2><h3>2e étape : CE1</h3>'+l("lecons_ddm_ce1.pdf","Cahier de leçons : Découverte du monde")+l("paame2_ce1.pdf","PAAME 2 CE1")+'<h3>2e étape : CE2</h3>'+l("lecons_edd_ce2.pdf","Cahier de leçons : Éducation au développement durable")+l("paame2_ce2.pdf","PAAME 2 CE2")+'<h3>3e étape : CM1 et CM2</h3><p>Aucun document pour le moment.</p>';
+o.querySelector("button").onclick=function(){o.remove()};document.body.appendChild(o)});
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
 var last=g;
 [["2. Espace pédagogique",["pl","fx","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz"]],["5. Administration",["dm",me]]].forEach(function(s){
