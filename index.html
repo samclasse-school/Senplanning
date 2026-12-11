@@ -1884,8 +1884,8 @@ var bar=document.querySelector("#db .hm-bar");if(bar)bar.style.display="none";
 function tile(icon,text,f){var b=document.createElement("button");b.type="button";b.className="hm-tile";b.innerHTML="<i>"+icon+"</i><span>"+text+"</span>";b.onclick=f;return b}
 var doc=tile("📚","Documentation",function(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:2000;background:#fff;color:#12294a;overflow:auto;padding:16px;font:15px sans-serif";
 function l(f,t){return '<a href="'+f+'" target="_blank" rel="noopener" style="display:block;padding:12px;margin:6px 0;border:1px solid #d8dfea;border-radius:10px;color:inherit;text-decoration:none">📄 '+t+'</a>'}
-o.innerHTML='<button type="button" style="padding:8px 14px">‹ Retour</button><h2>📚 Documentation</h2><h3>2e étape : CE1</h3>'+l("lecons_ddm_ce1.pdf","Cahier de leçons : Découverte du monde")+l("paame2_ce1.pdf","PAAME 2 CE1")+'<h3>2e étape : CE2</h3>'+l("lecons_edd_ce2.pdf","Cahier de leçons : Éducation au développement durable")+l("paame2_ce2.pdf","PAAME 2 CE2")+'<h3>3e étape : CM1 et CM2</h3><p>Aucun document pour le moment.</p>';
-o.querySelector("button").onclick=function(){o.remove()};document.body.appendChild(o)});
+o.innerHTML='<button type="button" style="padding:8px 14px">‹ Retour</button><h2>📚 Documentation</h2><h3>2e étape : CE1</h3>'+l("lecons_ddm_ce1.pdf","Cahier de leçons : Découverte du monde")+l("paame2_ce1.pdf","PAAME 2 CE1")+'<h3>2e étape : CE2</h3>'+l("lecons_edd_ce2.pdf","Cahier de leçons : Éducation au développement durable")+l("paame2_ce2.pdf","PAAME 2 CE2")+'<p>📘 Découverte du monde CE2 : manuel à se procurer.</p><h3>3e étape : CM1 et CM2</h3><p>Aucun document pour le moment.</p>';
+o.querySelector("button").onclick=function(){o.remove()};mesDocs(o);document.body.appendChild(o)});
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
 var last=g;
 [["2. Espace pédagogique",["pl","fx","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz"]],["5. Administration",["dm"]]].forEach(function(s){
@@ -1895,5 +1895,36 @@ last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
 if(!g.children.length)g.style.display="none";
 var nw=document.getElementById("db_nw");if(nw){var nt=nw.previousElementSibling;if(nt&&nt.classList.contains("sec"))g.parentNode.insertBefore(nt,g);g.parentNode.insertBefore(nw,g)}
 })();
+</script>
+<script>
+window.mesDocs=function(o){
+function db(mode,fn){return new Promise(function(ok,ko){var r=indexedDB.open("sc_docs",1);r.onupgradeneeded=function(){r.result.createObjectStore("d",{keyPath:"id",autoIncrement:true})};r.onerror=function(){ko(r.error)};r.onsuccess=function(){var t=r.result.transaction("d",mode),q=fn(t.objectStore("d"));t.oncomplete=function(){ok(q.result);r.result.close()};t.onabort=t.onerror=function(){ko(t.error);r.result.close()}}})}
+function el(tag,txt,css,f){var e=document.createElement(tag);if(txt)e.textContent=txt;if(css)e.style.cssText=css;if(f)e.onclick=f;return e}
+var B="padding:10px 12px;border:1px solid #d8dfea;border-radius:10px;background:#fff;color:#12294a;font:600 14px sans-serif";
+var box=el("div"),list=el("div"),sel=el("select",null,B),inp=el("input");
+["CI–CP","CE1","CE2","CM1","CM2"].forEach(function(c){sel.appendChild(el("option",c))});
+inp.type="file";inp.accept="application/pdf";inp.style.cssText="display:block;margin:8px 0";
+box.append(el("h3","Mes documents"),el("p","Choisissez la classe, puis un PDF. Il reste uniquement sur cet appareil."),sel,inp,list);o.appendChild(box);
+function fail(){alert("Impossible d’enregistrer ou de lire ce document sur cet appareil.")}
+function show(){db("readonly",function(s){return s.getAll()}).then(function(a){list.textContent="";a.sort(function(x,y){return x.classe.localeCompare(y.classe)}).forEach(function(d){
+var row=el("div",null,"display:flex;gap:6px;margin:6px 0");
+row.append(el("button","📄 "+d.classe+" : "+d.nom,B+";flex:1;text-align:left",function(){read(d)}),el("button","🗑️",B,function(){if(confirm("Supprimer ce document ?"))db("readwrite",function(s){return s.delete(d.id)}).then(show,fail)}));list.appendChild(row)})},fail)}
+inp.onchange=function(){var f=inp.files[0];if(!f)return;db("readwrite",function(s){return s.add({nom:f.name,classe:sel.value,blob:f})}).then(function(){inp.value="";show()},fail)};
+function read(d){
+if(!window.pdfjsLib){alert("Le lecteur PDF n’est pas encore chargé. Réessayez avec Internet.");return}
+var v=el("div",null,"position:fixed;inset:0;z-index:2100;background:#e9edf4;display:flex;flex-direction:column"),area=el("div",null,"flex:1;overflow:auto"),cv=el("canvas",null,"display:block;margin:auto"),bar=el("div",null,"display:flex;gap:6px;justify-content:space-between;align-items:center;padding:8px;background:#fff"),num=el("span","…","color:#12294a;font:14px sans-serif");
+var pdf,p=1,z=1,task;
+function draw(){if(!pdf)return;pdf.getPage(p).then(function(pg){if(task)task.cancel();var w=area.clientWidth/pg.getViewport({scale:1}).width*z,vp=pg.getViewport({scale:w}),r=Math.min(window.devicePixelRatio||1,2);cv.width=vp.width*r;cv.height=vp.height*r;cv.style.width=vp.width+"px";num.textContent=p+" / "+pdf.numPages;task=pg.render({canvasContext:cv.getContext("2d"),viewport:vp,transform:[r,0,0,r,0,0]});task.promise.catch(function(){})})}
+function go(n){if(pdf&&n>=1&&n<=pdf.numPages){p=n;area.scrollTop=0;draw()}}
+bar.append(el("button","‹ Retour",B,function(){v.remove();if(pdf)pdf.destroy()}),el("button","◀",B,function(){go(p-1)}),num,el("button","▶",B,function(){go(p+1)}),el("button","−",B,function(){z=Math.max(1,z-.25);draw()}),el("button","+",B,function(){z=Math.min(3,z+.25);draw()}));
+area.appendChild(cv);v.append(area,bar);document.body.appendChild(v);
+area.style.touchAction="pan-x pan-y";var d0=0,k=1;
+function gap(e){return Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}
+area.addEventListener("touchstart",function(e){if(e.touches.length===2){d0=gap(e);k=1}},{passive:true});
+area.addEventListener("touchmove",function(e){if(e.touches.length===2&&d0){e.preventDefault();k=Math.max(1/z,Math.min(3/z,gap(e)/d0));cv.style.transformOrigin="0 0";cv.style.transform="scale("+k+")"}},{passive:false});
+area.addEventListener("touchend",function(){if(!d0)return;d0=0;cv.style.transform="";z=Math.max(1,Math.min(3,z*k));k=1;draw()});
+d.blob.arrayBuffer().then(function(b){return pdfjsLib.getDocument({data:b}).promise}).then(function(x){pdf=x;draw()}).catch(function(){num.textContent="PDF illisible"})}
+o.querySelectorAll('a[href$=".pdf"]').forEach(function(l){l.onclick=function(e){e.preventDefault();fetch(l.getAttribute("href")).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){read({blob:b})}).catch(function(){alert("Document introuvable ou connexion indisponible.")})}});
+show()};
 </script>
 </body></html>
