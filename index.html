@@ -32,7 +32,7 @@ dlA(b,o.filename);res()}catch(e){rej(e)}})}})}};
 function dlA(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sama classe</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d2747"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#0d2747"><link rel="apple-touch-icon" href="icon-192-v2.png"><link rel="icon" href="icon-192-v2.png">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--tbg:#ffffff;--tfg:#1b2433;--tac:#1f3a5f}
 @media (prefers-color-scheme:dark){:root{--tbg:#1b222c;--tfg:#e8edf5;--tac:#8fb4ea}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
@@ -377,7 +377,7 @@ if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.add
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
 })();</script>
 <div style="padding:14px 16px 0"><button type="button" onclick="document.getElementById('lo').click()" style="width:100%;padding:14px;border-radius:14px;border:0;background:#0f2a4d;color:#fff;font-weight:700;font-size:15px;cursor:pointer">🚪 Se déconnecter</button></div>
-<script>(function(){var n=0,t=setInterval(function(){var lu=document.getElementById("lu"),lus=document.getElementById("lus");if(lu&&lu.textContent){document.getElementById("db_nm").textContent=lu.textContent;document.getElementById("db_av").textContent=(lu.textContent.trim()[0]||"?").toUpperCase();document.getElementById("db_ns").textContent=lus?lus.textContent:"";clearInterval(t)}if(++n>50)clearInterval(t)},300)})();</script>
+<script>(function(){var n=0,t=setInterval(function(){var lu=document.getElementById("lu"),lus=document.getElementById("lus");if(lu&&lu.textContent){document.getElementById("db_nm").textContent=lu.textContent;var av=document.getElementById("db_av"),lim=document.getElementById("lav"),im=lim&&lim.querySelector("img");if(im){if(!av.querySelector("img")||av.querySelector("img").src!==im.src){av.innerHTML="";var c=document.createElement("img");c.src=im.src;c.alt="";av.appendChild(c)}}else{av.textContent=(lu.textContent.trim()[0]||"?").toUpperCase()}document.getElementById("db_ns").textContent=lus?lus.textContent:""}if(++n>200)clearInterval(t)},300)})();</script>
 <div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div>
 <script>(function(){var Q=[
  {t:"« Il faut tout un village pour éduquer un enfant. »",a:"proverbe africain"},
@@ -686,7 +686,7 @@ var act=div("cz_act"),a=document.createElement("a");a.className="cz_btn";a.href=
 if(note)card.append(div("cz_meta",note))
 }catch(err){meta.className="cz_meta cz_err";meta.textContent="Erreur : impossible de compresser ce fichier ("+err.message+")."}}
 })();</script>
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'}"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'}"></script><script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'}"></script>
 <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script defer crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script>(function(){
@@ -1019,7 +1019,7 @@ var lnk=' <a href="'+FILE+'#page='+p+'" target="_blank" rel="noopener">Ouvrir le
 if(code==="origin"||/Invalid PDF url/.test((e&&e.message)||""))m.innerHTML="Le guide ne peut pas s’afficher dans cet aperçu. Ouvre l’application depuis son adresse web (GitHub Pages), avec <b>guide.pdf</b> à côté de index.html.";
 else if(code==="lib"){m.textContent="";$("gd_sc").innerHTML='<iframe src="'+FILE+'#page='+p+'" title="Guide pédagogique" style="width:100%;height:75vh;border:0"></iframe>'}
 else if(e&&(e.name==="MissingPDFException"||e.status===404))m.innerHTML="Le fichier <b>"+FILE+"</b> est introuvable. Ajoute-le dans le dépôt GitHub, au même endroit que index.html."+lnk;
-else m.innerHTML="Impossible d’afficher cette page ("+esc((e&&e.message)||"erreur")+")."+lnk;$("gd_sc").innerHTML='<iframe src="'+FILE+'#page='+p+'" title="Guide pédagogique" style="width:100%;height:75vh;border:0"></iframe>'}
+else m.innerHTML="Impossible d’afficher cette page ("+esc((e&&e.message)||"erreur")+")."+lnk}
 function warm(){if(window.pdfjsLib)load(partOf(last()||1)).catch(function(){})}
 function show(p){
 p=Math.max(1,Math.min(N,Math.round(p)||1));cur=p;
@@ -1805,6 +1805,7 @@ nav.querySelector("button").classList.add("cat-on");
 </style>
 <script>(function(){
 var fb=document.getElementById("fb");
+try{if(fb&&window!==window.parent&&window.parent.document.getElementById("fb"))fb.style.setProperty("display","none","important")}catch(e){}
 if(fb)fb.onclick=function(){
   var home=document.getElementById("db");
   if(home&&home.classList.contains("on")){var mb=document.getElementById("mb");if(mb)mb.click();return}
@@ -1862,4 +1863,5 @@ if(fb)fb.onclick=function(){
   #db .hm-kps{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 }
 </style>
+<style>#db .hm-av{overflow:hidden}#db .hm-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}</style>
 </body></html>
