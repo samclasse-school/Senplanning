@@ -331,7 +331,7 @@ body.gd-on #bn{display:none!important}
 #db .nwx .nwi b{font-size:11px}
 #db .nwx .nwi em{font-size:9px}
 </style>
-<div class="hm-prof"><div class="hm-av" id="db_av">?</div><div style="min-width:0"><div class="n" id="db_nm">Enseignant</div><div class="s" id="db_ns"></div><button type="button" onclick="document.querySelector('.tb[data-t=&quot;pr&quot;]').click()">Mon profil ›</button></div><button type="button" class="hm-bell" aria-label="Nouveautés" onclick="document.getElementById('db_nw').scrollIntoView({behavior:'smooth'})" style="color:#0f2a4d">🔔<b>3</b></button></div>
+<div class="hm-prof"><div class="hm-av" id="db_av">?</div><div style="min-width:0"><div class="n" id="db_nm">Enseignant</div><div class="s" id="db_ns"></div><button type="button" onclick="document.querySelector('.tb[data-t=&quot;pr&quot;]').click()">Mon profil ›</button></div><button type="button" class="hm-bell" aria-label="Nouveautés" onclick="document.getElementById('db_nw').scrollIntoView({behavior:'smooth'})" style="color:#0f2a4d">🔔<b hidden></b></button></div>
 <div class="hm-kps"><button type="button" class="hm-kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button><button type="button" class="hm-kp" data-go="pm"><i>✅</i><b>94 %</b><small>Présence du mois</small></button><button type="button" class="hm-kp" data-go="pl"><i>📅</i><b>5</b><small>Activités cette semaine</small></button><button type="button" class="hm-kp" data-go="ca"><i>👥</i><b>Jeudi</b><small>Prochaine cellule</small></button></div>
 <div class="hm-bar">Menu principal</div>
 <div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
@@ -364,7 +364,7 @@ function visibleNews(){
  try{old=JSON.parse(localStorage.getItem("sc_news_seen")||"{}")||{}}catch(x){old={}}
  NEWS.forEach(function(n){var k=n.d+"|"+n.t;map[k]=old[k]||now});
  try{localStorage.setItem("sc_news_seen",JSON.stringify(map))}catch(x){}
- return NEWS.filter(function(n){return now-map[n.d+"|"+n.t]<12*36e5}).slice(0,5);
+ return NEWS.slice(0,5);
 }
 function layout(){
  trk.innerHTML="";
@@ -373,6 +373,12 @@ function layout(){
  trk.appendChild(A)}
 layout();
 setInterval(layout,60000);
+var bell=document.querySelector("#db .hm-bell");
+if(bell){var bd=bell.querySelector("b"),key=function(n){return n.d+"|"+n.t},read=[];
+try{read=JSON.parse(localStorage.getItem("sc_news_read")||"[]")||[]}catch(x){}
+var nb=NEWS.slice(0,5).filter(function(n){return read.indexOf(key(n))<0}).length;
+bd.textContent=nb;bd.hidden=!nb;
+bell.addEventListener("click",function(){bd.hidden=true;try{localStorage.setItem("sc_news_read",JSON.stringify(NEWS.map(key)))}catch(x){}})}
 if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.addEventListener("resize",layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
 })();</script>
