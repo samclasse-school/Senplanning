@@ -334,7 +334,7 @@ body.gd-on #bn{display:none!important}
 <div class="hm-prof"><div class="hm-av" id="db_av">?</div><div style="min-width:0"><div class="n" id="db_nm">Enseignant</div><div class="s" id="db_ns"></div><button type="button" onclick="document.querySelector('.tb[data-t=&quot;pr&quot;]').click()">Mon profil ›</button></div><button type="button" class="hm-bell" aria-label="Nouveautés" onclick="document.getElementById('db_nw').scrollIntoView({behavior:'smooth'})" style="color:#0f2a4d">🔔<b hidden></b></button></div>
 <div class="hm-kps"><button type="button" class="hm-kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button><button type="button" class="hm-kp" data-go="pm"><i>✅</i><b>94 %</b><small>Présence du mois</small></button><button type="button" class="hm-kp" data-go="pl"><i>📅</i><b>5</b><small>Activités cette semaine</small></button><button type="button" class="hm-kp" data-go="ca"><i>👥</i><b>Jeudi</b><small>Prochaine cellule</small></button></div>
 <div class="hm-bar">Menu principal</div>
-<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
+<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="fi"><i>✍️</i><span>Rédiger une fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
 <p class="sec">Nouveautés</p>
 <div class="nwt" id="db_nw" role="region" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
@@ -443,6 +443,17 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <p class="hint">La saisie en cours est enregistrée automatiquement sur cet appareil.</p>
 <div class="card"><h2>📚 Historique des exemplaires</h2><button id="ca_keep" class="sm" style="margin-bottom:8px">➕ Garder un exemplaire maintenant</button><div id="ca_hist"></div><p class="hint">Les exemplaires restent sur l’appareil jusqu’à ce que vous les supprimiez.</p></div>
 </main></div>
+<div id="fi" class="pane"><main>
+<h1>✍️ Rédiger une fiche</h1>
+<p class="sub">Remplis les champs : la fiche se construit en dessous. Ton travail est enregistré automatiquement sur cet appareil.</p>
+<div id="fi_form"></div>
+<h2>Aperçu de la fiche</h2>
+<div class="scroll"><div class="fiche" id="fi_prev"></div></div>
+<div class="bar noprint"><button id="fi_pdf" type="button">📄 Télécharger le PDF</button><button id="fi_keep" type="button" class="sec">📚 Garder dans l’historique</button><button id="fi_rst" type="button" class="sec">🗑️ Tout effacer</button></div>
+<p class="note" id="fi_st"></p>
+<div class="card noprint"><h2 style="margin-top:0">📚 Historique des fiches</h2><div id="fi_hist"></div></div>
+</main></div>
+
 <div id="pr" class="pane"><main>
 <h1>👤 Mon profil</h1>
 <div id="pr_off" class="card" style="display:none">La connexion n’est pas activée sur cette version : aucun profil à afficher.</div>
@@ -1305,10 +1316,10 @@ drawFx();drawDa();
 {id:"bu",label:"📊 Bulletins des élèves",title:"Bulletins des élèves"},
 {id:"gd",label:"📖 Guide pédagogique",title:"Guide pédagogique"},
 {id:"fx",label:"📄 Exemplaires de fiche",title:"Exemplaires de fiche"},
+{id:"fi",label:"✍️ Rédiger une fiche",title:"Rédiger une fiche"},
 {id:"da",label:"🗂️ Documents administratifs",title:"Documents administratifs"},
 {id:"cz",label:"🗜️ Compresseur",title:"Compresseur de documents"},
 {id:"dm",label:"✉️ Demandes administratives",title:"Demandes administratives"},
-{id:"fi",label:null,title:"Fiches pédagogiques"},
 {id:"pr",label:null,title:"Mon profil"}
 ];
 function titleOf(id){var t=TABS.find(function(x){return x.id===id});return t?t.title:"SAMA CLASSE"}
@@ -1685,6 +1696,7 @@ var MENU=[
  {id:"pedagogie",titre:"Espace pédagogique",icone:"📖",modules:[
    {id:"pl",titre:"Planification des apprentissages"},
    {id:"fx",titre:"Exemplaires de fiches",sousMenus:["CI - CP","CE1 - CE2","CM1 - CM2"]},
+   {id:"fi",titre:"Rédiger une fiche"},
    {id:"gd",titre:"Guide pédagogique"},
    {id:"ca",titre:"Cellules d’animation"}]},
  {id:"classe",titre:"Gestion de la classe",icone:"👥",modules:[
@@ -1884,11 +1896,13 @@ var bar=document.querySelector("#db .hm-bar");if(bar)bar.style.display="none";
 function tile(icon,text,f){var b=document.createElement("button");b.type="button";b.className="hm-tile";b.innerHTML="<i>"+icon+"</i><span>"+text+"</span>";b.onclick=f;return b}
 var doc=tile("📚","Documentation",function(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:2000;background:#fff;color:#12294a;overflow:auto;padding:16px;font:15px sans-serif";
 function l(f,t){return '<a href="'+f+'" target="_blank" rel="noopener" style="display:block;padding:12px;margin:6px 0;border:1px solid #d8dfea;border-radius:10px;color:inherit;text-decoration:none">📄 '+t+'</a>'}
-o.innerHTML='<button type="button" style="padding:8px 14px">‹ Retour</button><h2>📚 Documentation</h2><h3>2e étape : CE1</h3>'+l("lecons_ddm_ce1.pdf","Cahier de leçons : Découverte du monde")+l("paame2_ce1.pdf","PAAME 2 CE1")+'<h3>2e étape : CE2</h3>'+l("lecons_edd_ce2.pdf","Cahier de leçons : Éducation au développement durable")+l("paame2_ce2.pdf","PAAME 2 CE2")+'<p>📘 Découverte du monde CE2 : manuel à se procurer.</p><h3>3e étape : CM1 et CM2</h3><p>Aucun document pour le moment.</p>';
-o.querySelector("button").onclick=function(){o.remove()};mesDocs(o);document.body.appendChild(o)});
+o.innerHTML='<button type="button" style="padding:8px 14px">‹ Retour</button><h2>📚 Documentation</h2><h3>2e étape : CE1</h3>'+l("lecons_ddm_ce1.pdf","Cahier de leçons : Découverte du monde")+l("paame2_ce1.pdf","PAAME 2 CE1")+'<h3>2e étape : CE2</h3>'+l("lecons_edd_ce2.pdf","Cahier de leçons : Éducation au développement durable")+l("paame2_ce2.pdf","PAAME 2 CE2")+'<p>📘 Découverte du monde CE2 : manuel à se procurer.</p><h3>3e étape : CM1 et CM2</h3>';
+o.querySelector("button").onclick=function(){o.remove()};var hs=o.querySelectorAll("h3"),a=document.createElement("h3"),d1=document.createElement("div"),d2=document.createElement("div"),d3=document.createElement("div");
+a.textContent="1re étape : CI et CP";o.insertBefore(a,hs[0]);o.insertBefore(d1,hs[0]);o.insertBefore(d2,hs[2]);o.appendChild(d3);
+mesDocs(d1,"doc",["CI–CP"]);mesDocs(d2,"doc",["CE1","CE2"]);mesDocs(d3,"doc",["CM1","CM2"]);document.body.appendChild(o)});
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
 var last=g;
-[["2. Espace pédagogique",["pl","fx","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz"]],["5. Administration",["dm"]]].forEach(function(s){
+[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz"]],["5. Administration",["dm"]]].forEach(function(s){
 var d=document.createElement("div");d.className="hm-grid sp_g";
 s[1].forEach(function(x){var t=typeof x==="string"?g.querySelector('[data-go="'+x+'"]'):x;if(t)d.appendChild(t)});
 last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
@@ -1897,20 +1911,48 @@ var nw=document.getElementById("db_nw");if(nw){var nt=nw.previousElementSibling;
 })();
 </script>
 <script>
-window.mesDocs=function(o){
+window.mesDocs=function(o,rub,cls){
+rub=rub||"doc";
 function db(mode,fn){return new Promise(function(ok,ko){var r=indexedDB.open("sc_docs",1);r.onupgradeneeded=function(){r.result.createObjectStore("d",{keyPath:"id",autoIncrement:true})};r.onerror=function(){ko(r.error)};r.onsuccess=function(){var t=r.result.transaction("d",mode),q=fn(t.objectStore("d"));t.oncomplete=function(){ok(q.result);r.result.close()};t.onabort=t.onerror=function(){ko(t.error);r.result.close()}}})}
 function el(tag,txt,css,f){var e=document.createElement(tag);if(txt)e.textContent=txt;if(css)e.style.cssText=css;if(f)e.onclick=f;return e}
 var B="padding:10px 12px;border:1px solid #d8dfea;border-radius:10px;background:#fff;color:#12294a;font:600 14px sans-serif";
 var box=el("div"),list=el("div"),sel=el("select",null,B),inp=el("input");
-["CI–CP","CE1","CE2","CM1","CM2"].forEach(function(c){sel.appendChild(el("option",c))});
-inp.type="file";inp.accept="application/pdf";inp.style.cssText="display:block;margin:8px 0";
-box.append(el("h3","Mes documents"),el("p","Choisissez la classe, puis un PDF. Il reste uniquement sur cet appareil."),sel,inp,list);o.appendChild(box);
+["Classe automatique"].concat(cls||["CI–CP","CE1","CE2","CM1","CM2"]).forEach(function(c){sel.appendChild(el("option",c))});
+inp.type="file";inp.accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx";inp.style.cssText="display:block;margin:8px 0";
+box.append(el("h4",cls?"➕ Ajouter à cette étape":"Mes documents"),el("p","Choisissez la classe, puis un fichier (PDF, Word, Excel ou PowerPoint). Il reste uniquement sur cet appareil."),sel,inp,list);o.appendChild(box);if(rub==="da")sel.hidden=true;
 function fail(){alert("Impossible d’enregistrer ou de lire ce document sur cet appareil.")}
-function show(){db("readonly",function(s){return s.getAll()}).then(function(a){list.textContent="";a.sort(function(x,y){return x.classe.localeCompare(y.classe)}).forEach(function(d){
+function show(){db("readonly",function(s){return s.getAll()}).then(function(a){list.textContent="";a.filter(function(d){return (d.rub||"doc")===rub&&(!cls||cls.indexOf(d.classe)>=0)}).sort(function(x,y){return x.classe.localeCompare(y.classe)}).forEach(function(d){
 var row=el("div",null,"display:flex;gap:6px;margin:6px 0");
 row.append(el("button","📄 "+d.classe+" : "+d.nom,B+";flex:1;text-align:left",function(){read(d)}),el("button","🗑️",B,function(){if(confirm("Supprimer ce document ?"))db("readwrite",function(s){return s.delete(d.id)}).then(show,fail)}));list.appendChild(row)})},fail)}
-inp.onchange=function(){var f=inp.files[0];if(!f)return;db("readwrite",function(s){return s.add({nom:f.name,classe:sel.value,blob:f})}).then(function(){inp.value="";show()},fail)};
+function store(f,c){db("readwrite",function(s){return s.add({nom:f.name,classe:c,rub:rub,blob:f})}).then(function(){inp.value="";sel.selectedIndex=0;document.dispatchEvent(new Event("sc_docs"));alert("Document classé : "+c)},fail)}
+inp.onchange=sel.onchange=function(){var f=inp.files[0];if(!f)return;
+if(rub==="da"){store(f,"Admin");return}
+if(sel.selectedIndex>0){store(f,sel.value);return}
+detect(f).then(function(c){if(c)store(f,c);else alert("Classe non reconnue pour « "+f.name+" ».\n\n• Choisissez la classe dans la liste : le fichier sera ajouté.\n• Ou renommez le fichier avec la classe (exemple : Lecture_CE1), puis importez-le de nouveau.")})};
+document.addEventListener("sc_docs",function h(){if(box.isConnected)show();else document.removeEventListener("sc_docs",h)});
+var ALL=["CI–CP","CE1","CE2","CM1","CM2"];
+function find(t){
+var re=[/(^|[^A-Za-zÀ-ÿ])(C\.?I\.?|C\.?P\.?)(?![A-Za-zÀ-ÿ])/g,/\bC\.?E\.? ?1(?!\d)/gi,/\bC\.?E\.? ?2(?!\d)/gi,/\bC\.?M\.? ?1(?!\d)/gi,/\bC\.?M\.? ?2(?!\d)/gi];
+var n=re.map(function(r){return (t.match(r)||[]).length}),m=Math.max.apply(null,n);
+return m&&n.indexOf(m)===n.lastIndexOf(m)?ALL[n.indexOf(m)]:null}
+function detect(f){
+var c=find(f.name.replace(/[_-]/g," "));if(c)return Promise.resolve(c);
+var n=f.name.toLowerCase(),txt=Promise.resolve("");
+if(/\.pdf$/.test(n)&&window.pdfjsLib)txt=f.arrayBuffer().then(function(b){return pdfjsLib.getDocument({data:b}).promise}).then(function(pdf){var a=[];for(var i=1;i<=Math.min(5,pdf.numPages);i++)a.push(pdf.getPage(i).then(function(p){return p.getTextContent()}).then(function(c){return c.items.map(function(x){return x.str}).join(" ")}));return Promise.all(a).then(function(r){pdf.destroy();return r.join(" ")})});
+else if(/\.docx$/.test(n))txt=loadWord().then(function(){return f.arrayBuffer()}).then(function(b){return mammoth.extractRawText({arrayBuffer:b})}).then(function(r){return r.value.slice(0,8000)});
+return txt.then(find,function(){return null})}
+function loadWord(){return new Promise(function(ok,ko){if(window.mammoth)return ok();var s=el("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js";s.onload=ok;s.onerror=function(){s.remove();ko()};document.head.appendChild(s)})}
+function download(d){var u=URL.createObjectURL(d.blob),a=el("a");a.href=u;a.download=d.nom;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+function word(d){
+var v=el("div",null,"position:fixed;inset:0;z-index:2100;background:#fff;display:flex;flex-direction:column"),fr=el("iframe",null,"flex:1;border:0"),bar=el("div",null,"display:flex;justify-content:space-between;padding:8px");
+fr.setAttribute("sandbox","");fr.srcdoc="<p>Chargement…</p>";
+bar.append(el("button","‹ Retour",B,function(){v.remove()}),el("button","⬇️ Télécharger",B,function(){download(d)}));v.append(fr,bar);document.body.appendChild(v);
+new Promise(function(ok,ko){if(window.mammoth)return ok();var s=el("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js";s.onload=ok;s.onerror=function(){s.remove();ko()};document.head.appendChild(s)})
+.then(function(){return d.blob.arrayBuffer()}).then(function(b){return mammoth.convertToHtml({arrayBuffer:b})})
+.then(function(r){fr.srcdoc='<meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:16px/1.5 sans-serif;padding:12px}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px}</style>'+r.value})
+.catch(function(){fr.srcdoc="<p>Aperçu impossible. Touchez Télécharger pour l’ouvrir avec Word.</p>"})}
 function read(d){
+var n=(d.nom||"x.pdf").toLowerCase();if(/\.docx$/.test(n)){word(d);return}if(!/\.pdf$/.test(n)){download(d);return}
 if(!window.pdfjsLib){alert("Le lecteur PDF n’est pas encore chargé. Réessayez avec Internet.");return}
 var v=el("div",null,"position:fixed;inset:0;z-index:2100;background:#e9edf4;display:flex;flex-direction:column"),area=el("div",null,"flex:1;overflow:auto"),cv=el("canvas",null,"display:block;margin:auto"),bar=el("div",null,"display:flex;gap:6px;justify-content:space-between;align-items:center;padding:8px;background:#fff"),num=el("span","…","color:#12294a;font:14px sans-serif");
 var pdf,p=1,z=1,task;
@@ -1924,7 +1966,7 @@ area.addEventListener("touchstart",function(e){if(e.touches.length===2){d0=gap(e
 area.addEventListener("touchmove",function(e){if(e.touches.length===2&&d0){e.preventDefault();k=Math.max(1/z,Math.min(3/z,gap(e)/d0));cv.style.transformOrigin="0 0";cv.style.transform="scale("+k+")"}},{passive:false});
 area.addEventListener("touchend",function(){if(!d0)return;d0=0;cv.style.transform="";z=Math.max(1,Math.min(3,z*k));k=1;draw()});
 d.blob.arrayBuffer().then(function(b){return pdfjsLib.getDocument({data:b}).promise}).then(function(x){pdf=x;draw()}).catch(function(){num.textContent="PDF illisible"})}
-o.querySelectorAll('a[href$=".pdf"]').forEach(function(l){l.onclick=function(e){e.preventDefault();fetch(l.getAttribute("href")).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){read({blob:b})}).catch(function(){alert("Document introuvable ou connexion indisponible.")})}});
+(cls?o.parentNode:o).querySelectorAll('a[href$=".pdf"]').forEach(function(l){l.onclick=function(e){e.preventDefault();fetch(l.getAttribute("href")).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){read({blob:b})}).catch(function(){alert("Document introuvable ou connexion indisponible.")})}});
 show()};
 </script>
 <script>
@@ -1935,6 +1977,100 @@ function save(t){try{sessionStorage.setItem(K,t)}catch(e){}}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tb[data-t]");if(b)save(b.dataset.t)},true);
 window.addEventListener("popstate",function(e){save((e.state&&e.state.pane)||"db")});
 window.addEventListener("load",function(){if(!saved||saved==="db")return;var b=document.querySelector('.tb[data-t="'+saved+'"]');if(b)b.click()});
+})();
+</script>
+<script>
+["gd","fx","da"].forEach(function(r){
+var b0=document.querySelector('.tb[data-t="'+r+'"]');if(!b0)return;
+var pane=document.getElementById(b0.dataset.pane||r);if(!pane)return;
+var b=document.createElement("button");b.type="button";b.textContent="📥 Mes documents";
+b.style.cssText="display:block;margin:8px auto;padding:10px 16px;border:1px solid #b9c4d4;border-radius:10px;background:#fff;color:#12294a;font-weight:600";
+b.onclick=function(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:2000;background:#fff;color:#12294a;overflow:auto;padding:16px;font:15px sans-serif";
+var x=document.createElement("button");x.type="button";x.textContent="‹ Retour";x.style.padding="8px 14px";x.onclick=function(){o.remove()};o.appendChild(x);document.body.appendChild(o);mesDocs(o,r)};
+pane.insertBefore(b,pane.firstChild)});
+</script>
+<style>
+#fi .hi{border-top:1px dashed var(--bd);padding:8px 0}
+#fi .hi .row{display:flex;gap:6px;margin-top:6px}
+#fi .hi button{padding:5px 10px;font-size:13px}
+#fi .step textarea{min-height:60px}
+</style>
+<script>
+(function(){
+var K="fiche_draft_v1",HK="fiche_hist_v1";
+var ET={CI:"1re",CP:"1re",CE1:"2e",CE2:"2e",CM1:"3e",CM2:"3e"},NIV=Object.keys(ET);
+var DISC=["Français","Mathématiques","Découverte du monde","Éducation au développement durable","Éducation physique et sportive","Arts et culture","Autre"];
+var PH=["Mise en situation / Rappel","Présentation / Découverte","Exploitation / Application","Évaluation / Remédiation"];
+function blank(){return{ecole:"",ens:"",niv:"CE2",eff:"",disc:DISC[0],sd:"",titre:"",date:"",duree:"",comp:"",obj:"",pre:"",mat:"",ev:"",ph:PH.map(function(n){return{n:n,d:"",m:"",e:"",t:""}})}}
+var S=blank(),HS=[];
+try{var r=SLS.getItem(K);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.ph)||!S.ph.length)S.ph=blank().ph;
+try{var h=SLS.getItem(HK);if(h)HS=JSON.parse(h)||[]}catch(e){}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function nl(s){return esc(s).replace(/\n/g,"<br>")}
+function fd(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?m[3]+"/"+m[2]+"/"+m[1]:(s||"")}
+function msg(t){$("fi_st").textContent=t}
+function save(){try{SLS.setItem(K,JSON.stringify(S))}catch(e){}}
+function hsave(){try{SLS.setItem(HK,JSON.stringify(HS))}catch(e){msg("Espace de stockage plein : impossible de garder la fiche.")}}
+function fld(k,l,t,ph){return'<label>'+l+'</label><input data-k="'+k+'" type="'+(t||"text")+'" value="'+esc(S[k])+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'>'}
+function ta(k,l,ph,n){return'<label>'+l+'</label><textarea data-k="'+k+'" rows="'+(n||3)+'" placeholder="'+esc(ph||"")+'">'+esc(S[k])+'</textarea>'}
+function sl(k,l,o){return'<label>'+l+'</label><select data-k="'+k+'">'+o.map(function(x){return'<option'+(x===S[k]?" selected":"")+'>'+x+'</option>'}).join("")+'</select>'}
+function sf(i,f,l,n,ph){var p=S.ph[i];return'<label>'+l+'</label>'+(n?'<textarea data-i="'+i+'" data-f="'+f+'" rows="'+n+'" placeholder="'+esc(ph||"")+'">'+esc(p[f])+'</textarea>':'<input data-i="'+i+'" data-f="'+f+'" value="'+esc(p[f])+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'>')}
+function form(){
+var h='<div class="card"><h2 style="margin-top:0">Identification</h2><div class="row"><div>'+fld("ecole","École")+'</div><div>'+fld("ens","Enseignant(e)")+'</div></div>'
++'<div class="row"><div>'+sl("niv","Classe",NIV)+'</div><div>'+fld("eff","Effectif","number")+'</div></div>'
++'<div class="row"><div>'+sl("disc","Discipline",DISC)+'</div><div>'+fld("sd","Sous-domaine / activité",0,"Ex. : Lecture")+'</div></div>'
++fld("titre","Titre de la leçon")
++'<div class="row"><div>'+fld("date","Date","date")+'</div><div>'+fld("duree","Durée totale",0,"Ex. : 40 min")+'</div></div></div>'
++'<div class="card"><h2 style="margin-top:0">Compétence et objectifs</h2>'+ta("comp","Compétence de base")+ta("obj","Objectif d’apprentissage")+ta("pre","Pré-requis",0,2)+ta("mat","Matériel / supports didactiques",0,2)+'</div>'
++'<div class="card"><h2 style="margin-top:0">Déroulement</h2>';
+S.ph.forEach(function(p,i){h+='<div class="step"><b>Phase '+(i+1)+'</b><div class="row"><div>'+sf(i,"n","Phase")+'</div><div>'+sf(i,"d","Durée",0,"10 min")+'</div></div>'+sf(i,"m","Activités du maître",3)+sf(i,"e","Activités des élèves",3)+sf(i,"t","Traces écrites / évaluation",2)+'<div class="bar"><button type="button" class="sec" data-del="'+i+'">🗑️ Retirer cette phase</button></div></div>'});
+h+='<div class="bar"><button type="button" class="sec" id="fi_add">➕ Ajouter une phase</button></div></div>'
++'<div class="card"><h2 style="margin-top:0">Évaluation</h2>'+ta("ev","Évaluation et remédiation",0,3)+'</div>';
+$("fi_form").innerHTML=h}
+function info(d){return{
+pairs:[["École",d.ecole,"Enseignant(e)",d.ens],["Classe",d.niv+" ("+ET[d.niv]+" étape)","Effectif",d.eff],["Discipline",d.disc,"Sous-domaine / activité",d.sd],["Date",fd(d.date),"Durée",d.duree]],
+wide:[["Titre de la leçon",d.titre],["Compétence de base",d.comp],["Objectif d’apprentissage",d.obj],["Pré-requis",d.pre],["Matériel / supports",d.mat]]}}
+function html(d){var o=info(d),h='<h3>FICHE PÉDAGOGIQUE</h3><table>';
+o.pairs.forEach(function(r){h+='<tr><td class="l">'+r[0]+'</td><td>'+nl(r[1])+'</td><td class="l">'+r[2]+'</td><td>'+nl(r[3])+'</td></tr>'});
+o.wide.forEach(function(r){h+='<tr><td class="l">'+r[0]+'</td><td colspan="3">'+nl(r[1])+'</td></tr>'});
+h+='</table><table><tr><th>Phase</th><th>Durée</th><th>Activités du maître</th><th>Activités des élèves</th><th>Traces / évaluation</th></tr>';
+d.ph.forEach(function(p){h+='<tr><td class="l">'+nl(p.n)+'</td><td class="c">'+nl(p.d)+'</td><td>'+nl(p.m)+'</td><td>'+nl(p.e)+'</td><td>'+nl(p.t)+'</td></tr>'});
+return h+'</table><table><tr><td class="l">Évaluation et remédiation</td><td>'+nl(d.ev)+'</td></tr></table>'}
+function prev(){$("fi_prev").innerHTML=html(S)}
+async function dl(name,data){try{var d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible dans cette vue.");return}await d.save({filename:name,data:data});msg("")}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible.")}}
+async function pdf(d){
+var J=window.jspdf;if(!(J&&J.jsPDF)){msg("Le module PDF n’a pas pu se charger (connexion ?).");return}
+var X=function(t){return String(t==null?"":t).replace(/[–—−]/g,"-").replace(/[’‘]/g,"'").replace(/œ/g,"oe")};
+var o=info(d),doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth();
+var L=function(t){return{content:X(t),styles:{fontStyle:"bold",fillColor:[232,238,246]}}};
+var st={font:"helvetica",fontSize:9,cellPadding:1.8,lineColor:[107,122,144],lineWidth:.2,textColor:[17,17,17],valign:"top"},mg={left:10,right:10};
+doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("FICHE PÉDAGOGIQUE",W/2,13,{align:"center"});
+doc.autoTable({startY:18,theme:"grid",styles:st,margin:mg,columnStyles:{0:{cellWidth:42},2:{cellWidth:42}},
+body:o.pairs.map(function(r){return[L(r[0]),X(r[1]),L(r[2]),X(r[3])]}).concat(o.wide.map(function(r){return[L(r[0]),{content:X(r[1]),colSpan:3}]}))});
+doc.autoTable({startY:doc.lastAutoTable.finalY+4,theme:"grid",styles:st,margin:mg,head:[["Phase","Durée","Activités du maître","Activités des élèves","Traces / évaluation"]],
+headStyles:{fillColor:[31,58,95],textColor:[255,255,255],halign:"center"},columnStyles:{0:{cellWidth:38,fontStyle:"bold"},1:{cellWidth:20,halign:"center"}},
+body:d.ph.map(function(p){return[X(p.n),X(p.d),X(p.m),X(p.e),X(p.t)]})});
+doc.autoTable({startY:doc.lastAutoTable.finalY+4,theme:"grid",styles:st,margin:mg,columnStyles:{0:{cellWidth:42}},body:[[L("Évaluation et remédiation"),X(d.ev)]]});
+var s=(d.disc+" "+d.titre).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+msg("Préparation du PDF…");await dl("fiche-"+(s||"pedagogique")+".pdf",doc.output("blob"))}
+function stamp(t){var d=new Date(t),z=function(n){return(n<10?"0":"")+n};return z(d.getDate())+"/"+z(d.getMonth()+1)+"/"+d.getFullYear()+" "+z(d.getHours())+":"+z(d.getMinutes())}
+function hdraw(){$("fi_hist").innerHTML=HS.length?HS.map(function(x,i){return'<div class="hi"><b>'+esc((x.d.titre||"Sans titre")+" – "+x.d.niv+" – "+x.d.disc)+'</b><div class="note">'+stamp(x.t)+'</div><div class="row"><button type="button" data-o="'+i+'">Ouvrir</button><button type="button" class="sec" data-p="'+i+'">PDF</button><button type="button" class="sec" data-x="'+i+'">Supprimer</button></div></div>'}).join(""):'<p class="note">Aucune fiche gardée pour le moment.</p>'}
+function ch(e){var t=e.target,i=t.dataset.i;if(t.dataset.k)S[t.dataset.k]=t.value;else if(i!=null&&t.dataset.f)S.ph[+i][t.dataset.f]=t.value;else return;save();prev()}
+$("fi_form").addEventListener("input",ch);$("fi_form").addEventListener("change",ch);
+$("fi_form").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+if(b.id==="fi_add"){S.ph.push({n:"",d:"",m:"",e:"",t:""})}
+else if(b.dataset.del!=null){if(S.ph.length<2){msg("Il faut garder au moins une phase.");return}S.ph.splice(+b.dataset.del,1)}else return;
+save();form();prev()});
+$("fi_pdf").onclick=function(){pdf(S)};
+$("fi_keep").onclick=function(){HS.unshift({t:Date.now(),d:JSON.parse(JSON.stringify(S))});HS=HS.slice(0,30);hsave();hdraw();msg("Fiche gardée dans l’historique.")};
+$("fi_rst").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer l’effacement";setTimeout(function(){b.dataset.c="";b.textContent="🗑️ Tout effacer"},3500);return}
+b.dataset.c="";b.textContent="🗑️ Tout effacer";S=blank();save();form();prev();msg("")};
+$("fi_hist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+if(d.o!=null){S=Object.assign(blank(),JSON.parse(JSON.stringify(HS[+d.o].d)));save();form();prev();msg("Fiche rouverte : tu peux la modifier.");window.scrollTo(0,0)}
+else if(d.p!=null)pdf(HS[+d.p].d);
+else if(d.x!=null){HS.splice(+d.x,1);hsave();hdraw()}});
+form();prev();hdraw();
 })();
 </script>
 </body></html>
