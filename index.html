@@ -1865,35 +1865,25 @@ if(fb)fb.onclick=function(){
 </style>
 <style>#db .hm-av{overflow:hidden}#db .hm-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}</style>
 <style>
-#sn,#sn_s{display:none}
-body:has(#db.on) #sn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:#fff;border-top:1px solid #d8dfea;padding-bottom:env(safe-area-inset-bottom,0px)}
-#sn button{flex:1;height:44px;border:0;background:none;color:#12294a;font:600 10px/1.2 sans-serif;padding:2px}
-#sn i{display:block;font:normal 17px/22px sans-serif}
-body:has(#db.on){padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
-#db .hm-grid,#db .hm-bar{display:none}
-body:has(#db.on) #sn_s.on{display:block;position:fixed;inset:0;z-index:899;background:#0006}
-#sn_s div{position:absolute;left:0;right:0;bottom:calc(45px + env(safe-area-inset-bottom,0px));max-height:70%;overflow:auto;background:#fff;color:#12294a;border-radius:14px 14px 0 0;padding:8px}
-#sn_s button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eef1f6;background:none;color:inherit;font:600 15px sans-serif;padding:13px 8px}
-#sn_s p{margin:0;padding:8px;font:13px sans-serif;color:#5b6b84}
+#db .sp_t{margin:14px 0 6px;font:700 14px sans-serif;color:#12294a;text-transform:uppercase}
+#db .hm-grid.sp_g{display:flex;flex-wrap:wrap;margin-bottom:4px}
+#db .sp_g .hm-tile{flex:1 1 30%;min-width:0}
 </style>
-<div id="sn_s"><div></div></div>
-<nav id="sn"><button type="button" data-s="0"><i>🏠</i>Accueil</button><button type="button" data-s="1"><i>📚</i>Pédagogie</button><button type="button" data-s="2"><i>👥</i>Ma classe</button><button type="button" data-s="3"><i>🗂️</i>Administration</button></nav>
 <script>
 (function(){
-var E={1:[["pl","📅 Planification des apprentissages"],["fx","📄 Fiches pédagogiques et exemplaires"],["gd","📖 Guide pédagogique"],["doc","📚 Documentation"],["ca","🧑‍🏫 Cellules d’animation"]],
-2:[["pm","✅ Présences mensuelles"],["bu","📊 Bulletins des élèves"]],
-3:[["dm","✉️ Demandes administratives"],["da","🗂️ Documents administratifs"],["cz","🗜️ Outils : compresseur"]]};
-var s=document.getElementById("sn_s"),box=s.firstChild;
-function add(t,f){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=f;box.appendChild(b)}
-document.getElementById("sn").onclick=function(e){
-var b=e.target.closest("button");if(!b)return;var l=E[b.dataset.s];
-if(!l){s.classList.remove("on");window.scrollTo(0,0);return}
-box.textContent="";
-l.forEach(function(x){add(x[1],function(){
-if(x[0]==="doc"){box.innerHTML="<p><b>📚 Documentation</b><br>Aucun document pour le moment.</p>";return}
-s.classList.remove("on");var g=document.querySelector('#db .hm-tile[data-go="'+x[0]+'"]');if(g)g.click()})});
-s.classList.add("on")};
-s.onclick=function(e){if(e.target===s)s.classList.remove("on")};
+var g=document.querySelector("#db .hm-grid"),prof=document.querySelector("#db .hm-prof");if(!g||!prof)return;
+function title(t,ref){var h=document.createElement("h2");h.className="sp_t";h.textContent=t;ref.parentNode.insertBefore(h,ref)}
+title("1. Accueil",prof);
+var bar=document.querySelector("#db .hm-bar");if(bar)bar.style.display="none";
+function tile(icon,text,f){var b=document.createElement("button");b.type="button";b.className="hm-tile";b.innerHTML="<i>"+icon+"</i><span>"+text+"</span>";b.onclick=f;return b}
+var doc=tile("📚","Documentation",function(){alert("Documentation : aucun document pour le moment.")});
+var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
+var last=g;
+[["2. Espace pédagogique",["pl","fx","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz"]],["5. Administration",["dm",me]]].forEach(function(s){
+var d=document.createElement("div");d.className="hm-grid sp_g";
+s[1].forEach(function(x){var t=typeof x==="string"?g.querySelector('[data-go="'+x+'"]'):x;if(t)d.appendChild(t)});
+last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
+if(!g.children.length)g.style.display="none";
 })();
 </script>
 </body></html>
