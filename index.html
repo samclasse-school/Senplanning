@@ -1882,11 +1882,12 @@ o.innerHTML='<button type="button" style="padding:8px 14px">‹ Retour</button><
 o.querySelector("button").onclick=function(){o.remove()};document.body.appendChild(o)});
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
 var last=g;
-[["2. Espace pédagogique",["pl","fx","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz"]],["5. Administration",["dm",me]]].forEach(function(s){
+[["2. Espace pédagogique",["pl","fx","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz"]],["5. Administration",["dm"]]].forEach(function(s){
 var d=document.createElement("div");d.className="hm-grid sp_g";
 s[1].forEach(function(x){var t=typeof x==="string"?g.querySelector('[data-go="'+x+'"]'):x;if(t)d.appendChild(t)});
 last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
 if(!g.children.length)g.style.display="none";
+var nw=document.getElementById("db_nw");if(nw){var nt=nw.previousElementSibling;if(nt&&nt.classList.contains("sec"))g.parentNode.insertBefore(nt,g);g.parentNode.insertBefore(nw,g)}
 })();
 </script>
 </body></html>
