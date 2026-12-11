@@ -1914,6 +1914,16 @@ nav.querySelector("button").classList.add("cat-on");
 #dr .tb{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600;color:#0f2a4d}
 #dr .tb.on{background:#0f2a4d;color:#fff;border-color:#0f2a4d}
 #dr #lo{margin-top:14px;background:#0f2a4d;color:#fff;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:15px;text-align:center}
+/* Défilement vertical du menu quand il y a beaucoup d'onglets */
+#dr{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#dr>*{flex-shrink:0}
+#dr #dtabs{overflow:visible;white-space:normal}
+#dr .dh{position:sticky;top:0;z-index:2}
+/* Ordinateur : molette et barre de défilement visible */
+#dr{height:100vh;height:100dvh;scrollbar-width:thin;scrollbar-color:#9fb2cc transparent}
+#dr::-webkit-scrollbar{width:8px}
+#dr::-webkit-scrollbar-thumb{background:#9fb2cc;border-radius:8px}
+#dr::-webkit-scrollbar-track{background:transparent}
 </style>
 <style>
 #spl .bk{position:relative;width:76px;height:52px;margin:26px auto 14px;perspective:400px}
