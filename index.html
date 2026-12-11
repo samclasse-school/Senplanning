@@ -1927,4 +1927,14 @@ d.blob.arrayBuffer().then(function(b){return pdfjsLib.getDocument({data:b}).prom
 o.querySelectorAll('a[href$=".pdf"]').forEach(function(l){l.onclick=function(e){e.preventDefault();fetch(l.getAttribute("href")).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){read({blob:b})}).catch(function(){alert("Document introuvable ou connexion indisponible.")})}});
 show()};
 </script>
+<script>
+(function(){
+var K="sc_onglet",saved=null;
+try{saved=sessionStorage.getItem(K)}catch(e){}
+function save(t){try{sessionStorage.setItem(K,t)}catch(e){}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tb[data-t]");if(b)save(b.dataset.t)},true);
+window.addEventListener("popstate",function(e){save((e.state&&e.state.pane)||"db")});
+window.addEventListener("load",function(){if(!saved||saved==="db")return;var b=document.querySelector('.tb[data-t="'+saved+'"]');if(b)b.click()});
+})();
+</script>
 </body></html>
