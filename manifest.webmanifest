@@ -1,10 +1,11 @@
 {
+  "id": "/Senplanning/",
   "name": "Sama classe",
   "short_name": "Sama classe",
   "description": "Planification, présences, bulletins et guides pédagogiques",
   "lang": "fr",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/Senplanning/index.html",
+  "scope": "/Senplanning/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0d2747",
