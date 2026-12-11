@@ -303,6 +303,7 @@ body.gd-on #bn{display:none!important}
 .nwx{padding:0 12px}#db_nw{max-height:360px;overflow-y:auto!important;overflow-x:hidden!important}.nwx .nwi{border-bottom:1px solid #d5dce8;padding:8px 0!important}.nwx .nwi:last-child{border-bottom:0}.nwx .nwi{display:block;white-space:normal;font-size:15px;line-height:1.45;padding:2px 0}.nwx .nwi b{display:inline-block;margin-right:6px}
 </style>
 <div id="db" class="pane on"><div class="shell">
+<div id="gs" style="margin:12px 14px 0;max-width:980px"><input id="gs_q" type="search" placeholder="🔍 Rechercher dans l’application…" autocomplete="off" style="width:100%;padding:12px 14px;border:1px solid #b9c4d4;border-radius:12px;font:inherit;font-size:16px;background:var(--card,#fff);color:var(--fg,#1b2433)"><div id="gs_r" style="margin-top:8px"></div></div>
 <style>
 #db .hm-head{background:#0f2a4d;color:#fff;padding:18px 16px 26px;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px;position:relative}
 #db .hm-head .lg{font-size:34px}
@@ -2230,6 +2231,63 @@ if(d.o!=null){S=Object.assign(blank(),JSON.parse(JSON.stringify(HS[+d.o].d)));sa
 else if(d.p!=null)pdf(HS[+d.p].d);
 else if(d.x!=null){HS.splice(+d.x,1);hsave();hdraw()}});
 form();prev();hdraw();
+})();
+</script>
+<style>
+/* Affichage sur ordinateur : contenu centré et barre d’onglets défilante */
+@media (min-width:700px){.pane>main{max-width:980px;margin:0 auto}#dtabs{overflow-x:auto;white-space:nowrap}}
+</style>
+<script>
+/* Reprise après rechargement : on rouvre le dernier onglet et on retrouve la position de défilement */
+(function(){
+var KT="app_last_tab",KS="app_last_scroll";
+function tabBtn(id){return document.querySelector('.tb[data-t="'+id+'"]')}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('.tb[data-t]');if(b)SLS.setItem(KT,b.dataset.t)},true);
+var sv;window.addEventListener("scroll",function(){clearTimeout(sv);sv=setTimeout(function(){SLS.setItem(KS,String(window.scrollY||0))},150)},{passive:true});
+function restore(){var t=SLS.getItem(KT),b=t&&t!=="db"?tabBtn(t):null;if(b)b.click();var y=+SLS.getItem(KS)||0;setTimeout(function(){window.scrollTo(0,y)},300)}
+if(document.readyState==="complete")setTimeout(restore,200);else window.addEventListener("load",function(){setTimeout(restore,200)});
+})();
+</script>
+<script>
+/* Recherche globale : résultats en liste, comme les suggestions d’un moteur de recherche */
+(function(){
+var Q=document.getElementById("gs_q"),R=document.getElementById("gs_r"),T=null;
+function nz(c){var b=c.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();return b?b[0]:c}
+function norm(t){var o="";for(var i=0;i<t.length;i++)o+=nz(t[i]);return o}
+function clean(el){var c=el.cloneNode(true);c.querySelectorAll("script,style").forEach(function(x){x.remove()});return c.textContent.replace(/\s+/g," ")}
+function ttl(id){var t=TABS.filter(function(x){return x.id===id})[0];return t?t.title:id}
+function search(q){
+ var nq=norm(q.trim());R.textContent="";if(nq.length<2)return;
+ var rows=[];
+ document.querySelectorAll(".pane").forEach(function(p){
+  if(p.id==="db")return;
+  var t=clean(p),n=norm(t),hits=[],i=n.indexOf(nq);
+  while(i>=0&&hits.length<200){hits.push(i);i=n.indexOf(nq,i+nq.length)}
+  hits.slice(0,3).forEach(function(k){rows.push({id:p.id,t:t,i:k,len:nq.length,count:hits.length})});
+ });
+ if(!rows.length){var e=document.createElement("div");e.textContent="Aucun résultat dans l’application.";e.style.cssText="padding:14px 4px;color:var(--mu,#6b7a90)";R.appendChild(e);return}
+ rows.slice(0,12).forEach(function(r){
+  var row=document.createElement("div");
+  row.style.cssText="display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--bd,#e3e8ef);cursor:pointer";
+  var ic=document.createElement("span");ic.textContent="🔍";ic.style.cssText="flex:0 0 40px;height:40px;border-radius:50%;background:var(--ac2,#eef2f7);display:flex;align-items:center;justify-content:center";
+  var col=document.createElement("div");col.style.cssText="flex:1;min-width:0;color:var(--fg,#1b2433)";
+  var line=document.createElement("div");line.style.cssText="font-size:16px;line-height:1.35;word-break:break-word";
+  var a=Math.max(0,r.i-40),z=Math.min(r.t.length,r.i+r.len+60);
+  line.appendChild(document.createTextNode((a>0?"…":"")+r.t.slice(a,r.i)));
+  var bm=document.createElement("b");bm.textContent=r.t.slice(r.i,r.i+r.len);line.appendChild(bm);
+  line.appendChild(document.createTextNode(r.t.slice(r.i+r.len,z)+(z<r.t.length?"…":"")));
+  var sub=document.createElement("div");sub.textContent=ttl(r.id)+(r.count>3?" · "+r.count+" résultats":"");sub.style.cssText="font-size:13px;color:var(--mu,#6b7a90);margin-top:3px";
+  col.appendChild(line);col.appendChild(sub);
+  var up=document.createElement("button");up.type="button";up.textContent="↖";up.setAttribute("aria-label","Reprendre ce mot dans la recherche");
+  up.style.cssText="flex:0 0 auto;border:0;background:none;font-size:20px;color:var(--mu,#6b7a90);padding:6px;cursor:pointer";
+  up.onclick=function(e){e.stopPropagation();Q.value=r.t.slice(r.i,r.i+r.len);search(Q.value)};
+  row.appendChild(ic);row.appendChild(col);row.appendChild(up);
+  row.onclick=function(){R.textContent="";Q.value="";go(r.id)};
+  R.appendChild(row);
+ });
+}
+R.style.cssText="margin-top:6px;background:var(--card,#fff);border-radius:14px;padding:0 12px;box-shadow:0 2px 8px rgba(0,0,0,.12)";
+Q.addEventListener("input",function(){clearTimeout(T);T=setTimeout(function(){search(Q.value)},200)});
 })();
 </script>
 </body></html>
