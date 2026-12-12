@@ -575,7 +575,6 @@ bell.addEventListener("click",function(){bd.hidden=true;try{localStorage.setItem
 if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.addEventListener("resize",layout);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
 })();</script>
-<div style="padding:14px 16px 0"><button type="button" onclick="document.getElementById('lo').click()" style="width:100%;padding:14px;border-radius:14px;border:0;background:#0f2a4d;color:#fff;font-weight:700;font-size:15px;cursor:pointer">🚪 Se déconnecter</button></div>
 <script>(function(){var n=0,t=setInterval(function(){var lu=document.getElementById("lu"),lus=document.getElementById("lus");if(lu&&lu.textContent){document.getElementById("db_nm").textContent=lu.textContent;var av=document.getElementById("db_av"),lim=document.getElementById("lav"),im=lim&&lim.querySelector("img");if(im){if(!av.querySelector("img")||av.querySelector("img").src!==im.src){av.innerHTML="";var c=document.createElement("img");c.src=im.src;c.alt="";av.appendChild(c)}}else{av.textContent=(lu.textContent.trim()[0]||"?").toUpperCase()}document.getElementById("db_ns").textContent=lus?lus.textContent:""}if(++n>200)clearInterval(t)},300)})();</script>
 <div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div>
 <script>(function(){var Q=[
@@ -1613,7 +1612,7 @@ b.dataset.c="";b.textContent="🚪 Se déconnecter";if(window.__gt)window.__gt.a
 #upd .later{background:transparent;color:#fff;text-decoration:underline}
 #upd:not(.o){display:none}
 </style>
-<div id="upd" role="status"><span>🔄 Une nouvelle version est prête. Rechargez la page (↻) pour l’installer.</span><button id="upd_no" class="later" type="button">Compris</button></div>
+<div id="upd" role="status"><button id="upd_go" type="button" onclick="location.reload()">🔄 Mettre à jour</button><button id="upd_no" class="later" type="button" aria-label="Fermer">✕</button></div>
 <script>(function(){
 if(!("serviceWorker" in navigator))return;
 var bar=document.getElementById("upd");
@@ -2592,6 +2591,12 @@ body{min-height:100vh;min-height:100dvh}
  #db .qt .qq{font-size:13px !important;line-height:1.35 !important}
  #db .qt .qa{margin-top:3px !important}
 }
+</style>
+<style id="fix-upd">/* message de mise à jour : petit, en haut à droite */
+#upd{position:fixed !important;top:calc(12px + env(safe-area-inset-top,0px)) !important;right:8px !important;left:auto !important;bottom:auto !important;width:max-content !important;margin:0 !important;padding:4px !important;gap:2px !important;align-items:center;border-radius:999px !important;background:#1f3a5f !important;color:#fff !important;z-index:2990 !important;transform:none !important}
+#upd.o{display:flex !important}
+#upd button{font:600 12px system-ui,sans-serif !important;background:transparent !important;color:#fff !important;border:0 !important;padding:6px 8px !important;margin:0 !important;cursor:pointer;white-space:nowrap}
+body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !important}
 </style>
 <style id="fix-menu">
 /* Menu : couleurs fixes, lisibles sur téléphone et ordinateur, en mode clair ou sombre */
