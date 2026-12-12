@@ -328,7 +328,7 @@ function ts(){return firebase.firestore.FieldValue.serverTimestamp()}
 function grace(){var G=PAY.grace,c=user&&user.metadata&&user.metadata.creationTime?new Date(user.metadata.creationTime):null,j=new Date(G.jusqu);return(c&&c.getTime()<new Date(G.avant).getTime()&&j.getTime()>Date.now())?j:null}
 function essai(){var c=user&&user.metadata&&user.metadata.creationTime?new Date(user.metadata.creationTime):null;if(!c)return null;var f=new Date(c.getTime()+PAY.essai*864e5);return f.getTime()>Date.now()?f:null}
 function bienvenue(){var k="sw_bv_"+user.uid;if(ck(k)||g("bvn"))return;ck(k,"1");var o=el("div");o.id="bvn";o.style.cssText="position:fixed;inset:0;z-index:2995;background:rgba(5,15,30,.65);display:flex;align-items:center;justify-content:center;padding:20px";var b=el("div");b.style.cssText="max-width:360px;background:#fff;color:#14213d;border-radius:16px;padding:22px;text-align:center;font:15px/1.5 system-ui,sans-serif";b.appendChild(el("h2",null,"Bienvenue sur Sama classe !"));b.appendChild(el("p",null,"Vous avez "+PAY.essai+" jours d’essai gratuit pour découvrir l’application."));var x=el("button","pw-go","Commencer");x.type="button";x.onclick=function(){o.remove()};b.appendChild(x);o.appendChild(b);document.body.appendChild(o)}
-function libre(){var f=essai(),gd=grace();if(gd&&(!f||gd>f)){var n=Math.ceil((gd.getTime()-Date.now())/864e5),m="Mode démo. Période gratuite : "+n+" jour(s) restant(s), jusqu’au "+fd(gd);pill(null,m,true);return true}if(f){var j=Math.ceil((f.getTime()-Date.now())/864e5);var t="Mode démo. Essai gratuit de "+PAY.essai+" jours : "+j+" restant(s).";pill(null,t,true);bienvenue();return true}return false}
+function libre(){var f=essai(),gd=grace();if(gd&&(!f||gd>f)){var n=Math.ceil((gd.getTime()-Date.now())/864e5),m="Mode démo : "+n+" jour(s) gratuit(s) restant(s)";pill(null,m,true);return true}if(f){var j=Math.ceil((f.getTime()-Date.now())/864e5);var t="Mode démo : essai, "+j+" jour(s) restant(s)";pill(null,t,true);bienvenue();return true}return false}
 function ouvrir(){manuel=true;g("pw_x").style.display="block";show(true);view("gerer")}
 function fermer(){manuel=false;g("pw_x").style.display="none";show(false)}
 function addSubBtn(){if(g("subb"))return;var lo=g("lo");if(!lo)return;var b=el("button",null,"🔑 Abonnement / code");b.id="subb";b.type="button";b.style.cssText="margin-top:auto;font:inherit;font-weight:600;text-align:left;border:0;background:transparent;color:var(--tfg);border-radius:12px;padding:14px 12px;cursor:pointer";lo.style.marginTop="0";lo.parentNode.insertBefore(b,lo);b.onclick=ouvrir}
@@ -340,7 +340,7 @@ function getDb(){if(db)return Promise.resolve(db);return(firebase.firestore?Prom
 function show(on){g("pw").style.display=on?"block":"none"}
 function msg(id,t,ok){var m=g(id);m.textContent=t||"";m.className="pw-er"+(ok?" ok":"")}
 function addDur(b,p){var d=new Date(b.getTime());if(p==="annuel")d.setFullYear(d.getFullYear()+1);else d.setMonth(d.getMonth()+(p==="mensuel"?1:3));return d}
-function pill(fin,t,fixe){var p=g("pwp"),s=t;p.dataset.fixe=fixe?"1":"";if(document.body.classList)document.body.classList.toggle("demo",!!fixe);if(!s&&fin){var j=Math.ceil((fin.getTime()-Date.now())/864e5);if(j>7){p.style.display="none";return}s="Abonnement : "+j+" jour(s) restant(s) (fin le "+fd(fin)+")"}if(!s){p.style.display="none";return}p.textContent=s;if(fixe){var bt=el("span",null,"👉 S’abonner");bt.style.cssText="display:block;width:max-content;margin:8px auto 0;padding:8px 24px;border-radius:999px;background:#fff;color:#a31515;font-weight:700;font-size:15px";p.appendChild(bt)}p.style.background=s.indexOf("Mode démo")===0?"#c62828":"";p.style.display="block"}
+function pill(fin,t,fixe){var p=g("pwp"),s=t;p.dataset.fixe=fixe?"1":"";if(document.body.classList)document.body.classList.toggle("demo",!!fixe);if(!s&&fin){var j=Math.ceil((fin.getTime()-Date.now())/864e5);if(j>7){p.style.display="none";return}s="Abonnement : "+j+" jour(s) restant(s) (fin le "+fd(fin)+")"}if(!s){p.style.display="none";return}p.textContent=s;if(fixe){var bt=el("span",null,"👉 S’abonner");bt.style.cssText="display:inline-block;white-space:nowrap;margin-left:8px;padding:3px 10px;border-radius:999px;background:#fff;color:#a31515;font-weight:700";p.appendChild(bt)}p.style.background=s.indexOf("Mode démo")===0?"#c62828":"";p.style.display="block"}
 g("pwp").onclick=function(){if(!this.dataset.fixe)this.style.display="none";if(user&&!isAdmin())ouvrir()};
 function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").className=p==="trimestre"?"on":"";g("pw_a").className=p==="annuel"?"on":"";g("pw_n").textContent="Montant à saisir : "+PAY[p].prix;var l=PAY[p].lien;g("pw_w").href=l.indexOf("REMPLACER")===0?"#":l;var w=PAY.contact,dn=(user&&user.displayName)||"",i=dn.indexOf(" – "),nm=i<0?dn:dn.slice(0,i);g("pw_wa").href=w.indexOf("REMPLACER")===0?"#":"https://wa.me/"+w+"?text="+encodeURIComponent("Bonjour, j’ai payé l’abonnement Sama classe ("+lb(p)+", "+PAY[p].prix+").\nNom : "+nm+"\nE-mail : "+((user&&user.email)||"")+"\nJe joins la preuve de paiement.")}
 g("pw_1").textContent="Mensuel\n"+PAY.mensuel.prix;g("pw_m").textContent="Trimestriel\n"+PAY.trimestre.prix;g("pw_a").textContent="Annuel\n"+PAY.annuel.prix;
@@ -2271,7 +2271,7 @@ var d=document.createElement("div");d.className="hm-grid sp_g";
 s[1].forEach(function(x){var t=typeof x==="string"?g.querySelector('[data-go="'+x+'"]'):x;if(t)d.appendChild(t)});
 last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
 if(!g.children.length)g.style.display="none";
-var nw=document.getElementById("db_nw");if(nw){var nt=nw.previousElementSibling;if(nt&&nt.classList.contains("sec"))g.parentNode.insertBefore(nt,g);g.parentNode.insertBefore(nw,g)}
+var nw=document.getElementById("db_nw");if(nw){var nt=nw.previousElementSibling;var ref=last.nextSibling;if(nt&&nt.classList.contains("sec"))last.parentNode.insertBefore(nt,ref);last.parentNode.insertBefore(nw,ref)}
 })();
 </script>
 <script>
@@ -2571,7 +2571,9 @@ document.addEventListener("click",function(){later(250)},true);
 new MutationObserver(function(){later(400)}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<style>body.demo .pane{padding-bottom:170px !important}</style>
+<style>body.demo .pane{padding-bottom:120px !important}
+#pwp{font-size:12px !important;padding:7px 10px !important;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box}
+body.gtw #pwp,body.gtw #bvn{display:none !important}</style>
 <style id="fix-fond">/* pas de zone grise en bas de l’écran */
 html,body{background:#eef2fa !important}
 body{min-height:100vh;min-height:100dvh}
