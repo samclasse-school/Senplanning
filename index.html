@@ -2580,6 +2580,19 @@ body{min-height:100vh;min-height:100dvh}
 @media (prefers-color-scheme:dark){html,body{background:#15181d !important}}
 @media (min-width:900px){html,body{background:#0c1f3a !important}}
 </style>
+<style id="fix-bas">/* bas de l’accueil raccourci (téléphone) */
+@media (max-width:899px){
+ body:has(#db.on) #fb{display:none !important}
+ body:has(#db.on) #pwp{bottom:calc(8px + env(safe-area-inset-bottom,0px)) !important}
+ body.demo #db.pane{padding-bottom:58px !important}
+ /* autres onglets : alerte à côté du bouton Retour, sur la même ligne */
+ body.demo:not(:has(#db.on)) #pwp{left:auto !important;right:8px !important;margin:0 !important;bottom:calc(12px + env(safe-area-inset-bottom,0px)) !important;max-width:calc(100% - 136px) !important}
+ body.demo .pane:not(#db){padding-bottom:72px !important}
+ #db .qt{margin:0 16px 6px !important;padding:8px 12px !important}
+ #db .qt .qq{font-size:13px !important;line-height:1.35 !important}
+ #db .qt .qa{margin-top:3px !important}
+}
+</style>
 <style id="fix-menu">
 /* Menu : couleurs fixes, lisibles sur téléphone et ordinateur, en mode clair ou sombre */
 #dr{background:#f4f7fb !important;color:#0f2a4d !important}
