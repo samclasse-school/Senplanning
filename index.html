@@ -741,7 +741,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <p class="cap">Choisis l’étape pour afficher les exemplaires de fiche correspondants.</p>
 <div class="sx" id="fx_tabs"></div>
 <div id="fx_list"></div>
-<style>.ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd2,#b9c4d4);border-radius:10px;background:var(--tbg,#fff);color:var(--tfg,#1b2433);text-decoration:none;font-weight:600}.ix b{color:var(--mu2,#5b6878);font-weight:400}</style><p class="sh">Autres fiches</p><a class="ix" href="documents/Fiches/Fiche_EPS_hebertisme_CP.pdf" target="_blank" rel="noopener"><span>📄 Fiche EPS – hébertisme, CP (1re étape)</span><b>›</b></a>
+<style>.ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd2,#b9c4d4);border-radius:10px;background:var(--tbg,#fff);color:var(--tfg,#1b2433);text-decoration:none;font-weight:600}.ix b{color:var(--mu2,#5b6878);font-weight:400}</style>
 </main></div>
 <style>
 #dm main{max-width:900px;margin:0 auto;padding:12px;color:var(--tx)}
@@ -1652,10 +1652,10 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
    Les fichiers sont à placer dans le dépôt GitHub, à côté de index.html.
    Exemple fiches : FICHES.e2 = [{t:"Fiche de lecture – CE1",f:"fiches/lecture-ce1.pdf"}]
    Exemple documents : DOCS = [{c:"Rentrée",t:"Liste de classe",f:"docs/liste.pdf"}]  (c = catégorie, facultatif) */
-var FICHES={e1:[{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"},{t:"Conjugaison (CE2) : fiches de conjugaison",f:"conjugaison_CE2.pdf"},{t:"Vocabulaire (CE2) : fiches de vocabulaire",f:"vocabulaire_CE2.pdf"},{t:"Grammaire (CE2) : fiches de grammaire",f:"grammaire_CE2.pdf"},{t:"Orthographe (CE1) : homophones ou/où et a/à, accord sujet-verbe",f:"orthographe_CE1.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}]};
+var FICHES={e1:[{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}],e4:[{t:"Génie en herbe : fiches 1 à 31 (20 fiches en un seul PDF)",f:"Genie_en_herbe.pdf"}]};
 var DOCS=[];
 /* =============================== */
-var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]];
+var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"],["e4","Autres","Génie en herbe"]];
 var cur="e1";try{var sv=SLS.getItem("fx_etape");if(sv&&FICHES[sv])cur=sv}catch(e){}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function item(x){return"<a class=\"ix\" href=\""+esc(encodeURI(x.f||"#"))+"\" target=\"_blank\" rel=\"noopener\"><span>📄 "+esc(x.t)+"</span><b>›</b></a>"}
@@ -2062,7 +2062,7 @@ var MENU=[
  {id:"pedagogie",titre:"Espace pédagogique",icone:"📖",modules:[
    {id:"pl",titre:"Planification des apprentissages"},
    {id:"et",titre:"Emplois du temps"},
-   {id:"fx",titre:"Exemplaires de fiches",sousMenus:["CI - CP","CE1 - CE2","CM1 - CM2"]},
+   {id:"fx",titre:"Exemplaires de fiches",sousMenus:["CI - CP","CE1 - CE2","CM1 - CM2","Autres : Génie en herbe"]},
    {id:"ep",titre:"Épreuves de composition"},
    {id:"fi",titre:"Rédiger une fiche"},
    {id:"gd",titre:"Guide pédagogique"},
