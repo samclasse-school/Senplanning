@@ -579,7 +579,7 @@ if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.add
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
 })();</script>
 <script>(function(){var n=0,t=setInterval(function(){var lu=document.getElementById("lu"),lus=document.getElementById("lus");if(lu&&lu.textContent){document.getElementById("db_nm").textContent=lu.textContent;var av=document.getElementById("db_av"),lim=document.getElementById("lav"),im=lim&&lim.querySelector("img");if(im){if(!av.querySelector("img")||av.querySelector("img").src!==im.src){av.innerHTML="";var c=document.createElement("img");c.src=im.src;c.alt="";av.appendChild(c)}}else{av.textContent=(lu.textContent.trim()[0]||"?").toUpperCase()}document.getElementById("db_ns").textContent=lus?lus.textContent:""}if(++n>200)clearInterval(t)},300)})();</script>
-<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div>
+<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div><div class="card" style="margin-top:12px"><h2 style="margin-top:0">📂 Autres</h2><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></div>
 <script>(function(){var Q=[
  {t:"« Il faut tout un village pour éduquer un enfant. »",a:"proverbe africain"},
  {t:"« Tant que les lions n’auront pas leurs propres historiens, l’histoire de la chasse glorifiera toujours le chasseur. »",a:"proverbe africain, souvent cité par Chinua Achebe (attribué)"},
@@ -1652,7 +1652,7 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
    Les fichiers sont à placer dans le dépôt GitHub, à côté de index.html.
    Exemple fiches : FICHES.e2 = [{t:"Fiche de lecture – CE1",f:"fiches/lecture-ce1.pdf"}]
    Exemple documents : DOCS = [{c:"Rentrée",t:"Liste de classe",f:"docs/liste.pdf"}]  (c = catégorie, facultatif) */
-var FICHES={e1:[{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}],e4:[{t:"Génie en herbe : fiches 1 à 31 (20 fiches en un seul PDF)",f:"Genie_en_herbe.pdf"}]};
+var FICHES={e1:[{t:"EPS – Hébertisme, CP (1re étape) : fiche de séance",f:"Fiche_hebertisme_CP.pdf"},{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}],e4:[{t:"Génie en herbe : fiches 1 à 31 (20 fiches en un seul PDF)",f:"Genie_en_herbe.pdf"}]};
 var DOCS=[];
 /* =============================== */
 var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"],["e4","Autres","Génie en herbe"]];
@@ -2652,5 +2652,24 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
 @media (prefers-color-scheme:dark){#db .sp_t{color:#ffffff !important}}
 @media (max-width:899px) and (prefers-color-scheme:dark){#app button.on,#ca button.on,#ca button.pri,#fx_tabs button.on{color:#0b0f16 !important}}
 #dm .dm_notice,#dm .dm_notice *{color:#5c3b00 !important;background-color:#fff3cd !important}
+</style>
+<style id="fix-menu-theme">
+/* Menu adapté au thème du téléphone : clair en mode clair, sombre en mode sombre */
+#dr{background:#f4f7fb !important;color:#0f2a4d !important}
+#dr .dh{background:#0f2a4d !important;color:#ffffff !important}
+#dr .tb,#dr #uh,#dr #subb,#dr #adb{background:#ffffff !important;color:#0f2a4d !important;border:1px solid #dbe3ef !important;opacity:1 !important}
+#dr .tb *,#dr #uh *{color:#0f2a4d !important}
+#dr .tb.on{background:#0f2a4d !important;color:#ffffff !important;border-color:#0f2a4d !important}
+#dr .tb.on *{color:#ffffff !important}
+#dr #lo{background:#0f2a4d !important;color:#ffffff !important}
+@media (prefers-color-scheme: dark){
+#dr{background:#1f2a3a !important;color:#ffffff !important}
+#dr .dh{background:#0f2a4d !important;color:#ffffff !important}
+#dr .tb,#dr #uh,#dr #subb,#dr #adb{background:#263349 !important;color:#ffffff !important;border:1px solid #3a4a66 !important}
+#dr .tb *,#dr #uh *{color:#ffffff !important}
+#dr .tb.on{background:#2b7bd6 !important;color:#ffffff !important;border-color:#2b7bd6 !important}
+#dr .tb.on *{color:#ffffff !important}
+#dr #lo{background:#2b7bd6 !important;color:#ffffff !important}
+}
 </style>
 </body></html>
