@@ -618,7 +618,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div id="msg" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;padding:10px 12px;border-radius:10px;z-index:20;text-align:center"></div>
 </div>
 <div id="ca" class="pane"><main>
-<h1>🧑‍🏫 Cellules d’animation pédagogique<small style="display:block;font-size:11px;font-weight:400;color:var(--mu)">Planning des activités – année scolaire</small></h1><div class="card" id="cap_card"><h2>📝 Cellule d’animation assistée</h2><p class="cap">Enregistrez une cellule à laquelle vous avez participé. Les données restent sur cet appareil.</p>
+<h1>🧑‍🏫 Cellules d’animation pédagogique<small style="display:block;font-size:11px;font-weight:400;color:var(--mu)">Planning des activités – année scolaire</small></h1><div id="ca_home" style="margin:10px 0"><p style="margin:4px 0 12px;color:#5d6b82;font-size:14px">Choisissez une option :</p><button type="button" id="ca_t1" style="display:block;width:100%;text-align:left;padding:16px;margin:0 0 12px;border-radius:14px;border:1px solid #b9c4d4;background:#fff;color:#14213d;font:inherit;cursor:pointer"><b style="font-size:16px">📅 Planification des cellules</b><br><small style="color:#5d6b82">Le planning des activités de l’année</small></button><button type="button" id="ca_t2" style="display:block;width:100%;text-align:left;padding:16px;margin:0 0 12px;border-radius:14px;border:1px solid #b9c4d4;background:#fff;color:#14213d;font:inherit;cursor:pointer"><b style="font-size:16px">📝 Enregistrer une cellule assistée</b><br><small style="color:#5d6b82">Une cellule à laquelle vous avez participé</small></button></div><div id="ca_back_wrap" style="display:none;margin:8px 0"><button type="button" id="ca_back" style="padding:8px 14px;border-radius:10px;border:1px solid #b9c4d4;background:#fff;color:#14213d;font:inherit;font-weight:700;cursor:pointer">‹ Retour aux options</button></div>
+<div class="card" id="cap_card"><h2>📝 Cellule d’animation assistée</h2><p class="cap">Enregistrez une cellule à laquelle vous avez participé. Les données restent sur cet appareil.</p>
 <div class="row">
 <div class="f"><label>Activité *</label><input id="cap_act" placeholder="Animation Pédagogique - Français"></div>
 <div class="f"><label>Titre de la leçon / Thème *</label><input id="cap_tit" placeholder="Stratégies de compréhension de texte"></div>
@@ -631,7 +632,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div class="f"><label>Notes et compte rendu</label><textarea id="cap_notes" rows="4" placeholder="Points clés, déroulement de la séance..."></textarea></div>
 <div class="f"><label>Conclusions et résolutions</label><textarea id="cap_conc" rows="3" placeholder="Décisions et recommandations..."></textarea></div>
 <h3>Liste nominative des participants</h3>
-<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="border:1px solid #b9c4d4;padding:4px">N°</th><th style="border:1px solid #b9c4d4;padding:4px">Nom et prénoms</th><th style="border:1px solid #b9c4d4;padding:4px">Fonction / École</th><th style="border:1px solid #b9c4d4;padding:4px">Présent</th></tr></thead><tbody id="cap_rows"></tbody></table>
+<div style="overflow-x:auto;max-width:100%"><table style="min-width:520px;width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="border:1px solid #b9c4d4;padding:4px">N°</th><th style="border:1px solid #b9c4d4;padding:4px">Nom et prénoms</th><th style="border:1px solid #b9c4d4;padding:4px">Fonction / École</th><th style="border:1px solid #b9c4d4;padding:4px">Présent</th></tr></thead><tbody id="cap_rows"></tbody></table></div>
 <div class="row" style="margin-top:8px"><button type="button" id="cap_addrow">+ Ajouter une ligne</button><button type="button" id="cap_delrow">Retirer la dernière</button></div>
 <div class="row" style="margin-top:10px"><button type="button" id="cap_save">💾 Enregistrer</button><button type="button" id="cap_new">Nouvelle saisie</button></div>
 <p id="cap_msg" style="font-size:13px;margin:6px 0 0"></p>
@@ -714,12 +715,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div id="bu" class="pane">
 <h2>Bulletins de notes</h2>
 <details class="card np" id="bu_dh"><summary><b>En-tête de la classe</b> <span class="mu">(à saisir une seule fois)</span></summary>
-<label>École</label><input data-h="ecole">
+<div class="row"><div><label>IA (Inspection d’Académie)</label><input data-h="ia"></div><div><label>IEF (Inspection de l’Éducation et de la Formation)</label><input data-h="ief"></div></div><label>École</label><input data-h="ecole">
 <div class="row"><div><label>Maître / Maîtresse</label><input data-h="maitre"></div><div><label>Classe</label><input data-h="classe" placeholder="CE2"></div></div>
 <div class="row"><div><label>Année scolaire</label><input data-h="annee" placeholder="2026-2027"></div><div><label>Évaluation</label><select data-h="trim"><option>1er trimestre</option><option>2ième trimestre</option><option>3ième trimestre</option></select></div></div>
 </details>
 <details class="card np"><summary><b>Barème et appréciation</b></summary>
-<p class="mu">Note maximale de chaque ligne (10 par défaut).</p><div id="bu_max"></div>
+<p style="color:#c62828;font-weight:700;margin:6px 0">⚠️ Barème par défaut : sur 10 (modifiable). Note maximale de chaque ligne ci-dessous.</p><div id="bu_max"></div>
 <label>Moyenne sur (échelle de l’école)</label><input inputmode="decimal" data-h="echelle" placeholder="10"><p class="mu">Seuils des appréciations (Très satisfaisant, Satisfaisant, Assez satisfaisant, Peu satisfaisant) et seuil d’admission.</p>
 <div class="row r4"><div><label>Très satisf.</label><input inputmode="decimal" data-th="0"></div><div><label>Satisf.</label><input inputmode="decimal" data-th="1"></div><div><label>Assez satisf.</label><input inputmode="decimal" data-th="2"></div><div><label>Peu satisf.</label><input inputmode="decimal" data-th="3"></div></div>
 <label>Admis à partir de</label><input inputmode="decimal" data-adm="1">
@@ -978,10 +979,7 @@ document.getElementById("et_list").innerHTML=h;
 <h1>🗂️ Documents administratifs</h1>
 <p class="cap">Les documents administratifs utiles pour la classe et l’école.</p>
 <div id="da_list"></div><div class="sc_box"><h2>📚 Documents scolaires</h2><p class="cap">Renseignez les informations, vérifiez l’aperçu, puis imprimez ou enregistrez en PDF.</p><div class="sc_btns"><button type="button" data-sc="cert">📜 Certificat de scolarité</button><button type="button" data-sc="carte">🪪 Carte scolaire</button><button type="button" data-sc="conv">📨 Convocation de parent d’élève (2 par page A4)</button></div></div>
-<div class="sc_box" id="ln_box"><h2>📋 Liste nominative de la classe</h2><p class="cap">Liste vide au départ. Renseignez les élèves une seule fois : ils seront proposés automatiquement dans les documents scolaires.</p>
-<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="border:1px solid #b9c4d4;padding:4px">N°</th><th style="border:1px solid #b9c4d4;padding:4px">Nom</th><th style="border:1px solid #b9c4d4;padding:4px">Prénoms</th><th style="border:1px solid #b9c4d4;padding:4px">Né(e) le</th><th style="border:1px solid #b9c4d4;padding:4px">Sexe</th><th style="border:1px solid #b9c4d4;padding:4px">Matricule</th></tr></thead><tbody id="ln_rows"></tbody></table></div>
-<div class="sc_btns"><button type="button" id="ln_add">+ Ajouter un élève</button><button type="button" id="ln_save">💾 Enregistrer la liste</button><button type="button" id="ln_del">Retirer le dernier élève</button></div>
-<p id="ln_msg" style="font-size:13px;margin:6px 0 0"></p></div>
+
 </main></div>
 <div id="cz" class="pane"><main>
 <h1>🗜️ Compresseur de documents</h1>
@@ -1287,7 +1285,7 @@ const has=v=>v!==""&&v!=null;
 const ig=has(H.ing)?String(H.ing):String(cnt("M")),inf=has(H.inf)?String(H.inf):String(cnt("F"));
 const tot=(a,b)=>(!has(a)&&!has(b))?"":String((num(a)||0)+(num(b)||0));
 const F="#e8eef6";
-A(12,8,26,12,"École",{box:0,b:1,fs:13,al:"l"});A(40,8,160,12,H.ecole,{b:1,fs:11});
+A(12,8,26,12,"École",{box:0,b:1,fs:13,al:"l"});A(40,8,160,12,H.ecole,{b:1,fs:11}); A(12,3,186,4,"IA : "+(H.ia||"……………")+"        IEF : "+(H.ief||"……………"),{box:0,al:"l",fs:8});
 A(12,24,110,5,"M/MME : "+(H.maitre||"……………………"),{box:0,al:"l",fs:8});
 A(12,29,110,5,"CLASSE : "+(H.classe||"……………"),{box:0,al:"l",fs:8});
 A(12,38,50,6,"N° d’ordre de l’élève :",{box:0,al:"l",fs:8});A(62,38,38,6,el.no||String(i+1));
@@ -2766,8 +2764,8 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
       ["ecole","École","text",""],["prenom","Prénom","text",""],["nom","Nom","text",""],
       ["ne","Né(e) le","text",""],["sexe","Sexe","select",["","F","M"]],
       ["classe","Classe","text","CE2"],["annee","Année scolaire","text","2026-2027"],["centre","Centre","text",""]],
-      rendu:function(v){return '<div class="sc_card"><div class="hd"><span>🇸🇳</span><b>'+L(v.ecole)+'</b><span>Logo</span></div>'+
-        '<div class="ti">CARTE D’IDENTITÉ SCOLAIRE</div><div class="row"><div class="ph">Photo</div>'+
+      rendu:function(v){var ph=v.photo?'<img src="'+v.photo+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px">':'Photo';return '<div class="sc_card"><div class="hd"><span>🇸🇳</span><b>'+L(v.ecole)+'</b><span>Logo</span></div>'+
+        '<div class="ti">CARTE D’IDENTITÉ SCOLAIRE</div><div class="row"><div class="ph">'+ph+'</div>'+
         '<div class="fl"><div>Prénom : '+L(v.prenom)+'</div><div>Nom : '+L(v.nom)+'</div><div>Né(e) le : '+L(v.ne)+'</div><div>Sexe : '+L(v.sexe)+'</div><div>Centre : '+L(v.centre)+'</div>'+
         '</div></div><div style="margin-top:8px;font-size:13px;display:flex;justify-content:space-between"><b>Classe : '+L(v.classe)+'</b><b>'+L(v.annee)+'</b></div></div>'}},
     conv:{titre:"Convocation de parent d’élève",champs:[
@@ -2790,19 +2788,20 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
         return c}
     }
   };
-  var cur=null;
-  function vals(){var o={};var inputs=document.querySelectorAll("#sc_form [data-k]");for(var i=0;i<inputs.length;i++){o[inputs[i].getAttribute("data-k")]=inputs[i].value}return o}
+  var cur=null;var photo=null;
+  function vals(){var o={photo:photo};var inputs=document.querySelectorAll("#sc_form [data-k]");for(var i=0;i<inputs.length;i++){o[inputs[i].getAttribute("data-k")]=inputs[i].value}return o}
   function apercu(){var v=vals();var h=DEFS[cur].rendu(v);document.getElementById("sc_print_area").innerHTML=h;
     if(cur==="conv"){document.getElementById("sc_print_area").innerHTML=h+'<div class="sc_cut">✂ ligne de découpe (2 convocations par page A4)</div>'+h}}
-  function ouvrir(kind){cur=kind;var d=DEFS[kind];document.getElementById("sc_title").textContent=d.titre;
+  function ouvrir(kind){cur=kind;photo=null;var d=DEFS[kind];document.getElementById("sc_title").textContent=d.titre;
     var f=document.getElementById("sc_form");var hh="";
     d.champs.forEach(function(c){var k=c[0],lab=c[1],type=c[2],def=c[3];var inp;
       if(type==="select"){inp='<select data-k="'+k+'">'+def.map(function(o){return '<option value="'+esc(o)+'">'+esc(o||"—")+'</option>'}).join("")+'</select>'}
       else if(type==="textarea"){inp='<textarea rows="3" data-k="'+k+'">'+esc(def)+'</textarea>'}
       else{inp='<input type="text" data-k="'+k+'" value="'+esc(def)+'">'}
       hh+='<label>'+lab+inp+'</label>'});
-    f.innerHTML=hh;
-    var ls=window.__listeNominative?window.__listeNominative():[];
+    f.innerHTML=(kind==="carte"?'<label>Photo de l’élève (appareil photo ou galerie)<input type="file" accept="image/*" id="sc_photo"></label>':'')+hh;
+    if(kind==="carte"){var pf=document.getElementById("sc_photo");pf.onchange=function(){var fl=pf.files&&pf.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){photo=r.result;apercu()};r.readAsDataURL(fl)}}
+    var ls=[];
     if(ls.length&&kind!=="cap"){var wrap=document.createElement("label");wrap.innerHTML='Choisir un élève de la liste nominative<select id="sc_pick"><option value="">— saisie manuelle —</option></select>';
       var sel=wrap.querySelector("select");ls.forEach(function(p,k){var o=document.createElement("option");o.value=k;o.textContent=(p.prenom+" "+p.nom).trim();sel.appendChild(o)});
       f.insertBefore(wrap,f.firstChild);
@@ -2830,7 +2829,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
   function store(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
   var TD='style="border:1px solid #b9c4d4;padding:4px"';
   function addRow(){var tr=document.createElement("tr");
-    tr.innerHTML='<td '+TD+' class="cap_n" style="text-align:center"></td><td '+TD+'><input data-f="nom" style="width:100%;box-sizing:border-box"></td><td '+TD+'><input data-f="fn" style="width:100%;box-sizing:border-box"></td><td '+TD+' style="text-align:center"><input type="checkbox" data-f="pr"></td>';
+    tr.innerHTML='<td '+TD+' class="cap_n" style="text-align:center"></td><td '+TD+'><input data-f="nom" style="width:100%;min-width:130px;box-sizing:border-box"></td><td '+TD+'><input data-f="fn" style="width:100%;min-width:130px;box-sizing:border-box"></td><td '+TD+' style="text-align:center"><input type="checkbox" data-f="pr"></td>';
     $("cap_rows").appendChild(tr);renum()}
   function renum(){Array.prototype.forEach.call($("cap_rows").children,function(tr,k){tr.querySelector(".cap_n").textContent=k+1})}
   function lignes(){return Array.prototype.map.call($("cap_rows").children,function(tr){return {nom:tr.querySelector('[data-f="nom"]').value.trim(),fn:tr.querySelector('[data-f="fn"]').value.trim(),pr:tr.querySelector('[data-f="pr"]').checked}}).filter(function(p){return p.nom})}
@@ -2862,37 +2861,23 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
   resetForm();rendreListe();
 })();
 </script>
-<script id="ln-js">
+<script id="ca-tabs-js">
 (function(){
-  var KEY="sc_liste_nom_v1";
-  function $(i){return document.getElementById(i)}
-  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  var TD='style="border:1px solid #b9c4d4;padding:3px"';
-  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
-  function store(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
-  function addRow(p){var tr=document.createElement("tr");p=p||{};
-    tr.innerHTML='<td '+TD+' class="ln_n" style="text-align:center"></td>'+
-      '<td '+TD+'><input data-f="nom" value="'+esc(p.nom)+'" style="width:100%;min-width:90px;box-sizing:border-box"></td>'+
-      '<td '+TD+'><input data-f="prenom" value="'+esc(p.prenom)+'" style="width:100%;min-width:90px;box-sizing:border-box"></td>'+
-      '<td '+TD+'><input data-f="ne" value="'+esc(p.ne)+'" style="width:100%;min-width:80px;box-sizing:border-box"></td>'+
-      '<td '+TD+'><select data-f="sexe" style="width:100%"><option value=""></option><option value="F"'+(p.sexe==="F"?" selected":"")+'>F</option><option value="M"'+(p.sexe==="M"?" selected":"")+'>M</option></select></td>'+
-      '<td '+TD+'><input data-f="mat" value="'+esc(p.mat)+'" style="width:100%;min-width:80px;box-sizing:border-box"></td>';
-    $("ln_rows").appendChild(tr);renum()}
-  function renum(){Array.prototype.forEach.call($("ln_rows").children,function(tr,k){tr.querySelector(".ln_n").textContent=k+1})}
-  function lire(){return Array.prototype.map.call($("ln_rows").children,function(tr){
-      function v(f){return tr.querySelector('[data-f="'+f+'"]').value.trim()}
-      return {nom:v("nom"),prenom:v("prenom"),ne:v("ne"),sexe:tr.querySelector('[data-f="sexe"]').value,mat:v("mat")}
-    }).filter(function(p){return p.nom||p.prenom})}
-  function afficher(){var a=load();$("ln_rows").innerHTML="";a.forEach(function(p){addRow(p)});
-    $("ln_msg").style.color="#5d6b82";
-    $("ln_msg").textContent=a.length?(a.length+" élève(s) enregistré(s)."):"Aucun élève enregistré. Cliquez sur « Ajouter un élève »."}
-  document.addEventListener("click",function(e){var t=e.target;if(!t||!t.id)return;
-    if(t.id==="ln_add"){addRow({});$("ln_msg").textContent="";return}
-    if(t.id==="ln_del"){var r=$("ln_rows");if(r.lastElementChild)r.removeChild(r.lastElementChild);renum();return}
-    if(t.id==="ln_save"){var a=lire();store(a);afficher();$("ln_msg").style.color="#1f7a4d";$("ln_msg").textContent="Liste enregistrée ("+a.length+" élève(s))."}
+  function mode(m){var main=document.querySelector("#ca main");if(!main)return;
+    Array.prototype.forEach.call(main.children,function(el){
+      if(el.tagName==="H1"||el.id==="ca_home"||el.id==="ca_back_wrap")return;
+      if(el.id==="cap_card"){el.style.display=m==="cap"?"":"none"}
+      else{el.style.display=m==="plan"?"":"none"}});
+    var home=document.getElementById("ca_home"),back=document.getElementById("ca_back_wrap");
+    if(home)home.style.display=m==="home"?"block":"none";
+    if(back)back.style.display=m==="home"?"none":"block";}
+  document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+    if(t.closest("#ca_t1"))mode("plan");
+    else if(t.closest("#ca_t2"))mode("cap");
+    else if(t.closest("#ca_back"))mode("home");
+    else if(t.closest('[data-go="ca"],[data-t="ca"]'))setTimeout(function(){mode("home")},300);
   });
-  afficher();
-  window.__listeNominative=function(){return load()};
+  mode("home");
 })();
 </script>
 <script id="gate-abonne-js">
