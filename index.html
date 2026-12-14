@@ -138,19 +138,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #pr .m{min-height:18px;font-size:13px;margin-top:6px;color:#c0392b}#pr .m.ok{color:#1b8a4b}
 </style>
 <style>
-#fx,#da,#cz{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
-@media (prefers-color-scheme:dark){#fx,#da,#cz{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
-#fx main,#da main{max-width:900px;margin:0 auto;padding:12px}
-#fx h1,#da h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
-#fx .cap,#da .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
+#fx,#da,#cz,#lp{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
+@media (prefers-color-scheme:dark){#fx,#da,#cz,#lp{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
+#fx main,#da main,#lp main{max-width:900px;margin:0 auto;padding:12px}
+#fx h1,#da h1,#lp h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
+#fx .cap,#da .cap,#lp .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
 #fx .sx{display:flex;gap:8px;margin:0 0 12px}
 #fx .sx button{flex:1;font:inherit;font-weight:600;font-size:13px;line-height:1.25;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:9px 4px;cursor:pointer}
 #fx .sx button small{display:block;font-weight:400;font-size:11px;opacity:.8}
 #fx .sx button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #fx .ix,#da .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
 #fx .ix b,#da .ix b{color:var(--mu);font-weight:400}
-#fx .em,#da .em{border:1px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mu);font-size:14px;background:var(--card)}
-#da .sh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+#fx .em,#da .em,#lp .em{border:1px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mu);font-size:14px;background:var(--card)}
+#da .sh,#lp .sh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head><body class="gtw">
 <style>
@@ -508,11 +508,11 @@ body.gd-on #bn{display:none!important}
 #db .hm-prof .n{font-weight:700;color:var(--tx,#0f2a4d);font-size:17px}
 #db .hm-prof .s{color:var(--mu2,#5b6878);font-size:13px}
 #db .hm-prof button{background:none;border:0;padding:0;color:#1e6fd9;font-weight:600;font-size:13px;cursor:pointer;margin-top:2px}
-#db .hm-kps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 16px 0}
-#db .hm-kp{background:var(--cd,#fff);border:1px solid var(--bd,#dbe3ef);border-radius:16px;padding:10px 4px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-#db .hm-kp i{font-style:normal;font-size:20px}
-#db .hm-kp b{font-size:16px;color:var(--tx,#0f2a4d)}
-#db .hm-kp small{font-size:10.5px;color:var(--mu2,#5b6878);line-height:1.2}
+#db .hm-kps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 16px 0}
+#db .hm-kp{background:var(--cd,#fff);border:1px solid var(--bd,#dbe3ef);border-radius:12px;padding:5px 2px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0}
+#db .hm-kp i{font-style:normal;font-size:13px;line-height:1.2}
+#db .hm-kp b{font-size:12.5px;line-height:1.2;color:var(--tx,#0f2a4d)}
+#db .hm-kp small{font-size:8.5px;color:var(--mu2,#5b6878);line-height:1.2}
 #db .hm-bar{margin:12px 16px 0;background:#0f2a4d;color:#fff;border-radius:14px 14px 0 0;padding:8px 14px;font-weight:700;font-size:14px}
 #db .hm-grid{margin:0 16px;background:var(--cd,#fff);border:1px solid var(--bd,#dbe3ef);border-top:0;border-radius:0 0 14px 14px;padding:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #db .hm-tile{background:#f6f9fd;border:1px solid var(--bd,#dbe3ef);border-radius:12px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px}
@@ -527,13 +527,14 @@ body.gd-on #bn{display:none!important}
 <div class="hm-prof"><div class="hm-av" id="db_av">?</div><div style="min-width:0"><div class="n" id="db_nm">Enseignant</div><div class="s" id="db_ns"></div><button type="button" onclick="document.querySelector('.tb[data-t=&quot;pr&quot;]').click()">Mon profil ›</button></div><button type="button" class="hm-bell" aria-label="Nouveautés" onclick="document.getElementById('db_nw').scrollIntoView({behavior:'smooth'})" style="color:#0f2a4d">🔔<b hidden></b></button></div>
 <div class="hm-kps"><button type="button" class="hm-kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button><button type="button" class="hm-kp" data-go="pm"><i>✅</i><b>94 %</b><small>Présence du mois</small></button><button type="button" class="hm-kp" data-go="pl"><i>📅</i><b>5</b><small>Activités cette semaine</small></button><button type="button" class="hm-kp" data-go="ca"><i>👥</i><b>Jeudi</b><small>Prochaine cellule</small></button></div>
 <div class="hm-bar">Menu principal</div>
-<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="fi"><i>✍️</i><span>Rédiger une fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
+<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="fi"><i>✍️</i><span>Rédiger une fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="lp"><i>🔗</i><span>Liens précieux</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
 <p class="sec">Nouveautés</p>
 <div class="nwt" id="db_nw" role="region" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
 /* N’annoncer ici que les nouveautés utiles aux utilisateurs (documents, fonctions), jamais les changements techniques HTML/JavaScript. À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
    d = date AAAA-MM-JJ, t = titre court, x = détail, Chaque annonce reste visible 12 heures à partir de son arrivée sur l’appareil ; il ne s’affiche jamais plus de 5 annonces : les plus anciennes disparaissent en premier. Elles défilent à la suite, en continu. */
 var NEWS=[
+{d:"2026-12-14",t:"Liens précieux",x:"Nouvel onglet dans le Centre de ressources : MIRADOR, e-Solde, e-Carrière, DEXCO, Planète Éducation et le site du ministère, à ouvrir en un clic."},
 {d:"2026-12-14",t:"Génie en herbe",x:"Les fiches 1 à 31 sont disponibles en un seul PDF : ouvrez la carte Autres en bas du tableau de bord."},
 {d:"2026-12-13",t:"Exemplaires de fiche : CI – CP",x:"5 fiches de Langage L1 et L2, Compréhension à l’audition L1 et L2, et Lecture L1 (semaines 5 à 8), dans la rubrique Exemplaires de fiche, 1ère étape."},
 {d:"2026-12-10",t:"Fiches de mathématiques (2e étape)",x:"5 fiches complètes en PDF : décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre."},
@@ -761,7 +762,6 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <p class="cap">Choisis l’étape pour afficher les exemplaires de fiche correspondants.</p>
 <div class="sx" id="fx_tabs"></div>
 <div id="fx_list"></div>
-<style>.ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd2,#b9c4d4);border-radius:10px;background:var(--tbg,#fff);color:var(--tfg,#1b2433);text-decoration:none;font-weight:600}.ix b{color:var(--mu2,#5b6878);font-weight:400}</style><p class="sh">Autres fiches</p><a class="ix" href="documents/Fiches/Fiche_EPS_hebertisme_CP.pdf" target="_blank" rel="noopener"><span>📄 Fiche EPS – hébertisme, CP (1re étape)</span><b>›</b></a>
 </main></div>
 <style>
 #dm main{max-width:900px;margin:0 auto;padding:12px;color:var(--tx)}
@@ -981,6 +981,44 @@ document.getElementById("et_list").innerHTML=h;
 <div id="da_list"></div><div class="sc_box"><h2>📚 Documents scolaires</h2><p class="cap">Renseignez les informations, vérifiez l’aperçu, puis imprimez ou enregistrez en PDF.</p><div class="sc_btns"><button type="button" data-sc="cert">📜 Certificat de scolarité</button><button type="button" data-sc="carte">🪪 Carte scolaire</button><button type="button" data-sc="conv">📨 Convocation de parent d’élève (2 par page A4)</button></div></div>
 
 </main></div>
+<div id="lp" class="pane"><main>
+<h1>🔗 Liens précieux</h1>
+<p class="cap">Les sites officiels utiles à l’enseignant. Touchez « Ouvrir » pour visiter le site, ou copiez le lien.</p>
+<div id="lp_list"></div>
+<p class="cap" style="margin-top:14px">ℹ️ Ces sites s’ouvrent dans un nouvel onglet et nécessitent une connexion internet.</p>
+</main></div>
+<script>
+(function(){
+var L=[
+["Ministère & carrière","Portail MIRADOR","Gestion des carrières, affectations et mutations des enseignants et directeurs.","https://mirador.education.gouv.sn"],
+["Ministère & carrière","Ministère de l’Éducation nationale (MEN)","Calendriers des examens, circulaires, arrêtés et actualités du ministère.","https://www.education.sn"],
+["Administratif & solde","e-Carrière (Fonction publique)","Gestion administrative des agents de l’État : avancement d’échelon, titularisation, intégration.","https://fonctionpublique.gouv.sn"],
+["Administratif & solde","e-Solde (Direction de la Solde)","Consultation et téléchargement des bulletins de salaire mensuels.","https://esolde.finances.gouv.sn"],
+["Pédagogie & guides","Le Guide Pédagogique (Curriculum CEB / APC)","Guide officiel du maître, compétences socles, fiches de préparation APC et critères d’évaluation du CI au CM2.","https://www.education.sn/curriculum-guides"],
+["Pédagogie & guides","Planète Enseignant (Planète Éducation)","Documents pédagogiques, fiches de cours, annales d’exercices et didactique.","https://planete-education.sn"],
+["Examens & concours","Direction des Examens et Concours (DEXCO)","Examens du CFEE et entrée en sixième : calendrier, épreuves, convocations.","http://www.dexco.sn"]
+];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var h="",last="";
+L.slice().sort(function(a,b){return a[0].localeCompare(b[0])}).forEach(function(x){
+ if(x[0]!==last){h+='<p class="sh">'+esc(x[0])+'</p>';last=x[0]}
+ h+='<div class="lp_c"><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span><div class="lp_u">'+esc(x[3].replace(/^https?:\/\//,""))+'</div><div class="lp_b"><button type="button" class="lp_cp" data-u="'+esc(x[3])+'">📋 Copier</button><a href="'+esc(x[3])+'" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a></div></div>'});
+var box=document.getElementById("lp_list");box.innerHTML=h;
+box.addEventListener("click",function(e){var b=e.target.closest(".lp_cp");if(!b)return;var u=b.dataset.u;
+ function ok(){b.textContent="✅ Copié";setTimeout(function(){b.textContent="📋 Copier"},1500)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){})}
+ else{var t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(x){}t.remove()}});
+})();
+</script>
+<style>
+#lp .lp_c{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px 14px;margin:0 0 10px}
+#lp .lp_c b{display:block;font-size:15px;margin-bottom:4px}
+#lp .lp_c span{display:block;font-size:13px;color:var(--mu);line-height:1.35}
+#lp .lp_u{margin:8px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);font-size:13px;font-weight:600;color:var(--ac);word-break:break-all}
+#lp .lp_b{display:flex;gap:8px;justify-content:flex-end}
+#lp .lp_b button,#lp .lp_b a{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;border:1px solid var(--ac);background:transparent;color:var(--ac)}
+#lp .lp_b a{background:var(--ac);color:#fff}
+</style>
 <div id="cz" class="pane"><main>
 <h1>🗜️ Compresseur de documents</h1>
 <p class="cap">Tout se fait sur ton appareil : les fichiers ne sont envoyés nulle part.</p>
@@ -1706,6 +1744,7 @@ drawFx();drawDa();
 {id:"fi",label:"✍️ Rédiger une fiche",title:"Rédiger une fiche"},
 {id:"da",label:"🗂️ Documents administratifs",title:"Documents administratifs"},
 {id:"cz",label:"🗜️ Compresseur",title:"Compresseur de documents"},
+{id:"lp",label:"🔗 Liens précieux",title:"Liens précieux"},
 {id:"dm",label:"✉️ Demandes administratives",title:"Demandes administratives"},
 {id:"pr",label:null,title:"Mon profil"}
 ];
@@ -2093,7 +2132,8 @@ var MENU=[
    {id:"bu",titre:"Bulletins des élèves",sousMenus:["Saisie des notes","Consultation des bulletins","Téléchargement PDF"]}]},
  {id:"ressources",titre:"Centre de ressources",icone:"🗂️",modules:[
    {id:"da",titre:"Documents administratifs"},
-   {id:"cz",titre:"Compresseur de documents"}]},
+   {id:"cz",titre:"Compresseur de documents"},
+   {id:"lp",titre:"Liens précieux"}]},
  {id:"administration",titre:"Administration",icone:"⚙️",modules:[
    {id:"dm",titre:"Demandes administratives",sousMenus:["Autorisation d’absence","Nouveau type de demande"]},
    {id:"pr",titre:"Mon profil"},
@@ -2187,11 +2227,11 @@ nav.querySelector("button").classList.add("cat-on");
 @media (min-width:900px){
   .pane{max-width:1100px;margin:0 auto}
   #db .hm-prof{margin:16px 0 0}
-  #db .hm-kps{padding:16px 0 0;gap:12px}
-  #db .hm-kp{padding:14px 6px}
-  #db .hm-kp b{font-size:22px}
-  #db .hm-kp i{font-size:24px}
-  #db .hm-kp small{font-size:12px}
+  #db .hm-kps{padding:12px 0 0;gap:10px}
+  #db .hm-kp{padding:8px 6px}
+  #db .hm-kp b{font-size:16px}
+  #db .hm-kp i{font-size:17px}
+  #db .hm-kp small{font-size:10.5px}
   #db .hm-bar{margin:16px 0 0;font-size:17px;padding:12px 18px}
   #db .hm-grid{margin:0;padding:14px;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
   #db .hm-tile{min-height:92px;padding:12px 8px}
@@ -2269,7 +2309,7 @@ if(fb)fb.onclick=function(){
 <style>
 /* Ordinateur : tous les textes lisibles sur le thème bleu nuit (téléphone inchangé) */
 @media (min-width:900px){
-  .pane,#pl,#ca,#fi,#pr,#bu,#fx,#da,#cz,#pm,#dm,#gd,#bu,#pm{--bg:#0c1f3a !important;--fg:#ffffff !important;--tx:#ffffff !important;--cd:#16325c !important;--card:#16325c !important;--bd:#2a5390 !important;--mu:#b7c7e0 !important;--ac:#8fb4ea !important;--ac2:#1d3f72 !important;--tbg:#0c1f3a !important;--tfg:#ffffff !important}
+  .pane,#pl,#ca,#fi,#pr,#bu,#fx,#da,#cz,#lp,#pm,#dm,#gd,#bu,#pm{--bg:#0c1f3a !important;--fg:#ffffff !important;--tx:#ffffff !important;--cd:#16325c !important;--card:#16325c !important;--bd:#2a5390 !important;--mu:#b7c7e0 !important;--ac:#8fb4ea !important;--ac2:#1d3f72 !important;--tbg:#0c1f3a !important;--tfg:#ffffff !important}
   .pane{background:#0c1f3a !important;color:#ffffff !important}
   .pane h1,.pane h2,.pane h3,.pane h4,.pane label,.pane p,.pane li,.pane span,.pane b,.pane strong,.pane small,.pane em,.pane td,.pane th,.pane legend,.pane summary,.pane button{color:#ffffff !important}
   .pane .card,.pane section,.pane fieldset,.pane .kp,.pane .lc,.pane .dl button,.pane details{background:#16325c !important;border-color:#2a5390 !important}
@@ -2317,7 +2357,7 @@ a.textContent="1re étape : CI et CP";o.insertBefore(a,hs[0]);o.insertBefore(d1,
 mesDocs(d1,"doc",["CI–CP"]);mesDocs(d2,"doc",["CE1","CE2"]);mesDocs(d3,"doc",["CM1","CM2"]);document.body.appendChild(o)});
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
 var last=g;
-[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz"]],["5. Administration",["dm"]]].forEach(function(s){
+[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz","lp"]],["5. Administration",["dm"]]].forEach(function(s){
 var d=document.createElement("div");d.className="hm-grid sp_g";
 s[1].forEach(function(x){var t=typeof x==="string"?g.querySelector('[data-go="'+x+'"]'):x;if(t)d.appendChild(t)});
 last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
@@ -2735,6 +2775,17 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
  @page{size:A4;margin:12mm}
 }
 </style>
+<style>
+#sc_form .sc_ph{background:#fff;border:1px solid #b9c4d4;border-radius:12px;padding:12px;margin:0 0 12px}
+#sc_form .sc_phb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#sc_form .sc_phb button{flex:1 1 auto;padding:11px 12px;border-radius:10px;border:1px solid #1f3a5f;background:#eef2f8;color:#1f3a5f;font:inherit;font-weight:700;cursor:pointer}
+#sc_form .sc_phb #sc_cam{background:#1f3a5f;color:#fff}
+.sc_camov{position:fixed;inset:0;z-index:3500;background:#000;display:flex;flex-direction:column}
+.sc_camov video{flex:1;min-height:0;width:100%;object-fit:cover;background:#000}
+.sc_camb{display:flex;justify-content:space-around;align-items:center;padding:16px 12px calc(16px + env(safe-area-inset-bottom,0px));background:#000}
+.sc_camb button{border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;background:#fff;color:#0f2a4d;cursor:pointer}
+.sc_camb .sc_shot{width:68px;height:68px;padding:0;font-size:28px;border:4px solid #8fb4ea}
+</style>
 <div id="sc_ov" role="dialog" aria-modal="true">
 <div class="sc_top"><b id="sc_title"></b><button type="button" id="sc_close">Fermer</button></div>
 <div id="sc_form"></div>
@@ -2789,6 +2840,24 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     }
   };
   var cur=null;var photo=null;
+  function setPhoto(u){photo=u;var rm=document.getElementById("sc_rm");if(rm)rm.hidden=!u;apercu()}
+  function fit(src,cb){var im=new Image();im.onload=function(){var W=300,H=360,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+    var sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);cb(c.toDataURL("image/jpeg",.85))};im.onerror=function(){alert("Photo illisible.")};im.src=src}
+  function camera(fallback){
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){fallback();return}
+    var face="user",stream=null,o=document.createElement("div");
+    o.className="sc_camov";
+    o.innerHTML='<video playsinline autoplay muted></video><div class="sc_camb"><button type="button" data-a="x">Annuler</button><button type="button" data-a="s" class="sc_shot">📸</button><button type="button" data-a="f">🔄</button></div>';
+    var v=o.querySelector("video");
+    function stop(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+    function start(){stop();navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:960}},audio:false}).then(function(st){stream=st;v.srcObject=st;v.play&&v.play()},function(){o.remove();fallback()})}
+    o.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;
+      if(a==="x"){stop();o.remove()}
+      else if(a==="f"){face=face==="user"?"environment":"user";start()}
+      else if(a==="s"){if(!v.videoWidth)return;var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;var x=c.getContext("2d");
+        if(face==="user"){x.translate(c.width,0);x.scale(-1,1)}
+        x.drawImage(v,0,0);var u=c.toDataURL("image/jpeg",.9);stop();o.remove();fit(u,function(r){setPhoto(r)})}});
+    document.body.appendChild(o);start()}
   function vals(){var o={photo:photo};var inputs=document.querySelectorAll("#sc_form [data-k]");for(var i=0;i<inputs.length;i++){o[inputs[i].getAttribute("data-k")]=inputs[i].value}return o}
   function apercu(){var v=vals();var h=DEFS[cur].rendu(v);document.getElementById("sc_print_area").innerHTML=h;
     if(cur==="conv"){document.getElementById("sc_print_area").innerHTML=h+'<div class="sc_cut">✂ ligne de découpe (2 convocations par page A4)</div>'+h}}
@@ -2799,8 +2868,15 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
       else if(type==="textarea"){inp='<textarea rows="3" data-k="'+k+'">'+esc(def)+'</textarea>'}
       else{inp='<input type="text" data-k="'+k+'" value="'+esc(def)+'">'}
       hh+='<label>'+lab+inp+'</label>'});
-    f.innerHTML=(kind==="carte"?'<label>Photo de l’élève (appareil photo ou galerie)<input type="file" accept="image/*" id="sc_photo"></label>':'')+hh;
-    if(kind==="carte"){var pf=document.getElementById("sc_photo");pf.onchange=function(){var fl=pf.files&&pf.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){photo=r.result;apercu()};r.readAsDataURL(fl)}}
+    f.innerHTML=(kind==="carte"?'<div class="sc_ph"><b>Photo de l’élève</b><div class="sc_phb"><button type="button" id="sc_cam">📷 Prendre une photo</button><button type="button" id="sc_gal">🖼️ Galerie</button><button type="button" id="sc_rm" hidden>🗑️ Retirer</button></div><input type="file" accept="image/*" capture="user" id="sc_cap" hidden><input type="file" accept="image/*" id="sc_photo" hidden></div>':'')+hh;
+    if(kind==="carte"){
+      var pf=document.getElementById("sc_photo"),pc=document.getElementById("sc_cap"),rm=document.getElementById("sc_rm");
+      function got(inp){var fl=inp.files&&inp.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){fit(r.result,function(u){setPhoto(u)})};r.readAsDataURL(fl);inp.value=""}
+      pf.onchange=function(){got(pf)};pc.onchange=function(){got(pc)};
+      document.getElementById("sc_gal").onclick=function(){pf.click()};
+      document.getElementById("sc_cam").onclick=function(){camera(function(){pc.click()})};
+      rm.onclick=function(){photo=null;rm.hidden=true;apercu()};
+    }
     var ls=[];
     if(ls.length&&kind!=="cap"){var wrap=document.createElement("label");wrap.innerHTML='Choisir un élève de la liste nominative<select id="sc_pick"><option value="">— saisie manuelle —</option></select>';
       var sel=wrap.querySelector("select");ls.forEach(function(p,k){var o=document.createElement("option");o.value=k;o.textContent=(p.prenom+" "+p.nom).trim();sel.appendChild(o)});
@@ -2910,7 +2986,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
     if(!t||!estTelechargement(t)) return;
     /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents) */
-    var LIBRES={fx:1,fi:1,gd:1,da:1};
+    var LIBRES={fx:1,fi:1,gd:1,da:1,lp:1};
     var pane=t.closest?t.closest(".pane"):null;
     if(pane&&LIBRES[pane.id]) return;
     if(t.closest&&t.closest("#sc_ov")) return;
