@@ -152,7 +152,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #fx .em,#da .em,#lp .em{border:1px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mu);font-size:14px;background:var(--card)}
 #da .sh,#lp .sh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
 </style>
-</head><body class="gtw">
+</head><body class="gtw"><script>try{if(sessionStorage.getItem("sc_spl")==="1"&&localStorage.getItem("sc_logged")==="1")document.body.classList.remove("gtw")}catch(e){}</script>
 <style>
 @keyframes dp{0%,80%,100%{opacity:.25}40%{opacity:1}}
 #spl{display:none;position:fixed;inset:0;z-index:90;background:#0d2747;color:#fff;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;box-sizing:border-box;text-align:center;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -167,7 +167,7 @@ body.gtw #spl{display:flex}
 #spl .pc{margin:12px 0 0;font-size:14px;font-weight:700;color:#8fb4ea}
 #spl .au{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));font-size:11px;color:#7f98b8}
 </style>
-<div id="spl" aria-live="polite"><h1>Sama classe</h1><p class="sub">Là où la craie rencontre le numérique.</p><video class="bk3" style="position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;margin:0;border-radius:0;box-shadow:none;z-index:0" src="loader_livre.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.style.display='none';document.getElementById('spl_bk').style.display='block'"></video><div class="bk2" id="spl_bk" aria-hidden="true" style="display:none"><div class="board"></div><div class="lp"></div><div class="rp"></div><div class="pg"></div><div class="pg"></div><div class="pg"></div></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div><script>window.__t0=Date.now();</script><script>window.__unlockSpl=function(){var d=Math.max(0,5000-(Date.now()-(window.__t0||0)));setTimeout(function(){var e=document.getElementById("spl_pct");if(e)e.textContent="100 %";document.body.classList.remove("gtw")},d)};</script></div>
+<div id="spl" aria-live="polite"><h1>Sama classe</h1><p class="sub">Là où la craie rencontre le numérique.</p><video class="bk3" style="position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;margin:0;border-radius:0;box-shadow:none;z-index:0" src="loader_livre.mp4" autoplay muted loop playsinline aria-hidden="true" onerror="this.style.display='none';document.getElementById('spl_bk').style.display='block'"></video><div class="bk2" id="spl_bk" aria-hidden="true" style="display:none"><div class="board"></div><div class="lp"></div><div class="rp"></div><div class="pg"></div><div class="pg"></div><div class="pg"></div></div><p class="pc" id="spl_pct">20 %</p><div class="au">Daouda Ndiaye</div><script>window.__t0=Date.now();</script><script>window.__unlockSpl=function(){var d=Math.max(0,5000-(Date.now()-(window.__t0||0)));setTimeout(function(){var e=document.getElementById("spl_pct");if(e)e.textContent="100 %";document.body.classList.remove("gtw");try{sessionStorage.setItem("sc_spl","1")}catch(e){}},d)};</script></div>
 <style>
 body.gtw .tabs,body.gtw .pane,body.gtw #gt{visibility:hidden}
 #gt{display:none;position:fixed;inset:0;z-index:100;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px 24px}
@@ -227,7 +227,7 @@ function who(u){var l=$("lu"),sc=$("lus"),h=$("uh");if(h)h.style.display=u?"flex
 function lo(){var b=$("lo");if(!b)return;b.onclick=function(){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la déconnexion";setTimeout(function(){b.dataset.c="";b.textContent="🚪 Se déconnecter"},3500);return}b.dataset.c="";b.textContent="🚪 Se déconnecter";auth.signOut()}}
 function boot(){
 firebase.initializeApp(FB);auth=firebase.auth();window.__gt={auth:auth,who:who};
-auth.onAuthStateChanged(function(u){spl(100);window.__unlockSpl();window.__gtUser=u;try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
+auth.onAuthStateChanged(function(u){spl(100);window.__unlockSpl();window.__gtUser=u;try{u?localStorage.setItem("sc_logged","1"):localStorage.removeItem("sc_logged")}catch(e){}try{window.dispatchEvent(new Event("gtauth"))}catch(e){}var b=$("lo");
 if(u){gt.style.display="none";who(u);if(b)b.style.display="block";$("gt_p").value="";$("gt_c").value=""}
 else{gt.style.display="block";if(b)b.style.display="none";msg("")}});
 $("gt_go").onclick=function(){var e=$("gt_e").value.trim(),p=$("gt_p").value;
@@ -495,6 +495,8 @@ body.gd-on #bn{display:none!important}
 .nwx{padding:0 12px}#db_nw{max-height:360px;overflow-y:auto!important;overflow-x:hidden!important}.nwx .nwi{border-bottom:1px solid #d5dce8;padding:8px 0!important}.nwx .nwi:last-child{border-bottom:0}.nwx .nwi{display:block;white-space:normal;font-size:15px;line-height:1.45;padding:2px 0}.nwx .nwi b{display:inline-block;margin-right:6px}
 </style>
 <div id="db" class="pane on"><div class="shell">
+<style>#ea{margin:12px 14px 0;max-width:980px;background:var(--cd,#fff);border:1px solid var(--bd,#dbe3ef);border-radius:16px;padding:12px 12px 10px;text-align:center}#ea audio{display:block;width:100%;max-width:100%}#ea p{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--tx,#0f2a4d)}</style>
+<div id="ea"><audio controls preload="metadata" src="explication.mp3"></audio><p>Comprendre l’application</p></div>
 <div id="gs" style="margin:12px 14px 0;max-width:980px"><input id="gs_q" type="search" placeholder="🔍 Rechercher dans l’application…" autocomplete="off" style="width:100%;padding:12px 14px;border:1px solid #b9c4d4;border-radius:12px;font:inherit;font-size:16px;background:var(--tbg,#fff);color:var(--tfg,#1b2433)"><div id="gs_r" style="margin-top:8px"></div></div>
 <style>
 #db .hm-head{background:#0f2a4d;color:#fff;padding:18px 16px 26px;border-radius:0 0 28px 28px;display:flex;align-items:center;gap:12px;position:relative}
@@ -582,7 +584,7 @@ if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.add
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
 })();</script>
 <script>(function(){var n=0,t=setInterval(function(){var lu=document.getElementById("lu"),lus=document.getElementById("lus");if(lu&&lu.textContent){document.getElementById("db_nm").textContent=lu.textContent;var av=document.getElementById("db_av"),lim=document.getElementById("lav"),im=lim&&lim.querySelector("img");if(im){if(!av.querySelector("img")||av.querySelector("img").src!==im.src){av.innerHTML="";var c=document.createElement("img");c.src=im.src;c.alt="";av.appendChild(c)}}else{av.textContent=(lu.textContent.trim()[0]||"?").toUpperCase()}document.getElementById("db_ns").textContent=lus?lus.textContent:""}if(++n>200)clearInterval(t)},300)})();</script>
-<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div><div class="card" style="margin-top:12px"><h2 style="margin-top:0">📂 Autres</h2><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></div>
+<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div><div class="card" id="aud_gd" style="margin-top:12px"><h2 style="margin-top:0">🎧 Comment utiliser l’application</h2><p style="margin:0 0 10px;font-size:14px;opacity:.8;line-height:1.5">Pas envie de lire ? Écoutez l’explication : tout est expliqué à voix haute.</p><audio id="aud_el" controls preload="none" style="width:100%" src="explication.mp3"></audio><div id="aud_sp" style="display:flex;gap:8px;margin-top:10px"><button type="button" data-r="1" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd,#b9c4d4);background:var(--tac,#1f3a5f);color:var(--tbg,#fff);font:inherit;font-weight:600">×1</button><button type="button" data-r="1.25" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd,#b9c4d4);background:transparent;color:inherit;font:inherit;font-weight:600">×1,25</button><button type="button" data-r="1.5" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd,#b9c4d4);background:transparent;color:inherit;font:inherit;font-weight:600">×1,5</button></div><p id="aud_er" style="display:none;margin:10px 0 0;font-size:13px;color:#c0392b">L’audio n’est pas encore disponible.</p></div><script>(function(){var a=document.getElementById("aud_el"),sp=document.getElementById("aud_sp"),er=document.getElementById("aud_er");if(!a)return;a.addEventListener("error",function(){er.style.display="block"});sp.addEventListener("click",function(e){var b=e.target.closest("button[data-r]");if(!b)return;a.playbackRate=parseFloat(b.dataset.r);[].forEach.call(sp.querySelectorAll("button"),function(x){var on=x===b;x.style.background=on?"var(--tac,#1f3a5f)":"transparent";x.style.color=on?"var(--tbg,#fff)":"inherit"})})})();</script><div class="card" id="au_lib" style="margin-top:12px"><h2 style="margin-top:0">📂 Autres</h2><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></div>
 <script>(function(){var Q=[
  {t:"« Il faut tout un village pour éduquer un enfant. »",a:"proverbe africain"},
  {t:"« Tant que les lions n’auront pas leurs propres historiens, l’histoire de la chasse glorifiera toujours le chasseur. »",a:"proverbe africain, souvent cité par Chinua Achebe (attribué)"},
@@ -2432,7 +2434,7 @@ try{saved=sessionStorage.getItem(K)}catch(e){}
 function save(t){try{sessionStorage.setItem(K,t)}catch(e){}}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tb[data-t]");if(b)save(b.dataset.t)},true);
 window.addEventListener("popstate",function(e){save((e.state&&e.state.pane)||"db")});
-window.addEventListener("load",function(){if(!saved||saved==="db")return;var b=document.querySelector('.tb[data-t="'+saved+'"]');if(b)b.click()});
+function rest(){if(!saved||saved==="db")return;var b=document.querySelector('.tb[data-t="'+saved+'"]');if(b)b.click()}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",rest);else rest();
 })();
 </script>
 <script>
@@ -2965,12 +2967,12 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     if(t.tagName==='A'&&(t.hasAttribute('download')||/\.(pdf|docx?|xlsx?|pptx?|csv)(\?|#|$)/i.test(h)||/^blob:/.test(h))) return true;
     return /Télécharger|⬇/.test(t.textContent||'');
   }
-  function afficherAbonnement(){
+  function afficherAbonnement(m){
     if(document.getElementById('gate-ov')) return;
     var o=document.createElement('div'); o.id='gate-ov';
     var b=document.createElement('div'); b.id='gate-bx';
     b.innerHTML='<h2>🔒 Téléchargement réservé aux abonnés</h2>'+
-      '<p>Abonnez-vous pour télécharger les fiches, les bulletins et les documents, et profiter de toutes les fonctionnalités de Sama Classe.</p>';
+      '<p>'+(m||'Abonnez-vous pour télécharger les fiches, les bulletins et les documents, et profiter de toutes les fonctionnalités de Sama Classe.')+'</p>';
     var a=document.createElement('button'); a.className='gb g1'; a.type='button'; a.textContent='S’abonner';
     a.onclick=function(){
       o.remove();
@@ -2986,14 +2988,33 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
     if(!t||!estTelechargement(t)) return;
-    /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents) */
+    /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents), Autres */
     var LIBRES={fx:1,fi:1,gd:1,da:1,lp:1};
     var pane=t.closest?t.closest(".pane"):null;
     if(pane&&LIBRES[pane.id]) return;
     if(t.closest&&t.closest("#sc_ov")) return;
+    if(t.closest&&t.closest("#au_lib")) return; /* « Autres » : accès libre pour tous */
     if(abonne()) return;
+    var mp=null;
+    /* Planification : 1 seul téléchargement gratuit par compte pour les non-abonnés */
+    if(pane&&pane.id==="pl"){
+      /* rien saisi dans la planification : on laisse passer sans consommer le téléchargement gratuit */
+      var vide=true;
+      try{var st=window.PLAN&&window.PLAN.s();if(st){
+        for(var dk in (st.data||{})){var dd=st.data[dk];if(!dd)continue;
+          if(String(dd.p||"").trim()){vide=false;break}
+          for(var wi=0;wi<(dd.w||[]).length&&vide;wi++){var ww=dd.w[wi]||{};for(var wf in ww){if(String(ww[wf]||"").trim()){vide=false;break}}}
+          if(!vide)break}
+        if(vide)for(var ok in (st.off||{})){if(String(st.off[ok]||"").trim()){vide=false;break}}
+      }else vide=false}catch(x){vide=false}
+      if(vide) return;
+      var kf="sc_pl_free_"+((window.__gtUser&&window.__gtUser.uid)||"anon"),used=null;
+      try{used=localStorage.getItem(kf)}catch(x){}
+      if(!used){try{localStorage.setItem(kf,"1")}catch(x){} return}
+      mp="Vous avez déjà utilisé votre téléchargement gratuit de la planification. Abonnez-vous pour des téléchargements illimités.";
+    }
     e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
-    afficherAbonnement();
+    afficherAbonnement(mp);
   },true);
 })();
 </script>
