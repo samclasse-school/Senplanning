@@ -32,6 +32,8 @@ dlA(b,o.filename);res()}catch(e){rej(e)}})}})}};
 function dlA(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sama classe</title>
+<style id="sc-boot-css">html.sc-boot body{opacity:0}body{transition:opacity .12s}</style>
+<script>document.documentElement.className+=' sc-boot';setTimeout(function(){document.documentElement.className=document.documentElement.className.replace(' sc-boot','')},2500)</script>
 <meta name="claude:search" content="Sama classe est une application pour enseignants : planification des apprentissages, emplois du temps, présences mensuelles, bulletins des élèves, guide pédagogique, exemplaires de fiches et documents administratifs. Interface mobile en bleu marine avec un menu latéral.">
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#0d2747"><link rel="apple-touch-icon" href="icon-192-v2.png"><link rel="icon" href="icon-192-v2.png">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--tbg:#ffffff;--tfg:#1b2433;--tac:#1f3a5f}
@@ -1215,7 +1217,7 @@ async function saveF(name,data){try{const d=await claude.use("downloads");if(!d)
 function act(a){
  if(a=="json")return saveF("planification-sauvegarde.json",JSON.stringify(S));
  if(a=="imp")return document.getElementById("imp").click();
- if(a=="html"){const t=blocks().map(W=>tbl(S.dom,W)).join("<br>");return saveF("planification.html","<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Planification</title><style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:10pt;text-align:center;vertical-align:top}.idn{overflow:hidden;margin:10px 0 4px}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0}tr.band td{background:#e3f1ea;font-weight:bold;text-align:left}</style></head><body>"+t+"</body></html>")}
+ if(a=="html"){const t=blocks().map(W=>tbl(S.dom,W)).join("<br>");return saveF("planification.html","<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Planification</title><style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:10pt;text-align:center;vertical-align:top}.idn{overflow:hidden;margin:10px 0 4px}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0}tr.band td{background:#e3f1ea;font-weight:bold;text-align:left}</style></head><body>"+t+"")}
  if(a=="pdf"){
   const J=window.jspdf;if(!J){msg("Le module PDF n’a pas pu se charger.");return}
   const doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});let first=true;
@@ -3235,6 +3237,24 @@ body:has(#db.on) .tabs{display:none!important}
  var b=document.createElement('button');b.type='button';b.className='sc2-bell';b.setAttribute('aria-label','Nouveautés');b.textContent='🔔';
  b.addEventListener('click',function(){if(bell)bell.click()});
  top.replaceChild(b,deco);
+})();
+function scShow(){document.documentElement.className=document.documentElement.className.replace(' sc-boot','')}
+if(document.readyState==='complete')setTimeout(scShow,0);else window.addEventListener('load',function(){setTimeout(scShow,0)});
+</script>
+<style id="sama-classe-hero-css">
+#db .sc2-hero #gs{margin:12px 0 0!important;max-width:100%}
+#db .sc2-hero #ea{margin:10px 0 0!important;max-width:100%;background:#fff}
+#db .sc2-hero #gs_q{background:#fff}
+</style>
+<script id="sama-classe-hero-js">
+(function(){
+ var hero=document.querySelector('#db .sc2-hero');if(!hero)return;
+ var btn=hero.querySelector('button');if(btn)btn.parentNode.removeChild(btn);
+ var gs=document.getElementById('gs'),ea=document.getElementById('ea'),q=document.getElementById('gs_q');
+ if(q){q.value='';}
+ if(window.SLS){SLS.removeItem('draft:gs_q')}
+ if(gs)hero.appendChild(gs);
+ if(ea)hero.appendChild(ea);
 })();
 </script>
 </body></html>
