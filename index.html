@@ -2997,4 +2997,46 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
   },true);
 })();
 </script>
+<style>
+#ib_ov{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:0 4%;background:radial-gradient(ellipse at 50% 55%,rgba(16,201,138,.10),transparent 60%),rgba(3,9,22,.97)}
+#ib_ov.on{display:flex}
+#ib_ov .ib_c{width:100%;max-width:460px;max-height:94vh;overflow:auto;background:#0e1527;border:3px solid #0d7a5a;border-radius:30px;padding:26px 24px 24px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#d7deea;box-shadow:0 0 40px rgba(16,201,138,.08)}
+#ib_ov .ib_h{display:flex;align-items:center;gap:12px;margin:0 0 20px}
+#ib_ov .ib_h svg{flex:none}
+#ib_ov .ib_h h2{flex:1;margin:0;font-size:17px;line-height:1.25;color:#10c98a;font-weight:700}
+#ib_ov .ib_x{flex:none;background:none;border:0;padding:4px;cursor:pointer;line-height:0}
+#ib_ov .ib_s{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:16px 18px;background:#18223a;border:1.5px solid #2a3852;border-radius:26px;font-size:15px;line-height:1.55;color:#cfd7e4}
+#ib_ov .ib_n{flex:none;width:34px;height:34px;border-radius:50%;background:#0b9a68;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+#ib_ov .ib_s b{color:#fff;font-weight:700}
+#ib_ov .ib_d{display:inline-block;vertical-align:middle;margin:0 4px}
+#ib_ov .ib_b{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:999px;background:#079a69;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+</style>
+<div id="ib_ov" role="dialog" aria-modal="true" aria-labelledby="ib_t"><div class="ib_c">
+<div class="ib_h">
+<svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="#10c98a" stroke-width="2.2"><rect x="1.5" y="1.5" width="19" height="27" rx="3.5"/><circle cx="11" cy="23" r="1" fill="#10c98a"/></svg>
+<h2 id="ib_t">Installation rapide sur Android / PC</h2>
+<button class="ib_x" id="ib_x" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#aab6c8" stroke-width="2" stroke-linecap="round"><path d="M3 3l16 16M19 3L3 19"/></svg></button>
+</div>
+<div id="ib_st"></div>
+<button class="ib_b" id="ib_ok">Continuer dans le navigateur Web</button>
+</div></div>
+<script>(function(){
+var KEY="sc_install_seen",ov=document.getElementById("ib_ov");if(!ov)return;
+function get(){try{return window.SLS?SLS.getItem(KEY):localStorage.getItem(KEY)}catch(e){return null}}
+function set(){try{window.SLS?SLS.setItem(KEY,"1"):localStorage.setItem(KEY,"1")}catch(e){}}
+var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+if(standalone||get())return;
+var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+var dots='<svg class="ib_d" width="6" height="20" viewBox="0 0 6 20" fill="#10c98a"><circle cx="3" cy="3" r="2.2"/><circle cx="3" cy="10" r="2.2"/><circle cx="3" cy="17" r="2.2"/></svg>';
+var steps=ios?
+["Appuyez sur le bouton <b>Partager</b> (le carré avec la flèche) dans Safari.","Faites défiler et choisissez <b>Sur l'écran d'accueil</b>.","Validez sur <b>Ajouter</b> pour placer l'icône Sama classe sur votre écran."]:
+["Appuyez sur le menu "+dots+" (les <b>3 points</b> en haut à droite de Chrome).","Sélectionnez <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.","Validez sur <b>Installer</b> pour placer l'icône Sama classe sur votre écran."];
+if(ios)document.getElementById("ib_t").textContent="Installation rapide sur iPhone / iPad";
+document.getElementById("ib_st").innerHTML=steps.map(function(s,i){return '<div class="ib_s"><span class="ib_n">'+(i+1)+'</span><span>'+s+'</span></div>'}).join("");
+function close(){ov.classList.remove("on");set()}
+document.getElementById("ib_x").onclick=close;document.getElementById("ib_ok").onclick=close;
+var n=0,t=setInterval(function(){
+if(!document.body.classList.contains("gtw")||++n>60){clearInterval(t);setTimeout(function(){ov.classList.add("on")},600)}
+},250);
+})();</script>
 </body></html>
