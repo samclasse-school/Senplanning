@@ -586,7 +586,7 @@ if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.add
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
 })();</script>
 <script>(function(){var n=0,t=setInterval(function(){var lu=document.getElementById("lu"),lus=document.getElementById("lus");if(lu&&lu.textContent){document.getElementById("db_nm").textContent=lu.textContent;var av=document.getElementById("db_av"),lim=document.getElementById("lav"),im=lim&&lim.querySelector("img");if(im){if(!av.querySelector("img")||av.querySelector("img").src!==im.src){av.innerHTML="";var c=document.createElement("img");c.src=im.src;c.alt="";av.appendChild(c)}}else{av.textContent=(lu.textContent.trim()[0]||"?").toUpperCase()}document.getElementById("db_ns").textContent=lus?lus.textContent:""}if(++n>200)clearInterval(t)},300)})();</script>
-<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div><div class="card" id="aud_gd" style="margin-top:12px"><h2 style="margin-top:0">🎧 Comment utiliser l’application</h2><p style="margin:0 0 10px;font-size:14px;opacity:.8;line-height:1.5">Pas envie de lire ? Écoutez l’explication : tout est expliqué à voix haute.</p><audio id="aud_el" controls preload="none" style="width:100%" src="explication.mp3"></audio><div id="aud_sp" style="display:flex;gap:8px;margin-top:10px"><button type="button" data-r="1" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd,#b9c4d4);background:var(--tac,#1f3a5f);color:var(--tbg,#fff);font:inherit;font-weight:600">×1</button><button type="button" data-r="1.25" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd,#b9c4d4);background:transparent;color:inherit;font:inherit;font-weight:600">×1,25</button><button type="button" data-r="1.5" style="flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd,#b9c4d4);background:transparent;color:inherit;font:inherit;font-weight:600">×1,5</button></div><p id="aud_er" style="display:none;margin:10px 0 0;font-size:13px;color:#c0392b">L’audio n’est pas encore disponible.</p></div><script>(function(){var a=document.getElementById("aud_el"),sp=document.getElementById("aud_sp"),er=document.getElementById("aud_er");if(!a)return;a.addEventListener("error",function(){er.style.display="block"});sp.addEventListener("click",function(e){var b=e.target.closest("button[data-r]");if(!b)return;a.playbackRate=parseFloat(b.dataset.r);[].forEach.call(sp.querySelectorAll("button"),function(x){var on=x===b;x.style.background=on?"var(--tac,#1f3a5f)":"transparent";x.style.color=on?"var(--tbg,#fff)":"inherit"})})})();</script><div class="card" id="au_lib" style="margin-top:12px"><h2 style="margin-top:0">📂 Autres</h2><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></div>
+<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div><div class="card" id="au_lib" style="margin-top:12px"><h2 style="margin-top:0">📂 Autres</h2><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></div>
 <script>(function(){var Q=[
  {t:"« Il faut tout un village pour éduquer un enfant. »",a:"proverbe africain"},
  {t:"« Tant que les lions n’auront pas leurs propres historiens, l’histoire de la chasse glorifiera toujours le chasseur. »",a:"proverbe africain, souvent cité par Chinua Achebe (attribué)"},
@@ -3131,5 +3131,34 @@ if(R.gd&&c==="gd"){var b=document.getElementById("gd_res");if(b&&!b.hidden){done
 if(R.ca&&c==="ca"){var t=document.getElementById(R.ca==="plan"?"ca_t1":"ca_t2");if(t){done=true;t.click()}}}
 function run(){[900,1800,3200].forEach(function(d){setTimeout(tryR,d)})}
 if(document.readyState==="complete")run();else addEventListener("load",run);
+})();</script>
+<style id="hp-css">
+.tabs .hm-prof{margin:0 0 0 auto !important;padding:0 !important;background:transparent !important;border:0 !important;box-shadow:none !important;gap:10px;flex:none;width:auto}
+.tabs .hm-prof>div[style]{display:none}
+.tabs .hm-av{width:40px;height:40px;font-size:16px;cursor:pointer;overflow:hidden}
+.tabs .hm-av img{width:100%;height:100%;object-fit:cover;display:block}
+.tabs .hm-bell{margin-left:0 !important;font-size:22px;padding:4px}
+#mt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script id="hp-js">(function(){
+var prof=document.querySelector(".hm-prof"),tabs=document.querySelector(".tabs");
+if(!prof||!tabs)return;
+tabs.appendChild(prof);
+var av=prof.querySelector(".hm-av");
+if(av){av.setAttribute("role","button");av.setAttribute("aria-label","Mon profil");
+av.addEventListener("click",function(){var b=prof.querySelector("div[style] button");if(b)b.click()})}
+var bell=prof.querySelector(".hm-bell");
+if(bell)bell.addEventListener("click",function(){
+var nw=document.getElementById("db_nw");
+if(nw&&nw.offsetParent!==null)return;
+var bk=document.getElementById("bk");if(bk)bk.click();
+setTimeout(function(){var n=document.getElementById("db_nw");if(n)n.scrollIntoView({behavior:"smooth"})},450)},true);
+/* photo : le cercle du haut suit toujours la photo du profil (ajout, changement, suppression) */
+var lav=document.getElementById("lav"),dav=document.getElementById("db_av");
+function sync(){if(!lav||!dav)return;var im=lav.querySelector("img");
+if(im){var c0=dav.querySelector("img");if(!c0||c0.src!==im.src){dav.textContent="";var c=document.createElement("img");c.src=im.src;c.alt="";dav.appendChild(c)}}
+else{var t=(lav.textContent||"").trim()||"?";if(dav.querySelector("img")||dav.textContent!==t){dav.textContent=t}}}
+if(lav)try{new MutationObserver(sync).observe(lav,{childList:true,characterData:true,subtree:true})}catch(e){}
+sync();setInterval(sync,1500);
 })();</script>
 </body></html>
