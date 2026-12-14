@@ -3163,7 +3163,7 @@ else{var t=(lav.textContent||"").trim()||"?";if(dav.querySelector("img")||dav.te
 if(lav)try{new MutationObserver(sync).observe(lav,{childList:true,characterData:true,subtree:true})}catch(e){}
 sync();setInterval(sync,1500);
 })();</script>
-\n<!-- SAMA CLASSE 2.0 : accueil réorganisé, sans barre de navigation inférieure -->
+<!-- SAMA CLASSE 2.0 : accueil réorganisé, sans barre de navigation inférieure -->
 <style id="sama-classe-accueil-v2">
 @media(max-width:899px){body:has(#db.on){padding-bottom:0!important}#bn,#fb{display:none!important}body.demo #db.pane{padding-bottom:110px!important}}
 #bn,#fb{display:none!important}
@@ -3255,6 +3255,92 @@ if(document.readyState==='complete')setTimeout(scShow,0);else window.addEventLis
  if(window.SLS){SLS.removeItem('draft:gs_q')}
  if(gs)hero.appendChild(gs);
  if(ea)hero.appendChild(ea);
+})();
+</script>
+<style id="sama-classe-affichage-css">
+/* Supprimer le vide au-dessus de la carte d'accueil */
+body:has(#db.on){padding-top:0!important;margin-top:0!important}
+body:has(#db.on) #db,body:has(#db.on) .shell{margin-top:0!important;padding-top:0!important}
+/* Lecteur audio : un seul cadre, libellé centré */
+#db .sc2-hero #ea{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:10px 0 0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#db .sc2-hero #ea audio{background:#fff;border-radius:24px;width:100%;height:40px;box-sizing:border-box}
+#db .sc2-hero #ea p{width:100%;text-align:center;margin:8px 0 0!important;color:#fff!important;font-size:15px!important;font-weight:700}
+/* Bannière démo : laisser la place pour ne pas recouvrir le contenu */
+body.demo #db.pane{padding-bottom:130px!important}
+</style>
+<style id="sama-classe-nouveautes-css">
+/* Espace entre le badge NOUVEAU et le titre */
+#db_nw em{margin:0 8px 0 6px;vertical-align:middle}
+/* Section Autres : même largeur et taille que les autres blocs */
+#au_lib{margin:12px 12px 0!important;border-radius:16px}
+#au_lib h2{font-size:20px!important;color:#073d9e}
+</style>
+<style id="sama-classe-plein-ecran-css">
+/* Accueil plein écran : suppression du cadre et des marges latérales */
+body:has(#db.on){background:#eef3fb!important;margin:0!important;padding:0!important}
+body:has(#db.on) #db{padding-left:0!important;padding-right:0!important;padding-top:0!important;margin:0!important}
+body:has(#db.on) .shell{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;max-width:100%!important;width:100%!important;background:transparent!important}
+body:has(#db.on) .sc2-top{border-radius:0!important}
+body:has(#db.on) .sc2-hero{margin-left:12px!important;margin-right:12px!important}
+</style>
+<style id="sama-classe-volets-css">
+/* Accueil : blocs plus compacts */
+body:has(#db.on) #db .sc2-hero{min-height:0!important;padding:14px 14px!important}
+body:has(#db.on) #db .sc2-hero strong{font-size:20px!important}
+body:has(#db.on) #db .sc2-hero p{font-size:12px!important;margin:6px 0 8px!important}
+body:has(#db.on) #db .sp_t{padding:5px 10px!important;font-size:12px!important;margin-top:10px!important}
+body:has(#db.on) #db .hm-kp{min-height:0!important;padding:7px 3px!important}
+body:has(#db.on) #db .hm-kp i{font-size:19px!important}
+body:has(#db.on) #db .hm-kp b{font-size:17px!important}
+body:has(#db.on) #db .hm-kp small{font-size:10px!important}
+body:has(#db.on) #db .sp_g .hm-tile{min-height:0!important;height:auto!important;padding:6px 4px!important;border-radius:11px!important}
+body:has(#db.on) #db .hm-tile i{font-size:19px!important}
+body:has(#db.on) #db .hm-tile span{font-size:10px!important;line-height:1.2!important}
+body:has(#db.on) #db .sp_g{gap:6px!important;padding:6px!important}
+body:has(#db.on) #db #ea{padding:8px!important}
+</style>
+<style id="sama-classe-bas-css">
+/* Bas de l'accueil : espace réduit */
+body.demo #db.pane{padding-bottom:60px!important}
+</style>
+<style id="sama-classe-style-menu-css">
+/* Accueil : même style que le menu (bleu marine, blocs blancs arrondis) */
+body:has(#db.on){background:#f3f6fb!important}
+body:has(#db.on) .sc2-top{background:#0f2a4d!important;border-radius:0 0 22px 22px!important;padding:16px 16px 14px!important}
+body:has(#db.on) .sc2-top .sc2-brand strong{color:#fff!important}
+body:has(#db.on) .sc2-top .sc2-brand small{color:#c9d6ea!important}
+body:has(#db.on) .sc2-top .hm-av{border:2px solid #fff!important;background:#fff!important}
+body:has(#db.on) .sc2-hero{background:#0f2a4d!important;border-radius:24px!important;box-shadow:0 4px 14px rgba(15,42,77,.22)!important}
+body:has(#db.on) .sc2-hero:after{opacity:.14!important}
+body:has(#db.on) .sp_t{background:#0f2a4d!important;border-radius:22px!important;padding:9px 16px!important;font-size:13px!important;letter-spacing:.2px}
+body:has(#db.on) .sp_g{background:transparent!important;border:0!important;padding:4px 2px!important}
+body:has(#db.on) .hm-kp,body:has(#db.on) #db .hm-kp{background:#fff!important;border:1px solid #dfe6f1!important;border-radius:22px!important;box-shadow:0 2px 8px rgba(15,42,77,.07)!important}
+body:has(#db.on) .sp_g .hm-tile{background:#fff!important;border:1px solid #dfe6f1!important;border-radius:22px!important;box-shadow:0 2px 8px rgba(15,42,77,.07)!important}
+body:has(#db.on) .hm-tile span{color:#0f2a4d!important;font-weight:700!important}
+body:has(#db.on) .hm-kp b{color:#0f2a4d!important}
+body:has(#db.on) #db #ea{background:#fff!important;border:1px solid #dfe6f1!important;border-radius:22px!important}
+body:has(#db.on) #db .sc2-hero #gs_q{border-radius:999px!important;border:1px solid #dfe6f1!important}
+body:has(#db.on) #db .sec{color:#0f2a4d!important}
+</style>
+<style id="sama-classe-sans-vide-css">
+/* Accueil : supprimer la zone grise sous le pied de page */
+body:has(#db.on){min-height:0!important;padding-bottom:0!important;margin-bottom:0!important}
+body:has(#db.on) #db.pane{min-height:0!important;height:auto!important}
+body:has(#db.on) .shell{padding-bottom:0!important;margin-bottom:0!important;min-height:0!important}
+body.demo #db.pane{padding-bottom:84px!important}
+</style>
+<style id="sama-classe-avatar-menu-css">
+#lav img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+</style>
+<script id="sama-classe-avatar-menu-js">
+(function(){
+ function sync(){
+  var d=document.querySelector('#db_av img'),l=document.getElementById('lav');
+  if(!d||!l)return;
+  var li=l.querySelector('img');
+  if(!li||li.src!==d.src){l.textContent='';var c=document.createElement('img');c.src=d.src;c.alt='';l.appendChild(c)}
+ }
+ sync();setInterval(sync,1000);
 })();
 </script>
 </body></html>
