@@ -3161,4 +3161,57 @@ else{var t=(lav.textContent||"").trim()||"?";if(dav.querySelector("img")||dav.te
 if(lav)try{new MutationObserver(sync).observe(lav,{childList:true,characterData:true,subtree:true})}catch(e){}
 sync();setInterval(sync,1500);
 })();</script>
+\n<!-- SAMA CLASSE 2.0 : accueil réorganisé, sans barre de navigation inférieure -->
+<style id="sama-classe-accueil-v2">
+@media(max-width:899px){body:has(#db.on){padding-bottom:0!important}#bn,#fb{display:none!important}body.demo #db.pane{padding-bottom:12px!important}}
+#bn,#fb{display:none!important}
+#db .sc2-top{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;background:linear-gradient(120deg,#0646bd,#1684f5);color:#fff}
+#db .sc2-menu{border:0;background:transparent;color:#fff;font-size:25px;padding:4px 8px;cursor:pointer}
+#db .sc2-logo{font-size:30px;line-height:1}
+#db .sc2-brand{min-width:0;flex:1}
+#db .sc2-brand strong{display:block;font-size:20px;line-height:1.1;letter-spacing:-.4px;color:#fff}
+#db .sc2-brand small{display:block;font-size:10px;color:#eaf3ff}
+#db .sc2-top .hm-bell{margin:0;color:#fff!important;font-size:22px}
+#db .hm-prof{margin:0;padding:6px 12px;border:0;border-radius:0 0 18px 18px;box-shadow:none;gap:8px;background:#fff}
+#db .hm-prof .hm-av{width:38px;height:38px;font-size:14px}
+#db .hm-prof .n{font-size:13px}#db .hm-prof .s{font-size:11px}
+#db .hm-prof button:not(.hm-bell){font-size:11px}#db .hm-prof .hm-bell{display:none!important}
+#db .sc2-hero{margin:12px 12px 0;padding:18px 16px;min-height:154px;border-radius:18px;overflow:hidden;position:relative;color:#fff;background:linear-gradient(115deg,#063bb0 0%,#0879ed 58%,#034b9d 100%);box-shadow:0 4px 12px #123b7726}
+#db .sc2-hero:after{content:"📚";position:absolute;right:12px;top:15px;font-size:58px;opacity:.23;transform:rotate(-12deg)}
+#db .sc2-hero strong{display:block;font-size:23px;line-height:1.08;max-width:78%;color:#fff}
+#db .sc2-hero strong em{font-style:normal;color:#ffdf26}
+#db .sc2-hero p{font-size:13px;line-height:1.35;margin:8px 0 12px;max-width:78%;color:#fff}
+#db .sc2-hero button{border:0;border-radius:22px;background:#ffda00;color:#073b9d;padding:8px 18px;font-weight:800}
+#db #ea{margin:10px 12px 0;padding:8px 12px;display:flex;align-items:center;gap:10px;border-radius:24px;background:#fff;border:1px solid #c8d8f3;box-shadow:0 2px 5px #173f7818;text-align:left}
+#db #ea audio{width:54px;height:34px;flex:none}#db #ea p{margin:0;font-size:13px;flex:1;text-align:center;color:#073d9e}
+#db #gs{margin:10px 12px 0!important}
+#db .hm-kps{padding:10px 12px 0;gap:6px}
+#db .hm-kp{border-radius:14px;padding:9px 3px;min-height:88px;box-shadow:0 2px 5px #173f7818}
+#db .hm-kp i{font-size:22px}#db .hm-kp b{font-size:19px;color:#073d9e}
+#db .hm-kp small{font-size:10px;line-height:1.2;color:#17345f}
+#db .sp_t{margin:14px 12px 0;padding:7px 12px;border-radius:16px 16px 0 0;background:#073d9e;color:#fff;font-size:13px}
+#db .hm-grid.sp_g{margin:0 12px;padding:8px;background:#fff;border:1px solid #d4e0f4;border-top:0;border-radius:0 0 15px 15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#db .sp_g .hm-tile{min-height:82px;flex:initial;border-radius:13px;background:linear-gradient(180deg,#fff,#f4f8ff);border:1px solid #d4e0f4;box-shadow:0 2px 5px #173f7815;padding:9px 5px}
+#db .hm-tile i{font-size:25px}#db .hm-tile span{font-size:11px;line-height:1.25;color:#0a347e}
+#db .sec{margin:14px 14px 6px;color:#073d9e;font-weight:800}
+#db .nwt{margin:0 12px 14px;background:#fff;border-color:#d4e0f4;border-radius:14px}
+@media(min-width:700px){#db .sc2-hero{max-width:980px}#db .hm-grid.sp_g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script id="sama-classe-accueil-v2-js">
+(function(){
+ var db=document.getElementById('db');if(!db||db.dataset.sc2Ready)return;db.dataset.sc2Ready='1';
+ var shell=db.querySelector('.shell');if(!shell)return;
+ var prof=db.querySelector('.hm-prof'),ea=document.getElementById('ea'),gs=document.getElementById('gs');
+ var top=document.createElement('div');top.className='sc2-top';
+ top.innerHTML='<button class="sc2-menu" type="button" aria-label="Ouvrir le menu">☰</button><div class="sc2-logo">🎓</div><div class="sc2-brand"><strong>SAMA CLASSE</strong><small>Enseigner • Organiser • Réussir</small></div><span aria-hidden="true" style="font-size:22px">🔔</span>';
+ top.querySelector('button').addEventListener('click',function(){var m=document.getElementById('mb');if(m)m.click()});shell.insertBefore(top,shell.firstChild);
+ if(prof)top.insertAdjacentElement('afterend',prof);
+ var hero=document.createElement('section');hero.className='sc2-hero';hero.innerHTML='<strong>Votre espace <em>enseignant !</em></strong><p>Préparez, gérez et suivez votre activité pédagogique.</p><button type="button">Commencer&nbsp; →</button>';
+ if(prof)prof.insertAdjacentElement('afterend',hero);else top.insertAdjacentElement('afterend',hero);
+ hero.querySelector('button').addEventListener('click',function(){var x=db.querySelector('.sp_t');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})});
+ if(ea)hero.insertAdjacentElement('afterend',ea);if(gs&&ea)ea.insertAdjacentElement('afterend',gs);
+ var heads=db.querySelectorAll('.sp_t');if(heads[0])heads[0].textContent='1. SUIVI DE LA CLASSE';if(heads[1])heads[1].textContent='2. ESPACE PÉDAGOGIQUE';if(heads[2])heads[2].textContent='3. GESTION DE LA CLASSE';if(heads[3])heads[3].textContent='4. CENTRE DE RESSOURCES';
+})();
+</script>
+
 </body></html>
