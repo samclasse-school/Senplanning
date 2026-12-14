@@ -359,12 +359,12 @@ var id=++seq,b=g("adb");
 if(b&&!isAdmin())b.remove();
 manuel=false;g("pw_x").style.display="none";
 if(!user){var sb=g("subb");if(sb)sb.remove();show(false);pill(null);return}
-if(isAdmin()){window.__veutCode=false;var s0=g("subb");if(s0)s0.remove();show(false);addAdminBtn();return}
+if(isAdmin()){window.__abonne=true;window.__veutCode=false;var s0=g("subb");if(s0)s0.remove();show(false);addAdminBtn();return}
 addSubBtn();
 show(true);view("loading");
 getDb().then(function(d){return d.collection("abonnements").doc(user.uid).get()}).then(function(sn){
 if(id!==seq)return;
-var ab=sn.exists?sn.data():null,fin=ab?td(ab.fin):null;
+var ab=sn.exists?sn.data():null,fin=ab?td(ab.fin):null;window.__abonne=!!(fin&&fin.getTime()>Date.now());
 if(fin)ck("sw_fin_"+user.uid,String(fin.getTime()));
 if(fin&&fin.getTime()>Date.now()){show(false);pill(fin);if(flash){pill(null,flash);flash=null}apres();return}
 if(libre()){show(false);apres();return}
@@ -742,7 +742,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <p class="cap">Choisis l’étape pour afficher les exemplaires de fiche correspondants.</p>
 <div class="sx" id="fx_tabs"></div>
 <div id="fx_list"></div>
-<style>.ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd2,#b9c4d4);border-radius:10px;background:var(--tbg,#fff);color:var(--tfg,#1b2433);text-decoration:none;font-weight:600}.ix b{color:var(--mu2,#5b6878);font-weight:400}</style>
+<style>.ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd2,#b9c4d4);border-radius:10px;background:var(--tbg,#fff);color:var(--tfg,#1b2433);text-decoration:none;font-weight:600}.ix b{color:var(--mu2,#5b6878);font-weight:400}</style><p class="sh">Autres fiches</p><a class="ix" href="documents/Fiches/Fiche_EPS_hebertisme_CP.pdf" target="_blank" rel="noopener"><span>📄 Fiche EPS – hébertisme, CP (1re étape)</span><b>›</b></a>
 </main></div>
 <style>
 #dm main{max-width:900px;margin:0 auto;padding:12px;color:var(--tx)}
@@ -1653,10 +1653,10 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
    Les fichiers sont à placer dans le dépôt GitHub, à côté de index.html.
    Exemple fiches : FICHES.e2 = [{t:"Fiche de lecture – CE1",f:"fiches/lecture-ce1.pdf"}]
    Exemple documents : DOCS = [{c:"Rentrée",t:"Liste de classe",f:"docs/liste.pdf"}]  (c = catégorie, facultatif) */
-var FICHES={e1:[{t:"EPS – Hébertisme, CP (1re étape) : fiche de séance",f:"Fiche_hebertisme_CP.pdf"},{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}]};
+var FICHES={e1:[{t:"EPS – Hébertisme, CP (1re étape) : fiche de séance",f:"Fiche_hebertisme_CP.pdf"},{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"},{t:"Conjugaison (CE2) : fiches de conjugaison",f:"conjugaison_CE2.pdf"},{t:"Vocabulaire (CE2) : fiches de vocabulaire",f:"vocabulaire_CE2.pdf"},{t:"Grammaire (CE2) : fiches de grammaire",f:"grammaire_CE2.pdf"},{t:"Orthographe (CE1) : homophones ou/où et a/à, accord sujet-verbe",f:"orthographe_CE1.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}]};
 var DOCS=[];
 /* =============================== */
-var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]]];
+var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]];
 var cur="e1";try{var sv=SLS.getItem("fx_etape");if(sv&&FICHES[sv])cur=sv}catch(e){}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function item(x){return"<a class=\"ix\" href=\""+esc(encodeURI(x.f||"#"))+"\" target=\"_blank\" rel=\"noopener\"><span>📄 "+esc(x.t)+"</span><b>›</b></a>"}
@@ -2654,6 +2654,14 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
 @media (max-width:899px) and (prefers-color-scheme:dark){#app button.on,#ca button.on,#ca button.pri,#fx_tabs button.on{color:#0b0f16 !important}}
 #dm .dm_notice,#dm .dm_notice *{color:#5c3b00 !important;background-color:#fff3cd !important}
 </style>
+<style id="gate-abonne">
+#gate-ov{position:fixed;inset:0;z-index:3100;background:rgba(5,15,30,.65);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate-bx{max-width:360px;background:#fff;color:#14213d;border-radius:16px;padding:22px;text-align:center;font:15px/1.5 system-ui,sans-serif}
+#gate-bx h2{margin:0 0 8px;font-size:19px}
+#gate-bx .gb{display:block;width:100%;margin-top:10px;padding:11px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer}
+#gate-bx .g1{background:#1f3a5f;color:#fff}
+#gate-bx .g2{background:#eef2f8;color:#1f3a5f}
+</style>
 <style id="fix-menu-theme">
 /* Menu adapté au thème du téléphone : clair en mode clair, sombre en mode sombre */
 #dr{background:#f4f7fb !important;color:#0f2a4d !important}
@@ -2673,4 +2681,39 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
 #dr #lo{background:#2b7bd6 !important;color:#ffffff !important}
 }
 </style>
+<script id="gate-abonne-js">
+(function(){
+  function abonne(){ return window.__abonne===true; }
+  function estTelechargement(t){
+    var h=(t.getAttribute&&t.getAttribute('href'))||'';
+    if(t.tagName==='A'&&(t.hasAttribute('download')||/\.(pdf|docx?|xlsx?|pptx?|csv)(\?|#|$)/i.test(h)||/^blob:/.test(h))) return true;
+    return /Télécharger|⬇/.test(t.textContent||'');
+  }
+  function afficherAbonnement(){
+    if(document.getElementById('gate-ov')) return;
+    var o=document.createElement('div'); o.id='gate-ov';
+    var b=document.createElement('div'); b.id='gate-bx';
+    b.innerHTML='<h2>🔒 Téléchargement réservé aux abonnés</h2>'+
+      '<p>Abonnez-vous pour télécharger les fiches, les bulletins et les documents, et profiter de toutes les fonctionnalités de Sama Classe.</p>';
+    var a=document.createElement('button'); a.className='gb g1'; a.type='button'; a.textContent='S’abonner';
+    a.onclick=function(){
+      o.remove();
+      var sb=document.getElementById('subb');
+      if(sb){ sb.click(); } else { window.open('https://wa.me/221782313627','_blank'); }
+    };
+    var c=document.createElement('button'); c.className='gb g2'; c.type='button'; c.textContent='Plus tard';
+    c.onclick=function(){ o.remove(); };
+    b.appendChild(a); b.appendChild(c); o.appendChild(b);
+    o.addEventListener('click',function(e){ if(e.target===o) o.remove(); });
+    document.body.appendChild(o);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
+    if(!t||!estTelechargement(t)) return;
+    if(abonne()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+    afficherAbonnement();
+  },true);
+})();
+</script>
 </body></html>
