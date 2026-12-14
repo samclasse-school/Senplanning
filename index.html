@@ -534,6 +534,7 @@ body.gd-on #bn{display:none!important}
 /* N’annoncer ici que les nouveautés utiles aux utilisateurs (documents, fonctions), jamais les changements techniques HTML/JavaScript. À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
    d = date AAAA-MM-JJ, t = titre court, x = détail, Chaque annonce reste visible 12 heures à partir de son arrivée sur l’appareil ; il ne s’affiche jamais plus de 5 annonces : les plus anciennes disparaissent en premier. Elles défilent à la suite, en continu. */
 var NEWS=[
+{d:"2026-12-14",t:"Génie en herbe",x:"Les fiches 1 à 31 sont disponibles en un seul PDF : ouvrez la carte Autres en bas du tableau de bord."},
 {d:"2026-12-13",t:"Exemplaires de fiche : CI – CP",x:"5 fiches de Langage L1 et L2, Compréhension à l’audition L1 et L2, et Lecture L1 (semaines 5 à 8), dans la rubrique Exemplaires de fiche, 1ère étape."},
 {d:"2026-12-10",t:"Fiches de mathématiques (2e étape)",x:"5 fiches complètes en PDF : décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre."},
 {d:"2026-12-10",t:"Exemplaires de fiche : écriture de A à Z",x:"Nouveau document pour les étapes 2 et 3 : 26 fiches d’écriture, une par lettre, dans la rubrique Exemplaires de fiche."},
@@ -542,7 +543,7 @@ var NEWS=[
 ];
 var SENS="droite-gauche";  /* "gauche-droite" ou "droite-gauche" */
 var SPEED=45;              /* vitesse en pixels par seconde */
-var NEWS_VERSION="2026-12-13-1";
+var NEWS_VERSION="2026-12-14-1";
 var box=document.getElementById("db_nw"),trk=document.getElementById("db_nk"),lastW=0;
 if(!box||!trk)return;
 if(SENS==="droite-gauche")trk.classList.add("g");
@@ -1652,10 +1653,10 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
    Les fichiers sont à placer dans le dépôt GitHub, à côté de index.html.
    Exemple fiches : FICHES.e2 = [{t:"Fiche de lecture – CE1",f:"fiches/lecture-ce1.pdf"}]
    Exemple documents : DOCS = [{c:"Rentrée",t:"Liste de classe",f:"docs/liste.pdf"}]  (c = catégorie, facultatif) */
-var FICHES={e1:[{t:"EPS – Hébertisme, CP (1re étape) : fiche de séance",f:"Fiche_hebertisme_CP.pdf"},{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}],e4:[{t:"Génie en herbe : fiches 1 à 31 (20 fiches en un seul PDF)",f:"Genie_en_herbe.pdf"}]};
+var FICHES={e1:[{t:"EPS – Hébertisme, CP (1re étape) : fiche de séance",f:"Fiche_hebertisme_CP.pdf"},{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"}],e3:[{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"}]};
 var DOCS=[];
 /* =============================== */
-var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"],["e4","Autres","Génie en herbe"]];
+var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]]];
 var cur="e1";try{var sv=SLS.getItem("fx_etape");if(sv&&FICHES[sv])cur=sv}catch(e){}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function item(x){return"<a class=\"ix\" href=\""+esc(encodeURI(x.f||"#"))+"\" target=\"_blank\" rel=\"noopener\"><span>📄 "+esc(x.t)+"</span><b>›</b></a>"}
@@ -2062,7 +2063,7 @@ var MENU=[
  {id:"pedagogie",titre:"Espace pédagogique",icone:"📖",modules:[
    {id:"pl",titre:"Planification des apprentissages"},
    {id:"et",titre:"Emplois du temps"},
-   {id:"fx",titre:"Exemplaires de fiches",sousMenus:["CI - CP","CE1 - CE2","CM1 - CM2","Autres : Génie en herbe"]},
+   {id:"fx",titre:"Exemplaires de fiches",sousMenus:["CI - CP","CE1 - CE2","CM1 - CM2"]},
    {id:"ep",titre:"Épreuves de composition"},
    {id:"fi",titre:"Rédiger une fiche"},
    {id:"gd",titre:"Guide pédagogique"},
