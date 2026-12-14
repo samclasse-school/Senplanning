@@ -618,7 +618,25 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div id="msg" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;padding:10px 12px;border-radius:10px;z-index:20;text-align:center"></div>
 </div>
 <div id="ca" class="pane"><main>
-<h1>🧑‍🏫 Cellules d’animation pédagogique<small style="display:block;font-size:11px;font-weight:400;color:var(--mu)">Planning des activités – année scolaire</small></h1>
+<h1>🧑‍🏫 Cellules d’animation pédagogique<small style="display:block;font-size:11px;font-weight:400;color:var(--mu)">Planning des activités – année scolaire</small></h1><div class="card" id="cap_card"><h2>📝 Cellule d’animation assistée</h2><p class="cap">Enregistrez une cellule à laquelle vous avez participé. Les données restent sur cet appareil.</p>
+<div class="row">
+<div class="f"><label>Activité *</label><input id="cap_act" placeholder="Animation Pédagogique - Français"></div>
+<div class="f"><label>Titre de la leçon / Thème *</label><input id="cap_tit" placeholder="Stratégies de compréhension de texte"></div>
+<div class="f"><label>Classe *</label><input id="cap_cl" placeholder="CE2 A"></div>
+<div class="f"><label>Prestataire (Prénom &amp; Nom) *</label><input id="cap_pre" placeholder="M. Mamadou Diop"></div>
+<div class="f"><label>Date *</label><input id="cap_date" type="date"></div>
+<div class="f"><label>Heure *</label><input id="cap_h" placeholder="14h30"></div>
+<div class="f"><label>Lieu / Salle</label><input id="cap_lieu" placeholder="Salle d’animation pédagogique"></div>
+</div>
+<div class="f"><label>Notes et compte rendu</label><textarea id="cap_notes" rows="4" placeholder="Points clés, déroulement de la séance..."></textarea></div>
+<div class="f"><label>Conclusions et résolutions</label><textarea id="cap_conc" rows="3" placeholder="Décisions et recommandations..."></textarea></div>
+<h3>Liste nominative des participants</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="border:1px solid #b9c4d4;padding:4px">N°</th><th style="border:1px solid #b9c4d4;padding:4px">Nom et prénoms</th><th style="border:1px solid #b9c4d4;padding:4px">Fonction / École</th><th style="border:1px solid #b9c4d4;padding:4px">Présent</th></tr></thead><tbody id="cap_rows"></tbody></table>
+<div class="row" style="margin-top:8px"><button type="button" id="cap_addrow">+ Ajouter une ligne</button><button type="button" id="cap_delrow">Retirer la dernière</button></div>
+<div class="row" style="margin-top:10px"><button type="button" id="cap_save">💾 Enregistrer</button><button type="button" id="cap_new">Nouvelle saisie</button></div>
+<p id="cap_msg" style="font-size:13px;margin:6px 0 0"></p>
+<h3>Cellules enregistrées</h3><div id="cap_list"></div>
+</div>
 <div class="card"><h2>En-tête</h2><div class="row">
 <div class="f"><label>Inspection d’Académie de</label><input id="ca_ia" placeholder="Fatick"></div>
 <div class="f"><label>Inspection de l’Éducation et de la Formation de</label><input id="ca_ief" placeholder="Diofior"></div>
@@ -959,7 +977,11 @@ document.getElementById("et_list").innerHTML=h;
 <div id="da" class="pane"><main>
 <h1>🗂️ Documents administratifs</h1>
 <p class="cap">Les documents administratifs utiles pour la classe et l’école.</p>
-<div id="da_list"></div>
+<div id="da_list"></div><div class="sc_box"><h2>📚 Documents scolaires</h2><p class="cap">Renseignez les informations, vérifiez l’aperçu, puis imprimez ou enregistrez en PDF.</p><div class="sc_btns"><button type="button" data-sc="cert">📜 Certificat de scolarité</button><button type="button" data-sc="carte">🪪 Carte scolaire</button><button type="button" data-sc="conv">📨 Convocation de parent d’élève (2 par page A4)</button></div></div>
+<div class="sc_box" id="ln_box"><h2>📋 Liste nominative de la classe</h2><p class="cap">Liste vide au départ. Renseignez les élèves une seule fois : ils seront proposés automatiquement dans les documents scolaires.</p>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="border:1px solid #b9c4d4;padding:4px">N°</th><th style="border:1px solid #b9c4d4;padding:4px">Nom</th><th style="border:1px solid #b9c4d4;padding:4px">Prénoms</th><th style="border:1px solid #b9c4d4;padding:4px">Né(e) le</th><th style="border:1px solid #b9c4d4;padding:4px">Sexe</th><th style="border:1px solid #b9c4d4;padding:4px">Matricule</th></tr></thead><tbody id="ln_rows"></tbody></table></div>
+<div class="sc_btns"><button type="button" id="ln_add">+ Ajouter un élève</button><button type="button" id="ln_save">💾 Enregistrer la liste</button><button type="button" id="ln_del">Retirer le dernier élève</button></div>
+<p id="ln_msg" style="font-size:13px;margin:6px 0 0"></p></div>
 </main></div>
 <div id="cz" class="pane"><main>
 <h1>🗜️ Compresseur de documents</h1>
@@ -2681,6 +2703,198 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
 #dr #lo{background:#2b7bd6 !important;color:#ffffff !important}
 }
 </style>
+<style id="sc-css">
+.sc_box{margin-top:16px;padding:14px;border-radius:14px;background:#fff;border:1px solid #b9c4d4;color:#14213d}
+.sc_box h2{margin:0 0 6px;font-size:18px}
+.sc_btns{display:grid;gap:10px;margin-top:10px}
+.sc_btns button{padding:12px;border-radius:10px;border:1px solid #b9c4d4;background:#eef2f8;color:#14213d;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+#sc_ov{position:fixed;inset:0;z-index:3000;background:#f3f5f9;display:none;overflow:auto;font:15px/1.4 system-ui,sans-serif;color:#14213d}
+#sc_ov .sc_top{position:sticky;top:0;background:#0f2a4d;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+#sc_ov .sc_top b{font-size:17px}
+#sc_ov .sc_top button{background:#fff;color:#0f2a4d;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+#sc_form{padding:14px;display:grid;gap:10px;background:#fff;border-bottom:1px solid #d6dbe6}
+#sc_form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#sc_form input,#sc_form select,#sc_form textarea{padding:9px;border:1px solid #b9c4d4;border-radius:8px;font:inherit;width:100%;box-sizing:border-box}
+#sc_bar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px}
+#sc_bar button{flex:1;min-width:140px;padding:11px;border-radius:10px;border:0;font:inherit;font-weight:700;cursor:pointer;background:#1f3a5f;color:#fff}
+#sc_bar .sc_sec{background:#eef2f8;color:#1f3a5f}
+#sc_print_area{background:#fff;color:#000;margin:10px 14px 30px;padding:18px;border:1px solid #cfd6e4;font-family:"Times New Roman",Georgia,serif;font-size:14px}
+.sc_cut{border-top:1px dashed #000;margin:12px 0;text-align:center;font-size:12px;color:#333}
+.cv{page-break-inside:avoid}
+.sc_card{width:340px;border:4px solid #0a6b3a;border-radius:14px;padding:10px;background:#fff;color:#000;font-family:Georgia,serif}
+.sc_card .hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;border-bottom:1px solid #ccc;padding-bottom:6px}
+.sc_card .ti{background:#0a6b3a;color:#fff;text-align:center;border-radius:6px;padding:5px;font-weight:700;margin:8px 0;font-size:13px;letter-spacing:1px}
+.sc_card .row{display:flex;gap:10px}
+.sc_card .ph{width:100px;height:120px;border:2px solid #000;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#c00;font-weight:700;font-size:18px}
+.sc_card .fl{flex:1;font-size:13px}
+.sc_card .fl div{border-bottom:1px solid #555;margin:5px 0;min-height:18px}
+@media print{
+ body *{visibility:hidden!important}
+ #sc_print_area,#sc_print_area *{visibility:visible!important}
+ #sc_print_area{position:absolute;left:0;top:0;width:100%;margin:0;border:0;padding:0}
+ #sc_form,#sc_bar,#sc_ov .sc_top{display:none!important}
+ #sc_ov{position:static;background:#fff;overflow:visible}
+ @page{size:A4;margin:12mm}
+}
+</style>
+<div id="sc_ov" role="dialog" aria-modal="true">
+<div class="sc_top"><b id="sc_title"></b><button type="button" id="sc_close">Fermer</button></div>
+<div id="sc_form"></div>
+<div id="sc_bar"><button type="button" class="sc_sec" id="sc_prev">Aperçu</button><button type="button" id="sc_pdf">⬇ Télécharger en PDF</button></div>
+<div id="sc_print_area"></div>
+</div>
+<script id="sc-js">
+(function(){
+  var TODAY=new Date().toLocaleDateString("fr-FR");
+  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function L(v){return v?esc(v):'<span style="display:inline-block;min-width:110px;border-bottom:1px solid #000">&nbsp;</span>'}
+  var DEFS={
+    cert:{titre:"Certificat de scolarité",champs:[
+      ["ecole","Nom de l’école","text",""],["dir","Nom du directeur","text",""],
+      ["eleve","Nom et prénoms de l’élève","text",""],["ne","Né(e) le","text",""],
+      ["lieu_naiss","Né(e) à","text",""],["parent","Fils / fille de","text",""],
+      ["matricule","Matricule","text",""],["classe","Classe","text","CE2"],
+      ["annee","Année scolaire","text","2026-2027"],["lieu_em","Fait à","text","Dakar"],["date","Date","text",TODAY]],
+      rendu:function(v){return '<div style="text-align:center;font-size:13px"><b>RÉPUBLIQUE DU SÉNÉGAL</b><br><i>Un peuple – Un but – Une foi</i><br>Ministère de l’Éducation nationale<br>'+L(v.ecole)+'</div>'+
+        '<h2 style="text-align:center;border:3px double #000;padding:10px;letter-spacing:2px;margin:24px 30px;font-size:18px">CERTIFICAT DE SCOLARITÉ</h2>'+
+        '<p style="text-align:center"><i>Année scolaire : '+L(v.annee)+'</i></p>'+
+        '<p style="line-height:2">Je soussigné Monsieur '+L(v.dir)+', Directeur de l’école '+L(v.ecole)+', certifie que l’élève <b>'+L(v.eleve)+'</b> né(e) le '+L(v.ne)+' à '+L(v.lieu_naiss)+', fils / fille de '+L(v.parent)+', matricule n° '+L(v.matricule)+', est inscrit(e) dans mon établissement et fréquente la classe de <b>'+L(v.classe)+'</b>.</p>'+
+        '<p>En foi de quoi, le présent certificat lui est délivré pour servir ce que de droit.</p>'+
+        '<p style="text-align:right;margin-top:24px">Fait à '+L(v.lieu_em)+', le '+L(v.date)+'</p>'+
+        '<p style="text-align:right;margin-top:40px"><i><u>Le Directeur</u></i></p>'}},
+    carte:{titre:"Carte scolaire",champs:[
+      ["ecole","École","text",""],["prenom","Prénom","text",""],["nom","Nom","text",""],
+      ["ne","Né(e) le","text",""],["sexe","Sexe","select",["","F","M"]],
+      ["classe","Classe","text","CE2"],["annee","Année scolaire","text","2026-2027"],["centre","Centre","text",""]],
+      rendu:function(v){return '<div class="sc_card"><div class="hd"><span>🇸🇳</span><b>'+L(v.ecole)+'</b><span>Logo</span></div>'+
+        '<div class="ti">CARTE D’IDENTITÉ SCOLAIRE</div><div class="row"><div class="ph">Photo</div>'+
+        '<div class="fl"><div>Prénom : '+L(v.prenom)+'</div><div>Nom : '+L(v.nom)+'</div><div>Né(e) le : '+L(v.ne)+'</div><div>Sexe : '+L(v.sexe)+'</div><div>Centre : '+L(v.centre)+'</div>'+
+        '</div></div><div style="margin-top:8px;font-size:13px;display:flex;justify-content:space-between"><b>Classe : '+L(v.classe)+'</b><b>'+L(v.annee)+'</b></div></div>'}},
+    conv:{titre:"Convocation de parent d’élève",champs:[
+      ["ecole","Nom de l’école","text",""],["parent","M. ou Mme","text",""],["eleve","Élève","text",""],
+      ["classe","Classe","text","CE2"],["annee","Année scolaire","text","2026-2027"],
+      ["date_rdv","Date du rendez-vous","text",""],["heure","Heure","text",""],
+      ["lieu_rdv","Lieu","text","Bureau de la Direction"],
+      ["motif","Motif","select",["Comportement & Discipline","Suivi scolaire","Absences","Autre"]],
+      ["prec","Précisions","textarea","Entretien individuel concernant le suivi du travail scolaire et le comportement de l’élève en classe."],
+      ["lieu_em","Fait à","text","Dakar"],["date","Date d’émission","text",TODAY]],
+      rendu:function(v){var c='<div class="cv"><div style="display:flex;justify-content:space-between;font-size:12px"><div><b>RÉPUBLIQUE DU SÉNÉGAL</b><br><i>Un peuple – Un but – Une foi</i><br>Ministère de l’Éducation nationale<br>'+L(v.ecole)+'</div><div style="text-align:right">Classe : <b>'+L(v.classe)+'</b><br>'+L(v.lieu_em)+', le '+L(v.date)+'</div></div>'+
+        '<h3 style="text-align:center;text-decoration:underline;margin:12px 0 2px">CONVOCATION DE PARENT D’ÉLÈVE</h3><p style="text-align:center;font-size:12px;margin:0">Année scolaire '+L(v.annee)+'</p>'+
+        '<p>À l’attention de : <b>M. ou Mme '+L(v.parent)+'</b> | Élève : <b>'+L(v.eleve)+'</b></p>'+
+        '<p>Madame, Monsieur, vous êtes prié(e) de bien vouloir vous présenter à l’école selon les modalités ci-dessous :</p>'+
+        '<table style="border-collapse:collapse;width:100%;font-size:13px"><tr><td style="border:1px solid #000;padding:6px"><b>Date :</b> '+L(v.date_rdv)+'</td><td style="border:1px solid #000;padding:6px"><b>Heure :</b> '+L(v.heure)+'</td></tr>'+
+        '<tr><td style="border:1px solid #000;padding:6px"><b>Lieu :</b> '+L(v.lieu_rdv)+'</td><td style="border:1px solid #000;padding:6px"><b>Motif :</b> '+L(v.motif)+'</td></tr>'+
+        '<tr><td colspan="2" style="border:1px solid #000;padding:6px"><b>Précisions :</b> '+L(v.prec)+'</td></tr></table>'+
+        '<p><i>Votre présence est vivement souhaitée pour l’intérêt et la réussite scolaire de votre enfant.</i></p>'+
+        '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><div><b>L’Enseignant(e) :</b><br><br>(Signature)</div><div><b>Le Directeur / Cachet :</b><br><br>(Cachet)</div></div></div>';
+        return c}
+    }
+  };
+  var cur=null;
+  function vals(){var o={};var inputs=document.querySelectorAll("#sc_form [data-k]");for(var i=0;i<inputs.length;i++){o[inputs[i].getAttribute("data-k")]=inputs[i].value}return o}
+  function apercu(){var v=vals();var h=DEFS[cur].rendu(v);document.getElementById("sc_print_area").innerHTML=h;
+    if(cur==="conv"){document.getElementById("sc_print_area").innerHTML=h+'<div class="sc_cut">✂ ligne de découpe (2 convocations par page A4)</div>'+h}}
+  function ouvrir(kind){cur=kind;var d=DEFS[kind];document.getElementById("sc_title").textContent=d.titre;
+    var f=document.getElementById("sc_form");var hh="";
+    d.champs.forEach(function(c){var k=c[0],lab=c[1],type=c[2],def=c[3];var inp;
+      if(type==="select"){inp='<select data-k="'+k+'">'+def.map(function(o){return '<option value="'+esc(o)+'">'+esc(o||"—")+'</option>'}).join("")+'</select>'}
+      else if(type==="textarea"){inp='<textarea rows="3" data-k="'+k+'">'+esc(def)+'</textarea>'}
+      else{inp='<input type="text" data-k="'+k+'" value="'+esc(def)+'">'}
+      hh+='<label>'+lab+inp+'</label>'});
+    f.innerHTML=hh;
+    var ls=window.__listeNominative?window.__listeNominative():[];
+    if(ls.length&&kind!=="cap"){var wrap=document.createElement("label");wrap.innerHTML='Choisir un élève de la liste nominative<select id="sc_pick"><option value="">— saisie manuelle —</option></select>';
+      var sel=wrap.querySelector("select");ls.forEach(function(p,k){var o=document.createElement("option");o.value=k;o.textContent=(p.prenom+" "+p.nom).trim();sel.appendChild(o)});
+      f.insertBefore(wrap,f.firstChild);
+      sel.onchange=function(){if(sel.value==="")return;var p=ls[+sel.value];
+        var set=function(k,val){var el=f.querySelector('[data-k="'+k+'"]');if(el)el.value=val||""};
+        set("eleve",(p.prenom+" "+p.nom).trim());set("prenom",p.prenom);set("nom",p.nom);set("ne",p.ne);set("sexe",p.sexe);set("matricule",p.mat);
+        apercu()}}
+    f.oninput=apercu; f.onchange=apercu;
+    document.getElementById("sc_ov").style.display="block";apercu();window.scrollTo(0,0)}
+  document.addEventListener("click",function(e){
+    var b=e.target&&e.target.closest?e.target.closest("[data-sc]"):null;
+    if(b){ouvrir(b.getAttribute("data-sc"));return}
+    if(e.target&&e.target.id==="sc_close"){document.getElementById("sc_ov").style.display="none";return}
+    if(e.target&&e.target.id==="sc_prev"){apercu();return}
+    if(e.target&&e.target.id==="sc_pdf"){apercu();window.print();return}
+  });
+})();
+</script>
+<script id="cap-js">
+(function(){
+  var KEY="sc_cap_v1";
+  function $(i){return document.getElementById(i)}
+  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+  function store(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  var TD='style="border:1px solid #b9c4d4;padding:4px"';
+  function addRow(){var tr=document.createElement("tr");
+    tr.innerHTML='<td '+TD+' class="cap_n" style="text-align:center"></td><td '+TD+'><input data-f="nom" style="width:100%;box-sizing:border-box"></td><td '+TD+'><input data-f="fn" style="width:100%;box-sizing:border-box"></td><td '+TD+' style="text-align:center"><input type="checkbox" data-f="pr"></td>';
+    $("cap_rows").appendChild(tr);renum()}
+  function renum(){Array.prototype.forEach.call($("cap_rows").children,function(tr,k){tr.querySelector(".cap_n").textContent=k+1})}
+  function lignes(){return Array.prototype.map.call($("cap_rows").children,function(tr){return {nom:tr.querySelector('[data-f="nom"]').value.trim(),fn:tr.querySelector('[data-f="fn"]').value.trim(),pr:tr.querySelector('[data-f="pr"]').checked}}).filter(function(p){return p.nom})}
+  function resetForm(){["cap_act","cap_tit","cap_cl","cap_pre","cap_date","cap_h","cap_lieu","cap_notes","cap_conc"].forEach(function(i){$(i).value=""});
+    $("cap_rows").innerHTML="";addRow();addRow();addRow();$("cap_msg").textContent=""}
+  function rendreListe(){var a=load();var h="";
+    if(!a.length)h='<p style="font-size:13px;color:#6b7280">Aucune cellule enregistrée.</p>';
+    a.forEach(function(c,i){h+='<div style="border:1px solid #b9c4d4;border-radius:10px;padding:10px;margin:6px 0"><b>'+esc(c.act)+'</b><br>'+esc(c.tit)+'<br><small>'+esc(c.date)+' · '+esc(c.h)+' · '+esc(c.cl)+' · '+c.part.length+' participant(s)</small>'+
+      '<div style="margin-top:6px"><button type="button" data-cap-voir="'+i+'">Voir</button> <button type="button" data-cap-sup="'+i+'">Supprimer</button></div><div id="cap_det'+i+'" style="display:none;font-size:13px;margin-top:8px"></div></div>'});
+    $("cap_list").innerHTML=h}
+  function detail(c){var h='<p><b>Prestataire :</b> '+esc(c.pre)+' · <b>Lieu :</b> '+esc(c.lieu)+'</p><p><b>Notes :</b><br>'+esc(c.notes).replace(/\n/g,"<br>")+'</p><p><b>Conclusions :</b><br>'+esc(c.conc).replace(/\n/g,"<br>")+'</p>'+
+    '<table style="width:100%;border-collapse:collapse"><tr><th '+TD+'>N°</th><th '+TD+'>Nom et prénoms</th><th '+TD+'>Fonction / École</th><th '+TD+'>Présent</th></tr>';
+    c.part.forEach(function(p,k){h+='<tr><td '+TD+'>'+(k+1)+'</td><td '+TD+'>'+esc(p.nom)+'</td><td '+TD+'>'+esc(p.fn)+'</td><td '+TD+' style="text-align:center">'+(p.pr?"✔":"")+'</td></tr>'});
+    return h+'</table>'}
+  document.addEventListener("click",function(e){var t=e.target;if(!t||!t.id&&!t.getAttribute)return;
+    if(t.id==="cap_addrow"){addRow();return}
+    if(t.id==="cap_delrow"){var r=$("cap_rows");if(r.lastElementChild)r.removeChild(r.lastElementChild);renum();return}
+    if(t.id==="cap_new"){resetForm();return}
+    if(t.id==="cap_save"){
+      var req=[["cap_act","Activité"],["cap_tit","Titre"],["cap_cl","Classe"],["cap_pre","Prestataire"],["cap_date","Date"],["cap_h","Heure"]];
+      for(var i=0;i<req.length;i++){if(!$(req[i][0]).value.trim()){$("cap_msg").style.color="#b42318";$("cap_msg").textContent="Champ obligatoire : "+req[i][1];$(req[i][0]).focus();return}}
+      var a=load();a.unshift({act:$("cap_act").value.trim(),tit:$("cap_tit").value.trim(),cl:$("cap_cl").value.trim(),pre:$("cap_pre").value.trim(),date:$("cap_date").value,h:$("cap_h").value.trim(),lieu:$("cap_lieu").value.trim(),notes:$("cap_notes").value.trim(),conc:$("cap_conc").value.trim(),part:lignes()});
+      store(a);rendreListe();resetForm();$("cap_msg").style.color="#1f7a4d";$("cap_msg").textContent="Cellule enregistrée.";return}
+    if(t.getAttribute&&t.getAttribute("data-cap-voir")!==null){var k=+t.getAttribute("data-cap-voir");var d=$("cap_det"+k);
+      if(d.style.display==="none"){d.innerHTML=detail(load()[k]);d.style.display="block"}else d.style.display="none";return}
+    if(t.getAttribute&&t.getAttribute("data-cap-sup")!==null){if(!window.confirm("Supprimer cette cellule ?"))return;
+      var a2=load();a2.splice(+t.getAttribute("data-cap-sup"),1);store(a2);rendreListe();return}
+  });
+  resetForm();rendreListe();
+})();
+</script>
+<script id="ln-js">
+(function(){
+  var KEY="sc_liste_nom_v1";
+  function $(i){return document.getElementById(i)}
+  function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  var TD='style="border:1px solid #b9c4d4;padding:3px"';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+  function store(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  function addRow(p){var tr=document.createElement("tr");p=p||{};
+    tr.innerHTML='<td '+TD+' class="ln_n" style="text-align:center"></td>'+
+      '<td '+TD+'><input data-f="nom" value="'+esc(p.nom)+'" style="width:100%;min-width:90px;box-sizing:border-box"></td>'+
+      '<td '+TD+'><input data-f="prenom" value="'+esc(p.prenom)+'" style="width:100%;min-width:90px;box-sizing:border-box"></td>'+
+      '<td '+TD+'><input data-f="ne" value="'+esc(p.ne)+'" style="width:100%;min-width:80px;box-sizing:border-box"></td>'+
+      '<td '+TD+'><select data-f="sexe" style="width:100%"><option value=""></option><option value="F"'+(p.sexe==="F"?" selected":"")+'>F</option><option value="M"'+(p.sexe==="M"?" selected":"")+'>M</option></select></td>'+
+      '<td '+TD+'><input data-f="mat" value="'+esc(p.mat)+'" style="width:100%;min-width:80px;box-sizing:border-box"></td>';
+    $("ln_rows").appendChild(tr);renum()}
+  function renum(){Array.prototype.forEach.call($("ln_rows").children,function(tr,k){tr.querySelector(".ln_n").textContent=k+1})}
+  function lire(){return Array.prototype.map.call($("ln_rows").children,function(tr){
+      function v(f){return tr.querySelector('[data-f="'+f+'"]').value.trim()}
+      return {nom:v("nom"),prenom:v("prenom"),ne:v("ne"),sexe:tr.querySelector('[data-f="sexe"]').value,mat:v("mat")}
+    }).filter(function(p){return p.nom||p.prenom})}
+  function afficher(){var a=load();$("ln_rows").innerHTML="";a.forEach(function(p){addRow(p)});
+    $("ln_msg").style.color="#5d6b82";
+    $("ln_msg").textContent=a.length?(a.length+" élève(s) enregistré(s)."):"Aucun élève enregistré. Cliquez sur « Ajouter un élève »."}
+  document.addEventListener("click",function(e){var t=e.target;if(!t||!t.id)return;
+    if(t.id==="ln_add"){addRow({});$("ln_msg").textContent="";return}
+    if(t.id==="ln_del"){var r=$("ln_rows");if(r.lastElementChild)r.removeChild(r.lastElementChild);renum();return}
+    if(t.id==="ln_save"){var a=lire();store(a);afficher();$("ln_msg").style.color="#1f7a4d";$("ln_msg").textContent="Liste enregistrée ("+a.length+" élève(s))."}
+  });
+  afficher();
+  window.__listeNominative=function(){return load()};
+})();
+</script>
 <script id="gate-abonne-js">
 (function(){
   function abonne(){ return window.__abonne===true; }
@@ -2710,6 +2924,11 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
     if(!t||!estTelechargement(t)) return;
+    /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents) */
+    var LIBRES={fx:1,fi:1,gd:1,da:1};
+    var pane=t.closest?t.closest(".pane"):null;
+    if(pane&&LIBRES[pane.id]) return;
+    if(t.closest&&t.closest("#sc_ov")) return;
     if(abonne()) return;
     e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
     afficherAbonnement();
