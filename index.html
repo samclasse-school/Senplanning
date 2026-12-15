@@ -3670,4 +3670,57 @@ body:has(#db.on) #db .sc2-hero #ea p{display:block!important;width:100%!importan
  #ct_print .ct_a4{zoom:1!important;margin:0!important}
 }
 </style>
+<style id="sama-classe-ticker-css">
+/* Bandeau d'information défilant, fixé en bas de l'écran */
+#ticker{position:fixed;left:0;right:0;bottom:0;height:48px;background:#0b2a55;color:#ffffff;display:flex;align-items:center;z-index:80;box-shadow:0 -2px 8px rgba(0,0,0,.25);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#ticker .tk_ic{flex:none;width:26px;height:26px;margin:0 8px 0 10px;border-radius:50%;background:#ffffff;color:#0b2a55;display:flex;align-items:center;justify-content:center;font:700 15px/1 Georgia,serif;font-style:italic}
+#ticker .tk_clip{flex:1;min-width:0;overflow:hidden;position:relative;height:100%}
+#ticker .tk_row{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;white-space:nowrap;font-size:17px;font-weight:700;letter-spacing:.2px;will-change:transform}
+#ticker .tk_copy{display:inline-flex;align-items:center;flex:none}
+#ticker .tk_sep{margin:0 16px;opacity:.8}
+#pwp:not([data-fixe="1"]){bottom:58px!important}
+main{padding-bottom:70px!important}
+</style>
+<script id="sama-classe-ticker-js">
+/* ==== Bandeau d'information : modifiez ces messages ici ==== */
+var TICKER_TEXTS=[
+ "Bienvenue sur Sama classe",
+ "Carte scolaire : 8 cartes par page A4",
+ "Pensez à enregistrer vos saisies",
+ "Liens précieux disponibles"
+];
+var TICKER_SPEED=32; /* pixels par seconde : plus le nombre est grand, plus ça défile vite */
+/* ========================================================= */
+function tkBuild(){
+ var row=document.getElementById("tk_row");if(!row)return;
+ var clip=row.parentNode;
+ if(row.getAnimations)row.getAnimations().forEach(function(a){a.cancel()});
+ row.innerHTML="";
+ var copy=document.createElement("span");copy.className="tk_copy";
+ TICKER_TEXTS.forEach(function(t){
+  var sp=document.createElement("span");sp.textContent=t;copy.appendChild(sp);
+  var sep=document.createElement("span");sep.className="tk_sep";sep.textContent="•";copy.appendChild(sep);
+ });
+ row.appendChild(copy);
+ var w=copy.offsetWidth,cw=clip.clientWidth;
+ if(!w||!cw)return;
+ var n=Math.ceil(cw/w)+1;
+ for(var i=1;i<n;i++)row.appendChild(copy.cloneNode(true));
+ row.animate(
+  [{transform:"translateX("+cw+"px)"},{transform:"translateX(-"+w+"px)"}],
+  {duration:(cw+w)/TICKER_SPEED*1000,iterations:Infinity,easing:"linear"}
+ );
+}
+window.setTicker=function(list){TICKER_TEXTS=list;tkBuild()};
+function tkInit(){
+ if(document.getElementById("ticker"))return;
+ var d=document.createElement("div");d.id="ticker";d.setAttribute("aria-label","Bandeau d’information");
+ d.innerHTML='<span class="tk_ic" aria-hidden="true">i</span><div class="tk_clip"><div class="tk_row" id="tk_row"></div></div>';
+ document.body.appendChild(d);
+ tkBuild();
+ var t=null;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(tkBuild,200)});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tkInit);else tkInit();
+window.addEventListener("load",function(){if(!document.querySelector("#tk_row>.tk_copy"))tkBuild()});
+</script>
 </body></html>
