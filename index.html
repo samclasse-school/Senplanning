@@ -3564,21 +3564,7 @@ body:has(#db.on) #db .sc2-hero #ea p{color:#ffffff!important;text-align:center!i
   try{sessionStorage.setItem("ct_state",JSON.stringify({ST:ST,i:i}))}catch(e){}
   inp.click();
  }
- function pickPhoto(i){
-  var old=document.getElementById("ct_pick");if(old)old.remove();
-  var d=document.createElement("div");d.id="ct_pick";
-  d.innerHTML='<div class="ct_sheet"><p>Photo de l’élève</p>'+
-   '<button type="button" data-k="cam">📷 Prendre une photo</button>'+
-   '<button type="button" data-k="file">🖼️ Importer une photo</button>'+
-   '<button type="button" data-k="x" class="ct_no">Annuler</button></div>';
-  d.addEventListener("click",function(ev){
-   var b=ev.target.closest("button");if(!b)return;
-   var k=b.dataset.k;d.remove();
-   if(k==="cam")readPhoto(i,true);else if(k==="file")readPhoto(i,false);
-  });
-  d.addEventListener("click",function(ev){if(ev.target===d)d.remove()});
-  document.body.appendChild(d);
- }
+ function pickPhoto(i){ readPhoto(i,false); }
  document.addEventListener("click",function(e){
   var b=e.target.closest&&e.target.closest('button[data-sc="carte"]');
   if(!b)return;
