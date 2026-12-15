@@ -1437,12 +1437,38 @@ var T=[[0,"Préface",5],[0,"Sommaire",7],[0,"Partie 1 – Cadre théorique",9],[
 [0,"Domaine : Éducation à la science et à la vie sociale",225],[1,"Schéma intégrateur",226],[1,"Tableau de compétences",227],[1,"Sous-domaine 1 : Découverte du monde",239],[2,"Histoire",241],[2,"Géographie",251],[2,"Initiation scientifique et technologique",262],[1,"Sous-domaine 2 : Éducation au développement durable",281],[2,"Vivre dans son milieu",282],[2,"Vivre ensemble",295],
 [0,"Domaine : Éducation physique, sportive et artistique",311],[1,"Schéma intégrateur",312],[1,"Sous-domaine 1 : Éducation physique et sportive",319],[1,"Sous-domaine 2 : Éducation artistique",328],[2,"Arts plastiques",328],[2,"Éducation musicale",339],[2,"Arts scéniques",351]];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function gdTocHtml(t){return t.map(function(x){return '<button class="gi l'+x[0]+'" data-p="'+x[2]+'"><span>'+esc(x[1])+'</span><b>p. '+x[2]+'</b></button>'}).join("")}
+function gdAutoToc(g){
+ load({f:g.file}).then(function(doc){
+  return doc.getOutline().then(function(o){
+   if(!o||!o.length)return;
+   var out=[];
+   function pageOf(dest){
+    var d=typeof dest==="string"?doc.getDestination(dest):Promise.resolve(dest);
+    return d.then(function(arr){return arr&&arr[0]?doc.getPageIndex(arr[0]).then(function(i){return i+1}):null});
+   }
+   function walk(items,lvl){
+    return items.reduce(function(p,it){
+     return p.then(function(){
+      return pageOf(it.dest).then(function(pg){
+       if(pg)out.push([Math.min(lvl,2),it.title,pg]);
+       return it.items&&it.items.length?walk(it.items,lvl+1):null;
+      });
+     });
+    },Promise.resolve());
+   }
+   return walk(o,0).then(function(){
+    if(GUIDES[gi]===g&&out.length){g.toc=out;$("gd_toc").innerHTML=gdTocHtml(out)}
+   });
+  });
+ }).catch(function(){});
+}
 function setGuide(i){
 gi=i;var g=GUIDES[i];KEY=g.key;FILE=g.file;N=g.N||99999;PARTS=[{f:g.file,a:1,b:N}];
 try{SLS.setItem("guide_sel",String(i))}catch(e){}
 $("gd_sub").innerHTML=GUIDES.map(function(x,k){if(x.grp!==SCOPE)return"";return '<button data-g="'+k+'"'+(k===i?' class="on"':'')+'>'+esc(x.name)+'</button>'}).join("");
 $("gd_desc").textContent=g.desc;
-$("gd_toc").innerHTML=g.toc.map(function(t){return '<button class="gi l'+t[0]+'" data-p="'+t[2]+'"><span>'+esc(t[1])+'</span><b>p. '+t[2]+'</b></button>'}).join("");
+$("gd_toc").innerHTML=gdTocHtml(g.toc);if(!g.toc.length)gdAutoToc(g);
 $("gd_n").value="";showRes()}
 var GUIDES=[
 {grp:"ep",name:"Guide 2ème étape",file:"guide.pdf",N:368,key:"guide_last",toc:T,desc:"2ème étape CE1 – CE2. Touche un titre du sommaire pour ouvrir la page."},
@@ -1451,8 +1477,8 @@ var GUIDES=[
 {grp:"ps",name:"MS – Moyenne section",file:"GuidemoyenneSection.pdf",N:149,key:"ps_moyenne_last",toc:[[0, "INTRODUCTION", 6], [1, "I. FONDEMENTS THEORIQUES DU CURRICULUM RÉNOVÉ", 7], [1, "II. ORIENTATIONS DU CURRICULUM RÉNOVÉ", 10], [1, "III. ÉLÉMENTS CONSTITUTIFS DU CURRICULUM", 12], [1, "IV. STRUCTURATION DU CURRICULUM RÉNOVÉ", 12], [0, "DOMAINE 1. LANGUE ET COMMUNICATION", 15], [1, "SOUS DOMAINE 1. ACTIVITÉS LANGAGIÈRES ORALES", 15], [2, "Activité 1 : LANGAGE", 15], [2, "Activité 2 : CONTE", 19], [2, "Activité 3 : VOCABULAIRE", 22], [1, "SOUS DOMAINE 2. ACTIVITÉS LANGAGIÈRES ÈCRITES", 24], [2, "Activité 1 : LECTURE", 24], [2, "Activité 2 : GRAPHISME/ÈCRITURE", 30], [0, "DOMAINE 2. MATHEMATIQUES", 34], [2, "Activité 1 : ACTIVITÈS NUMÈRIQUES", 34], [2, "Activité 2 : ACTIVITÈS GÈOMETRIQUES", 40], [2, "Activité 3 : ACTIVITÈS DE MESURE", 42], [0, "DOMAINE 3. DÉCOUVERTE DU MONDE", 45], [2, "Activité 1 : INITIATION SCIENTIFIQUE ET TECHNOLOGIQUE", 45], [2, "Activité 2 : HYGIÈNE ET BIEN-ÈTRE", 51], [0, "DOMAINE 4. DEVELOPPEMENT SOCIO-AFFECTIF ET BIEN-ETRE GLOBAL", 54], [1, "SOUS DOMAINE 1. VIVRE ENSEMBLE", 54], [2, "Activité 1 : ÉDUCATION AUX VALEURS MORALES ET CIVIQUES", 54], [1, "SOUS DOMAINE 2. VIVRE DANS SON MILIEU", 57], [2, "Activité 1 : ÉDUCATION ENVIRONNEMENTALE", 57], [0, "DOMAINE 5. ÉDUCATION PSYCHOMOTRICE ET ARTISTIQUE", 61], [2, "Activité 1 : PSYCHOMOTRICITÉ", 61], [2, "Activité 2 : ARTS MUSICAUX – ARTS SCÈNIQUES", 63], [2, "Activité 3 : ARTS PLASTIQUES", 66], [0, "ANNEXES", 68], [1, "I. LES PARTICULARITÉS DE LA CLASSE PRÉSCOLAIRE", 69], [2, "L’ACCUEIL DU MATIN", 69], [2, "LES RITUELS", 72], [2, "LE REGROUPEMENT", 74], [2, "LA RÉCRÉATION", 78], [2, "AMÉNAGEMENT DE L’ESPACE", 80], [2, "CONSTRUCTION DE L’AUTONOMIE DES ÉLÈVES", 92], [2, "L’EMPLOI DU TEMPS AU PRÉSCOLAIRE", 97], [0, "BIBLIOGRAPHIE", 101], [1, "II. LES INFORMATIONS DIDACTIQUES", 102], [2, "LE JEU COMME MOYEN D’APPRENTISSAGE", 102], [2, "L’ENSEIGNEMENT EXPLICITE COMME OPTION D’APPRENTISSAGE", 106], [1, "III. LE CADRE D’EVALUATION", 142], [0, "INTRODUCTION", 142], [2, "POURQUOI ÉVALUER AU PRÉSCOLAIRE ?", 142], [2, "QUE FAUT-IL ÉVALUER ?", 143], [2, "QUAND ÉVALUER ?", 143], [2, "COMMENT ÉVALUER ?", 143], [2, "QUELS OUTILS POUR ÉVALUER ?", 144]],desc:"Guide pédagogique du préscolaire, moyenne section. Saisis un numéro de page pour l’ouvrir."},
 {grp:"ps",name:"GS – Grande section",file:"GuidegrandeSection.pdf",N:155,key:"ps_grande_last",toc:[[0, "INTRODUCTION", 6], [1, "I. FONDEMENTS THEORIQUES DU CURRICULUM RÉNOVÉ", 7], [1, "II. ORIENTATIONS DU CURRICULUM RÉNOVÉ", 10], [1, "III. ÉLÉMENTS CONSTITUTIFS DU CURRICULUM", 12], [1, "IV. STRUCTURATION DU CURRICULUM RÉNOVÉ", 12], [0, "DOMAINE 1. LANGUE ET COMMUNICATION", 15], [1, "SOUS DOMAINE 1. ACTIVITÉS LANGAGIÈRES ORALES", 15], [2, "Activité 1 : LANGAGE", 15], [2, "Activité 2 : CONTE", 19], [2, "Activité 3 : VOCABULAIRE", 22], [1, "SOUS DOMAINE 2. ACTIVITÉS LANGAGIÈRES ÈCRITES", 24], [2, "Activité 1 : LECTURE", 24], [2, "Activité 2 : GRAPHISME/ÈCRITURE", 31], [0, "DOMAINE 2. MATHEMATIQUES", 35], [2, "Activité 1 : ACTIVITÈS NUMÈRIQUES", 35], [2, "Activité 2 : ACTIVITÈS GÈOMETRIQUES", 44], [2, "Activité 3 : ACTIVITÈS DE MESURE", 46], [0, "DOMAINE 3. DÉCOUVERTE DU MONDE", 49], [2, "Activité 1 : INITIATION SCIENTIFIQUE ET TECHNOLOGIQUE", 49], [2, "Activité 2 : HYGIÈNE ET BIEN-ÈTRE", 56], [0, "DOMAINE 4. DEVELOPPEMENT SOCIO-AFFECTIF ET BIEN-ETRE GLOBAL", 59], [1, "SOUS DOMAINE 1. VIVRE ENSEMBLE", 59], [2, "Activité 1 : ÉDUCATION AUX VALEURS MORALES ET CIVIQUES", 59], [1, "SOUS DOMAINE 2. VIVRE DANS SON MILIEU", 62], [2, "Activité 1 : ÉDUCATION ENVIRONNEMENTALE", 62], [0, "DOMAINE 5. ÉDUCATION PSYCHOMOTRICE ET ARTISTIQUE", 66], [2, "Activité 1 : PSYCHOMOTRICITÉ", 66], [2, "Activité 2 : ARTS MUSICAUX – ARTS SCÈNIQUES", 69], [2, "Activité 3 : ARTS PLASTIQUES", 72], [0, "ANNEXES", 75], [1, "I. LES PARTICULARITÉS DE LA CLASSE PRÉSCOLAIRE..........................................", 76], [2, "L’ACCUEIL DU MATIN", 76], [2, "LES RITUELS", 79], [2, "LE REGROUPEMENT", 81], [2, "LA RÉCRÉATION", 85], [2, "AMÉNAGEMENT DE L’ESPACE", 87], [2, "CONSTRUCTION DE L’AUTONOMIE DES ÉLÈVES", 99], [2, "L’EMPLOI DU TEMPS AU PRÉSCOLAIRE", 104], [0, "BIBLIOGRAPHIE", 107], [1, "II. LES INFORMATIONS DIDACTIQUES", 108], [2, "LE JEU COMME MOYEN D’APPRENTISSAGE", 108], [2, "L’ENSEIGNEMENT EXPLICITE COMME OPTION D’APPRENTISSAGE", 112], [1, "III. LE CADRE D’EVALUATION", 148], [0, "INTRODUCTION", 148], [2, "POURQUOI ÉVALUER AU PRÉSCOLAIRE ?", 148], [2, "QUE FAUT-IL ÉVALUER ?", 149], [2, "QUAND ÉVALUER ?", 149], [2, "COMMENT ÉVALUER ?", 149], [2, "QUELS OUTILS POUR ÉVALUER ?", 150]],desc:"Guide pédagogique du préscolaire, grande section. Saisis un numéro de page pour l’ouvrir."},
 {grp:"mh",name:"Guide Seereer CI",file:"guide_seereer.pdf",N:360,key:"seereer_last",toc:[],desc:"Guide de l’enseignant(e) CI, Seereer. Saisis un numéro de page pour l’ouvrir."},
-{grp:"mh",name:"Guide Pulaar CI – Tome 1",file:"Guide_pular_tome1_CI.pdf",N:204,key:"pular_t1_last",toc:[],desc:"Guide de l’enseignant(e) CI, Pulaar, tome 1. Saisis un numéro de page pour l’ouvrir."},
-{grp:"mh",name:"Guide Pulaar CI – Tome 2",file:"Guide_pular_tome2_CI.pdf",N:156,key:"pular_t2_last",toc:[],desc:"Guide de l’enseignant(e) CI, Pulaar, tome 2. Saisis un numéro de page pour l’ouvrir."}
+{grp:"mh",name:"Guide Pulaar CI – Tome 1",file:"Guide_pular_tome1_CI.pdf",N:204,key:"pular_t1_last",toc:[[0,"Préface",3],[0,"Avant-propos",4],[0,"Table des matières",5],[0,"Semaine 1 : Leçons 1 - 3",6],[0,"Semaine 2 : Leçons 4 - 6",34],[0,"Semaine 3 : Leçons 7 - 9",47],[0,"Semaine 4 : Leçons 10 - 12",60],[0,"Semaine 5 : Leçons 13 - 15",73],[0,"Semaine 6 : Leçons 16 - 18",87],[0,"Semaine 7 : Leçons 19 - 21",100],[0,"Semaine 8 : Intégration",113],[0,"Semaine 9 : Leçons 22 - 24",117],[0,"Semaine 10 : Leçons 25 - 27",147],[0,"Semaine 11 : Leçons 28 - 30",160],[0,"Semaine 12 : Leçons 31 - 33",173],[0,"Semaine 13 : Leçons 34 - 36",186],[0,"Semaine 14 : Intégration",199]],desc:"Guide de l’enseignant(e) CI, Pulaar, tome 1. Saisis un numéro de page pour l’ouvrir."},
+{grp:"mh",name:"Guide Pulaar CI – Tome 2",file:"Guide_pular_tome2_CI.pdf",N:156,key:"pular_t2_last",toc:[[0,"Préface",3],[0,"Avant-propos",4],[0,"Table des matières",5],[0,"Semaine 15 : Leçons 37 - 39",6],[0,"Semaine 16 : Leçons 40 - 42",35],[0,"Semaine 17 : Leçons 43 - 45",48],[0,"Semaine 18 : Leçons 46 - 48",62],[0,"Semaine 19 : Tabitingol / Intégration",75],[0,"Semaine 20 : Leçons 49 - 51",80],[0,"Semaine 21 : Leçons 52 - 54",108],[0,"Semaine 22 : Leçons 55 - 57",121],[0,"Semaine 23 : Leçons 58 - 60",134],[0,"Semaine 24 : Tabitingol / Intégration",147],[0,"Semaine 25 : Beto Tolno / évaluation",151]],desc:"Guide de l’enseignant(e) CI, Pulaar, tome 2. Saisis un numéro de page pour l’ouvrir."}
 ];
 var gi=0;try{gi=Math.min(GUIDES.length-1,Math.max(0,parseInt(SLS.getItem("guide_sel"),10)||0))}catch(e){}
 var PARTS=[{f:GUIDES[gi].file,a:1,b:GUIDES[gi].N||99999}];
@@ -3695,12 +3721,28 @@ main{padding-bottom:70px!important}
 </style>
 <script id="sama-classe-ticker-js">
 /* ==== Bandeau d'information : modifiez ces messages ici ==== */
-var TICKER_TEXTS=[
- "Bienvenue sur Sama classe",
- "Carte scolaire : 8 cartes par page A4",
- "Pensez à enregistrer vos saisies",
- "Liens précieux disponibles"
+/* ==== Bandeau d'information ====
+   TICKER_UPDATES : ajoutez ici chaque mise à jour visible, avec sa date (AAAA-MM-JJ).
+   TICKER_TIPS : astuces, une différente chaque jour (elles tournent en boucle). */
+var TICKER_UPDATES=[
+ {d:"2026-12-15",t:"Nouveau : guides Pulaar CI, tomes 1 et 2"},
+ {d:"2026-12-15",t:"Compresseur : pause, annulation et suppression"},
+ {d:"2026-12-15",t:"Carte scolaire : plusieurs élèves, 8 cartes par A4"},
+ {d:"2026-12-15",t:"Liens précieux : e-Solde, DEXCO, Planète Éducation, Sama classe"},
+ {d:"2026-12-15",t:"Profil : votre formule d’abonnement est affichée"}
 ];
+var TICKER_TIPS=[
+ "Astuce : enregistrez vos saisies avant de quitter une page.",
+ "Astuce : préparez vos cours à l’avance pour une semaine plus sereine.",
+ "Astuce : ouvrez « Comprendre l’application » sur l’accueil."
+];
+var TICKER_OVERRIDE=null;
+function tkTexts(){
+ var day=Math.floor(Date.now()/86400000);
+ var tip=TICKER_TIPS[day%TICKER_TIPS.length];
+ var ups=TICKER_UPDATES.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,6).map(function(u){return u.t});
+ return [tip].concat(ups);
+}
 var TICKER_SPEED=32; /* pixels par seconde : plus le nombre est grand, plus ça défile vite */
 /* ========================================================= */
 function tkBuild(){
@@ -3708,8 +3750,9 @@ function tkBuild(){
  var clip=row.parentNode;
  if(row.getAnimations)row.getAnimations().forEach(function(a){a.cancel()});
  row.innerHTML="";
+ var texts=TICKER_OVERRIDE||tkTexts();
  var copy=document.createElement("span");copy.className="tk_copy";
- TICKER_TEXTS.forEach(function(t){
+ texts.forEach(function(t){
   var sp=document.createElement("span");sp.textContent=t;copy.appendChild(sp);
   var sep=document.createElement("span");sep.className="tk_sep";sep.textContent="•";copy.appendChild(sep);
  });
@@ -3723,7 +3766,7 @@ function tkBuild(){
   {duration:(cw+w)/TICKER_SPEED*1000,iterations:Infinity,easing:"linear"}
  );
 }
-window.setTicker=function(list){TICKER_TEXTS=list;tkBuild()};
+window.setTicker=function(list){TICKER_OVERRIDE=list;tkBuild()};
 function tkInit(){
  if(document.getElementById("ticker"))return;
  var d=document.createElement("div");d.id="ticker";d.setAttribute("aria-label","Bandeau d’information");
@@ -3731,8 +3774,14 @@ function tkInit(){
  document.body.appendChild(d);
  tkBuild();
  var t=null;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(tkBuild,200)});
+ var lastDay=Math.floor(Date.now()/86400000);
+ setInterval(function(){var d=Math.floor(Date.now()/86400000);if(d!==lastDay){lastDay=d;tkBuild()}},600000);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",tkInit);else tkInit();
 window.addEventListener("load",function(){if(!document.querySelector("#tk_row>.tk_copy"))tkBuild()});
 </script>
+<style id="sama-classe-marge-bandeau-css">
+/* Laisser voir tout le contenu au-dessus du bandeau d'information */
+html body,html body:has(#db.on){padding-bottom:72px!important}
+</style>
 </body></html>
