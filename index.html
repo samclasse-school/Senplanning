@@ -3793,4 +3793,15 @@ html body:not(:has(#db.on)){padding-bottom:0!important}
 body:not(:has(#db.on)) main{padding-bottom:0!important}
 body:not(:has(#db.on)) #pwp:not([data-fixe="1"]){bottom:12px!important}
 </style>
+<style id="sama-classe-bas-ecran-partout-css">
+/* 1. Le bandeau d'information est affiché sur toutes les pages */
+#ticker{display:flex!important}
+/* 2. Marge en bas de chaque page : le contenu reste visible au-dessus du bandeau et de la bannière */
+html body,html body:has(#db.on),html body:not(:has(#db.on)){padding-bottom:104px!important}
+main{padding-bottom:0!important}
+/* 3. Bande verte d'abonnement : petite, juste au-dessus du bandeau, sans recouvrir le contenu */
+#pwp:not([data-fixe="1"]){left:auto!important;right:10px!important;transform:none!important;width:auto!important;max-width:210px!important;bottom:54px!important;padding:4px 10px!important;font-size:11px!important;line-height:1.2!important;border-radius:999px!important;text-align:center!important}
+/* 4. Bannière démo : placée juste au-dessus du bandeau */
+#pwp[data-fixe="1"]{bottom:54px!important}
+</style>
 </body></html>
