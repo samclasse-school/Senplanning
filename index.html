@@ -3439,4 +3439,24 @@ h1,h2,h3{color:#0f2a4d}
 /* Champs et boutons */
 input,select,textarea{border-radius:14px !important}
 </style>
+<style id="sama-classe-mode-sombre-css">
+/* Mode sombre du téléphone : couleurs sombres, texte clair, lisible partout */
+@media (prefers-color-scheme: dark){
+ :root{--bg:#0c1424 !important;--lb:#0c1424 !important;--bg2:#131c2e !important;--bg-field:#17202f !important;--card:#17202f !important;--cd:#17202f !important;--fg:#e8edf5 !important;--tx:#e8edf5 !important;--ink:#e8edf5 !important;--mu:#9aa6b8 !important;--mu2:#9aa6b8 !important;--mute:#9aa6b8 !important;--bd:#2a3648 !important;--bd2:#2a3648 !important;--line:#2a3648 !important;--tac:#e8edf5 !important}
+ body,body:has(#db.on){background:#0c1424 !important;color:#e8edf5 !important}
+ .card,.bx,.pane .box,.pane .panel{background:#17202f !important;border-color:#2a3648 !important;color:#e8edf5 !important}
+ body:has(#db.on) #db .sec,h1,h2,h3{color:#e8edf5 !important}
+ body:has(#db.on) #db .sc2-hero #ea{background:#17233a !important;border-color:#2a3a55 !important}
+ body:has(#db.on) #db .sc2-hero #ea p{color:#e8edf5 !important}
+ body:has(#db.on) #db .sc2-hero #ea audio{background:transparent !important}
+ body:has(#db.on) #db .sc2-hero #gs_q{background:#17202f !important;color:#e8edf5 !important}
+}
+audio::-webkit-media-controls-enclosure{background-color:#f3f5f9}
+@media (prefers-color-scheme: dark){audio::-webkit-media-controls-enclosure{background-color:#243247}audio::-webkit-media-controls-panel{background-color:#243247}}
+</style>
+<style id="sama-classe-audio-cadre-unique-css">
+/* Lecteur audio : un seul cadre (celui du lecteur), libellé en blanc sur le fond bleu */
+body:has(#db.on) #db .sc2-hero #ea{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:10px 0 0!important}
+body:has(#db.on) #db .sc2-hero #ea p{color:#ffffff!important;text-align:center!important}
+</style>
 </body></html>
