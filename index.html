@@ -3495,10 +3495,13 @@ body:has(#db.on) #db .sc2-hero #ea p{color:#ffffff!important;text-align:center!i
 </style>
 <script id="sama-classe-cartes-js">
 (function(){
- var ST={ecole:"",classe:"CE2",annee:"2026-2027",centre:"",eleves:[{prenom:"",nom:"",ne:"",sexe:"",photo:""}]};
+ function loadST(){try{var v=sessionStorage.getItem("ct_data");return v?JSON.parse(v):null}catch(e){return null}}
+ function saveST(){try{sessionStorage.setItem("ct_data",JSON.stringify(ST))}catch(e){}}
+ var ST=loadST()||{ecole:"",classe:"CE2",annee:"2026-2027",centre:"",eleves:[{prenom:"",nom:"",ne:"",sexe:"",photo:""}]};
  function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
  function ov(){return document.getElementById("ct_ov")}
  function render(){
+  saveST();
   var f=document.getElementById("ct_form");if(!f)return;
   f.innerHTML='<div class="ct_box"><div class="ct_row"><div><label>École</label><input data-c="ecole" value="'+esc(ST.ecole)+'"></div><div><label>Centre</label><input data-c="centre" value="'+esc(ST.centre)+'"></div></div>'+
    '<div class="ct_row"><div><label>Classe</label><input data-c="classe" value="'+esc(ST.classe)+'"></div><div><label>Année scolaire</label><input data-c="annee" value="'+esc(ST.annee)+'"></div></div></div>'+
@@ -3526,21 +3529,49 @@ body:has(#db.on) #db .sc2-hero #ea p{color:#ffffff!important;text-align:center!i
   }
   document.getElementById("ct_print").innerHTML=out||'<p style="text-align:center">Saisissez au moins un nom ou un prénom pour voir l’aperçu.</p>';
  }
+ function printCards(){
+  var list=ST.eleves.filter(function(e){return e.prenom||e.nom});
+  if(!list.length){alert("Saisissez au moins un élève avant d’imprimer.");return}
+  var pages="";
+  for(var i=0;i<list.length;i+=8){pages+='<div class="a4">'+list.slice(i,i+8).map(card).join("")+'</div>'}
+  var css='@page{size:A4;margin:0}body{margin:0;background:#fff}'+
+   '.a4{width:210mm;height:297mm;box-sizing:border-box;padding:12mm 10mm;display:grid;grid-template-columns:85.6mm 85.6mm;grid-template-rows:repeat(4,54mm);gap:5mm 8.8mm;justify-content:center;align-content:start;page-break-after:always;overflow:hidden}'+
+   '.ct_card{width:85.6mm;height:54mm;box-sizing:border-box;border:1mm solid #0a6b3a;border-radius:2.5mm;padding:1.8mm 2mm;overflow:hidden;font-family:Georgia,serif;font-size:7pt;line-height:1.2;display:flex;flex-direction:column;color:#000}'+
+   '.ct_card .hd{display:flex;justify-content:space-between;font-size:6.5pt;border-bottom:.25mm solid #ccc;padding-bottom:.6mm;flex:none}'+
+   '.ct_card .ti{background:#0a6b3a;color:#fff;text-align:center;border-radius:1.5mm;padding:.8mm;font-weight:700;font-size:6.8pt;margin:1.2mm 0;letter-spacing:.2mm;white-space:nowrap;flex:none}'+
+   '.ct_card .row{display:flex;gap:2.5mm;flex:1;min-height:0}'+
+   '.ct_card .ph{width:20mm;height:25mm;border:.3mm solid #000;border-radius:2mm;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:7pt;color:#666}'+
+   '.ct_card .ph img{width:100%;height:100%;object-fit:cover}'+
+   '.ct_card .fl{flex:1;min-width:0}'+
+   '.ct_card .fl div{border-bottom:.2mm solid #000;margin-bottom:.6mm;font-size:6.8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+   '.ct_card .ft{display:flex;justify-content:space-between;font-weight:700;font-size:7pt;margin-top:1mm;flex:none}';
+  var f=document.createElement("iframe");
+  f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(f);
+  var d=f.contentDocument;
+  d.open();
+  d.write('<!doctype html><html><head><meta charset="utf-8"><title>Cartes scolaires</title><style>'+css+'</style></head><body>'+pages+'</body></html>');
+  d.close();
+  setTimeout(function(){
+    try{f.contentWindow.focus();f.contentWindow.print()}catch(e){alert("Impression impossible sur cet appareil.")}
+    setTimeout(function(){f.remove()},4000);
+  },400);
+ }
  function open(){
   var o=ov();
   if(!o){
    o=document.createElement("div");o.id="ct_ov";
    o.innerHTML='<div class="ct_noprint"><div class="ct_h"><h2>🪪 Cartes scolaires</h2><button type="button" class="ct_alt" data-close="1">← Retour</button></div><div id="ct_form"></div></div><div id="ct_print"></div>';
    document.body.appendChild(o);
-   o.addEventListener("input",function(ev){var t=ev.target;if(t.dataset.c)ST[t.dataset.c]=t.value;else if(t.dataset.e!=null)ST.eleves[+t.dataset.e][t.dataset.f]=t.value});
-   o.addEventListener("change",function(ev){var t=ev.target;if(t.dataset.e!=null)ST.eleves[+t.dataset.e][t.dataset.f]=t.value});
+   o.addEventListener("input",function(ev){var t=ev.target;if(t.dataset.c)ST[t.dataset.c]=t.value;else if(t.dataset.e!=null)ST.eleves[+t.dataset.e][t.dataset.f]=t.value;saveST()});
+   o.addEventListener("change",function(ev){var t=ev.target;if(t.dataset.e!=null)ST.eleves[+t.dataset.e][t.dataset.f]=t.value;saveST()});
    o.addEventListener("click",function(ev){
     var b=ev.target.closest("button,.ct_ph");if(!b||!o.contains(b))return;
     if(b.dataset.close){o.remove();return}
     if(b.dataset.add){ST.eleves.push({prenom:"",nom:"",ne:"",sexe:"",photo:""});render();return}
     if(b.dataset.del!=null){ST.eleves.splice(+b.dataset.del,1);render();return}
     if(b.dataset.prev){preview();document.getElementById("ct_print").scrollIntoView({behavior:"smooth"});return}
-    if(b.dataset.print){preview();window.print();return}
+    if(b.dataset.print){printCards();return}
     if(b.dataset.photo!=null){pickPhoto(+b.dataset.photo);return}
    });
   }
