@@ -3558,8 +3558,10 @@ body:has(#db.on) #db .sc2-hero #ea p{color:#ffffff!important;text-align:center!i
      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
      ST.eleves[i].photo=c.toDataURL("image/jpeg",0.85);render();
    };im.src=r.result};
+   try{sessionStorage.removeItem("ct_state")}catch(e){}
    r.readAsDataURL(f);
   };
+  try{sessionStorage.setItem("ct_state",JSON.stringify({ST:ST,i:i}))}catch(e){}
   inp.click();
  }
  function pickPhoto(i){
@@ -3582,6 +3584,8 @@ body:has(#db.on) #db .sc2-hero #ea p{color:#ffffff!important;text-align:center!i
   if(!b)return;
   e.preventDefault();e.stopImmediatePropagation();open();
  },true);
+ var sv=null;try{sv=sessionStorage.getItem("ct_state")}catch(e){}
+ if(sv){try{var o=JSON.parse(sv);sessionStorage.removeItem("ct_state");if(o&&o.ST){ST=o.ST;open()}}catch(e){}}
 })();
 </script>
 <style id="sama-classe-profil-css">
