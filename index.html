@@ -3804,4 +3804,25 @@ main{padding-bottom:0!important}
 /* 4. Bannière démo : placée juste au-dessus du bandeau */
 #pwp[data-fixe="1"]{bottom:54px!important}
 </style>
+<style id="sama-classe-au-dessus-bandeau-css">
+/* Hauteur du bandeau d'information : 48 px. Tout élément fixé en bas est remonté au-dessus. */
+#gd #gd_bar{bottom:48px!important}
+#bn{bottom:48px!important}
+#fb{bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+#upd{bottom:calc(60px + env(safe-area-inset-bottom,0px))!important}
+#cs{bottom:48px!important}
+#dr{bottom:48px!important}
+/* Bande verte d'abonnement : uniquement sur la page Mon profil */
+body:not(:has(#pr.on)) #pwp:not([data-fixe="1"]){display:none!important}
+</style>
+<style id="sama-classe-bandeau-hauteur-css">
+/* Bandeau d'information : hauteur réduite à 30 px, pleine largeur comme avant */
+#ticker{height:30px!important;left:0!important;right:0!important;transform:none!important;width:auto!important;border-radius:0!important}
+#ticker .tk_ic{width:20px!important;height:20px!important;margin:0 6px 0 8px!important;font-size:12px!important}
+#ticker .tk_row{font-size:14px!important}
+/* Éléments fixés en bas : recalés au-dessus du nouveau bandeau */
+#gd #gd_bar,#bn,#cs,#dr{bottom:30px!important}
+#fb,#upd{bottom:calc(42px + env(safe-area-inset-bottom,0px))!important}
+html body,html body:has(#db.on),html body:not(:has(#db.on)){padding-bottom:84px!important}
+</style>
 </body></html>
