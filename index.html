@@ -3343,4 +3343,22 @@ body.demo #db.pane{padding-bottom:84px!important}
  sync();setInterval(sync,1000);
 })();
 </script>
+<style id="sama-classe-audio-label-css">
+/* Lecteur audio : libellé visible et cadre sans vide */
+body:has(#db.on) #db .sc2-hero #ea{padding:8px 10px!important;height:auto!important;min-height:0!important;gap:6px!important}
+body:has(#db.on) #db .sc2-hero #ea p{color:#0f2a4d!important;font-size:14px!important;font-weight:700!important;margin:0!important;padding:0 0 2px!important;line-height:1.2!important;text-align:center!important}
+body:has(#db.on) #db .sc2-hero #ea audio{margin:0!important}
+</style>
+<style id="sama-classe-audio-deborde-css">
+/* Lecteur audio et recherche : rester dans la carte */
+body:has(#db.on) #db .sc2-hero #ea,
+body:has(#db.on) #db .sc2-hero #ea audio,
+body:has(#db.on) #db .sc2-hero #gs,
+body:has(#db.on) #db .sc2-hero #gs_q{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden}
+body:has(#db.on) #db .sc2-hero #ea audio{display:block!important;width:100%!important}
+</style>
+<style id="sama-classe-abonnement-vert-css">
+/* Abonnement actif : bannière verte (la bannière démo reste rouge) */
+#pwp:not([data-fixe="1"]){background:#15803d!important;background-image:none!important;color:#ffffff!important;border:1px solid #166534!important;box-shadow:0 6px 18px rgba(21,128,61,.35)!important}
+</style>
 </body></html>
