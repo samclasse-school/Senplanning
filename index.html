@@ -1000,10 +1000,10 @@ var L=[
 ["Ministère & carrière","Portail MIRADOR","Gestion des carrières, affectations et mutations des enseignants et directeurs.","https://mirador.education.gouv.sn"],
 ["Ministère & carrière","Ministère de l’Éducation nationale (MEN)","Calendriers des examens, circulaires, arrêtés et actualités du ministère.","https://www.education.sn"],
 ["Administratif & solde","e-Carrière (Fonction publique)","Gestion administrative des agents de l’État : avancement d’échelon, titularisation, intégration.","https://fonctionpublique.gouv.sn"],
-["Administratif & solde","e-Solde (Direction de la Solde)","Consultation et téléchargement des bulletins de salaire mensuels.","https://esolde.finances.gouv.sn"],
-["Pédagogie & guides","Le Guide Pédagogique (Curriculum CEB / APC)","Guide officiel du maître, compétences socles, fiches de préparation APC et critères d’évaluation du CI au CM2.","https://www.education.sn/curriculum-guides"],
-["Pédagogie & guides","Planète Enseignant (Planète Éducation)","Documents pédagogiques, fiches de cours, annales d’exercices et didactique.","https://planete-education.sn"],
-["Examens & concours","Direction des Examens et Concours (DEXCO)","Examens du CFEE et entrée en sixième : calendrier, épreuves, convocations.","http://www.dexco.sn"]
+["Administratif & solde","e-Solde","Consultation et téléchargement des bulletins de salaire mensuels.","https://esolde.sec.gouv.sn/"],
+["Pédagogie & guides","Planète Éducation (Planet3)","Documents pédagogiques, fiches de cours, annales d’exercices et didactique.","https://planete3.education.sn/"],
+["Examens & concours","Direction des Examens et Concours (DEXCO)","Examens du CFEE et entrée en sixième : calendrier, épreuves, convocations.","https://www.education.sn/pages/direction-des-examens-et-concours-dexco"],
+["Application","Sama classe","Accéder à l’application Sama classe.","https://samclasse-school.github.io/Senplanning/"]
 ];
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var h="",last="";
@@ -3407,4 +3407,36 @@ document.addEventListener('click',function(e){
  h.parentNode.replaceChild(btn,h);
 })();
 </script>
+<style id="sama-classe-un-seul-cadre-css">
+/* Lecteur audio : un seul cadre, intégré à la carte d'accueil */
+body:has(#db.on) #db .sc2-hero #ea{background:#ffffff!important;border:1px solid #dfe6f1!important;border-radius:22px!important;box-shadow:0 2px 8px rgba(15,42,77,.07)!important;padding:10px 12px 8px!important;margin:10px 0 0!important;gap:4px!important}
+body:has(#db.on) #db .sc2-hero #ea audio{background:transparent!important;height:40px!important;margin:0!important}
+audio::-webkit-media-controls-enclosure{background-color:#f3f5f9;border-radius:999px}
+audio::-webkit-media-controls-panel{background-color:#f3f5f9}
+/* Bande d'abonnement actif : fixée en bas, en vert */
+#pwp:not([data-fixe="1"]){position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:12px!important;z-index:60!important;width:calc(100% - 24px)!important;max-width:560px!important;box-sizing:border-box!important;text-align:center!important;border-radius:999px!important;padding:12px 16px!important;background:#15803d!important;color:#ffffff!important;font-weight:700!important}
+</style>
+<style id="sama-classe-synchro-totale-css">
+/* Palette commune à toute l'application (accueil, menu, pages internes) */
+:root{
+ --bg:#eef3fb !important;--lb:#eef3fb !important;--bg-field:#ffffff !important;--bg2:#f3f6fb !important;
+ --card:#ffffff !important;--cd:#ffffff !important;
+ --fg:#0f2a4d !important;--tx:#0f2a4d !important;--ink:#0f2a4d !important;
+ --mu:#5b6878 !important;--mu2:#5b6878 !important;--mute:#5b6878 !important;
+ --bd:#dfe6f1 !important;--bd2:#dfe6f1 !important;--line:#dfe6f1 !important;
+ --ac:#0f2a4d !important;--ac2:#1e4f8a !important;--acc:#0f2a4d !important;--acc2:#1e4f8a !important;
+ --tac:#0f2a4d !important;
+}
+body{background:#eef3fb !important;color:#0f2a4d}
+/* Barre du haut des pages internes : bleu marine, texte blanc */
+body:not(:has(#db.on)) .tabs{background:#0f2a4d !important;border-bottom:0 !important;box-shadow:0 2px 10px rgba(15,42,77,.18) !important}
+body:not(:has(#db.on)) .tabs #mt,body:not(:has(#db.on)) .tabs #mt *{color:#ffffff !important}
+body:not(:has(#db.on)) .tabs button{color:#ffffff !important}
+body:not(:has(#db.on)) .tabs button span{background:#ffffff !important}
+/* Cartes et blocs : même forme que l'accueil */
+.card,.bx,.pane .box,.pane .panel{background:#ffffff !important;border:1px solid #dfe6f1 !important;border-radius:22px !important;box-shadow:0 2px 8px rgba(15,42,77,.07) !important}
+h1,h2,h3{color:#0f2a4d}
+/* Champs et boutons */
+input,select,textarea{border-radius:14px !important}
+</style>
 </body></html>
