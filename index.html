@@ -685,7 +685,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div class="row2"><button id="pr_ph" class="b p" type="button">📷 Choisir une photo</button><button id="pr_phx" class="b" type="button" style="display:none">Supprimer</button></div>
 <input id="pr_f" type="file" accept="image/*" style="display:none">
 <div id="pr_m0" class="m" style="text-align:center"></div><p style="font-size:12px;color:var(--mu);margin:6px 0 0;text-align:center">La photo est gardée sur cet appareil uniquement.</p></div>
-<div class="card"><h2>Informations</h2><dl><dt>Nom</dt><dd id="pr_n">–</dd><dt>École</dt><dd id="pr_s">–</dd><dt>E-mail</dt><dd id="pr_e">–</dd><dt>Compte créé</dt><dd id="pr_c">–</dd><dt>Dernière connexion</dt><dd id="pr_l">–</dd></dl></div>
+<div class="card"><h2>Informations</h2><dl><dt>Nom</dt><dd id="pr_n">–</dd><dt>École</dt><dd id="pr_s">–</dd><dt>E-mail</dt><dd id="pr_e">–</dd><dt>Formule</dt><dd id="pr_fo">–</dd><dt>Compte créé</dt><dd id="pr_c">–</dd><dt>Dernière connexion</dt><dd id="pr_l">–</dd></dl></div>
 <div class="card"><h2>Modifier mon nom et mon école</h2>
 <label for="pr_in">Nom et prénom</label><input id="pr_in" autocomplete="name">
 <label for="pr_is">École</label><input id="pr_is" autocomplete="organization">
@@ -973,7 +973,6 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <script>
 (function(){
 var G=[
-["CI",[["Emploi du temps CI – 1er trimestre","documents/Emplois_du_temps/Emploi_du_temps_CI_1er_trimestre.pdf"],["Emploi du temps CI monoflux (MOHEBS)","documents/Emplois_du_temps/Emploi_du_temps_CI_monoflux_MOHEBS.pdf"]]],
 ["Cycle fondamental – classes multigrades",[["Emplois du temps des classes multigrades (version cycle fondamental)","EMPLOI_DU_TEMPS_CLASSES_MULTIGRADES_VERSION_CYCLE_FONDAMENTAL_v__1_.pdf"]]],
 ["Emplois du temps par étape et par niveau (CI au CM2)",[["Emplois du temps du CI au CM2 (CI, CP, CE1/CE2, CM1/CM2)","EMPLOIS_DU_TEMPS_DU_CI_AU_CM2__1___1_.pdf"]]],
 ["Écoles franco-arabes – CP",[["Emploi du temps CP, semaines 1 à 9 et 10 à 25 (2026-2027)","MEN_DEE_EMPLOI_DU_TEMPS_EFA_MOHEBS_CP__1_.pdf"]]]];
@@ -3459,4 +3458,139 @@ audio::-webkit-media-controls-enclosure{background-color:#f3f5f9}
 body:has(#db.on) #db .sc2-hero #ea{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:10px 0 0!important}
 body:has(#db.on) #db .sc2-hero #ea p{color:#ffffff!important;text-align:center!important}
 </style>
+<style id="sama-classe-cartes-css">
+#ct_ov{position:fixed;inset:0;z-index:9999;background:#eef3fb;overflow:auto;font-family:system-ui,sans-serif;color:#0f2a4d;padding:14px;box-sizing:border-box}
+#ct_ov .ct_h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+#ct_ov h2{margin:0;font-size:18px}
+#ct_ov .ct_box{background:#fff;border:1px solid #dfe6f1;border-radius:18px;padding:12px;margin-bottom:12px}
+#ct_ov label{display:block;font-size:12px;font-weight:600;margin:6px 0 2px}
+#ct_ov input,#ct_ov select{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cfd9e8;border-radius:12px;font-size:15px;background:#fff;color:#0f2a4d}
+#ct_ov .ct_st{border:1px solid #dfe6f1;border-radius:16px;padding:10px;margin-bottom:10px;background:#f7f9fc}
+#ct_ov .ct_row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ct_ov button{font:inherit;border:0;border-radius:14px;padding:11px 14px;background:#0f2a4d;color:#fff;font-weight:700;cursor:pointer}
+#ct_ov button.ct_alt{background:#fff;color:#0f2a4d;border:1px solid #0f2a4d}
+#ct_ov button.ct_del{background:#fff;color:#b91c1c;border:1px solid #b91c1c;padding:6px 10px;font-size:13px}
+#ct_ov .ct_btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#ct_ov .ct_ph{width:64px;height:80px;border-radius:10px;border:1px dashed #9aa6b8;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:11px;color:#5b6878;background:#fff;flex:none;cursor:pointer}
+#ct_ov .ct_ph img{width:100%;height:100%;object-fit:cover}
+.ct_a4{width:210mm;max-width:100%;height:297mm;box-sizing:border-box;padding:10mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:4mm;background:#fff;color:#000;margin:0 auto 12px;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden}
+.ct_card{border:1.2mm solid #0a6b3a;border-radius:3mm;padding:2.5mm;font-family:Georgia,serif;font-size:9pt;line-height:1.3;box-sizing:border-box;overflow:hidden;background:#fff;color:#000}
+.ct_card .hd{display:flex;justify-content:space-between;font-size:7.5pt;border-bottom:.25mm solid #ccc;padding-bottom:1mm}
+.ct_card .ti{background:#0a6b3a;color:#fff;text-align:center;border-radius:1.5mm;padding:1mm;font-weight:700;font-size:8pt;margin:1.5mm 0;letter-spacing:.3mm}
+.ct_card .row{display:flex;gap:2.5mm}
+.ct_card .ph{width:20mm;height:25mm;border:.3mm solid #000;border-radius:2mm;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;font-size:7pt;color:#666}
+.ct_card .ph img{width:100%;height:100%;object-fit:cover}
+.ct_card .fl{flex:1;min-width:0}
+.ct_card .fl div{border-bottom:.2mm solid #000;margin-bottom:.8mm;font-size:8pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct_card .ft{display:flex;justify-content:space-between;font-weight:700;font-size:8pt;margin-top:1.5mm}
+@media print{
+ body *{visibility:hidden!important}
+ #ct_print,#ct_print *{visibility:visible!important}
+ #ct_ov{position:absolute;inset:auto;overflow:visible;background:#fff;padding:0}
+ #ct_ov .ct_noprint{display:none!important}
+ #ct_print{position:absolute;left:0;top:0;width:100%}
+ .ct_a4{box-shadow:none;margin:0;page-break-after:always;break-after:page}
+ @page{size:A4;margin:0}
+}
+</style>
+<script id="sama-classe-cartes-js">
+(function(){
+ var ST={ecole:"",classe:"CE2",annee:"2026-2027",centre:"",eleves:[{prenom:"",nom:"",ne:"",sexe:"",photo:""}]};
+ function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+ function ov(){return document.getElementById("ct_ov")}
+ function render(){
+  var f=document.getElementById("ct_form");if(!f)return;
+  f.innerHTML='<div class="ct_box"><div class="ct_row"><div><label>École</label><input data-c="ecole" value="'+esc(ST.ecole)+'"></div><div><label>Centre</label><input data-c="centre" value="'+esc(ST.centre)+'"></div></div>'+
+   '<div class="ct_row"><div><label>Classe</label><input data-c="classe" value="'+esc(ST.classe)+'"></div><div><label>Année scolaire</label><input data-c="annee" value="'+esc(ST.annee)+'"></div></div></div>'+
+   ST.eleves.map(function(e,i){
+     return '<div class="ct_st"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Élève '+(i+1)+'</b>'+(ST.eleves.length>1?'<button type="button" class="ct_del" data-del="'+i+'">Retirer</button>':'')+'</div>'+
+     '<div style="display:flex;gap:10px;align-items:flex-start"><div class="ct_ph" data-photo="'+i+'">'+(e.photo?'<img src="'+e.photo+'">':'📷 Photo')+'</div>'+
+     '<div style="flex:1;min-width:0"><div class="ct_row"><div><label>Prénom</label><input data-e="'+i+'" data-f="prenom" value="'+esc(e.prenom)+'"></div><div><label>Nom</label><input data-e="'+i+'" data-f="nom" value="'+esc(e.nom)+'"></div></div>'+
+     '<div class="ct_row"><div><label>Né(e) le</label><input data-e="'+i+'" data-f="ne" value="'+esc(e.ne)+'"></div><div><label>Sexe</label><select data-e="'+i+'" data-f="sexe">'+["","F","M"].map(function(o){return '<option value="'+o+'"'+(o===e.sexe?' selected':'')+'>'+(o||"—")+'</option>'}).join("")+'</select></div></div></div></div></div>';
+   }).join("")+
+   '<div class="ct_btns"><button type="button" class="ct_alt" data-add="1">+ Ajouter un élève</button><button type="button" data-prev="1">Aperçu A4</button></div>'+
+   '<div class="ct_btns"><button type="button" data-print="1" style="grid-column:1/3">🖨️ Imprimer / Enregistrer en PDF</button></div>';
+ }
+ function card(e){
+  return '<div class="ct_card"><div class="hd"><span>🇸🇳</span><b>'+esc(ST.ecole)+'</b><span>Logo</span></div>'+
+   '<div class="ti">CARTE D’IDENTITÉ SCOLAIRE</div><div class="row"><div class="ph">'+(e.photo?'<img src="'+e.photo+'">':'Photo')+'</div>'+
+   '<div class="fl"><div>Prénom : '+esc(e.prenom)+'</div><div>Nom : '+esc(e.nom)+'</div><div>Né(e) le : '+esc(e.ne)+'</div><div>Sexe : '+esc(e.sexe)+'</div><div>Centre : '+esc(ST.centre)+'</div></div></div>'+
+   '<div class="ft"><span>Classe : '+esc(ST.classe)+'</span><span>'+esc(ST.annee)+'</span></div></div>';
+ }
+ function preview(){
+  var list=ST.eleves.filter(function(e){return e.prenom||e.nom});
+  var out="";
+  for(var i=0;i<list.length;i+=8){
+   var page=list.slice(i,i+8).map(card).join("");
+   out+='<div class="ct_a4">'+page+'</div>';
+  }
+  document.getElementById("ct_print").innerHTML=out||'<p style="text-align:center">Saisissez au moins un nom ou un prénom pour voir l’aperçu.</p>';
+ }
+ function open(){
+  var o=ov();
+  if(!o){
+   o=document.createElement("div");o.id="ct_ov";
+   o.innerHTML='<div class="ct_noprint"><div class="ct_h"><h2>🪪 Cartes scolaires</h2><button type="button" class="ct_alt" data-close="1">← Retour</button></div><div id="ct_form"></div></div><div id="ct_print"></div>';
+   document.body.appendChild(o);
+   o.addEventListener("input",function(ev){var t=ev.target;if(t.dataset.c)ST[t.dataset.c]=t.value;else if(t.dataset.e!=null)ST.eleves[+t.dataset.e][t.dataset.f]=t.value});
+   o.addEventListener("change",function(ev){var t=ev.target;if(t.dataset.e!=null)ST.eleves[+t.dataset.e][t.dataset.f]=t.value});
+   o.addEventListener("click",function(ev){
+    var b=ev.target.closest("button,.ct_ph");if(!b||!o.contains(b))return;
+    if(b.dataset.close){o.remove();return}
+    if(b.dataset.add){ST.eleves.push({prenom:"",nom:"",ne:"",sexe:"",photo:""});render();return}
+    if(b.dataset.del!=null){ST.eleves.splice(+b.dataset.del,1);render();return}
+    if(b.dataset.prev){preview();document.getElementById("ct_print").scrollIntoView({behavior:"smooth"});return}
+    if(b.dataset.print){preview();window.print();return}
+    if(b.dataset.photo!=null){pickPhoto(+b.dataset.photo);return}
+   });
+  }
+  render();
+ }
+ function pickPhoto(i){
+  var inp=document.createElement("input");inp.type="file";inp.accept="image/*";
+  inp.onchange=function(){
+   var f=inp.files&&inp.files[0];if(!f)return;
+   var r=new FileReader();
+   r.onload=function(){var im=new Image();im.onload=function(){
+     var k=Math.min(1,300/Math.max(im.width,im.height));
+     var c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+     c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+     ST.eleves[i].photo=c.toDataURL("image/jpeg",0.85);render();
+   };im.src=r.result};
+   r.readAsDataURL(f);
+  };
+  inp.click();
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest('button[data-sc="carte"]');
+  if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();open();
+ },true);
+})();
+</script>
+<style id="sama-classe-profil-css">
+/* Profil : pas de cloche de notification dans la barre du haut */
+body:has(#pr.on) .tabs .hm-bell{display:none!important}
+</style>
+<script id="sama-classe-profil-formule-js">
+(function(){
+ var LIB={mensuel:"Mensuelle",trimestre:"Trimestrielle",annuel:"Annuelle"};
+ function fmt(d){var m=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];return d.getDate()+" "+m[d.getMonth()]+" "+d.getFullYear()}
+ function loadPlan(){
+  var el=document.getElementById("pr_fo"),u=window.__gtUser;
+  if(!el)return;
+  if(!u){el.textContent="–";return}
+  el.textContent="…";
+  try{
+   firebase.firestore().collection("abonnements").doc(u.uid).get().then(function(s){
+    if(!s.exists){el.textContent="Aucune formule";return}
+    var x=s.data(),fin=x.fin&&x.fin.toDate?x.fin.toDate():null;
+    el.textContent=(LIB[x.plan]||"–")+(fin?" — valable jusqu’au "+fmt(fin):"");
+   }).catch(function(){el.textContent="–"});
+  }catch(e){el.textContent="–"}
+ }
+ window.addEventListener("gtauth",loadPlan);
+ document.querySelectorAll('.tb[data-t="pr"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(loadPlan,50)})});
+})();
+</script>
 </body></html>
