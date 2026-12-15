@@ -3593,4 +3593,16 @@ body:has(#pr.on) .tabs .hm-bell{display:none!important}
  document.querySelectorAll('.tb[data-t="pr"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(loadPlan,50)})});
 })();
 </script>
+<style id="sama-classe-ajustements-finaux-css">
+/* 1. Libellé du lecteur audio centré */
+body:has(#db.on) #db .sc2-hero #ea{display:block!important}
+body:has(#db.on) #db .sc2-hero #ea audio{display:block!important;width:100%!important}
+body:has(#db.on) #db .sc2-hero #ea p{display:block!important;width:100%!important;margin:8px 0 0!important;padding:0!important;text-align:center!important;box-sizing:border-box!important}
+/* 2. Bandeau d'abonnement plus petit */
+#pwp:not([data-fixe="1"]){font-size:12px!important;padding:7px 14px!important;max-width:300px!important;bottom:10px!important;line-height:1.2!important}
+/* 3. Cartes d'identité au format paysage (horizontal), 2 par ligne, 8 par A4 */
+.ct_a4{grid-template-rows:repeat(4,auto)!important;align-content:start!important}
+.ct_card{width:100%!important;height:auto!important;aspect-ratio:85.6/54!important}
+.ct_card .ph{width:22mm!important;height:27mm!important}
+</style>
 </body></html>
