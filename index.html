@@ -1113,7 +1113,7 @@ else if(isImg){
 if(target){var r=await toTarget(file,target);best=r.blob;missed=best.size>target;name=base(file.name)+"_compresse.jpg";if(r.scale<1)note="Dimensions réduites à "+Math.round(r.scale*100)+" % pour atteindre la cible."}
 else{var g=await gz(file),j=await jpeg(await createImageBitmap(file),1,.7),c=[{blob:j,name:base(file.name)+"_compresse.jpg"},{blob:g,name:file.name+".gz"}].sort(function(a,b){return a.blob.size-b.blob.size});
 best=c[0].blob;name=c[0].name;if(best.size>=file.size){best=file;name=file.name;note="Ce fichier est déjà optimisé : le fichier d’origine est proposé."}}}
-else{var g2=await gz(file);best=g2.size<file.size?g2:file;name=best===g2?file.name+".gz":file.name;if(best===file)note="Ce fichier est déjà optimisé : le fichier d’origine est proposé.";
+else{var isPdf0=file.type==="application/pdf"||/\.pdf$/i.test(file.name);var g2=isPdf0?file:await gz(file);best=(g2!==file&&g2.size<file.size)?g2:file;name=(best===g2&&g2!==file)?file.name+".gz":file.name;if(best===file)note="Ce fichier est déjà optimisé : le fichier d’origine est proposé.";
 var isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name);
 if(isPdf&&((target&&best.size>target)||(!target&&file.size>1048576))){
 try{var rb=await pdfRebuild(file,target,meta);
