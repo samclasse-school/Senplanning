@@ -3784,4 +3784,13 @@ window.addEventListener("load",function(){if(!document.querySelector("#tk_row>.t
 /* Laisser voir tout le contenu au-dessus du bandeau d'information */
 html body,html body:has(#db.on){padding-bottom:72px!important}
 </style>
+<style id="sama-classe-ticker-accueil-css">
+/* Le bandeau d'information n'apparaît que sur l'accueil */
+#ticker{display:none!important}
+body:has(#db.on) #ticker{display:flex!important}
+/* Marges du bas : seulement sur l'accueil */
+html body:not(:has(#db.on)){padding-bottom:0!important}
+body:not(:has(#db.on)) main{padding-bottom:0!important}
+body:not(:has(#db.on)) #pwp:not([data-fixe="1"]){bottom:12px!important}
+</style>
 </body></html>
