@@ -3361,4 +3361,50 @@ body:has(#db.on) #db .sc2-hero #ea audio{display:block!important;width:100%!impo
 /* Abonnement actif : bannière verte (la bannière démo reste rouge) */
 #pwp:not([data-fixe="1"]){background:#15803d!important;background-image:none!important;color:#ffffff!important;border:1px solid #166534!important;box-shadow:0 6px 18px rgba(21,128,61,.35)!important}
 </style>
+<style id="sama-classe-anomalies-01h-css">
+/* Avatar d'accueil : initiales visibles si pas de photo */
+body:has(#db.on) .sc2-top .hm-av{color:#0f2a4d!important;background:#e8eef8!important;font-weight:800!important}
+/* Libellé du lecteur audio centré */
+body:has(#db.on) #db .sc2-hero #ea p{display:block!important;width:100%!important;align-self:stretch!important;text-align:center!important;box-sizing:border-box!important}
+</style>
+<style id="sama-classe-admin-champ-css">
+/* Administration : champ du nombre de codes aligné avec la liste */
+#ad #ad_n{width:90px!important;max-width:90px!important;flex:0 0 90px!important;box-sizing:border-box!important;text-align:center!important;height:48px!important}
+#ad #ad_cp{height:48px!important;box-sizing:border-box!important}
+</style>
+<style id="sama-classe-admin-retrait-css">
+/* Administration : retrait du champ du nombre de codes (la valeur par défaut reste utilisée) */
+#ad #ad_n{display:none!important}
+</style>
+<script id="sama-classe-confirm-retrait-js">
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('#ad button');
+ if(!b||b.textContent.trim()!=='Retirer')return;
+ if(!window.confirm('Retirer cet abonné ? Cette action est immédiate.')){
+  e.stopImmediatePropagation();e.preventDefault();
+ }
+},true);
+</script>
+<style id="sama-classe-abonnes-pliable-css">
+#ad_fold{display:block;width:100%;background:none;border:0;padding:0;margin:0 0 8px;font:inherit;font-size:1.5em;font-weight:700;color:#0f2a4d;text-align:left;cursor:pointer}
+#ad_fold:focus-visible{outline:2px solid #1e6fd9;outline-offset:4px;border-radius:6px}
+</style>
+<script id="sama-classe-abonnes-pliable-js">
+(function(){
+ var h=null;
+ document.querySelectorAll('#ad h2').forEach(function(x){if(x.textContent.trim()==='Abonnés')h=x});
+ var box=document.getElementById('ad_s');
+ if(!h||!box)return;
+ var btn=document.createElement('button');
+ btn.type='button';btn.id='ad_fold';btn.setAttribute('aria-expanded','true');
+ btn.textContent='Abonnés ▾';
+ btn.addEventListener('click',function(){
+  var ouvert=box.style.display!=='none';
+  box.style.display=ouvert?'none':'';
+  btn.textContent=ouvert?'Abonnés ▸':'Abonnés ▾';
+  btn.setAttribute('aria-expanded',ouvert?'false':'true');
+ });
+ h.parentNode.replaceChild(btn,h);
+})();
+</script>
 </body></html>
