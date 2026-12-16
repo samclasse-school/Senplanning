@@ -4039,7 +4039,8 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
   "S’approprient le corpus",
   "Récitent la leçon",
   "Rappellent la leçon précédente",
-  "Répondent aux questions"
+  "Répondent aux questions",
+  "Retiennent puis prennent note"
  ];
  function addChips(){
   document.querySelectorAll('textarea[data-f="e"]').forEach(function(ta){
@@ -4081,7 +4082,10 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
   "Pose des questions de compréhension :",
   "Fait observer attentivement les images",
   "Fait identifier des formes similaires",
-  "Cf guide manuel EDD/DDM"
+  "Cf guide manuel EDD/DDM",
+  "Fait retenir :",
+  "Fait noter la synthèse.",
+  "Propose l’exercice suivant :"
  ];
  function addChips(){
   document.querySelectorAll('textarea[data-f="m"]').forEach(function(ta){
@@ -4144,4 +4148,9 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
  tidy();
 })();
 </script>
+<style id="sama-classe-propositions-compactes-css">
+/* Propositions : compactes, rangées par lignes, sans prendre trop de place */
+.doc_chips{display:flex!important;flex-wrap:wrap!important;gap:4px!important;margin:4px 0 8px!important;align-items:flex-start!important}
+.doc_chips button{font-size:11px!important;font-weight:600!important;line-height:1.25!important;padding:3px 8px!important;max-width:100%!important;white-space:normal!important;text-align:left!important;border-radius:999px!important}
+</style>
 </body></html>
