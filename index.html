@@ -3962,4 +3962,138 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
  },true);
 })();
 </script>
+<script id="sama-classe-suggest-doc-js">
+(function(){
+ var MAP={
+  doc:[
+   "Guide pédagogique – 1re étape",
+   "Guide pédagogique – 2e étape",
+   "Guide pédagogique – 3e étape",
+   "Manuel PAAME 2 – CE1 / CE2 / CM1 / CM2, page …",
+   "Manuel Didactikos LC – CE1 / CE2 / CM1 / CM2, page …",
+   "Manuel Didactikos Mathématiques – CE1 / CE2 / CM1 / CM2, page …",
+   "Manuel Didactikos EDD – CE1 / CE2 / CM1 / CM2, page …",
+   "Manuel Didactikos DDM – CE1 / CE2 / CM1 / CM2, page …"
+  ],
+  mat:["tableau","éponge","craie","ardoise","seau","bandeau","drapeau","maillot","ballon","couplet","corde","dossard"],
+  ped:["observation","explication","interrogation","répétition","dramatisation"]
+ };
+ function addChips(){
+  Object.keys(MAP).forEach(function(k){
+   document.querySelectorAll('textarea[data-k="'+k+'"]').forEach(function(ta){
+    if(ta.nextElementSibling&&ta.nextElementSibling.classList.contains("doc_chips"))return;
+    var box=document.createElement("div");
+    box.className="doc_chips";
+    box.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px";
+    MAP[k].forEach(function(t){
+     var b=document.createElement("button");
+     b.type="button";b.textContent="+ "+t;
+     b.style.cssText="font:inherit;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid #0f2a4d;background:#fff;color:#0f2a4d;cursor:pointer;text-align:left";
+     b.onclick=function(){
+      var v=ta.value.replace(/\s+$/,"");
+      ta.value=(v?v+"\n":"")+t;
+      ta.dispatchEvent(new Event("input",{bubbles:true}));
+      ta.focus();
+     };
+     box.appendChild(b);
+    });
+    ta.insertAdjacentElement("afterend",box);
+   });
+  });
+ }
+ new MutationObserver(addChips).observe(document.body,{childList:true,subtree:true});
+ addChips();
+})();
+</script>
+<script id="sama-classe-defaut-oa-js">
+(function(){
+ var DEF="Cf guide pédagogique page : ";
+ function isTarget(k){return k==="p"||k==="obj"||k==="os"||/:oa$/.test(k)||/:os$/.test(k)}
+ function applyDefaults(){
+  document.querySelectorAll("textarea[data-k]").forEach(function(ta){
+   var k=ta.getAttribute("data-k")||"";
+   if(!isTarget(k))return;
+   if(ta.dataset.defApplied)return;
+   ta.dataset.defApplied="1";
+   if(ta.value.trim()===""){
+    ta.value=DEF;
+    ta.dispatchEvent(new Event("input",{bubbles:true}));
+   }
+  });
+ }
+ new MutationObserver(applyDefaults).observe(document.body,{childList:true,subtree:true});
+ applyDefaults();
+})();
+</script>
+<script id="sama-classe-part-eleves-js">
+(function(){
+ var SUGG=[
+  "Écrivent",
+  "Lisent silencieusement",
+  "Observent attentivement",
+  "Répètent, épellent puis écrivent sur les ardoises",
+  "Exécutent la consigne",
+  "S’approprient le corpus"
+ ];
+ function addChips(){
+  document.querySelectorAll('textarea[data-f="e"]').forEach(function(ta){
+   if(ta.nextElementSibling&&ta.nextElementSibling.classList.contains("doc_chips"))return;
+   var box=document.createElement("div");
+   box.className="doc_chips";
+   box.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px";
+   SUGG.forEach(function(t){
+    var b=document.createElement("button");
+    b.type="button";b.textContent="+ "+t;
+    b.style.cssText="font:inherit;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid #0f2a4d;background:#fff;color:#0f2a4d;cursor:pointer;text-align:left";
+    b.onclick=function(){
+     var v=ta.value.replace(/\s+$/,"");
+     ta.value=(v?v+"\n":"")+t;
+     ta.dispatchEvent(new Event("input",{bubbles:true}));
+     ta.focus();
+    };
+    box.appendChild(b);
+   });
+   ta.insertAdjacentElement("afterend",box);
+  });
+ }
+ new MutationObserver(addChips).observe(document.body,{childList:true,subtree:true});
+ addChips();
+})();
+</script>
+<script id="sama-classe-part-maitre-js">
+(function(){
+ var SUGG=[
+  "Écrit le corpus suivant au tableau",
+  "Fait répéter la notion",
+  "Pose des questions :",
+  "Propose la consigne suivante :",
+  "Énoncé 1",
+  "Énoncé 2",
+  "Énoncé 3"
+ ];
+ function addChips(){
+  document.querySelectorAll('textarea[data-f="m"]').forEach(function(ta){
+   if(ta.nextElementSibling&&ta.nextElementSibling.classList.contains("doc_chips"))return;
+   var box=document.createElement("div");
+   box.className="doc_chips";
+   box.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px";
+   SUGG.forEach(function(t){
+    var b=document.createElement("button");
+    b.type="button";b.textContent="+ "+t;
+    b.style.cssText="font:inherit;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid #0f2a4d;background:#fff;color:#0f2a4d;cursor:pointer;text-align:left";
+    b.onclick=function(){
+     var v=ta.value.replace(/\s+$/,"");
+     ta.value=(v?v+"\n":"")+t;
+     ta.dispatchEvent(new Event("input",{bubbles:true}));
+     ta.focus();
+    };
+    box.appendChild(b);
+   });
+   ta.insertAdjacentElement("afterend",box);
+  });
+ }
+ new MutationObserver(addChips).observe(document.body,{childList:true,subtree:true});
+ addChips();
+})();
+</script>
 </body></html>
