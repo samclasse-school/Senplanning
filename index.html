@@ -4036,7 +4036,10 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
   "Observent attentivement",
   "Répètent, épellent puis écrivent sur les ardoises",
   "Exécutent la consigne",
-  "S’approprient le corpus"
+  "S’approprient le corpus",
+  "Récitent la leçon",
+  "Rappellent la leçon précédente",
+  "Répondent aux questions"
  ];
  function addChips(){
   document.querySelectorAll('textarea[data-f="e"]').forEach(function(ta){
@@ -4072,7 +4075,10 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
   "Propose la consigne suivante :",
   "Énoncé 1",
   "Énoncé 2",
-  "Énoncé 3"
+  "Énoncé 3",
+  "Fait rappeler la leçon précédente",
+  "Fait réciter quelques élèves",
+  "Pose des questions de compréhension :"
  ];
  function addChips(){
   document.querySelectorAll('textarea[data-f="m"]').forEach(function(ta){
@@ -4107,4 +4113,32 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
 #ad #ad_s>* *{margin-top:2px!important;margin-bottom:2px!important}
 #ad #ad_fold{font-size:1.2em!important;margin-bottom:4px!important}
 </style>
+<script id="sama-classe-masquer-deroulement-js">
+(function(){
+ function hide(el){if(el&&el.style)el.style.display="none"}
+ function show(el){if(el&&el.style)el.style.display=""}
+ function tidy(){
+  /* Rétablir titre, libellé et bouton « Créer les étapes » */
+  document.querySelectorAll("h1,h2,h3,h4").forEach(function(h){if((h.textContent||"").trim()==="Déroulement")show(h)});
+  document.querySelectorAll("label").forEach(function(l){
+   var t=(l.textContent||"").trim();
+   if(t.indexOf("Étapes de la démarche")===0){
+    show(l);
+    var n=l.nextElementSibling;
+    if(n&&n.tagName==="TEXTAREA")hide(n);
+   }
+   if(t==="Durée"){
+    hide(l);
+    var i=l.nextElementSibling;
+    if(i&&/^(INPUT|TEXTAREA|SELECT)$/.test(i.tagName))hide(i);
+   }
+  });
+  document.querySelectorAll("button").forEach(function(b){
+   if((b.textContent||"").trim().indexOf("Créer les étapes")===0)show(b);
+  });
+ }
+ new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true});
+ tidy();
+})();
+</script>
 </body></html>
