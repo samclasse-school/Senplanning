@@ -2618,12 +2618,18 @@ var X=function(t){return String(t==null?"":t).replace(/[–—−]/g,"-").replac
 var o=info(d),doc=new J.jsPDF({orientation:"portrait",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth();
 var L=function(t){return{content:X(t),styles:{fontStyle:"bold",fillColor:[232,244,236],textColor:[25,95,65]}}};
 var st={font:"helvetica",fontSize:6.8,cellPadding:0.9,lineColor:[107,122,144],lineWidth:.2,textColor:[17,17,17],valign:"top"},mg={left:10,right:10};
-doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(25,95,65);doc.text("FICHE PÉDAGOGIQUE",W/2,13,{align:"center"});
-doc.autoTable({startY:18,theme:"grid",styles:st,margin:mg,columnStyles:{0:{cellWidth:42},2:{cellWidth:42}},
-body:o.pairs.map(function(r){return[L(r[0]),X(r[1]),L(r[2]),X(r[3])]}).concat(o.wide.map(function(r){return[L(r[0]),{content:X(r[1]),colSpan:3}]}))});
-doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text("DÉMARCHE",W/2,doc.lastAutoTable.finalY+8,{align:"center"});doc.setFontSize(9);doc.autoTable({startY:doc.lastAutoTable.finalY+11,theme:"grid",styles:st,margin:mg,head:[["Étapes","Part du maître","Part des élèves"]],
-headStyles:{fillColor:[25,95,65],textColor:[255,255,255],halign:"center"},columnStyles:{0:{cellWidth:60,fontStyle:"bold"}},
-body:d.ph.map(function(p){return[X(p.n+(p.d?"\n"+p.d:"")),X(p.m),X(p.e)]})});
+doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(25,95,65);doc.text("FICHE PÉDAGOGIQUE",W/2,12,{align:"center"});doc.setTextColor(17,17,17);
+var o=info(d);
+var st2=Object.assign({},st,{fontSize:8,cellPadding:1.5});
+var fl=function(a,b){return a+" : "+(b==null?"":b)};
+var lft=[fl("Cours",d.niv+" ("+ET[d.niv]+" étape)"),fl("École",d.ecole),fl("Fiche n°",d.num),fl("Enseignant(e)",d.ens)].join("\n");
+var mid=[fl("Domaine",d.disc),fl("Activité",d.sd)].join("\n");
+var rgt=[fl("Date",fd(d.date)),fl("Durée",d.duree)].join("\n");
+doc.autoTable({startY:16,theme:"grid",styles:st2,margin:{left:8,right:8},body:[[X(lft),X(mid),X(rgt)]],columnStyles:{0:{cellWidth:72},1:{cellWidth:62},2:{cellWidth:60}}});
+doc.autoTable({startY:doc.lastAutoTable.finalY,theme:"grid",styles:st2,margin:{left:8,right:8},columnStyles:{0:{cellWidth:52},1:{cellWidth:142}},body:o.wide.filter(function(r){return r[0]!=="Titre de la leçon"}).map(function(r){return[L(r[0]),X(r[1])]})});
+doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("DÉMARCHE",W/2,doc.lastAutoTable.finalY+7,{align:"center"});
+var n=d.ph.length||1;var y0=doc.lastAutoTable.finalY+10;var mh=Math.max(10,Math.min(40,(297-10-y0-6)/n));
+doc.autoTable({startY:y0,theme:"grid",styles:Object.assign({},st2,{minCellHeight:mh}),margin:{left:8,right:8},head:[["Étapes","Part du maître","Part des élèves"]],headStyles:{fillColor:[25,95,65],textColor:[255,255,255],halign:"center"},columnStyles:{0:{cellWidth:38,fontStyle:"bold"},1:{cellWidth:96},2:{cellWidth:60}},body:d.ph.map(function(p){return[X(p.n+(p.d?"\n"+p.d:"")),X(p.m),X(p.e)]})});
 
 var s=(d.disc+" "+d.titre).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
 msg("Préparation du PDF…");await dl("fiche-"+(s||"pedagogique")+".pdf",doc.output("blob"))}
