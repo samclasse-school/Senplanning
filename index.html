@@ -344,7 +344,7 @@ function msg(id,t,ok){var m=g(id);m.textContent=t||"";m.className="pw-er"+(ok?" 
 function addDur(b,p){var d=new Date(b.getTime());if(p==="annuel")d.setFullYear(d.getFullYear()+1);else d.setMonth(d.getMonth()+(p==="mensuel"?1:3));return d}
 function pill(fin,t,fixe){var p=g("pwp"),s=t;p.dataset.fixe=fixe?"1":"";if(document.body.classList)document.body.classList.toggle("demo",!!fixe);if(!s&&fin){var j=Math.ceil((fin.getTime()-Date.now())/864e5);s=j>7?"Abonnement activé jusqu’au "+fd(fin):"Abonnement : "+j+" jour(s) restant(s) (fin le "+fd(fin)+")"}if(!s){p.style.display="none";return}p.textContent=s;p.style.display="";if(fixe){var bt=el("span",null,"👉 S’abonner");bt.style.cssText="display:inline-block;white-space:nowrap;margin-left:8px;padding:3px 10px;border-radius:999px;background:#fff;color:#a31515;font-weight:700";p.appendChild(bt)}p.style.background=s.indexOf("Mode démo")===0?"#c62828":"";p.style.display="block"}
 g("pwp").onclick=function(){if(!this.dataset.fixe)this.style.display="none";if(user&&!isAdmin())ouvrir()};
-function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").className=p==="trimestre"?"on":"";g("pw_a").className=p==="annuel"?"on":"";g("pw_n").textContent="Montant à saisir : "+PAY[p].prix;var l=PAY[p].lien;g("pw_w").href=l.indexOf("REMPLACER")===0?"#":l;var w=PAY.contact,dn=(user&&user.displayName)||"",i=dn.indexOf(" – "),nm=i<0?dn:dn.slice(0,i);g("pw_wa").href=w.indexOf("REMPLACER")===0?"#":"https://wa.me/"+w+"?text="+encodeURIComponent("Bonjour, j’ai payé l’abonnement Sama classe ("+lb(p)+", "+PAY[p].prix+").\nNom : "+nm+"\nE-mail : "+((user&&user.email)||"")+"\nJe joins la preuve de paiement.")}
+function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").className=p==="trimestre"?"on":"";g("pw_a").className=p==="annuel"?"on":"";g("pw_n").textContent="Montant à saisir : "+PAY[p].prix;var l=PAY[p].lien;g("pw_w").href=l.indexOf("REMPLACER")===0?"#":l;var w=PAY.contact,dn=(user&&user.displayName)||"",i=dn.indexOf(" – "),nm=i<0?dn:dn.slice(0,i);g("pw_wa").href=w.indexOf("REMPLACER")===0?"#":"https://wa.me/"+w+"?text="+encodeURIComponent("Bonjour, j’ai payé l’abonnement Sama classe ("+lb(p)+", "+PAY[p].prix+").\nNom : "+nm+"\nE-mail : "+((user&&user.email)||"")+"\nUID : "+((user&&user.uid)||"")+"\nJe joins la preuve de paiement.")}
 g("pw_1").textContent="Mensuel\n"+PAY.mensuel.prix;g("pw_m").textContent="Trimestriel\n"+PAY.trimestre.prix;g("pw_a").textContent="Annuel\n"+PAY.annuel.prix;
 g("pw_1").onclick=function(){setPlan("mensuel")};g("pw_m").onclick=function(){setPlan("trimestre")};g("pw_a").onclick=function(){setPlan("annuel")};
 g("pw_w").onclick=function(e){if(PAY[plan].lien.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Lien de paiement non configuré.")}else msg("pw_e","")};
@@ -685,7 +685,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div class="row2"><button id="pr_ph" class="b p" type="button">📷 Choisir une photo</button><button id="pr_phx" class="b" type="button" style="display:none">Supprimer</button></div>
 <input id="pr_f" type="file" accept="image/*" style="display:none">
 <div id="pr_m0" class="m" style="text-align:center"></div><p style="font-size:12px;color:var(--mu);margin:6px 0 0;text-align:center">La photo est gardée sur cet appareil uniquement.</p></div>
-<div class="card"><h2>Informations</h2><dl><dt>Nom</dt><dd id="pr_n">–</dd><dt>École</dt><dd id="pr_s">–</dd><dt>E-mail</dt><dd id="pr_e">–</dd><dt>Formule</dt><dd id="pr_fo">–</dd><dt>Compte créé</dt><dd id="pr_c">–</dd><dt>Dernière connexion</dt><dd id="pr_l">–</dd></dl></div>
+<div class="card"><h2>Informations</h2><dl><dt>Nom</dt><dd id="pr_n">–</dd><dt>École</dt><dd id="pr_s">–</dd><dt>E-mail</dt><dd id="pr_e">–</dd><dt>Identifiant (UID)</dt><dd id="pr_uid" style="word-break:break-all;font-size:13px;color:#dc2626;font-weight:700">–</dd><dt>Formule</dt><dd id="pr_fo">–</dd><dt>Compte créé</dt><dd id="pr_c">–</dd><dt>Dernière connexion</dt><dd id="pr_l">–</dd></dl></div>
 <div class="card"><h2>Modifier mon nom et mon école</h2>
 <label for="pr_in">Nom et prénom</label><input id="pr_in" autocomplete="name">
 <label for="pr_is">École</label><input id="pr_is" autocomplete="organization">
@@ -3888,4 +3888,22 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
 /* Boutons à fond foncé : texte blanc pour rester lisible */
 #dm .dm_btn.main,#cz a.cz_btn,#gd #gd_bar #gd_back,#gd .ggrp button.on,#gd .gsub button.on,#gd .gjump button,#gd .gres,#pr button.p,#dr .tb.on{color:#ffffff!important}
 </style>
+<script id="sama-classe-uid-profil-js">
+(function(){
+ function showUid(){
+  var el=document.getElementById("pr_uid"),u=window.__gtUser;
+  if(!el)return;
+  if(!u||!u.uid){el.textContent="–";return}
+  el.innerHTML="";
+  var t=document.createElement("span");t.textContent=u.uid;
+  var b=document.createElement("button");b.type="button";b.textContent="Copier";
+  b.style.cssText="margin-left:8px;padding:4px 10px;border-radius:10px;border:1px solid #0f2a4d;background:#0f2a4d;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer";
+  b.onclick=function(){try{navigator.clipboard.writeText(u.uid).then(function(){b.textContent="Copié ✓"},function(){b.textContent=u.uid})}catch(e){b.textContent=u.uid}};
+  el.appendChild(t);el.appendChild(b);
+ }
+ window.addEventListener("gtauth",showUid);
+ document.querySelectorAll('.tb[data-t="pr"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(showUid,60)})});
+ setTimeout(showUid,1500);
+})();
+</script>
 </body></html>
