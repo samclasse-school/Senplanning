@@ -2600,9 +2600,10 @@ S.ph.forEach(function(p,i){h+='<div class="step"><b>Étape '+(i+1)+'</b><div cla
 h+='<div class="bar"><button type="button" class="sec" id="fi_add">➕ Ajouter une étape</button></div></div>'
 +'<div class="card"><h2 style="margin-top:0">Évaluation</h2>'+ta("ev","Évaluation",0,3)+'</div>';
 $("fi_form").innerHTML=h}
+function hz(x){return String(x||"").split(/\n+/).map(function(t){return t.trim()}).filter(Boolean).join(", ")}
 function info(d){return{
 pairs:[["Cours",d.niv+" ("+ET[d.niv]+" étape)","Fiche n°",d.num],["Date",fd(d.date),"Durée",d.duree],["École",d.ecole,"Enseignant(e)",d.ens],["Domaine",d.disc,"Activité",d.sd]],
-wide:[["Titre de la leçon",d.titre],["CB (compétence de base)",d.comp],["Palier",d.palier],["OA (objectif d’apprentissage)",d.obj],["OS (objectif spécifique)",d.os],["Contenu",d.contenu],["Objectif de séance",d.objs],["Matériels",d.mat],["Moyens pédagogiques",d.ped],["Documentation",d.doc]]}}
+wide:[["Titre de la leçon",d.titre],["CB (compétence de base)",d.comp],["Palier",d.palier],["OA (objectif d’apprentissage)",d.obj],["OS (objectif spécifique)",d.os],["Contenu",d.contenu],["Objectif de séance",d.objs],["Matériels",hz(d.mat)],["Moyens pédagogiques",hz(d.ped)],["Documentation",d.doc]]}}
 function html(d){var o=info(d),h='<h3>FICHE PÉDAGOGIQUE</h3><table>';
 o.pairs.forEach(function(r){h+='<tr><td class="l">'+r[0]+'</td><td>'+nl(r[1])+'</td><td class="l">'+r[2]+'</td><td>'+nl(r[3])+'</td></tr>'});
 o.wide.forEach(function(r){h+='<tr><td class="l">'+r[0]+'</td><td colspan="3">'+nl(r[1])+'</td></tr>'});
