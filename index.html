@@ -289,7 +289,7 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 <a id="pw_w" class="pw-go w" target="_blank" rel="noopener">1. Payer (Wave / Orange Money)</a>
 <a id="pw_wa" class="pw-go" target="_blank" rel="noopener">2. Envoyer la preuve de paiement sur WhatsApp</a></div>
 <div id="pw_code" style="display:none">
-<label for="pw_c">3. Saisissez le code reçu après votre paiement</label><input id="pw_c" autocomplete="off" autocapitalize="characters" placeholder="SCT-XXXX-XXXX-XXXX">
+<label for="pw_c">3. Saisissez le code reçu après votre paiement</label><input id="pw_c" autocomplete="off" autocapitalize="characters" placeholder="SCT-XXXX-XXXX-XXXX"><p style="color:#dc2626;font-weight:700;font-size:13px;line-height:1.4;margin:6px 0 10px;text-align:left">Cliquez d’abord sur la formule, puis sur « Payer », puis activez le code.</p>
 <button id="pw_ca" class="pw-go" type="button">Activer avec ce code</button></div>
 <div id="pw_e" class="pw-er"></div>
 <button id="pw_x" class="pw-lk" type="button" style="display:none">← Retour à l’application</button>
@@ -436,7 +436,7 @@ var h=el("b",null,"Utilisés ("+pri.length+")");h.style.display="block";h.style.
 pri.forEach(function(x){var c=el("div","ad-c"),d=td(x.v.utilise_le);c.appendChild(el("small",null,x.id+" · "+(NM[x.v.utilise_par]||x.v.utilise_par)+(d?" · "+fd(d):"")));C.appendChild(c)})
 }).catch(function(e){msg("ad_e","Lecture impossible ("+((e&&e.code)||"erreur")+"). Vérifiez les règles Firestore.")})}
 g("ad_gen").onclick=function(){var n=Math.min(20,Math.max(1,parseInt(g("ad_n").value,10)||1)),pl=g("ad_cp").value,b=g("ad_gen");b.disabled=true;
-getDb().then(function(d){var bt=d.batch();for(var i=0;i<n;i++)bt.set(d.collection("codes").doc(genCode(pl)),{plan:pl,utilise_par:null,cree:ts()});return bt.commit()}).then(function(){loadAd();msg("ad_e",n+" code(s) généré(s).",true)}).catch(function(e){msg("ad_e","Erreur ("+((e&&e.code)||"inconnue")+").")}).then(function(){b.disabled=false})};
+getDb().then(function(d){return d.collection("codes").get().then(function(snap){var have={};snap.forEach(function(x){have[x.id]=1});var bt=d.batch(),made=0,tries=0;while(made<n&&tries<n*100){tries++;var c=genCode(pl);if(have[c])continue;have[c]=1;bt.set(d.collection("codes").doc(c),{plan:pl,utilise_par:null,cree:ts()});made++}if(made<n)throw new Error("codes");return bt.commit()})}).then(function(){loadAd();msg("ad_e",n+" code(s) généré(s).",true)}).catch(function(e){msg("ad_e","Erreur ("+((e&&e.code)||"inconnue")+").")}).then(function(){b.disabled=false})};
 g("ad_go").onclick=function(){var u=g("ad_u").value.trim();if(!u){msg("ad_e","Entrez l’UID de l’utilisateur.");return}
 var b=g("ad_go");b.disabled=true;
 getDb().then(function(){return activate(u,g("ad_pl").value,null,false)}).then(function(f){g("ad_u").value="";loadAd();msg("ad_e","Activé jusqu’au "+fd(f)+".",true)}).catch(function(e){msg("ad_e","Erreur ("+((e&&e.code)||"inconnue")+").")}).then(function(){b.disabled=false})};
