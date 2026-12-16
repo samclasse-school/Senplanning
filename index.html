@@ -3965,21 +3965,18 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
 </script>
 <script id="sama-classe-suggest-doc-js">
 (function(){
+ /* Étiquette courte affichée sur le bouton ; valeur = texte inséré dans la fiche */
+ var NIV=[["CE1","CE1"],["CE2","CE2"],["CM1 / CM2","CM1-CM2"]];
+ function manuels(nom,court){return NIV.map(function(n){return {l:court+" · "+n[1],v:"Manuel "+nom+" – "+n[0]+", page …"}})}
+ function simple(t){return {l:t,v:t}}
  var MAP={
   doc:[
-   "Guide pédagogique – 1re étape",
-   "Guide pédagogique – 2e étape",
-   "Guide pédagogique – 3e étape",
-   "Manuel PAAME 2 – CE1, page …",
-   "Manuel PAAME 2 – CE2, page …",
-   "Manuel PAAME 2 – CM1 / CM2, page …",
-   "Manuel Didactikos LC – CE1 / CE2 / CM1 / CM2, page …",
-   "Manuel Didactikos Mathématiques – CE1 / CE2 / CM1 / CM2, page …",
-   "Manuel Didactikos EDD – CE1 / CE2 / CM1 / CM2, page …",
-   "Manuel Didactikos DDM – CE1 / CE2 / CM1 / CM2, page …"
-  ],
-  mat:["tableau","éponge","craie","ardoise","seau","bandeau","drapeau","maillot","ballon","couplet","corde","dossard"],
-  ped:["observation","explication","interrogation","répétition","dramatisation"]
+   {l:"Guide 1re étape",v:"Guide pédagogique – 1re étape"},
+   {l:"Guide 2e étape",v:"Guide pédagogique – 2e étape"},
+   {l:"Guide 3e étape",v:"Guide pédagogique – 3e étape"}
+  ].concat(manuels("PAAME 2","PAAME 2"),manuels("Didactikos LC","Didactikos LC"),manuels("Didactikos Mathématiques","Didactikos Maths"),manuels("Didactikos EDD","Didactikos EDD"),manuels("Didactikos DDM","Didactikos DDM")),
+  mat:["tableau","éponge","craie","ardoise","seau","bandeau","drapeau","maillot","ballon","couplet","corde","dossard"].map(simple),
+  ped:["observation","explication","interrogation","répétition","dramatisation"].map(simple)
  };
  function addChips(){
   Object.keys(MAP).forEach(function(k){
@@ -3987,14 +3984,17 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
     if(ta.nextElementSibling&&ta.nextElementSibling.classList.contains("doc_chips"))return;
     var box=document.createElement("div");
     box.className="doc_chips";
-    box.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px";
-    MAP[k].forEach(function(t){
+    box.style.cssText="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px";
+    MAP[k].forEach(function(it){
      var b=document.createElement("button");
-     b.type="button";b.textContent="+ "+t;
-     b.style.cssText="font:inherit;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid #0f2a4d;background:#fff;color:#0f2a4d;cursor:pointer;text-align:left";
+     b.type="button";b.textContent="+ "+it.l;
+     b.style.cssText="font:inherit;font-size:11px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:999px;border:1px solid #0f2a4d;background:#fff;color:#0f2a4d;cursor:pointer;white-space:nowrap";
      b.onclick=function(){
-      var v=ta.value.replace(/\s+$/,"");if(t.indexOf("Manuel ")===0){v=v.split("\n").filter(function(l){return l.trim().indexOf("Manuel ")!==0}).join("\n")}
-      ta.value=(v?v+"\n":"")+t;
+      var t=it.v;
+      var parts=ta.value.split(/\n|,/).map(function(x){return x.trim()}).filter(Boolean);
+      if(t.indexOf("Manuel ")===0){parts=parts.filter(function(x){return x.indexOf("Manuel ")!==0})}
+      if(parts.indexOf(t)===-1)parts.push(t);
+      ta.value=parts.join(", ");
       ta.dispatchEvent(new Event("input",{bubbles:true}));
       ta.focus();
      };
