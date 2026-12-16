@@ -2566,7 +2566,7 @@ function hsave(){try{SLS.setItem(HK,JSON.stringify(HS))}catch(e){msg("Espace de 
 function fld(k,l,t,ph){return'<label>'+l+'</label><input data-k="'+k+'" type="'+(t||"text")+'" value="'+esc(S[k])+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'>'}
 function ta(k,l,ph,n){return'<label>'+l+'</label><textarea data-k="'+k+'" rows="'+(n||3)+'" placeholder="'+esc(ph||"")+'">'+esc(S[k])+'</textarea>'}
 function sl(k,l,o){return'<label>'+l+'</label><select data-k="'+k+'">'+o.map(function(x){return'<option'+(x===S[k]?" selected":"")+'>'+x+'</option>'}).join("")+'</select>'}
-function sf(i,f,l,n,ph){var p=S.ph[i];return'<label>'+l+'</label>'+(n?'<textarea data-i="'+i+'" data-f="'+f+'" rows="'+n+'" placeholder="'+esc(ph||"")+'">'+esc(p[f])+'</textarea>':'<input data-i="'+i+'" data-f="'+f+'" value="'+esc(p[f])+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'>')}
+function sf(i,f,l,n,ph){var p=S.ph[i];return'<label>'+l+'</label>'+(n?'<textarea data-i="'+i+'" data-f="'+f+'" rows="'+n+'" placeholder="'+esc(ph||"")+'">'+esc(p[f]||"")+'</textarea>':'<input data-i="'+i+'" data-f="'+f+'" value="'+esc(p[f]||"")+'"'+(ph?' placeholder="'+esc(ph)+'"':"")+'>')}
 /* Démarche par étapes : français, mathématiques (calcul mental transversal) et découverte du monde (ESVS) */
 var STEPS=["Révision","Imprégnation","Analyse","Synthèse","Consolidation","Évaluation"];
 var STEPS_NUM=["Calcul mental","Révision","Imprégnation","Recherche et mise en commun","Analyse","Synthèse","Consolidation","Évaluation"];
@@ -2596,11 +2596,12 @@ var h='<div class="card"><h2 style="margin-top:0">En-tête</h2><div class="row">
 +'<div class="card"><h2 style="margin-top:0">Compétences et objectifs</h2>'+ta("comp","CB (compétence de base)",    "Cf. guide pédagogique page …")+ta("palier","Palier",0,2)+ta("obj","OA (objectif d’apprentissage)")+ta("os","OS (objectif spécifique)",0,2)+ta("contenu","Contenu",0,2)+ta("objs","Objectif de séance",0,2)+'</div>'
 +'<div class="card"><h2 style="margin-top:0">Moyens et documentation</h2>'+ta("mat","Matériels",0,2)+ta("ped","Moyens pédagogiques",0,2)+ta("doc","Documentation",0,2)+'</div>'
 +'<div class="card"><h2 style="margin-top:0">Déroulement</h2>'+ta("steps","Étapes de la démarche (une par ligne)",0,4)+'<div class="bar"><button type="button" class="sec" id="fi_mk">🧩 Créer les étapes</button></div>';
-S.ph.forEach(function(p,i){h+='<div class="step"><b>Étape '+(i+1)+'</b><div class="row"><div>'+sf(i,"n","Étape")+'</div><div>'+sf(i,"d","Durée",0,"10 min")+'</div></div>'+sf(i,"m","Part du maître",3)+sf(i,"e","Part des élèves",3)+'<div class="bar"><button type="button" class="sec" data-del="'+i+'">🗑️ Retirer cette étape</button></div></div>'});
+S.ph.forEach(function(p,i){h+='<div class="step"><b>Étape '+(i+1)+'</b><div class="row"><div>'+sf(i,"n","Étape")+'</div><div>'+sf(i,"d","Durée",0,"10 min")+'</div></div>'+sf(i,"m","Part du maître",3)+sf(i,"crit","Fiche de critères oui / non (un critère par ligne, facultatif)",3)+sf(i,"e","Part des élèves",3)+'<div class="bar"><button type="button" class="sec" data-del="'+i+'">🗑️ Retirer cette étape</button></div></div>'});
 h+='<div class="bar"><button type="button" class="sec" id="fi_add">➕ Ajouter une étape</button></div></div>'
 +'<div class="card"><h2 style="margin-top:0">Évaluation</h2>'+ta("ev","Évaluation",0,3)+'</div>';
 $("fi_form").innerHTML=h}
 function hz(x){return String(x||"").split(/\n+/).map(function(t){return t.trim()}).filter(Boolean).join(", ")}
+function pm(p){var c=(p.crit||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean);return (p.m||"")+(c.length?"\n\nFiche de critères :\n"+c.map(function(x){return "• "+x+"   oui [  ]   non [  ]"}).join("\n"):"")}
 function info(d){return{
 pairs:[["Cours",d.niv+" ("+ET[d.niv]+" étape)","Fiche n°",d.num],["Date",fd(d.date),"Durée",d.duree],["École",d.ecole,"Enseignant(e)",d.ens],["Domaine",d.disc,"Activité",d.sd]],
 wide:[["Titre de la leçon",d.titre],["CB (compétence de base)",d.comp],["Palier",d.palier],["OA (objectif d’apprentissage)",d.obj],["OS (objectif spécifique)",d.os],["Contenu",d.contenu],["Objectif de séance",d.objs],["Matériels",hz(d.mat)],["Moyens pédagogiques",hz(d.ped)],["Documentation",d.doc]]}}
@@ -2608,7 +2609,7 @@ function html(d){var o=info(d),h='<h3>FICHE PÉDAGOGIQUE</h3><table>';
 o.pairs.forEach(function(r){h+='<tr><td class="l">'+r[0]+'</td><td>'+nl(r[1])+'</td><td class="l">'+r[2]+'</td><td>'+nl(r[3])+'</td></tr>'});
 o.wide.forEach(function(r){h+='<tr><td class="l">'+r[0]+'</td><td colspan="3">'+nl(r[1])+'</td></tr>'});
 h+='</table><p style="text-align:center;margin:10px 0 4px"><b>Démarche</b></p><table><tr><th>Étapes</th><th>Part du maître</th><th>Part des élèves</th></tr>';
-d.ph.forEach(function(p){h+='<tr><td class="l">'+nl(p.n)+(p.d?'<br><small>'+nl(p.d)+'</small>':'')+'</td><td>'+nl(p.m)+'</td><td>'+nl(p.e)+'</td></tr>'});
+d.ph.forEach(function(p){h+='<tr><td class="l">'+nl(p.n)+(p.d?'<br><small>'+nl(p.d)+'</small>':'')+'</td><td>'+nl(pm(p))+'</td><td>'+nl(p.e)+'</td></tr>'});
 return h+'</table>'}
 function prev(){$("fi_prev").innerHTML=html(S)}
 async function dl(name,data){try{var d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible dans cette vue.");return}await d.save({filename:name,data:data});msg("")}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible.")}}
@@ -2628,8 +2629,8 @@ var rgt=[fl("Date",fd(d.date)),fl("Durée",d.duree)].join("\n");
 doc.autoTable({startY:16,theme:"grid",styles:st2,margin:{left:8,right:8},body:[[X(lft),X(mid),X(rgt)]],columnStyles:{0:{cellWidth:72},1:{cellWidth:62},2:{cellWidth:60}}});
 doc.autoTable({startY:doc.lastAutoTable.finalY,theme:"grid",styles:st2,margin:{left:8,right:8},columnStyles:{0:{cellWidth:52},1:{cellWidth:142}},body:o.wide.filter(function(r){return r[0]!=="Titre de la leçon"}).map(function(r){return[L(r[0]),X(r[1])]})});
 doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("DÉMARCHE",W/2,doc.lastAutoTable.finalY+7,{align:"center"});
-var n=d.ph.length||1;var y0=doc.lastAutoTable.finalY+10;var mh=Math.max(10,Math.min(40,(297-10-y0-6)/n));
-doc.autoTable({startY:y0,theme:"grid",styles:Object.assign({},st2,{minCellHeight:mh}),margin:{left:8,right:8},head:[["Étapes","Part du maître","Part des élèves"]],headStyles:{fillColor:[25,95,65],textColor:[255,255,255],halign:"center"},columnStyles:{0:{cellWidth:38,fontStyle:"bold"},1:{cellWidth:96},2:{cellWidth:60}},body:d.ph.map(function(p){return[X(p.n+(p.d?"\n"+p.d:"")),X(p.m),X(p.e)]})});
+var n=d.ph.length||1;var y0=doc.lastAutoTable.finalY+10;var mh=Math.max(8,Math.min(40,(297-12-y0-10)/n));
+doc.autoTable({startY:y0,theme:"grid",styles:Object.assign({},st2,{minCellHeight:mh}),margin:{left:8,right:8},didParseCell:function(data){if(data.section==="head"){data.cell.styles.minCellHeight=0}},head:[["Étapes","Part du maître","Part des élèves"]],headStyles:{fillColor:[25,95,65],textColor:[255,255,255],halign:"center"},columnStyles:{0:{cellWidth:38,fontStyle:"bold"},1:{cellWidth:96},2:{cellWidth:60}},body:d.ph.map(function(p){return[X(p.n+(p.d?"\n"+p.d:"")),X(pm(p)),X(p.e)]})});
 
 var s=(d.disc+" "+d.titre).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
 msg("Préparation du PDF…");await dl("fiche-"+(s||"pedagogique")+".pdf",doc.output("blob"))}
