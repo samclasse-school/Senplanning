@@ -2617,11 +2617,11 @@ var J=window.jspdf;if(!(J&&J.jsPDF)){msg("Le module PDF n’a pas pu se charger 
 var X=function(t){return String(t==null?"":t).replace(/[–—−]/g,"-").replace(/[’‘]/g,"'").replace(/œ/g,"oe")};
 var o=info(d),doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth();
 var L=function(t){return{content:X(t),styles:{fontStyle:"bold",fillColor:[232,238,246]}}};
-var st={font:"helvetica",fontSize:9,cellPadding:1.8,lineColor:[107,122,144],lineWidth:.2,textColor:[17,17,17],valign:"top"},mg={left:10,right:10};
-doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("FICHE PÉDAGOGIQUE",W/2,13,{align:"center"});
+var st={font:"helvetica",fontSize:6.8,cellPadding:0.9,lineColor:[107,122,144],lineWidth:.2,textColor:[17,17,17],valign:"top"},mg={left:10,right:10};
+doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("FICHE PÉDAGOGIQUE",W/2,13,{align:"center"});
 doc.autoTable({startY:18,theme:"grid",styles:st,margin:mg,columnStyles:{0:{cellWidth:42},2:{cellWidth:42}},
 body:o.pairs.map(function(r){return[L(r[0]),X(r[1]),L(r[2]),X(r[3])]}).concat(o.wide.map(function(r){return[L(r[0]),{content:X(r[1]),colSpan:3}]}))});
-doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text("DÉMARCHE",W/2,doc.lastAutoTable.finalY+8,{align:"center"});doc.setFontSize(9);doc.autoTable({startY:doc.lastAutoTable.finalY+11,theme:"grid",styles:st,margin:mg,head:[["Étapes","Part du maître","Part des élèves"]],
+doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text("DÉMARCHE",W/2,doc.lastAutoTable.finalY+8,{align:"center"});doc.setFontSize(9);doc.autoTable({startY:doc.lastAutoTable.finalY+11,theme:"grid",styles:st,margin:mg,head:[["Étapes","Part du maître","Part des élèves"]],
 headStyles:{fillColor:[31,58,95],textColor:[255,255,255],halign:"center"},columnStyles:{0:{cellWidth:60,fontStyle:"bold"}},
 body:d.ph.map(function(p){return[X(p.n+(p.d?"\n"+p.d:"")),X(p.m),X(p.e)]})});
 
