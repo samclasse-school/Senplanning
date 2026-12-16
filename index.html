@@ -140,19 +140,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #pr .m{min-height:18px;font-size:13px;margin-top:6px;color:#c0392b}#pr .m.ok{color:#1b8a4b}
 </style>
 <style>
-#fx,#da,#cz,#lp{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
-@media (prefers-color-scheme:dark){#fx,#da,#cz,#lp{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
-#fx main,#da main,#lp main{max-width:900px;margin:0 auto;padding:12px}
-#fx h1,#da h1,#lp h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
-#fx .cap,#da .cap,#lp .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
+#fx,#da,#cz,#lp,#rs{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
+@media (prefers-color-scheme:dark){#fx,#da,#cz,#lp,#rs{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
+#fx main,#da main,#lp main,#rs main{max-width:900px;margin:0 auto;padding:12px}
+#fx h1,#da h1,#lp h1,#rs h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
+#fx .cap,#da .cap,#lp .cap,#rs .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
 #fx .sx{display:flex;gap:8px;margin:0 0 12px}
 #fx .sx button{flex:1;font:inherit;font-weight:600;font-size:13px;line-height:1.25;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:9px 4px;cursor:pointer}
 #fx .sx button small{display:block;font-weight:400;font-size:11px;opacity:.8}
 #fx .sx button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #fx .ix,#da .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
 #fx .ix b,#da .ix b{color:var(--mu);font-weight:400}
-#fx .em,#da .em,#lp .em{border:1px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mu);font-size:14px;background:var(--card)}
-#da .sh,#lp .sh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+#fx .em,#da .em,#lp .em,#rs .em{border:1px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mu);font-size:14px;background:var(--card)}
+#da .sh,#lp .sh,#rs .sh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head><body class="gtw"><script>try{var rl=false;try{var nv=performance.getEntriesByType("navigation")[0];rl=!!(nv&&nv.type==="reload")||!!(performance.navigation&&performance.navigation.type===1)}catch(e){}if((rl||sessionStorage.getItem("sc_spl")==="1")&&localStorage.getItem("sc_logged")==="1")document.body.classList.remove("gtw")}catch(e){}</script>
 <style>
@@ -533,13 +533,14 @@ body.gd-on #bn{display:none!important}
 <div class="hm-prof"><div class="hm-av" id="db_av">?</div><div style="min-width:0"><div class="n" id="db_nm">Enseignant</div><div class="s" id="db_ns"></div><button type="button" onclick="document.querySelector('.tb[data-t=&quot;pr&quot;]').click()">Mon profil ›</button></div><button type="button" class="hm-bell" aria-label="Nouveautés" onclick="document.getElementById('db_nw').scrollIntoView({behavior:'smooth'})" style="color:#0f2a4d">🔔<b hidden></b></button></div>
 <div class="hm-kps"><button type="button" class="hm-kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button><button type="button" class="hm-kp" data-go="pm"><i>✅</i><b>94 %</b><small>Présence du mois</small></button><button type="button" class="hm-kp" data-go="pl"><i>📅</i><b>5</b><small>Activités cette semaine</small></button><button type="button" class="hm-kp" data-go="ca"><i>👥</i><b>Jeudi</b><small>Prochaine cellule</small></button></div>
 <div class="hm-bar">Menu principal</div>
-<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="fi"><i>✍️</i><span>Rédiger une fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="lp"><i>🔗</i><span>Liens précieux</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
+<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="fi"><i>✍️</i><span>Rédiger une fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="lp"><i>🔗</i><span>Liens précieux</span></button><button type="button" class="hm-tile" data-go="rs"><i>📚</i><span>Ressources</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
 <p class="sec">Nouveautés</p>
 <div class="nwt" id="db_nw" role="region" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
 /* N’annoncer ici que les nouveautés utiles aux utilisateurs (documents, fonctions), jamais les changements techniques HTML/JavaScript. À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
    d = date AAAA-MM-JJ, t = titre court, x = détail, Chaque annonce reste visible 12 heures à partir de son arrivée sur l’appareil ; il ne s’affiche jamais plus de 5 annonces : les plus anciennes disparaissent en premier. Elles défilent à la suite, en continu. */
 var NEWS=[
+{d:"2026-12-16",t:"Nouvel onglet : Ressources",x:"Les albums de lecture CE1 – CE2 et CM1 – CM2 sont disponibles dans le Centre de ressources, à lire ou à télécharger."},
 {d:"2026-12-14",t:"Exemplaires de fiche : 2e et 3e étapes",x:"Nouvelles fiches CM1 – CM2 (français, mathématiques, histoire, géographie, IST, vivre dans son milieu, vivre ensemble) et une fiche de production d’écrits CE2."},
 {d:"2026-12-14",t:"Liens précieux",x:"Nouvel onglet dans le Centre de ressources : MIRADOR, e-Solde, e-Carrière, DEXCO, Planète Éducation et le site du ministère, à ouvrir en un clic."},
 {d:"2026-12-14",t:"Génie en herbe",x:"Les fiches 1 à 31 sont disponibles en un seul PDF : ouvrez la carte Autres en bas du tableau de bord."},
@@ -1024,6 +1025,32 @@ box.addEventListener("click",function(e){var b=e.target.closest(".lp_cp");if(!b)
 #lp .lp_b{display:flex;gap:8px;justify-content:flex-end}
 #lp .lp_b button,#lp .lp_b a{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;border:1px solid var(--ac);background:transparent;color:var(--ac)}
 #lp .lp_b a{background:var(--ac);color:#fff}
+</style>
+<div id="rs" class="pane"><main>
+<h1>📚 Ressources</h1>
+<p class="cap">Albums de lecture à lire à l’écran ou à télécharger. Touchez « Ouvrir » pour les consulter.</p>
+<div id="rs_list"></div>
+<p class="cap" style="margin-top:14px">ℹ️ Les fichiers PDF s’ouvrent dans un nouvel onglet.</p>
+</main></div>
+<script>
+(function(){
+var R=[
+["Album de lecture CE1 – CE2","Textes de lecture pour les classes de CE1 et de CE2.","Album_de_lecture_CE1_CE2.pdf","94 pages · 3,2 Mo"],
+["Album de lecture CM1 – CM2","Textes de lecture pour les classes de CM1 et de CM2.","Album_de_lecture_CM1_CM2.pdf","192 pages · 5,6 Mo"]
+];
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+document.getElementById("rs_list").innerHTML=R.map(function(x){
+ return '<div class="rs_c"><b>📖 '+esc(x[0])+'</b><span>'+esc(x[1])+'</span><div class="rs_u">'+esc(x[3])+'</div><div class="rs_b"><a class="rs_dl" href="'+esc(x[2])+'" download>⬇️ Télécharger</a><a href="'+esc(x[2])+'" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a></div></div>'}).join("");
+})();
+</script>
+<style>
+#rs .rs_c{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px 14px;margin:0 0 10px}
+#rs .rs_c b{display:block;font-size:15px;margin-bottom:4px}
+#rs .rs_c span{display:block;font-size:13px;color:var(--mu);line-height:1.35}
+#rs .rs_u{margin:8px 0;font-size:13px;font-weight:600;color:var(--ac)}
+#rs .rs_b{display:flex;gap:8px;justify-content:flex-end}
+#rs .rs_b a{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;border:1px solid var(--ac);background:var(--ac);color:#fff}
+#rs .rs_b a.rs_dl{background:transparent;color:var(--ac)}
 </style>
 <div id="cz" class="pane"><main>
 <h1>🗜️ Compresseur de documents</h1>
@@ -1792,6 +1819,7 @@ drawFx();drawDa();
 {id:"da",label:"🗂️ Documents administratifs",title:"Documents administratifs"},
 {id:"cz",label:"🗜️ Compresseur",title:"Compresseur de documents"},
 {id:"lp",label:"🔗 Liens précieux",title:"Liens précieux"},
+{id:"rs",label:"📚 Ressources",title:"Ressources"},
 {id:"dm",label:"✉️ Demandes administratives",title:"Demandes administratives"},
 {id:"pr",label:null,title:"Mon profil"}
 ];
@@ -2222,7 +2250,8 @@ var MENU=[
  {id:"ressources",titre:"Centre de ressources",icone:"🗂️",modules:[
    {id:"da",titre:"Documents administratifs"},
    {id:"cz",titre:"Compresseur de documents"},
-   {id:"lp",titre:"Liens précieux"}]},
+   {id:"lp",titre:"Liens précieux"},
+   {id:"rs",titre:"Ressources"}]},
  {id:"administration",titre:"Administration",icone:"⚙️",modules:[
    {id:"dm",titre:"Demandes administratives",sousMenus:["Autorisation d’absence","Nouveau type de demande"]},
    {id:"pr",titre:"Mon profil"},
@@ -2398,7 +2427,7 @@ if(fb)fb.onclick=function(){
 <style>
 /* Ordinateur : tous les textes lisibles sur le thème bleu nuit (téléphone inchangé) */
 @media (min-width:900px){
-  .pane,#pl,#ca,#fi,#pr,#bu,#fx,#da,#cz,#lp,#pm,#dm,#gd,#bu,#pm{--bg:#0c1f3a !important;--fg:#ffffff !important;--tx:#ffffff !important;--cd:#16325c !important;--card:#16325c !important;--bd:#2a5390 !important;--mu:#b7c7e0 !important;--ac:#8fb4ea !important;--ac2:#1d3f72 !important;--tbg:#0c1f3a !important;--tfg:#ffffff !important}
+  .pane,#pl,#ca,#fi,#pr,#bu,#fx,#da,#cz,#lp,#rs,#pm,#dm,#gd,#bu,#pm{--bg:#0c1f3a !important;--fg:#ffffff !important;--tx:#ffffff !important;--cd:#16325c !important;--card:#16325c !important;--bd:#2a5390 !important;--mu:#b7c7e0 !important;--ac:#8fb4ea !important;--ac2:#1d3f72 !important;--tbg:#0c1f3a !important;--tfg:#ffffff !important}
   .pane{background:#0c1f3a !important;color:#ffffff !important}
   .pane h1,.pane h2,.pane h3,.pane h4,.pane label,.pane p,.pane li,.pane span,.pane b,.pane strong,.pane small,.pane em,.pane td,.pane th,.pane legend,.pane summary,.pane button{color:#ffffff !important}
   .pane .card,.pane section,.pane fieldset,.pane .kp,.pane .lc,.pane .dl button,.pane details{background:#16325c !important;border-color:#2a5390 !important}
@@ -2446,7 +2475,7 @@ a.textContent="1re étape : CI et CP";o.insertBefore(a,hs[0]);o.insertBefore(d1,
 mesDocs(d1,"doc",["CI–CP"]);mesDocs(d2,"doc",["CE1","CE2"]);mesDocs(d3,"doc",["CM1","CM2"]);document.body.appendChild(o)});
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
 var last=g;
-[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz","lp"]],["5. Administration",["dm"]]].forEach(function(s){
+[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz","lp","rs"]],["5. Administration",["dm"]]].forEach(function(s){
 var d=document.createElement("div");d.className="hm-grid sp_g";
 s[1].forEach(function(x){var t=typeof x==="string"?g.querySelector('[data-go="'+x+'"]'):x;if(t)d.appendChild(t)});
 last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
@@ -3083,7 +3112,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
     if(!t||!estTelechargement(t)) return;
     /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents), Autres */
-    var LIBRES={fx:1,fi:1,gd:1,da:1,lp:1};
+    var LIBRES={fx:1,fi:1,gd:1,da:1,lp:1,rs:1};
     var pane=t.closest?t.closest(".pane"):null;
     if(pane&&LIBRES[pane.id]) return;
     if(t.closest&&t.closest("#sc_ov")) return;
