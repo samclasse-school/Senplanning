@@ -140,19 +140,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #pr .m{min-height:18px;font-size:13px;margin-top:6px;color:#c0392b}#pr .m.ok{color:#1b8a4b}
 </style>
 <style>
-#fx,#da,#cz,#lp{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
-@media (prefers-color-scheme:dark){#fx,#da,#cz,#lp{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
-#fx main,#da main,#lp main{max-width:900px;margin:0 auto;padding:12px}
-#fx h1,#da h1,#lp h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
-#fx .cap,#da .cap,#lp .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
+#fx,#da,#cz,#lp,#rs{--bg:#f6f5f1;--fg:#1f2328;--card:#fff;--bd:#d6d3c9;--ac:#c8553d;--ac2:#fbe9e4;--mu:#6b6f76;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:24px}
+@media (prefers-color-scheme:dark){#fx,#da,#cz,#lp,#rs{--bg:#15181a;--fg:#e8e6e1;--card:#1f2326;--bd:#383d41;--ac:#f08a70;--ac2:#3a2420;--mu:#9aa0a6}}
+#fx main,#da main,#lp main,#rs main{max-width:900px;margin:0 auto;padding:12px}
+#fx h1,#da h1,#lp h1,#rs h1{font-size:19px;font-weight:500;margin:4px 0 10px;color:var(--fg)}
+#fx .cap,#da .cap,#lp .cap,#rs .cap{color:var(--mu);font-size:13px;margin:0 0 12px}
 #fx .sx{display:flex;gap:8px;margin:0 0 12px}
 #fx .sx button{flex:1;font:inherit;font-weight:600;font-size:13px;line-height:1.25;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:999px;padding:9px 4px;cursor:pointer}
 #fx .sx button small{display:block;font-weight:400;font-size:11px;opacity:.8}
 #fx .sx button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 #fx .ix,#da .ix{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);text-decoration:none;font-weight:600}
 #fx .ix b,#da .ix b{color:var(--mu);font-weight:400}
-#fx .em,#da .em,#lp .em{border:1px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mu);font-size:14px;background:var(--card)}
-#da .sh,#lp .sh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+#fx .em,#da .em,#lp .em,#rs .em{border:1px dashed var(--bd);border-radius:10px;padding:22px 14px;text-align:center;color:var(--mu);font-size:14px;background:var(--card)}
+#da .sh,#lp .sh,#rs .sh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head><body class="gtw"><script>try{var rl=false;try{var nv=performance.getEntriesByType("navigation")[0];rl=!!(nv&&nv.type==="reload")||!!(performance.navigation&&performance.navigation.type===1)}catch(e){}if((rl||sessionStorage.getItem("sc_spl")==="1")&&localStorage.getItem("sc_logged")==="1")document.body.classList.remove("gtw")}catch(e){}</script>
 <style>
@@ -533,13 +533,14 @@ body.gd-on #bn{display:none!important}
 <div class="hm-prof"><div class="hm-av" id="db_av">?</div><div style="min-width:0"><div class="n" id="db_nm">Enseignant</div><div class="s" id="db_ns"></div><button type="button" onclick="document.querySelector('.tb[data-t=&quot;pr&quot;]').click()">Mon profil ›</button></div><button type="button" class="hm-bell" aria-label="Nouveautés" onclick="document.getElementById('db_nw').scrollIntoView({behavior:'smooth'})" style="color:#0f2a4d">🔔<b hidden></b></button></div>
 <div class="hm-kps"><button type="button" class="hm-kp" data-go="bu"><i>📊</i><b>3</b><small>Bulletins à finaliser</small></button><button type="button" class="hm-kp" data-go="pm"><i>✅</i><b>94 %</b><small>Présence du mois</small></button><button type="button" class="hm-kp" data-go="pl"><i>📅</i><b>5</b><small>Activités cette semaine</small></button><button type="button" class="hm-kp" data-go="ca"><i>👥</i><b>Jeudi</b><small>Prochaine cellule</small></button></div>
 <div class="hm-bar">Menu principal</div>
-<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="fi"><i>✍️</i><span>Rédiger une fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="lp"><i>🔗</i><span>Liens précieux</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
+<div class="hm-grid"><button type="button" class="hm-tile" data-go="pl"><i>📅</i><span>Planification des apprentissages</span></button><button type="button" class="hm-tile" data-go="ca"><i>🧑‍🏫</i><span>Cellules d’animation</span></button><button type="button" class="hm-tile" data-go="pm"><i>✅</i><span>Présences mensuelles</span></button><button type="button" class="hm-tile" data-go="bu"><i>📊</i><span>Bulletins des élèves</span></button><button type="button" class="hm-tile" data-go="gd"><i>📖</i><span>Guide pédagogique</span></button><button type="button" class="hm-tile" data-go="fx"><i>📄</i><span>Exemplaires de fiche</span></button><button type="button" class="hm-tile" data-go="fi"><i>✍️</i><span>Rédiger une fiche</span></button><button type="button" class="hm-tile" data-go="da"><i>🗂️</i><span>Documents administratifs</span></button><button type="button" class="hm-tile" data-go="cz"><i>🗜️</i><span>Compresseur</span></button><button type="button" class="hm-tile" data-go="lp"><i>🔗</i><span>Liens précieux</span></button><button type="button" class="hm-tile" data-go="rs"><i>📚</i><span>Ressources</span></button><button type="button" class="hm-tile" data-go="dm"><i>✉️</i><span>Demandes administratives</span></button></div>
 <p class="sec">Nouveautés</p>
 <div class="nwt" id="db_nw" role="region" aria-label="Nouveautés de l’application"><div class="nwk" id="db_nk"></div></div>
 <script>(function(){
 /* N’annoncer ici que les nouveautés utiles aux utilisateurs (documents, fonctions), jamais les changements techniques HTML/JavaScript. À CHAQUE MISE À JOUR : ajouter une ligne EN HAUT de cette liste (la plus récente d'abord).
    d = date AAAA-MM-JJ, t = titre court, x = détail, Chaque annonce reste visible 12 heures à partir de son arrivée sur l’appareil ; il ne s’affiche jamais plus de 5 annonces : les plus anciennes disparaissent en premier. Elles défilent à la suite, en continu. */
 var NEWS=[
+{d:"2026-12-16",t:"Nouvel onglet : Ressources",x:"Les albums de lecture CE1 – CE2 et CM1 – CM2 sont disponibles dans le Centre de ressources, à lire ou à télécharger."},
 {d:"2026-12-14",t:"Exemplaires de fiche : 2e et 3e étapes",x:"Nouvelles fiches CM1 – CM2 (français, mathématiques, histoire, géographie, IST, vivre dans son milieu, vivre ensemble) et une fiche de production d’écrits CE2."},
 {d:"2026-12-14",t:"Liens précieux",x:"Nouvel onglet dans le Centre de ressources : MIRADOR, e-Solde, e-Carrière, DEXCO, Planète Éducation et le site du ministère, à ouvrir en un clic."},
 {d:"2026-12-14",t:"Génie en herbe",x:"Les fiches 1 à 31 sont disponibles en un seul PDF : ouvrez la carte Autres en bas du tableau de bord."},
@@ -588,7 +589,17 @@ if(window.ResizeObserver)new ResizeObserver(layout).observe(box);else window.add
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){lastW=0;layout()});
 })();</script>
 <script>(function(){var n=0,t=setInterval(function(){var lu=document.getElementById("lu"),lus=document.getElementById("lus");if(lu&&lu.textContent){document.getElementById("db_nm").textContent=lu.textContent;var av=document.getElementById("db_av"),lim=document.getElementById("lav"),im=lim&&lim.querySelector("img");if(im){if(!av.querySelector("img")||av.querySelector("img").src!==im.src){av.innerHTML="";var c=document.createElement("img");c.src=im.src;c.alt="";av.appendChild(c)}}else{av.textContent=(lu.textContent.trim()[0]||"?").toUpperCase()}document.getElementById("db_ns").textContent=lus?lus.textContent:""}if(++n>200)clearInterval(t)},300)})();</script>
-<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div><div class="card" id="au_lib" style="margin-top:12px"><h2 style="margin-top:0">📂 Autres</h2><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></div>
+<div class="qt" id="qt"><div class="qq"></div><div class="qa"></div></div><div class="card" id="au_lib" style="margin-top:12px"><details class="au_o" id="au_o"><summary>📂 Autres</summary><details class="au_v"><summary>🌱 Génies en herbe</summary><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></details><details class="au_v"><summary>📝 Essais</summary><a class="ix" href="#" data-f="1er_ESSAI_AL_MAKHTOUM.pdf"><span>📄 1er essai Al’Makhtoum 2024-2025</span><b>›</b></a><a class="ix" href="#" data-f="1er_ESSAI_DEPARTEMENTAL_20-21.docx"><span>📝 1er essai départemental 2020-2021</span><b>›</b></a><a class="ix" href="#" data-f="ESSAI_INTERNE_PERLE_N_1_NOVEMBRE_2023_S_A_A_B-5.docx"><span>📝 Essai interne Perle n° 1, novembre 2023</span><b>›</b></a><a class="ix" href="#" data-f="Essai_N_1_Dya_2022-2023.docx"><span>📝 Essai n° 1 Dya, 2022-2023</span><b>›</b></a><a class="ix" href="#" data-f="ESSAI_N_1_18_19_DEC_2025_SA.docx"><span>📝 Essai n° 1, 18-19 décembre 2025</span><b>›</b></a><a class="ix" href="#" data-f="Essai_n__1_decembre_2026.pdf"><span>📄 Essai n° 1, décembre 2026 (IEF Louga, école Yamane Seck)</span><b>›</b></a></details><details class="au_v"><summary>📚 Évaluations 1er trimestre</summary><a class="ix" href="#" data-f="CP_1er_trimestre.docx"><span>📝 CP : évaluations du 1er trimestre</span><b>›</b></a><a class="ix" href="#" data-f="CE1_CE2_EPREUVES_CORRIGES.docx"><span>📝 CE1 – CE2 : épreuves corrigées</span><b>›</b></a><a class="ix" href="#" data-f="CE2--EVALUATION_DU_PREMIER_TRIMESTRE_2018-2019.pdf"><span>📄 CE2 : évaluation du 1er trimestre 2018-2019 (IEF Louga)</span><b>›</b></a><a class="ix" href="#" data-f="Evaluations_CE2_1_er__trimestre_2022-_2023.doc"><span>📝 CE2 : évaluations du 1er trimestre 2022-2023</span><b>›</b></a><a class="ix" href="#" data-f="CE2_Evaluations_standardisées_du_1er_trimestre_décembre_2022-1.docx"><span>📝 CE2 : évaluations standardisées, décembre 2022</span><b>›</b></a><a class="ix" href="#" data-f="EPREUVES_CE2.docx"><span>📝 CE2 : épreuves du 1er trimestre</span><b>›</b></a><a class="ix" href="#" data-f="EPREUVES_CE2_1__trimestre_2025_2026_Ief_Keur_Massar.pdf"><span>📄 CE2 : épreuves du 1er trimestre 2025-2026 (IEF Keur Massar)</span><b>›</b></a><a class="ix" href="#" data-f="CM1_-_Evaluations_du_1re_trimestre_20-21.pdf"><span>📄 CM1 : évaluations du 1er trimestre 2020-2021</span><b>›</b></a><a class="ix" href="#" data-f="5_CM1_2025_composition_1er_trimestre.pdf"><span>📄 CM1 : composition du 1er trimestre 2024-2025 (IEF Bignona 2)</span><b>›</b></a><a class="ix" href="#" data-f="EPREUVES_CM2_1er_TRIM_2016_bonne_version.pdf"><span>📄 CM2 : épreuves du 1er trimestre 2016</span><b>›</b></a><a class="ix" href="#" data-f="7_-_EPREUVES_CM2_1er_TRIMESTRE___2019-2020__VERSION_FINALE.pdf"><span>📄 CM2 : évaluations standardisées 2019-2020 (IEF Grand Dakar)</span><b>›</b></a><a class="ix" href="#" data-f="6_EPREUVES_CM2_1er_TRIM__2021-2022_VF-1.pdf"><span>📄 CM2 : épreuves du 1er trimestre 2021-2022</span><b>›</b></a><a class="ix" href="#" data-f="EVALUATION_1ER_TRIMESTRE_CM2_2024_2025.pdf"><span>📄 CM2 : évaluation du 1er trimestre 2024-2025</span><b>›</b></a><a class="ix" href="#" data-f="Evaluation_trim_1_CM2_ok.pdf"><span>📄 CM2 : évaluation du 1er trimestre</span><b>›</b></a></details></details><style>#au_lib .au_o>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;padding:2px 2px;color:var(--tx,#0f2a4d)}#au_lib .au_o>summary::-webkit-details-marker{display:none}#au_lib .au_o>summary::after{content:"▾";transition:transform .2s}#au_lib .au_o[open]>summary{margin-bottom:12px}#au_lib .au_o[open]>summary::after{transform:rotate(180deg)}#au_lib .au_v{margin:0 0 10px;border:1px solid var(--bd,#b9c4d4);border-radius:12px;padding:0 10px 4px}#au_lib .au_v summary{cursor:pointer;font-weight:700;padding:12px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center}#au_lib .au_v summary::-webkit-details-marker{display:none}#au_lib .au_v summary::after{content:"▾";transition:transform .2s}#au_lib .au_v[open] summary::after{transform:rotate(180deg)}#au_lib .ix{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}</style><script src="documents.js"></script>
+<script>(function(){var D=window.DOCS_D;
+var box=document.getElementById("au_lib");if(!box)return;
+box.addEventListener("click",function(e){var a=e.target.closest("a[data-f]");if(!a)return;e.preventDefault();
+var n=a.getAttribute("data-f"),x=D[n];if(!x)return;
+try{var b=atob(x.d),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+var url=URL.createObjectURL(new Blob([u],{type:x.t})),l=document.createElement("a");l.href=url;
+if(x.t.indexOf("pdf")>=0&&window.__pdfV){URL.revokeObjectURL(url);window.__pdfV(a.textContent.replace(/^\s*\S+\s/,"").replace(/\s*›\s*$/,""),u,n,x.t);return}
+if(x.t.indexOf("pdf")<0)l.download=n;else l.target="_blank";
+document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000)}catch(err){alert("Impossible d’ouvrir ce document.")}});
+})();</script></div>
 <script>(function(){var Q=[
  {t:"« Il faut tout un village pour éduquer un enfant. »",a:"proverbe africain"},
  {t:"« Tant que les lions n’auront pas leurs propres historiens, l’histoire de la chasse glorifiera toujours le chasseur. »",a:"proverbe africain, souvent cité par Chinua Achebe (attribué)"},
@@ -1024,6 +1035,111 @@ box.addEventListener("click",function(e){var b=e.target.closest(".lp_cp");if(!b)
 #lp .lp_b{display:flex;gap:8px;justify-content:flex-end}
 #lp .lp_b button,#lp .lp_b a{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;border:1px solid var(--ac);background:transparent;color:var(--ac)}
 #lp .lp_b a{background:var(--ac);color:#fff}
+</style>
+<div id="rs" class="pane"><main>
+<h1>📚 Ressources</h1>
+<p class="cap">Albums de lecture : touchez « Lire » pour les parcourir page par page dans l’application, ou téléchargez-les.</p>
+<div id="rs_list"></div>
+<p class="cap" style="margin-top:14px">ℹ️ La lecture nécessite une connexion internet. Le premier chargement peut prendre quelques secondes.</p>
+</main></div>
+<div id="rs_v" hidden>
+<div id="rs_h"><button type="button" id="rs_x">‹ Retour</button><b id="rs_t"></b><a id="rs_d" href="#" download aria-label="Télécharger">⬇️</a></div>
+<div id="rs_m"></div>
+<div id="rs_s"></div>
+<div id="rs_bar"><button type="button" id="rs_pv" aria-label="Page précédente">◀</button><input id="rs_n" type="number" inputmode="numeric" min="1" aria-label="Numéro de page"><span id="rs_pg"></span><button type="button" id="rs_nx" aria-label="Page suivante">▶</button><button type="button" id="rs_zo" aria-label="Réduire">−</button><button type="button" id="rs_zi" aria-label="Agrandir">+</button></div>
+</div>
+<script>
+(function(){
+var R=[
+["Album de lecture CE1 – CE2","Textes de lecture pour les classes de CE1 et de CE2.","Album_de_lecture_CE1_CE2.pdf","94 pages · 3,2 Mo"],
+["Album de lecture CM1 – CM2","Textes de lecture pour les classes de CM1 et de CM2.","Album_de_lecture_CM1_CM2.pdf","192 pages · 5,6 Mo"]
+];
+function g(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+g("rs_list").innerHTML=R.map(function(x,i){
+ return '<div class="rs_c"><b>📖 '+esc(x[0])+'</b><span>'+esc(x[1])+'</span><div class="rs_u">'+esc(x[3])+'</div><div class="rs_b"><a class="rs_dl" href="'+esc(x[2])+'" download>⬇️ Télécharger</a><button type="button" class="rs_rd" data-i="'+i+'">📖 Lire</button></div></div>'}).join("");
+var V=g("rs_v"),SC=g("rs_s"),MS=g("rs_m"),doc=null,cfg=null,cur=1,N=0,zoom=1,seq=0,task=null,blobU=null;
+function msg(h){if(h){MS.innerHTML=h;MS.hidden=false}else{MS.hidden=true}}
+function save(){try{localStorage.setItem("rs_last_"+cfg[2],String(cur))}catch(e){}}
+function fail(){msg('Impossible d’afficher ce document ici. <a href="'+esc(cfg[4]?blobU:cfg[2])+'" download="'+esc(cfg[4]?cfg[6]:"")+'">⬇️ Télécharger le PDF</a>')}
+function label(){g("rs_pg").textContent="/ "+N;g("rs_n").value=cur}
+function draw(p){
+ if(!doc)return;p=Math.max(1,Math.min(N,p||1));cur=p;var my=++seq;
+ if(task){try{task.cancel()}catch(e){}task=null}
+ msg("Chargement de la page "+p+"…");label();
+ doc.getPage(p).then(function(page){
+  if(my!==seq)return;
+  var w=Math.max(200,(SC.clientWidth||360)-16),v0=page.getViewport({scale:1}),sc=w/v0.width*zoom,dpr=Math.min(window.devicePixelRatio||1,2);
+  var vp=page.getViewport({scale:sc}),cv=document.createElement("canvas");
+  cv.width=Math.floor(vp.width*dpr);cv.height=Math.floor(vp.height*dpr);cv.style.width=Math.floor(vp.width)+"px";cv.style.height=Math.floor(vp.height)+"px";
+  task=page.render({canvasContext:cv.getContext("2d"),viewport:page.getViewport({scale:sc*dpr})});
+  return task.promise.then(function(){
+   if(my!==seq)return;
+   SC.innerHTML="";SC.appendChild(cv);SC.scrollTop=0;SC.scrollLeft=0;msg("");label();save();
+   if(p<N){doc.getPage(p+1).catch(function(){})}
+  })
+ }).catch(function(e){if(e&&e.name==="RenderingCancelledException")return;if(my===seq)fail()})
+}
+function load(){
+ var t=0;
+ (function w(){
+  if(!window.pdfjsLib){if(++t>40){fail();return}return setTimeout(w,250)}
+  try{
+   pdfjsLib.GlobalWorkerOptions.workerSrc=window.PDF_WORKER;
+   var lt=pdfjsLib.getDocument(cfg[4]?{data:cfg[4].slice(),isEvalSupported:false}:{url:cfg[2],disableAutoFetch:true,disableStream:false,rangeChunkSize:262144,isEvalSupported:false}),me=cfg;
+   lt.onProgress=function(q){if(cfg===me&&!doc&&q.total)msg("Chargement de l’album… "+Math.min(100,Math.round(q.loaded/q.total*100))+" %")};
+   lt.promise.then(function(d){if(cfg!==me){d.destroy();return}doc=d;N=d.numPages;draw(cur)}).catch(function(){if(cfg===me)fail()})
+  }catch(e){fail()}
+ })()
+}
+function openCfg(c){
+ cfg=c;doc=null;N=0;zoom=1;seq++;cur=1;
+ try{cur=Math.max(1,parseInt(localStorage.getItem("rs_last_"+cfg[2]),10)||1)}catch(e){}
+ if(blobU){URL.revokeObjectURL(blobU);blobU=null}
+ var dd=g("rs_d");if(cfg[4]){blobU=URL.createObjectURL(new Blob([cfg[4]],{type:cfg[5]}));dd.href=blobU;dd.setAttribute("download",cfg[6])}else{dd.href=cfg[2];dd.setAttribute("download","")}
+ g("rs_t").textContent=cfg[0];SC.innerHTML="";g("rs_pg").textContent="";g("rs_n").value="";
+ V.hidden=false;document.body.style.overflow="hidden";msg("Chargement du document…");load()
+}
+function open(i){openCfg(R[i])}
+window.__pdfV=function(title,u8,name,mime){openCfg([title,"",name,"",u8,mime,name])};
+function close(){
+ if(V.hidden)return;seq++;if(task){try{task.cancel()}catch(e){}task=null}
+ if(doc){try{doc.destroy()}catch(e){}doc=null}cfg=null;if(blobU){URL.revokeObjectURL(blobU);blobU=null}V.hidden=true;document.body.style.overflow="";SC.innerHTML=""
+}
+g("rs_list").addEventListener("click",function(e){var b=e.target.closest(".rs_rd");if(b)open(+b.dataset.i)});
+g("rs_x").onclick=close;
+g("rs_pv").onclick=function(){draw(cur-1)};g("rs_nx").onclick=function(){draw(cur+1)};
+g("rs_zi").onclick=function(){zoom=Math.min(3,zoom*1.25);draw(cur)};g("rs_zo").onclick=function(){zoom=Math.max(1,zoom/1.25);draw(cur)};
+g("rs_n").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var v=parseInt(this.value,10);if(v)draw(v);this.blur()}});
+g("rs_n").addEventListener("change",function(){var v=parseInt(this.value,10);if(v)draw(v)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+window.addEventListener("popstate",close);
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".tb,.hm-tile,#bn button"))close()},true);
+})();
+</script>
+<style>
+#rs .rs_b a,#rs .rs_b button{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;border:1px solid var(--ac);background:var(--ac);color:#fff}
+#rs .rs_b a.rs_dl{background:transparent;color:var(--ac)}
+#rs .rs_c{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px 14px;margin:0 0 10px}
+#rs .rs_c b{display:block;font-size:15px;margin-bottom:4px}
+#rs .rs_c span{display:block;font-size:13px;color:var(--mu);line-height:1.35}
+#rs .rs_u{margin:8px 0;font-size:13px;font-weight:600;color:var(--ac)}
+#rs .rs_b{display:flex;gap:8px;justify-content:flex-end}
+#rs_v{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;background:#dfe3ec;color:#0c1f3a;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#rs_v[hidden]{display:none!important}
+#rs_h{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#0c1f3a;color:#fff}
+#rs_h button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 12px;background:#1d3f73;color:#fff;cursor:pointer}
+#rs_h b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#rs_h a{flex:none;text-decoration:none;font-size:18px;padding:5px 10px;border-radius:999px;background:#1d3f73;color:#fff}
+#rs_m{padding:12px;text-align:center;font-weight:600}
+#rs_m[hidden]{display:none}
+#rs_m a{color:#0b3d91}
+#rs_s{flex:1;overflow:auto;padding:8px;text-align:center;-webkit-overflow-scrolling:touch}
+#rs_s canvas{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);max-width:none}
+#rs_bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#0c1f3a;color:#fff}
+#rs_bar button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;min-width:42px;padding:8px 10px;background:#1d3f73;color:#fff;cursor:pointer}
+#rs_bar input{width:64px;font:inherit;text-align:center;padding:7px 4px;border-radius:10px;border:1px solid #8fb4ea;background:#fff;color:#0c1f3a}
+#rs_bar span{min-width:44px;text-align:left}
 </style>
 <div id="cz" class="pane"><main>
 <h1>🗜️ Compresseur de documents</h1>
@@ -1792,6 +1908,7 @@ drawFx();drawDa();
 {id:"da",label:"🗂️ Documents administratifs",title:"Documents administratifs"},
 {id:"cz",label:"🗜️ Compresseur",title:"Compresseur de documents"},
 {id:"lp",label:"🔗 Liens précieux",title:"Liens précieux"},
+{id:"rs",label:"📚 Ressources",title:"Ressources"},
 {id:"dm",label:"✉️ Demandes administratives",title:"Demandes administratives"},
 {id:"pr",label:null,title:"Mon profil"}
 ];
@@ -2222,7 +2339,8 @@ var MENU=[
  {id:"ressources",titre:"Centre de ressources",icone:"🗂️",modules:[
    {id:"da",titre:"Documents administratifs"},
    {id:"cz",titre:"Compresseur de documents"},
-   {id:"lp",titre:"Liens précieux"}]},
+   {id:"lp",titre:"Liens précieux"},
+   {id:"rs",titre:"Ressources"}]},
  {id:"administration",titre:"Administration",icone:"⚙️",modules:[
    {id:"dm",titre:"Demandes administratives",sousMenus:["Autorisation d’absence","Nouveau type de demande"]},
    {id:"pr",titre:"Mon profil"},
@@ -2398,7 +2516,7 @@ if(fb)fb.onclick=function(){
 <style>
 /* Ordinateur : tous les textes lisibles sur le thème bleu nuit (téléphone inchangé) */
 @media (min-width:900px){
-  .pane,#pl,#ca,#fi,#pr,#bu,#fx,#da,#cz,#lp,#pm,#dm,#gd,#bu,#pm{--bg:#0c1f3a !important;--fg:#ffffff !important;--tx:#ffffff !important;--cd:#16325c !important;--card:#16325c !important;--bd:#2a5390 !important;--mu:#b7c7e0 !important;--ac:#8fb4ea !important;--ac2:#1d3f72 !important;--tbg:#0c1f3a !important;--tfg:#ffffff !important}
+  .pane,#pl,#ca,#fi,#pr,#bu,#fx,#da,#cz,#lp,#rs,#pm,#dm,#gd,#bu,#pm{--bg:#0c1f3a !important;--fg:#ffffff !important;--tx:#ffffff !important;--cd:#16325c !important;--card:#16325c !important;--bd:#2a5390 !important;--mu:#b7c7e0 !important;--ac:#8fb4ea !important;--ac2:#1d3f72 !important;--tbg:#0c1f3a !important;--tfg:#ffffff !important}
   .pane{background:#0c1f3a !important;color:#ffffff !important}
   .pane h1,.pane h2,.pane h3,.pane h4,.pane label,.pane p,.pane li,.pane span,.pane b,.pane strong,.pane small,.pane em,.pane td,.pane th,.pane legend,.pane summary,.pane button{color:#ffffff !important}
   .pane .card,.pane section,.pane fieldset,.pane .kp,.pane .lc,.pane .dl button,.pane details{background:#16325c !important;border-color:#2a5390 !important}
@@ -2446,7 +2564,7 @@ a.textContent="1re étape : CI et CP";o.insertBefore(a,hs[0]);o.insertBefore(d1,
 mesDocs(d1,"doc",["CI–CP"]);mesDocs(d2,"doc",["CE1","CE2"]);mesDocs(d3,"doc",["CM1","CM2"]);document.body.appendChild(o)});
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
 var last=g;
-[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz","lp"]],["5. Administration",["dm"]]].forEach(function(s){
+[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz","lp","rs"]],["5. Administration",["dm"]]].forEach(function(s){
 var d=document.createElement("div");d.className="hm-grid sp_g";
 s[1].forEach(function(x){var t=typeof x==="string"?g.querySelector('[data-go="'+x+'"]'):x;if(t)d.appendChild(t)});
 last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
@@ -3083,7 +3201,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
     if(!t||!estTelechargement(t)) return;
     /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents), Autres */
-    var LIBRES={fx:1,fi:1,gd:1,da:1,lp:1};
+    var LIBRES={fx:1,fi:1,gd:1,da:1,lp:1,rs:1};
     var pane=t.closest?t.closest(".pane"):null;
     if(pane&&LIBRES[pane.id]) return;
     if(t.closest&&t.closest("#sc_ov")) return;
@@ -3113,27 +3231,37 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
 })();
 </script>
 <style>
-#ib_ov{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:0 4%;background:radial-gradient(ellipse at 50% 55%,rgba(16,201,138,.10),transparent 60%),rgba(3,9,22,.97)}
+#ib_ov{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 4% calc(12px + env(safe-area-inset-bottom,0px));background:rgba(15,42,77,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #ib_ov.on{display:flex}
-#ib_ov .ib_c{width:100%;max-width:460px;max-height:94vh;overflow:auto;background:#0e1527;border:3px solid #0d7a5a;border-radius:30px;padding:26px 24px 24px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#d7deea;box-shadow:0 0 40px rgba(16,201,138,.08)}
-#ib_ov .ib_h{display:flex;align-items:center;gap:12px;margin:0 0 20px}
-#ib_ov .ib_h svg{flex:none}
-#ib_ov .ib_h h2{flex:1;margin:0;font-size:17px;line-height:1.25;color:#10c98a;font-weight:700}
-#ib_ov .ib_x{flex:none;background:none;border:0;padding:4px;cursor:pointer;line-height:0}
-#ib_ov .ib_s{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:16px 18px;background:#18223a;border:1.5px solid #2a3852;border-radius:26px;font-size:15px;line-height:1.55;color:#cfd7e4}
-#ib_ov .ib_n{flex:none;width:34px;height:34px;border-radius:50%;background:#0b9a68;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
-#ib_ov .ib_s b{color:#fff;font-weight:700}
-#ib_ov .ib_d{display:inline-block;vertical-align:middle;margin:0 4px}
-#ib_ov .ib_b{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:999px;background:#079a69;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+#ib_ov .ib_c{width:100%;max-width:460px;max-height:94vh;max-height:94dvh;overflow:auto;background:var(--card,#fff);color:var(--tx,#0f2a4d);border:1px solid var(--bd,#dfe6f1);border-radius:22px;padding:20px 18px 18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 12px 40px rgba(15,42,77,.28)}
+#ib_ov .ib_h{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+#ib_ov .ib_h svg{flex:none;color:var(--tac,#1f3a5f)}
+#ib_ov .ib_h h2{flex:1;margin:0;font-size:18px;line-height:1.25;font-weight:800;color:var(--tx,#0f2a4d)}
+#ib_ov .ib_x{flex:none;width:34px;height:34px;padding:0;border-radius:50%;background:var(--bg2,#f3f6fb);border:1px solid var(--bd,#dfe6f1);color:var(--mu,#5b6878);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#ib_ov .ib_tabs{display:flex;gap:6px;padding:4px;margin:0 0 14px;background:var(--bg2,#f3f6fb);border:1px solid var(--bd,#dfe6f1);border-radius:999px}
+#ib_ov .ib_tab{flex:1;border:0;border-radius:999px;padding:9px 6px;background:transparent;color:var(--mu,#5b6878);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#ib_ov .ib_tab[aria-selected="true"]{background:#1e4f8a;color:#fff}
+#ib_ov .ib_w{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#fff4d6;color:#6b4a00;border:1px solid #f0d68a;font-size:13.5px;line-height:1.45}
+#ib_ov .ib_w[hidden]{display:none}
+#ib_ov .ib_s{display:flex;align-items:center;gap:14px;margin:0 0 10px;padding:12px 14px;background:var(--bg,#eef3fb);border:1px solid var(--bd,#dfe6f1);border-radius:18px;font-size:15px;line-height:1.5;color:var(--tx,#0f2a4d)}
+#ib_ov .ib_n{flex:none;width:32px;height:32px;border-radius:50%;background:#1e4f8a;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+#ib_ov .ib_s b{font-weight:800}
+#ib_ov .ib_d,#ib_ov .ib_i{display:inline-block;vertical-align:middle;margin:0 3px;color:var(--tac,#1e4f8a)}
+#ib_ov .ib_b{display:block;width:100%;margin-top:12px;padding:14px;border:1px solid #1e4f8a;border-radius:999px;background:#1e4f8a;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#ib_ov .ib_b[hidden]{display:none}
+#ib_ov .ib_b.ib_g{background:transparent;color:var(--tx,#0f2a4d);border-color:var(--bd,#dfe6f1)}
 </style>
 <div id="ib_ov" role="dialog" aria-modal="true" aria-labelledby="ib_t"><div class="ib_c">
 <div class="ib_h">
-<svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="#10c98a" stroke-width="2.2"><rect x="1.5" y="1.5" width="19" height="27" rx="3.5"/><circle cx="11" cy="23" r="1" fill="#10c98a"/></svg>
-<h2 id="ib_t">Installation rapide sur Android / PC</h2>
-<button class="ib_x" id="ib_x" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#aab6c8" stroke-width="2" stroke-linecap="round"><path d="M3 3l16 16M19 3L3 19"/></svg></button>
+<svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1.5" y="1.5" width="19" height="27" rx="3.5"/><circle cx="11" cy="23" r="1" fill="currentColor"/></svg>
+<h2 id="ib_t">Installer Sama classe</h2>
+<button type="button" class="ib_x" id="ib_x" aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l16 16M19 3L3 19"/></svg></button>
 </div>
+<div class="ib_tabs" role="tablist"><button type="button" class="ib_tab" id="ib_ta" role="tab" data-p="a">🤖 Android / PC</button><button type="button" class="ib_tab" id="ib_ti" role="tab" data-p="i">🍎 iPhone / iPad</button></div>
+<div id="ib_w" class="ib_w" hidden></div>
 <div id="ib_st"></div>
-<button class="ib_b" id="ib_ok">Continuer dans le navigateur Web</button>
+<button type="button" class="ib_b" id="ib_inst" hidden>📲 Installer maintenant</button>
+<button type="button" class="ib_b ib_g" id="ib_ok">Continuer dans le navigateur Web</button>
 </div></div>
 <script>(function(){
 var KEY="sc_install_seen",ov=document.getElementById("ib_ov");if(!ov)return;
@@ -3141,15 +3269,38 @@ function get(){try{return window.SLS?SLS.getItem(KEY):localStorage.getItem(KEY)}
 function set(){try{window.SLS?SLS.setItem(KEY,"1"):localStorage.setItem(KEY,"1")}catch(e){}}
 var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 if(standalone||get())return;
-var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
-var dots='<svg class="ib_d" width="6" height="20" viewBox="0 0 6 20" fill="#10c98a"><circle cx="3" cy="3" r="2.2"/><circle cx="3" cy="10" r="2.2"/><circle cx="3" cy="17" r="2.2"/></svg>';
-var steps=ios?
-["Appuyez sur le bouton <b>Partager</b> (le carré avec la flèche) dans Safari.","Faites défiler et choisissez <b>Sur l'écran d'accueil</b>.","Validez sur <b>Ajouter</b> pour placer l'icône Sama classe sur votre écran."]:
-["Appuyez sur le menu "+dots+" (les <b>3 points</b> en haut à droite de Chrome).","Sélectionnez <b>Installer l'application</b> ou <b>Ajouter à l'écran d'accueil</b>.","Validez sur <b>Installer</b> pour placer l'icône Sama classe sur votre écran."];
-if(ios)document.getElementById("ib_t").textContent="Installation rapide sur iPhone / iPad";
-document.getElementById("ib_st").innerHTML=steps.map(function(s,i){return '<div class="ib_s"><span class="ib_n">'+(i+1)+'</span><span>'+s+'</span></div>'}).join("");
+var ua=navigator.userAgent||"",mac=navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;
+var ios=/iPhone|iPad|iPod/i.test(ua)||mac,ipad=/iPad/i.test(ua)||mac;
+var inapp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|TikTok|MicroMessenger|Messenger|GSA\//i.test(ua);
+var crios=/CriOS/i.test(ua),otherIos=/FxiOS|EdgiOS|OPiOS/i.test(ua);
+var dots='<svg class="ib_d" width="6" height="20" viewBox="0 0 6 20" fill="currentColor"><circle cx="3" cy="3" r="2.2"/><circle cx="3" cy="10" r="2.2"/><circle cx="3" cy="17" r="2.2"/></svg>';
+var share='<svg class="ib_i" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V2M5 6l4-4 4 4M3 10H2v10h14V10h-1"/></svg>';
+var STEPS={
+a:["Appuyez sur le menu "+dots+" (les <b>3 points</b> en haut à droite de Chrome).","Sélectionnez <b>Installer l’application</b> ou <b>Ajouter à l’écran d’accueil</b>.","Validez sur <b>Installer</b> pour placer l’icône Sama classe sur votre écran."],
+s:["Touchez le bouton <b>Partager</b> "+share+" ("+(ipad?"en haut de l’écran":"en bas de l’écran")+" dans Safari).","Faites défiler le menu et touchez <b>Sur l’écran d’accueil</b> (ou <b>Ajouter à l’écran d’accueil</b>).","Touchez <b>Ajouter</b> en haut à droite : l’icône Sama classe apparaît sur votre écran d’accueil."],
+c:["Touchez le bouton <b>Partager</b> "+share+" à droite de la barre d’adresse.","Choisissez <b>Ajouter à l’écran d’accueil</b>.","Touchez <b>Ajouter</b> : l’icône Sama classe apparaît sur votre écran d’accueil."]
+};
+var plat=ios?"i":"a",deferred=null;
+function render(){
+ var key=plat==="a"?"a":(crios?"c":"s");
+ document.getElementById("ib_ta").setAttribute("aria-selected",plat==="a");
+ document.getElementById("ib_ti").setAttribute("aria-selected",plat==="i");
+ document.getElementById("ib_st").innerHTML=STEPS[key].map(function(t,i){return '<div class="ib_s"><span class="ib_n">'+(i+1)+'</span><span>'+t+'</span></div>'}).join("");
+ var w=document.getElementById("ib_w"),m="";
+ if(plat==="i"&&(inapp||otherIos))m="Sur iPhone, l’installation se fait depuis <b>Safari</b> : ouvrez d’abord ce lien dans Safari (menu <b>•••</b> ou « Ouvrir dans Safari »).";
+ else if(plat==="a"&&inapp)m="Ouvrez d’abord ce lien dans <b>Chrome</b> (menu <b>⋮</b> puis « Ouvrir dans le navigateur ») pour pouvoir installer l’application.";
+ w.innerHTML=m;w.hidden=!m;
+ document.getElementById("ib_inst").hidden=!(plat==="a"&&deferred);
+}
 function close(){ov.classList.remove("on");set()}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;render()});
+window.addEventListener("appinstalled",close);
+document.getElementById("ib_ta").onclick=function(){plat="a";render()};
+document.getElementById("ib_ti").onclick=function(){plat="i";render()};
+document.getElementById("ib_inst").onclick=function(){if(!deferred)return;deferred.prompt();deferred.userChoice.then(function(r){deferred=null;if(r&&r.outcome==="accepted")close();else render()}).catch(function(){deferred=null;render()})};
 document.getElementById("ib_x").onclick=close;document.getElementById("ib_ok").onclick=close;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))close()});
+render();
 var n=0,t=setInterval(function(){
 if(!document.body.classList.contains("gtw")||++n>60){clearInterval(t);setTimeout(function(){ov.classList.add("on")},600)}
 },250);
