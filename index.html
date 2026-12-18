@@ -347,9 +347,9 @@ function addDur(b,p){var d=new Date(b.getTime());if(p==="annuel")d.setFullYear(d
 function pill(fin,t,fixe){var p=g("pwp"),s=t;p.dataset.fixe=fixe?"1":"";if(document.body.classList)document.body.classList.toggle("demo",!!fixe);if(!s&&fin){var j=Math.ceil((fin.getTime()-Date.now())/864e5);s=j>7?"Abonnement activé jusqu’au "+fd(fin):"Abonnement : "+j+" jour(s) restant(s) (fin le "+fd(fin)+")"}if(!s){p.style.display="none";return}p.textContent=s;p.style.display="";if(fixe){var bt=el("span",null,"👉 S’abonner");bt.style.cssText="display:inline-block;white-space:nowrap;margin-left:8px;padding:3px 10px;border-radius:999px;background:#fff;color:#a31515;font-weight:700";p.appendChild(bt)}p.style.background=s.indexOf("Mode démo")===0?"#c62828":"";p.style.display="block"}
 g("pwp").onclick=function(){if(!this.dataset.fixe)this.style.display="none";if(user&&!isAdmin())ouvrir()};
 var FEAT={
-mensuel:{inc:["Bulletins des élèves (saisie, consultation et PDF)"],gr:"Toujours gratuit : guides pédagogiques, cellules d’animation, présences mensuelles, ressources, exemplaires de fiche, documentation et autres.",non:["Demandes administratives","Documents administratifs","Téléchargements de la planification"]},
-trimestre:{inc:["Tout ce qui est inclus dans la formule mensuelle","Demandes administratives","Toutes les autres rubriques : planification, emplois du temps, épreuves, examens, compresseur, liens précieux, rédiger une fiche, bulletins"],gr:"Toujours gratuit : guides pédagogiques, cellules d’animation, présences mensuelles, ressources, exemplaires de fiche, documentation et autres.",non:["Documents administratifs","Téléchargements de la planification"]},
-annuel:{inc:["Toutes les rubriques, sans limite","Documents administratifs","Téléchargements illimités de la planification"],gr:"Toujours gratuit : guides pédagogiques, cellules d’animation, présences mensuelles, ressources, exemplaires de fiche, documentation et autres.",non:[]}
+mensuel:{inc:["Bulletins des élèves (saisie, consultation et PDF)","Cellules d’animation","Rédiger une fiche"],gr:"Toujours gratuit : guides pédagogiques, présences mensuelles, ressources, exemplaires de fiche, documentation, autres, emplois du temps, liens précieux, compresseur, épreuves et examens professionnels.",non:["Demandes administratives","Documents administratifs","Téléchargements de la planification au-delà d’un domaine"]},
+trimestre:{inc:["Tout ce qui est inclus dans la formule mensuelle","Demandes administratives","Planification : téléchargement PDF de 2 domaines","Toutes les autres rubriques : planification, cellules d’animation, rédiger une fiche, emplois du temps, épreuves, examens, compresseur, liens précieux, bulletins"],gr:"Toujours gratuit : guides pédagogiques, présences mensuelles, ressources, exemplaires de fiche, documentation, autres, emplois du temps, liens précieux, compresseur, épreuves et examens professionnels.",non:["Documents administratifs","Téléchargements illimités de la planification"]},
+annuel:{inc:["Toutes les rubriques, sans limite","Documents administratifs","Téléchargements illimités de la planification"],gr:"Toujours gratuit : guides pédagogiques, présences mensuelles, ressources, exemplaires de fiche, documentation, autres, emplois du temps, liens précieux, compresseur, épreuves et examens professionnels.",non:[]}
 };
 function featHtml(p){var f=FEAT[p]||FEAT.trimestre,h='<b>Ce que comprend la formule '+lb(p)+' :</b><ul style="margin:6px 0 6px;padding-left:20px">';f.inc.forEach(function(x){h+='<li>'+x+'</li>'});h+='</ul><small style="display:block;color:#2e7d32;margin:4px 0 6px">'+f.gr+'</small>';if(f.non.length)h+='<small style="display:block;color:#a31515">Non inclus : '+f.non.join(", ")+'.</small>';return h}
 function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").className=p==="trimestre"?"on":"";g("pw_a").className=p==="annuel"?"on":"";g("pw_n").textContent="Montant à saisir : "+PAY[p].prix;g("pw_feat").innerHTML=featHtml(p);g("pw_ok").checked=false;var l=PAY[p].lien;g("pw_w").href=l.indexOf("REMPLACER")===0?"#":l;var w=PAY.contact,dn=(user&&user.displayName)||"",i=dn.indexOf(" – "),nm=i<0?dn:dn.slice(0,i);g("pw_wa").href=w.indexOf("REMPLACER")===0?"#":"https://wa.me/"+w+"?text="+encodeURIComponent("Bonjour, j’ai payé l’abonnement Sama classe ("+lb(p)+", "+PAY[p].prix+").\nNom : "+nm+"\nE-mail : "+((user&&user.email)||"")+"\nUID : "+((user&&user.uid)||"")+"\nJe joins la preuve de paiement.")}
@@ -396,7 +396,7 @@ g("pw_out").onclick=function(){if(window.__gt)window.__gt.auth.signOut()};
 function niveau(){if(!user)return 0;if(isAdmin())return 3;var f=parseInt(ck("sw_fin_"+user.uid),10)||0;if(f<=Date.now())return 0;var p=ck("sw_plan_"+user.uid);return p==="annuel"?3:p==="trimestre"?2:p==="mensuel"?1:0}
 var RUB={da:{min:3,nom:"annuels",plan:"annuel"},dm:{min:2,nom:"trimestriels ou annuels",plan:"trimestre"}};
 /* Rubriques gratuites pour tous ; les autres selon la formule */
-var FREE_OK={db:1,gu:1,pr:1,gd:1,ca:1,pm:1,rs:1,fx:1};
+var FREE_OK={db:1,gu:1,pr:1,gd:1,pm:1,rs:1,fx:1,et:1,lp:1,cz:1,ep:1,ex:1};
 document.addEventListener("click",function(e){
  var el=e.target&&e.target.closest?e.target.closest(".tb[data-t],[data-go]"):null;
  if(!el)return;
@@ -406,10 +406,10 @@ document.addEventListener("click",function(e){
  if(essai()||grace())return;
  var n=niveau();
  if(n>=2)return;
- if(n===1&&id==="bu")return;
+ if(n===1&&(id==="bu"||id==="ca"||id==="fi"))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  setPlan(n===1?"trimestre":"mensuel");ouvrir();
- g("pw_p").textContent=n===1?"Votre formule mensuelle donne accès aux bulletins. Pour cette rubrique, choisissez la formule trimestrielle ou annuelle.":"Cette rubrique est réservée aux abonnés. Les guides, cellules, présences, ressources, exemplaires de fiche et documentation restent gratuits.";
+ g("pw_p").textContent=n===1?"Votre formule mensuelle donne accès aux bulletins. Pour cette rubrique, choisissez la formule trimestrielle ou annuelle.":"Cette rubrique est réservée aux abonnés. Les guides, présences, ressources, exemplaires de fiche, documentation, emplois du temps, liens précieux, compresseur, épreuves et examens restent gratuits.";
 },true);
 window.scNiveau=niveau;
 window.scGate=function(rub){
@@ -3243,7 +3243,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
     if(!t||!estTelechargement(t)) return;
     /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents), Autres */
-    var LIBRES={fx:1,fi:1,gd:1,da:1,lp:1,rs:1,ca:1,pm:1};
+    var LIBRES={fx:1,gd:1,da:1,lp:1,rs:1,pm:1,et:1,cz:1,ep:1,ex:1};
     var pane=t.closest?t.closest(".pane"):null;
     if(pane&&LIBRES[pane.id]) return;
     if(t.closest&&t.closest("#sc_ov")) return;
@@ -3263,12 +3263,14 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
         if(vide)for(var ok in (st.off||{})){if(String(st.off[ok]||"").trim()){vide=false;break}}
       }else vide=false}catch(x){vide=false}
       if(vide) return;
-      var kf="sc_pl_free_"+((window.__gtUser&&window.__gtUser.uid)||"anon"),used=null;
-      try{used=localStorage.getItem(kf)}catch(x){}
+      var kf="sc_pl_free_"+((window.__gtUser&&window.__gtUser.uid)||"anon");
+      var lvl=window.scNiveau?window.scNiveau():0, cap=lvl===2?2:1, list=[];
+      try{list=(localStorage.getItem(kf)||"").split(",").filter(Boolean)}catch(x){}
       var cd=String((window.PLAN&&window.PLAN.s()||{}).dom);
-      if(!used){try{localStorage.setItem(kf,cd)}catch(x){} return}
-      if(used===cd) return; /* même domaine gratuit : téléchargement autorisé */
-      mp="Votre téléchargement gratuit est utilisé pour un seul domaine. Abonnez-vous pour télécharger les autres domaines.";    }
+      if(list.indexOf(cd)>=0) return; /* domaine déjà débloqué : téléchargement autorisé */
+      if(list.length<cap){list.push(cd);try{localStorage.setItem(kf,list.join(","))}catch(x){} return}
+      mp=cap===2?"Vous avez utilisé vos 2 domaines gratuits. Abonnez-vous à la formule annuelle pour télécharger tous les domaines.":"Votre téléchargement gratuit est utilisé pour un seul domaine. Abonnez-vous pour télécharger les autres domaines.";
+    }
     e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
     afficherAbonnement(mp);
   },true);
