@@ -369,7 +369,7 @@ if(!rapide){show(true);view("loading")}
 getDb().then(function(d){return d.collection("abonnements").doc(user.uid).get()}).then(function(sn){
 if(id!==seq)return;
 var ab=sn.exists?sn.data():null,fin=ab?td(ab.fin):null;window.__abonne=!!(fin&&fin.getTime()>Date.now());
-if(fin)ck("sw_fin_"+user.uid,String(fin.getTime()));
+if(fin)ck("sw_fin_"+user.uid,String(fin.getTime()));if(fin&&ab&&ab.plan)ck("sw_plan_"+user.uid,String(ab.plan));
 if(fin&&fin.getTime()>Date.now()){show(false);pill(fin);if(flash){pill(null,flash);flash=null}apres();return}
 if(libre()){show(false);apres();return}
 window.__veutCode=false;pill(null);var c0=new Date(user.metadata&&user.metadata.creationTime||0);
@@ -383,6 +383,21 @@ show(true);view("offline")})}
 g("pw_rf").onclick=check;
 g("pw_x").onclick=fermer;
 g("pw_out").onclick=function(){if(window.__gt)window.__gt.auth.signOut()};
+/* ====== RUBRIQUES RÉSERVÉES AUX ABONNÉS ANNUELS (une page gratuite par rubrique) ====== */
+/* niveau : 0 aucun, 1 mensuel, 2 trimestriel, 3 annuel */
+function niveau(){if(!user)return 0;if(isAdmin())return 3;var f=parseInt(ck("sw_fin_"+user.uid),10)||0;if(f<=Date.now())return 0;var p=ck("sw_plan_"+user.uid);return p==="annuel"?3:p==="trimestre"?2:p==="mensuel"?1:0}
+var RUB={da:{min:3,nom:"annuels",plan:"annuel"},dm:{min:2,nom:"trimestriels ou annuels",plan:"trimestre"}};
+window.scGate=function(rub){
+ if(!user)return false;
+ var r=RUB[rub]||RUB.da;
+ if(niveau()>=r.min)return true;
+ var k="sw_page_"+rub+"_"+user.uid;
+ if(!ck(k)){ck(k,"1");return true}
+ setPlan(r.plan);ouvrir();
+ g("pw_p").textContent="Cette rubrique est réservée aux abonnés "+r.nom+". Votre page gratuite a déjà été utilisée : abonnez-vous à la formule "+(r.plan==="annuel"?"annuelle":"trimestrielle")+" pour continuer.";
+ return false
+};
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("#da_list a.ix"):null;if(a&&!window.scGate("da")){e.preventDefault();e.stopPropagation()}},true);
 /* ====== CODES D'ACTIVATION ====== */
 g("pw_ca").onclick=function(){
 var c=g("pw_c").value.trim().toUpperCase().replace(/\s+/g,"");
@@ -2284,9 +2299,9 @@ root.addEventListener("click",function(e){
   if(b.id==="dm_new"){editId=null;mode="edit";showPreview=false;renderForm();return}
   if(b.id==="dm_preview"){showPreview=true;renderForm();return}
   if(b.id==="dm_back"){showPreview=false;renderForm();return}
-  if(b.id==="dm_print"){printLetter();return}
-  if(b.id==="dm_dl"){downloadLetter();return}
-  if(b.id==="dm_copy"){var t=getType(sel);if(!t)return;var txt=plain(t,vals(t));
+  if(b.id==="dm_print"){if(window.scGate("dm"))printLetter();return}
+  if(b.id==="dm_dl"){if(window.scGate("dm"))downloadLetter();return}
+  if(b.id==="dm_copy"){if(!window.scGate("dm"))return;var t=getType(sel);if(!t)return;var txt=plain(t,vals(t));
     if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert("Texte copié.")},function(){alert("Copie impossible sur cet appareil.")})}else{alert("Copie impossible sur cet appareil.")}return}
   if(b.id==="dm_dup"){var o=getType(sel);if(!o)return;var c=JSON.parse(JSON.stringify(o));c.id="c"+Date.now();c.custom=true;c.titre=o.titre+" (copie)";custom.push(c);store(DM_KEY,custom);sel=c.id;editId=c.id;mode="edit";renderList();renderForm();return}
   if(b.id==="dm_edit"){editId=sel;mode="edit";showPreview=false;renderForm();return}
@@ -2563,7 +2578,7 @@ a.textContent="1re étape : CI et CP";o.insertBefore(a,hs[0]);o.insertBefore(d1,
 mesDocs(d1,"doc",["CI–CP"]);mesDocs(d2,"doc",["CE1","CE2"]);mesDocs(d3,"doc",["CM1","CM2"]);document.body.appendChild(o)});
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
 var last=g;
-[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["da","cz","lp","rs"]],["5. Administration",["dm"]]].forEach(function(s){
+[["2. Espace pédagogique",["pl","fx","fi","gd",doc,"ca"]],["3. Gestion de la classe",["pm","bu"]],["4. Centre de ressources",["cz","lp","rs"]],["5. Administration",["dm","da"]]].forEach(function(s){
 var d=document.createElement("div");d.className="hm-grid sp_g";
 s[1].forEach(function(x){var t=typeof x==="string"?g.querySelector('[data-go="'+x+'"]'):x;if(t)d.appendChild(t)});
 last.parentNode.insertBefore(d,last.nextSibling);title(s[0],d);last=d});
@@ -3106,7 +3121,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     if(b){ouvrir(b.getAttribute("data-sc"));return}
     if(e.target&&e.target.id==="sc_close"){document.getElementById("sc_ov").style.display="none";return}
     if(e.target&&e.target.id==="sc_prev"){apercu();return}
-    if(e.target&&e.target.id==="sc_pdf"){apercu();window.print();return}
+    if(e.target&&e.target.id==="sc_pdf"){if(window.scGate("da")){apercu();window.print()}return}
   });
 })();
 </script>
