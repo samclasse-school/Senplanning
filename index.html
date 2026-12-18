@@ -288,7 +288,7 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 <div class="pw-pl"><button id="pw_1" type="button"></button><button id="pw_m" type="button"></button><button id="pw_a" type="button"></button></div>
 <p id="pw_n" class="s" style="margin:0"></p>
 <div id="pw_feat" style="text-align:left;margin:10px 0;font-size:14px;line-height:1.45"></div>
-<label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:14px;margin:6px 0 10px"><input type="checkbox" id="pw_ok" style="margin-top:3px;width:auto"><span>J’ai lu et approuvé</span></label>
+<label id="pw_okl" style="display:flex;gap:10px;align-items:center;text-align:left;font-size:15px;font-weight:700;margin:8px 0 6px;padding:10px 12px;border:2px solid #14213d;border-radius:10px;background:#fff;color:#14213d"><input type="checkbox" id="pw_ok" style="width:22px;height:22px;margin:0;flex:none"><span>J’ai lu et approuvé</span></label><div id="pw_okm" style="display:none;background:#b71c1c;color:#fff;border-radius:8px;padding:8px 10px;font-weight:700;margin:0 0 10px;font-size:14px"></div>
 <a id="pw_w" class="pw-go w" target="_blank" rel="noopener">1. Payer (Wave / Orange Money)</a>
 <a id="pw_wa" class="pw-go" target="_blank" rel="noopener">2. Envoyer la preuve de paiement sur WhatsApp</a></div>
 <div id="pw_code" style="display:none">
@@ -345,7 +345,7 @@ function essai(){var c=user&&user.metadata&&user.metadata.creationTime?new Date(
 function bienvenue(){var k="sw_bv_"+user.uid;if(ck(k)||g("bvn"))return;ck(k,"1");var o=el("div");o.id="bvn";o.style.cssText="position:fixed;inset:0;z-index:2995;background:rgba(5,15,30,.65);display:flex;align-items:center;justify-content:center;padding:20px";var b=el("div");b.style.cssText="max-width:360px;background:#fff;color:#14213d;border-radius:16px;padding:22px;text-align:center;font:15px/1.5 system-ui,sans-serif";b.appendChild(el("h2",null,"Bienvenue sur Sama classe !"));b.appendChild(el("p",null,"Vous avez "+PAY.essai+" jours d’essai gratuit pour découvrir l’application."));var x=el("button","pw-go","Commencer");x.type="button";x.onclick=function(){o.remove()};b.appendChild(x);o.appendChild(b);document.body.appendChild(o)}
 function libre(){var f=essai(),gd=grace();if(gd&&(!f||gd>f)){var n=Math.ceil((gd.getTime()-Date.now())/864e5),m="Mode démo : "+n+" jour(s) gratuit(s) restant(s)";pill(null,m,true);return true}if(f){var j=Math.ceil((f.getTime()-Date.now())/864e5);var t="Mode démo : essai, "+j+" jour(s) restant(s)";pill(null,t,true);bienvenue();return true}return false}
 function ouvrir(){manuel=true;g("pw_x").style.display="block";show(true);view("gerer")}
-function fermer(){manuel=false;g("pw_x").style.display="none";show(false)}
+function fermer(){manuel=false;g("pw_x").style.display="none";show(false);try{sessionStorage.removeItem("sc_pw")}catch(x){}}
 function addSubBtn(){if(g("subb"))return;var lo=g("lo");if(!lo)return;var b=el("button",null,"🔑 Abonnement / code");b.id="subb";b.type="button";b.style.cssText="margin-top:auto;font:inherit;font-weight:600;text-align:left;border:0;background:transparent;color:var(--tfg);border-radius:12px;padding:14px 12px;cursor:pointer";lo.style.marginTop="0";lo.parentNode.insertBefore(b,lo);b.onclick=ouvrir}
 function apres(){if(window.__veutCode){window.__veutCode=false;ouvrir()}}
 function isAdmin(){return !!user&&user.uid===PAY.admin}
@@ -363,22 +363,24 @@ trimestre:{inc:["Tout ce qui est inclus dans la formule mensuelle","Demandes adm
 annuel:{inc:["Toutes les rubriques, sans limite","Documents administratifs","Téléchargements illimités de la planification"],gr:"Toujours gratuit : guides pédagogiques, présences mensuelles, ressources, exemplaires de fiche, documentation, autres, emplois du temps, liens précieux, compresseur, épreuves et examens professionnels.",non:[]}
 };
 function featHtml(p){
- var f=FEAT[p]||FEAT.trimestre,col={mensuel:"#8fb4ea",trimestre:"#1dc8f2",annuel:"#f5c542"}[p]||"#8fb4ea";
+ var f=FEAT[p]||FEAT.trimestre,col={mensuel:"#1e5aa8",trimestre:"#0a7f9e",annuel:"#b7791f"}[p]||"#1e5aa8";
  var gr="Gratuit : guides, présences, ressources, fiches, documentation, autres, emplois du temps, liens, compresseur, épreuves, examens.";
- var h='<div style="border:1px solid '+col+';border-radius:10px;overflow:hidden;margin:4px 0;pointer-events:none;user-select:none;font-size:12.5px;line-height:1.35">';
- h+='<div style="background:'+col+';color:#0b0f16;padding:5px 10px;font-weight:800;display:flex;justify-content:space-between;gap:8px"><span>'+lb(p)+'</span><span>'+((PAY[p]||{}).prix||"")+'</span></div>';
+ var h='<div style="border:1px solid '+col+';border-radius:10px;overflow:hidden;margin:4px 0;pointer-events:none;user-select:none;font-size:12.5px;line-height:1.35;background:#f4f7fb;color:#14213d">';
+ h+='<div style="background:'+col+';color:#fff;padding:5px 10px;font-weight:800;display:flex;justify-content:space-between;gap:8px"><span>'+lb(p)+'</span><span>'+((PAY[p]||{}).prix||"")+'</span></div>';
  h+='<div style="padding:6px 10px">';
  h+=f.inc.map(function(x){return '<div style="margin:2px 0"><span style="color:'+col+';font-weight:700">✔</span> '+x+'</div>'}).join('');
- h+='<div style="color:#a6ecaa;margin:5px 0 2px">🆓 '+gr+'</div>';
- if(f.non.length)h+='<div style="color:#ff9b9b">✖ '+f.non.join(', ')+'</div>';
+ h+='<div style="color:#1b5e20;background:#e3f4e6;border-radius:6px;padding:4px 6px;margin:5px 0 2px">🆓 '+gr+'</div>';
+ if(f.non.length)h+='<div style="color:#b71c1c;font-weight:600">✖ '+f.non.join(', ')+'</div>';
  h+='</div></div>';
  return h;
 }
+function okWarn(t){var m=g("pw_okm");m.textContent=t;m.style.display="block";var l=g("pw_okl");l.style.borderColor="#b71c1c";l.scrollIntoView({block:"center",behavior:"smooth"})}
+g("pw_ok").onchange=function(){if(this.checked){g("pw_okm").style.display="none";g("pw_okl").style.borderColor="#14213d"}};
 function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").className=p==="trimestre"?"on":"";g("pw_a").className=p==="annuel"?"on":"";g("pw_n").textContent="Montant à saisir : "+PAY[p].prix;g("pw_feat").innerHTML=featHtml(p);g("pw_ok").checked=false;var l=PAY[p].lien;g("pw_w").href=l.indexOf("REMPLACER")===0?"#":l;var w=PAY.contact,dn=(user&&user.displayName)||"",i=dn.indexOf(" – "),nm=i<0?dn:dn.slice(0,i);g("pw_wa").href=w.indexOf("REMPLACER")===0?"#":"https://wa.me/"+w+"?text="+encodeURIComponent("Bonjour, j’ai payé l’abonnement Sama classe ("+lb(p)+", "+PAY[p].prix+").\nNom : "+nm+"\nE-mail : "+((user&&user.email)||"")+"\nUID : "+((user&&user.uid)||"")+"\nJe joins la preuve de paiement.")}
 g("pw_1").textContent="Mensuel\n"+PAY.mensuel.prix;g("pw_m").textContent="Trimestriel\n"+PAY.trimestre.prix;g("pw_a").textContent="Annuel\n"+PAY.annuel.prix;
 g("pw_1").onclick=function(){setPlan("mensuel")};g("pw_m").onclick=function(){setPlan("trimestre")};g("pw_a").onclick=function(){setPlan("annuel")};
-g("pw_w").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();msg("pw_e","Vous devez appuyer sur la case « J’ai lu et approuvé » avant de payer.");return}if(PAY[plan].lien.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Lien de paiement non configuré.")}else msg("pw_e","")};
-g("pw_wa").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();msg("pw_e","Vous devez appuyer sur la case « J’ai lu et approuvé » avant d’envoyer la preuve.");return}if(PAY.contact.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Numéro WhatsApp non configuré.")}else msg("pw_e","")};
+g("pw_w").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();okWarn("Cochez d’abord la case « J’ai lu et approuvé » pour pouvoir payer.");return}if(PAY[plan].lien.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Lien de paiement non configuré.")}else msg("pw_e","")};
+g("pw_wa").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();okWarn("Cochez d’abord la case « J’ai lu et approuvé » pour envoyer la preuve.");return}if(PAY.contact.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Numéro WhatsApp non configuré.")}else msg("pw_e","")};
 var T={loading:["Vérification…","Un instant, nous vérifions votre abonnement."],
 new:["Abonnement requis","Choisissez une formule et payez en saisissant exactement le montant. Envoyez ensuite la preuve de paiement sur WhatsApp : vous recevrez un code d’activation."],
 expire:["Abonnement expiré","Renouvelez votre abonnement pour continuer à utiliser l’application."],
@@ -400,10 +402,10 @@ getDb().then(function(d){return d.collection("abonnements").doc(user.uid).get()}
 if(id!==seq)return;
 var ab=sn.exists?sn.data():null,fin=ab?td(ab.fin):null;window.__abonne=!!(fin&&fin.getTime()>Date.now());
 if(fin)ck("sw_fin_"+user.uid,String(fin.getTime()));if(fin&&ab&&ab.plan)ck("sw_plan_"+user.uid,String(ab.plan));
-if(fin&&fin.getTime()>Date.now()){show(false);pill(fin);if(flash){pill(null,flash);flash=null}apres();return}
+if(fin&&fin.getTime()>Date.now()){try{sessionStorage.removeItem("sc_pw")}catch(x){}show(false);pill(fin);if(flash){pill(null,flash);flash=null}apres();return}
 if(libre()){show(false);apres();return}
 window.__veutCode=false;pill(null);var c0=new Date(user.metadata&&user.metadata.creationTime||0);
-show(false);
+show(false);if(sessionStorage.getItem("sc_pw")==="1")ouvrir();
 }).catch(function(){
 if(id!==seq)return;
 var c=+ck("sw_fin_"+user.uid)||0;
@@ -430,10 +432,11 @@ document.addEventListener("click",function(e){
  if(n>=2)return;
  if(n===1&&(id==="bu"||id==="ca"||id==="fi"))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
- setPlan(n===1?"trimestre":"mensuel");ouvrir();
+ setPlan(n===1?"trimestre":"mensuel");try{sessionStorage.setItem("sc_pw","1")}catch(x){}ouvrir();
  g("pw_p").textContent=n===1?"Votre formule mensuelle donne accès aux bulletins. Pour cette rubrique, choisissez la formule trimestrielle ou annuelle.":"Cette rubrique est réservée aux abonnés. Les guides, présences, ressources, exemplaires de fiche, documentation, emplois du temps, liens précieux, compresseur, épreuves et examens restent gratuits.";
 },true);
 window.scNiveau=niveau;
+window.addEventListener("load",function(){var st=history.state&&history.state.pane;if(st&&st!=="db"){setTimeout(function(){var t=document.querySelector('.tb[data-t="'+st+'"]');if(t)t.click()},300)}});
 window.addEventListener("load",function(){var J=window.jspdf;if(!J||!J.jsPDF||J.jsPDF.__sc)return;var O=J.jsPDF;
  function Wrap(){var d=Reflect.construct(O,arguments,Wrap);if(window.SC_DEMO&&window.SC_DEMO()){var oo=d.output;d.output=function(){try{var n=d.getNumberOfPages(),w=d.internal.pageSize.getWidth(),h=d.internal.pageSize.getHeight();for(var i=1;i<=n;i++){d.setPage(i);d.setFontSize(9);d.setTextColor(180,30,30);d.text(window.SC_MSG,w/2,h-6,{align:"center"})}}catch(x){}d.output=oo;return oo.apply(d,arguments)}}return d}
  Wrap.prototype=O.prototype;Wrap.__sc=1;J.jsPDF=Wrap;});
@@ -446,7 +449,7 @@ window.scGate=function(rub){
  if(niveau()>=r.min)return true;
  var k="sw_page_"+rub+"_"+user.uid;
  if(!ck(k)){ck(k,"1");return true}
- setPlan(r.plan);ouvrir();
+ setPlan(r.plan);try{sessionStorage.setItem("sc_pw","1")}catch(x){}ouvrir();
  g("pw_p").textContent="Cette rubrique est réservée aux abonnés "+r.nom+". Votre page gratuite a déjà été utilisée : abonnez-vous à la formule "+(r.plan==="annuel"?"annuelle":"trimestrielle")+" pour continuer.";
  return false
 };
