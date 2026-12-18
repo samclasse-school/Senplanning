@@ -1935,7 +1935,7 @@ b.dataset.c="";b.textContent="🚪 Se déconnecter";if(window.__gt)window.__gt.a
 #upd .later{background:transparent;color:#fff;text-decoration:underline}
 #upd:not(.o){display:none}
 </style>
-<div id="upd" role="status"><button id="upd_go" type="button" onclick="location.reload()">🔄 Mettre à jour</button><button id="upd_no" class="later" type="button" aria-label="Fermer">✕</button></div>
+<div id="upd" role="status"><button id="upd_go" type="button" onclick="window.scApplyUpdate&&window.scApplyUpdate()">🔄 Mettre à jour</button><button id="upd_no" class="later" type="button" aria-label="Fermer">✕</button></div>
 <script>(function(){
 if(!("serviceWorker" in navigator))return;
 var bar=document.getElementById("upd");
@@ -4433,6 +4433,33 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
  }
  new MutationObserver(tidy).observe(document.body,{childList:true,subtree:true});
  tidy();
+})();
+</script>
+<script id="sc-safe">
+(function(){
+ /* 1. brouillons : chaque saisie est gardée sur l’appareil et restaurée après un rechargement */
+ var PFX="sc_draft:", SKIP=/^(gt_|pw_|ad_)/;
+ function ok(el){return el&&el.id&&!SKIP.test(el.id)&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)&&el.type!=="password"&&el.type!=="file"&&el.type!=="checkbox"&&el.type!=="radio"&&el.type!=="button"&&el.type!=="submit"}
+ function save(el){if(!ok(el))return;try{if(el.value==="")localStorage.removeItem(PFX+el.id);else localStorage.setItem(PFX+el.id,el.value)}catch(x){}}
+ function restore(el){if(!ok(el))return;try{var v=localStorage.getItem(PFX+el.id);if(v!=null&&el.value===""){el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}}catch(x){}}
+ function scan(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll("input[id],textarea[id],select[id]").forEach(restore)}
+ document.addEventListener("input",function(e){save(e.target)},true);
+ scan(document);
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){scan(n);if(ok(n))restore(n)}})})}).observe(document.body,{childList:true,subtree:true});
+
+ /* 2. mise à jour : appliquée seulement quand l’utilisateur ne saisit rien */
+ var reg=null,pending=false,reload=false;
+ function typing(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
+ function apply(){if(reg&&reg.waiting){try{reg.waiting.postMessage({type:"SKIP_WAITING"})}catch(x){}}}
+ function tryApply(){if(typing())return;if(pending)apply();if(reload){reload=false;location.reload()}}
+ window.scApplyUpdate=function(){pending=true;tryApply()};
+ document.addEventListener("focusout",function(){setTimeout(tryApply,500)},true);
+ document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")tryApply()});
+ if("serviceWorker" in navigator){
+  navigator.serviceWorker.getRegistration().then(function(r){reg=r||null;if(r)r.update().catch(function(){})});
+  navigator.serviceWorker.addEventListener("controllerchange",function(){if(typing()){reload=true}else{location.reload()}});
+  setInterval(function(){if(reg&&reg.waiting)pending=true;tryApply()},10000);
+ }
 })();
 </script>
 </body></html>
