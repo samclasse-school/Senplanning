@@ -288,7 +288,7 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 <div class="pw-pl"><button id="pw_1" type="button"></button><button id="pw_m" type="button"></button><button id="pw_a" type="button"></button></div>
 <p id="pw_n" class="s" style="margin:0"></p>
 <div id="pw_feat" style="text-align:left;margin:10px 0;font-size:14px;line-height:1.45"></div>
-<label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:14px;margin:6px 0 10px"><input type="checkbox" id="pw_ok" style="margin-top:3px;width:auto"><span>J’ai vu les fonctionnalités incluses dans cette formule et je confirme ce choix.</span></label>
+<label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:14px;margin:6px 0 10px"><input type="checkbox" id="pw_ok" style="margin-top:3px;width:auto"><span>J’ai lu et approuvé</span></label>
 <a id="pw_w" class="pw-go w" target="_blank" rel="noopener">1. Payer (Wave / Orange Money)</a>
 <a id="pw_wa" class="pw-go" target="_blank" rel="noopener">2. Envoyer la preuve de paiement sur WhatsApp</a></div>
 <div id="pw_code" style="display:none">
@@ -377,8 +377,8 @@ function featHtml(p){
 function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").className=p==="trimestre"?"on":"";g("pw_a").className=p==="annuel"?"on":"";g("pw_n").textContent="Montant à saisir : "+PAY[p].prix;g("pw_feat").innerHTML=featHtml(p);g("pw_ok").checked=false;var l=PAY[p].lien;g("pw_w").href=l.indexOf("REMPLACER")===0?"#":l;var w=PAY.contact,dn=(user&&user.displayName)||"",i=dn.indexOf(" – "),nm=i<0?dn:dn.slice(0,i);g("pw_wa").href=w.indexOf("REMPLACER")===0?"#":"https://wa.me/"+w+"?text="+encodeURIComponent("Bonjour, j’ai payé l’abonnement Sama classe ("+lb(p)+", "+PAY[p].prix+").\nNom : "+nm+"\nE-mail : "+((user&&user.email)||"")+"\nUID : "+((user&&user.uid)||"")+"\nJe joins la preuve de paiement.")}
 g("pw_1").textContent="Mensuel\n"+PAY.mensuel.prix;g("pw_m").textContent="Trimestriel\n"+PAY.trimestre.prix;g("pw_a").textContent="Annuel\n"+PAY.annuel.prix;
 g("pw_1").onclick=function(){setPlan("mensuel")};g("pw_m").onclick=function(){setPlan("trimestre")};g("pw_a").onclick=function(){setPlan("annuel")};
-g("pw_w").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();msg("pw_e","Cochez la case pour confirmer la formule avant de payer.");return}if(PAY[plan].lien.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Lien de paiement non configuré.")}else msg("pw_e","")};
-g("pw_wa").onclick=function(e){if(PAY.contact.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Numéro WhatsApp non configuré.")}else msg("pw_e","")};
+g("pw_w").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();msg("pw_e","Vous devez appuyer sur la case « J’ai lu et approuvé » avant de payer.");return}if(PAY[plan].lien.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Lien de paiement non configuré.")}else msg("pw_e","")};
+g("pw_wa").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();msg("pw_e","Vous devez appuyer sur la case « J’ai lu et approuvé » avant d’envoyer la preuve.");return}if(PAY.contact.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Numéro WhatsApp non configuré.")}else msg("pw_e","")};
 var T={loading:["Vérification…","Un instant, nous vérifions votre abonnement."],
 new:["Abonnement requis","Choisissez une formule et payez en saisissant exactement le montant. Envoyez ensuite la preuve de paiement sur WhatsApp : vous recevrez un code d’activation."],
 expire:["Abonnement expiré","Renouvelez votre abonnement pour continuer à utiliser l’application."],
