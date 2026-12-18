@@ -1519,7 +1519,7 @@ render();
 <script>(function(){
 
 const KEY="bulletins_v1";
-const L=[["lcR","Langue et communication · Ressources"],["lcC","Langue et communication · Compétence"],["maR","Mathématiques · Ressources"],["maC","Mathématiques · Compétence"],["ddR","Découverte du monde · Ressources"],["ddC","Découverte du monde · Compétence"],["edR","EDD · Ressources"],["edC","EDD · Compétence"],["eps","Éducation physique et sportive"],["ap","Arts plastiques"],["em","Éducation musicale"],["ar","Arabe / LC Comp (facultatif)"]];
+const L=[["lcR","Langue et communication · Ressources"],["lcC","Langue et communication · Compétence"],["maR","Mathématiques · Ressources"],["maC","Mathématiques · Compétence"],["ddR","Découverte du monde · Ressources"],["ddC","Découverte du monde · Compétence"],["edR","EDD · Ressources"],["edC","EDD · Compétence"],["eps","Éducation physique et sportive (facultatif)"],["ap","Arts plastiques (facultatif)"],["em","Éducation musicale (facultatif)"],["ar","Arabe / LC Comp (facultatif)"]];
 let ST={h:{ecole:"",maitre:"",classe:"",annee:"",trim:"1er trimestre",ing:"",inf:"",pg:"",pf:"",max:{},seuil:[8,6.5,5,3.5],adm:5},e:[],cur:0};
 try{const r=SLS.getItem(KEY);if(r){const o=JSON.parse(r);Object.assign(ST.h,o.h||{});ST.e=o.e||[];ST.cur=o.cur||0}}catch(x){}
 const save=()=>{try{SLS.setItem(KEY,JSON.stringify(ST))}catch(x){}};
