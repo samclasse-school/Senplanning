@@ -206,6 +206,7 @@ body.gtw .tabs,body.gtw .pane,body.gtw #gt{visibility:hidden}
 <div id="gt_nw" style="display:none"><label for="gt_n">Nom et prénom</label><input id="gt_n" autocomplete="name"><label for="gt_s">École</label><input id="gt_s" autocomplete="organization"></div>
 <label for="gt_e">Adresse e-mail</label><input id="gt_e" type="email" autocomplete="email" inputmode="email">
 <label for="gt_p">Mot de passe</label><input id="gt_p" type="password" autocomplete="current-password">
+<label style="display:flex;gap:8px;align-items:center;margin:6px 0 10px;font-size:14px"><input type="checkbox" id="gt_rm" checked style="width:auto"><span>Se souvenir de moi</span></label>
 <div id="gt_cw" style="display:none"><label for="gt_c">Confirmer le mot de passe</label><input id="gt_c" type="password" autocomplete="new-password"></div>
 <button id="gt_go" class="go" type="button">Se connecter</button>
 <button id="gt_fp" class="lk" type="button">Mot de passe oublié ?</button>
@@ -239,7 +240,7 @@ if(mode=="up"&&(!nm||!ec)){msg("Entrez votre nom et prénom et votre école.");r
 if(mode=="up"&&nm.split(/\s+/).length<2){msg("Entrez votre prénom ET votre nom.");return}
 if(mode=="up"&&p!==$("gt_c").value){msg("Les mots de passe ne correspondent pas.");return}
 msg("Veuillez patienter…",true);$("gt_go").disabled=true;
-(mode=="up"?auth.createUserWithEmailAndPassword(e,p).then(function(c){var nmx=nm+" – "+ec;return c.user.updateProfile({displayName:nmx}).catch(function(){}).then(function(){who(c.user)})}):auth.signInWithEmailAndPassword(e,p)).then(function(){msg("")}).catch(function(x){msg(fr(x))}).then(function(){$("gt_go").disabled=false})};
+(mode=="up"?auth.createUserWithEmailAndPassword(e,p).then(function(c){var nmx=nm+" – "+ec;return c.user.updateProfile({displayName:nmx}).catch(function(){}).then(function(){who(c.user)})}):auth.setPersistence(($("gt_rm")&&!$("gt_rm").checked)?firebase.auth.Auth.Persistence.SESSION:firebase.auth.Auth.Persistence.LOCAL).then(function(){return auth.signInWithEmailAndPassword(e,p)})).then(function(){msg("")}).catch(function(x){msg(fr(x))}).then(function(){$("gt_go").disabled=false})};
 $("gt_fp").onclick=function(){var e=$("gt_e").value.trim();if(!e){msg("Entrez d’abord votre adresse e-mail.");return}
 auth.sendPasswordResetEmail(e).then(function(){msg("Si ce compte existe, un e-mail de réinitialisation a été envoyé.",true)}).catch(function(x){msg(fr(x))})};
 ["gt_e","gt_p","gt_c"].forEach(function(i){$(i).addEventListener("keydown",function(ev){if(ev.key==="Enter")$("gt_go").click()})});
@@ -298,6 +299,16 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 <button id="pw_rf" class="pw-lk" type="button">Vérifier à nouveau</button>
 <button id="pw_out" class="pw-lk" type="button">Se déconnecter</button></div></div>
 <div id="pwp"></div>
+<style id="ad-compact">
+.ad-c{padding:5px 8px;margin-bottom:4px;font-size:12px;border-radius:8px}
+.ad-c b{font-size:13px}
+.ad-c small{font-size:11px;line-height:1.3}
+.ad-c>div{font-size:11px;margin-top:1px}
+.ad-b{gap:4px;margin-top:4px}
+.ad-b button{font-size:11px;padding:4px 7px;border-radius:7px}
+#ad_s,#ad_c{max-height:38vh;overflow:auto;padding-right:2px}
+#ad h2{margin:10px 0 4px;font-size:15px}
+</style>
 <div id="ad"><div class="bx"><h1>Administration</h1><p class="s">Abonnements Sama classe</p>
 <button id="ad_x" class="pw-lk" type="button">← Retour à l’application</button>
 <h2>Abonnés</h2><div id="ad_s"></div>
@@ -351,7 +362,18 @@ mensuel:{inc:["Bulletins des élèves (saisie, consultation et PDF)","Cellules d
 trimestre:{inc:["Tout ce qui est inclus dans la formule mensuelle","Demandes administratives","Planification : téléchargement PDF de 2 domaines","Toutes les autres rubriques : planification, cellules d’animation, rédiger une fiche, emplois du temps, épreuves, examens, compresseur, liens précieux, bulletins"],gr:"Toujours gratuit : guides pédagogiques, présences mensuelles, ressources, exemplaires de fiche, documentation, autres, emplois du temps, liens précieux, compresseur, épreuves et examens professionnels.",non:["Documents administratifs","Téléchargements illimités de la planification"]},
 annuel:{inc:["Toutes les rubriques, sans limite","Documents administratifs","Téléchargements illimités de la planification"],gr:"Toujours gratuit : guides pédagogiques, présences mensuelles, ressources, exemplaires de fiche, documentation, autres, emplois du temps, liens précieux, compresseur, épreuves et examens professionnels.",non:[]}
 };
-function featHtml(p){var f=FEAT[p]||FEAT.trimestre,h='<b>Ce que comprend la formule '+lb(p)+' :</b><ul style="margin:6px 0 6px;padding-left:20px">';f.inc.forEach(function(x){h+='<li>'+x+'</li>'});h+='</ul><small style="display:block;color:#2e7d32;margin:4px 0 6px">'+f.gr+'</small>';if(f.non.length)h+='<small style="display:block;color:#a31515">Non inclus : '+f.non.join(", ")+'.</small>';return h}
+function featHtml(p){
+ var f=FEAT[p]||FEAT.trimestre,col={mensuel:"#8fb4ea",trimestre:"#1dc8f2",annuel:"#f5c542"}[p]||"#8fb4ea";
+ var gr="Gratuit : guides, présences, ressources, fiches, documentation, autres, emplois du temps, liens, compresseur, épreuves, examens.";
+ var h='<div style="border:1px solid '+col+';border-radius:10px;overflow:hidden;margin:4px 0;pointer-events:none;user-select:none;font-size:12.5px;line-height:1.35">';
+ h+='<div style="background:'+col+';color:#0b0f16;padding:5px 10px;font-weight:800;display:flex;justify-content:space-between;gap:8px"><span>'+lb(p)+'</span><span>'+((PAY[p]||{}).prix||"")+'</span></div>';
+ h+='<div style="padding:6px 10px">';
+ h+=f.inc.map(function(x){return '<div style="margin:2px 0"><span style="color:'+col+';font-weight:700">✔</span> '+x+'</div>'}).join('');
+ h+='<div style="color:#a6ecaa;margin:5px 0 2px">🆓 '+gr+'</div>';
+ if(f.non.length)h+='<div style="color:#ff9b9b">✖ '+f.non.join(', ')+'</div>';
+ h+='</div></div>';
+ return h;
+}
 function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").className=p==="trimestre"?"on":"";g("pw_a").className=p==="annuel"?"on":"";g("pw_n").textContent="Montant à saisir : "+PAY[p].prix;g("pw_feat").innerHTML=featHtml(p);g("pw_ok").checked=false;var l=PAY[p].lien;g("pw_w").href=l.indexOf("REMPLACER")===0?"#":l;var w=PAY.contact,dn=(user&&user.displayName)||"",i=dn.indexOf(" – "),nm=i<0?dn:dn.slice(0,i);g("pw_wa").href=w.indexOf("REMPLACER")===0?"#":"https://wa.me/"+w+"?text="+encodeURIComponent("Bonjour, j’ai payé l’abonnement Sama classe ("+lb(p)+", "+PAY[p].prix+").\nNom : "+nm+"\nE-mail : "+((user&&user.email)||"")+"\nUID : "+((user&&user.uid)||"")+"\nJe joins la preuve de paiement.")}
 g("pw_1").textContent="Mensuel\n"+PAY.mensuel.prix;g("pw_m").textContent="Trimestriel\n"+PAY.trimestre.prix;g("pw_a").textContent="Annuel\n"+PAY.annuel.prix;
 g("pw_1").onclick=function(){setPlan("mensuel")};g("pw_m").onclick=function(){setPlan("trimestre")};g("pw_a").onclick=function(){setPlan("annuel")};
@@ -412,6 +434,9 @@ document.addEventListener("click",function(e){
  g("pw_p").textContent=n===1?"Votre formule mensuelle donne accès aux bulletins. Pour cette rubrique, choisissez la formule trimestrielle ou annuelle.":"Cette rubrique est réservée aux abonnés. Les guides, présences, ressources, exemplaires de fiche, documentation, emplois du temps, liens précieux, compresseur, épreuves et examens restent gratuits.";
 },true);
 window.scNiveau=niveau;
+window.addEventListener("load",function(){var J=window.jspdf;if(!J||!J.jsPDF||J.jsPDF.__sc)return;var O=J.jsPDF;
+ function Wrap(){var d=Reflect.construct(O,arguments,Wrap);if(window.SC_DEMO&&window.SC_DEMO()){var oo=d.output;d.output=function(){try{var n=d.getNumberOfPages(),w=d.internal.pageSize.getWidth(),h=d.internal.pageSize.getHeight();for(var i=1;i<=n;i++){d.setPage(i);d.setFontSize(9);d.setTextColor(180,30,30);d.text(window.SC_MSG,w/2,h-6,{align:"center"})}}catch(x){}d.output=oo;return oo.apply(d,arguments)}}return d}
+ Wrap.prototype=O.prototype;Wrap.__sc=1;J.jsPDF=Wrap;});
 window.SC_DEMO=function(){return !!user&&!isAdmin()&&niveau()===0&&!!(essai()||grace())};
 window.SC_MSG="Mode démo : document vierge. Abonnez-vous pour obtenir le document complet.";
 window.scBlank=function(x){if(typeof x==="string")return "";if(Array.isArray(x))return x.map(window.scBlank);if(x&&typeof x==="object"){var o={};for(var k in x)o[k]=window.scBlank(x[k]);return o}return x};
@@ -1390,7 +1415,7 @@ function act(a){
  if(a=="html"){const t=blocks().map(W=>tbl(S.dom,W)).join("<br>");return saveF("planification.html","<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Planification</title><style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:10pt;text-align:center;vertical-align:top}.idn{overflow:hidden;margin:10px 0 4px}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0}tr.band td{background:#e3f1ea;font-weight:bold;text-align:left}</style></head><body>"+t+"")}
  if(a=="pdf"){
   const demo=!!(window.SC_DEMO&&window.SC_DEMO()); const real=S;
-  if(demo){S={...real,ia:"",ief:"",ecole:"",maitre:"",year:"",cls:"",start:["","",""],data:{},off:{}};msg("Mode démo : document vierge. Abonnez-vous pour obtenir le document complet.")}
+  if(demo){S={...real,ia:"",ief:"",ecole:"",maitre:"",year:"",cls:"",start:["","",""],data:{},off:{}};void 0}
   try{
   const J=window.jspdf;if(!J){msg("Le module PDF n’a pas pu se charger.");return}
   const doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});let first=true;
@@ -1581,7 +1606,7 @@ clearTimeout(dtc);b.dataset.c="";b.textContent="Vider la liste des élèves";ST.
 $("bu_del").onclick=()=>{const b=$("bu_del");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la suppression";clearTimeout(dt);dt=setTimeout(()=>{b.dataset.c="";b.textContent="Supprimer cet élève"},4000);return}
 clearTimeout(dt);b.dataset.c="";b.textContent="Supprimer cet élève";ST.e.splice(ST.cur,1);if(!ST.e.length)ST.e.push(newEl());ST.cur=Math.min(ST.cur,ST.e.length-1);drawSel();drawForm();prev();save()};
 const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,40)||"bulletin";
-async function dl(all,ST){if(window.SC_DEMO&&window.SC_DEMO()){alert(window.SC_MSG);ST={h:Object.assign({},ST.h,{ecole:"",maitre:"",classe:"",annee:"",ing:"",inf:"",pg:"",pf:""}),e:(ST.e||[]).map(window.scBlank),cur:0}}const m=$("bu_m");const d=await claude.use("downloads");
+async function dl(all,ST){if(window.SC_DEMO&&window.SC_DEMO()){ST={h:Object.assign({},ST.h,{ecole:"",maitre:"",classe:"",annee:"",ing:"",inf:"",pg:"",pf:""}),e:(ST.e||[]).map(window.scBlank),cur:0}}const m=$("bu_m");const d=await claude.use("downloads");
 if(!d){m.textContent="Le téléchargement n’est pas disponible dans cette vue.";return}
 try{const J=window.jspdf;if(!(J&&J.jsPDF)){m.textContent="Le module PDF n’a pas pu se charger (connexion ?).";return}
 m.textContent="Préparation du PDF…";const doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
@@ -1774,7 +1799,7 @@ async function dl(name,data){try{var d=await claude.use("downloads");if(!d){msg(
 $("ca_json").onclick=function(){dl("cellules-animation-sauvegarde.json",JSON.stringify(S))};
 $("ca_rst").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer l’effacement";setTimeout(function(){b.dataset.c="";b.textContent="🗑️ Tout effacer"},3500);return}
 b.dataset.c="";b.textContent="🗑️ Tout effacer";SLSClear(["ca_ia","ca_ief","ca_an","ca_cap","ca_qt","ca_tel","ca_em","ca_resp"]);S={ia:"",ief:"",an:"",cap:"",resp:"",qt:"Médina",tel:"33 949 83 86",em:"iefdiofior@education.sn",e:[init(),init()]};save();head();rows();prev()};
-async function gen(S){if(window.SC_DEMO&&window.SC_DEMO()){alert(window.SC_MSG);S=window.scBlank(S)}
+async function gen(S){if(window.SC_DEMO&&window.SC_DEMO()){S=window.scBlank(S)}
 var J=window.jspdf;if(!(J&&J.jsPDF)){msg("Le module PDF n’a pas pu se charger (connexion ?).");return}
 var X=function(t){return String(t==null?"":t).replace(/[–—−]/g,"-").replace(/[’‘]/g,"'").replace(/œ/g,"oe")};
 var doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
@@ -1975,10 +2000,7 @@ document.querySelectorAll("#bn button").forEach(function(x){x.onclick=function()
 document.getElementById("fb").onclick=function(){var t=document.querySelector('.tb[data-t="db"]');if(t)t.click()};
 var navBusy=false;
 function goTo(t){var b=document.querySelector('.tb[data-t="'+t+'"]');if(b){navBusy=true;b.click();navBusy=false}}
-function histNav(t){if(navBusy)return;var cur=history.state&&history.state.pane;
-if(t==="db"){if(cur)history.back()}
-else if(cur)history.replaceState({pane:t},"");
-else history.pushState({pane:t},"")}
+function histNav(t){if(navBusy)return;var cur=history.state&&history.state.pane;if(!cur){history.replaceState({pane:"db"},"");cur="db"}if(t===cur)return;history.pushState({pane:t},"")}
 window.addEventListener("popstate",function(e){goTo((e.state&&e.state.pane)||"db")});
 document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{histNav(b.dataset.t);document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===(b.dataset.pane||b.dataset.t)));mt.textContent=titleOf(b.dataset.t);if(b.dataset.t==="fi"&&window.FICHES_REFRESH)window.FICHES_REFRESH();if(b.dataset.t==="bu"&&window.BU_REFRESH)window.BU_REFRESH();syncBack();syncNav();closeM();window.scrollTo(0,0)});</script>
 <script>
@@ -2240,7 +2262,7 @@ function renderForm(){
    +'</div>';
   updatePreview();
 }
-function downloadLetter(){if(window.SC_DEMO&&window.SC_DEMO())alert(window.SC_MSG);
+function downloadLetter(){
   updatePreview();
   var area=document.getElementById("dm_print_area");
   if(!area||!area.innerHTML.trim()){alert("Choisissez une demande et remplissez les champs avant de télécharger.");return}
@@ -2256,7 +2278,7 @@ function downloadLetter(){if(window.SC_DEMO&&window.SC_DEMO())alert(window.SC_MS
   a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
 }
-function printLetter(){if(window.SC_DEMO&&window.SC_DEMO())alert(window.SC_MSG);
+function printLetter(){
   updatePreview();
   var area=document.getElementById("dm_print_area");
   if(!area||!area.innerHTML.trim()){alert("Choisissez une demande et remplissez les champs avant d’imprimer.");return}
@@ -2286,7 +2308,7 @@ function updatePreview(){
   var area=document.getElementById("dm_print_area"), st=document.getElementById("dm_status");
   if(!t)return;
   var V=vals(t),miss=missing(t,V);
-  if(area)area.innerHTML=letter(t,V);
+  if(area){area.innerHTML=letter(t,V);if(window.SC_DEMO&&window.SC_DEMO())area.innerHTML+='<p style="color:#b00020;font-weight:bold;margin-top:24px">'+window.SC_MSG+'</p>';}
   if(st)st.innerHTML=miss.length?'<p class="dm_warn">À compléter : '+eh(miss.join(", "))+'</p>':'<p class="dm_ok">Tous les champs sont remplis.</p>';
 }
 function renderEditor(){
@@ -2782,7 +2804,7 @@ d.ph.forEach(function(p){h+='<tr><td class="l">'+nl(p.n)+(p.d?'<br><small>'+nl(p
 return h+'</table>'}
 function prev(){$("fi_prev").innerHTML=html(S)}
 async function dl(name,data){try{var d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible dans cette vue.");return}await d.save({filename:name,data:data});msg("")}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible.")}}
-async function pdf(d){if(window.SC_DEMO&&window.SC_DEMO()){alert(window.SC_MSG);d=window.scBlank(d)}
+async function pdf(d){if(window.SC_DEMO&&window.SC_DEMO()){d=window.scBlank(d)}
 var J=window.jspdf;if(!(J&&J.jsPDF)){msg("Le module PDF n’a pas pu se charger (connexion ?).");return}
 var X=function(t){return String(t==null?"":t).replace(/[–—−]/g,"-").replace(/[’‘]/g,"'").replace(/œ/g,"oe")};
 var o=info(d),doc=new J.jsPDF({orientation:"portrait",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth();
@@ -3125,7 +3147,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
         x.drawImage(v,0,0);var u=c.toDataURL("image/jpeg",.9);stop();o.remove();fit(u,function(r){setPhoto(r)})}});
     document.body.appendChild(o);start()}
   function vals(){var o={photo:photo};var inputs=document.querySelectorAll("#sc_form [data-k]");for(var i=0;i<inputs.length;i++){o[inputs[i].getAttribute("data-k")]=inputs[i].value}if(window.SC_DEMO&&window.SC_DEMO()){for(var k in o)o[k]=""}return o}
-  function apercu(){var v=vals();var h=DEFS[cur].rendu(v);document.getElementById("sc_print_area").innerHTML=h;
+  function apercu(){var v=vals();var h=DEFS[cur].rendu(v);if(window.SC_DEMO&&window.SC_DEMO())h+='<p style="color:#b00020;font-weight:bold;margin-top:24px">'+window.SC_MSG+'</p>';document.getElementById("sc_print_area").innerHTML=h;
     if(cur==="conv"){document.getElementById("sc_print_area").innerHTML=h+'<div class="sc_cut">✂ ligne de découpe (2 convocations par page A4)</div>'+h}}
   function ouvrir(kind){cur=kind;photo=null;var d=DEFS[kind];document.getElementById("sc_title").textContent=d.titre;
     var f=document.getElementById("sc_form");var hh="";
@@ -3158,7 +3180,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     if(b){ouvrir(b.getAttribute("data-sc"));return}
     if(e.target&&e.target.id==="sc_close"){document.getElementById("sc_ov").style.display="none";return}
     if(e.target&&e.target.id==="sc_prev"){apercu();return}
-    if(e.target&&e.target.id==="sc_pdf"){if(window.SC_DEMO&&window.SC_DEMO())alert(window.SC_MSG);if((window.SC_DEMO&&window.SC_DEMO())||window.scGate("da")){apercu();window.print()}return}
+    if(e.target&&e.target.id==="sc_pdf"){if((window.SC_DEMO&&window.SC_DEMO())||window.scGate("da")){apercu();window.print()}return}
   });
 })();
 </script>
