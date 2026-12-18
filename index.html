@@ -2000,7 +2000,7 @@ drawFx();drawDa();
 {id:"fs",label:"📄 Fiches",title:"Fiches"},{id:"ax",label:"🗂️ Administratif",title:"Administratif"},{id:"pr",label:null,title:"Mon profil"}
 ];
 function titleOf(id){var t=TABS.find(function(x){return x.id===id});return t?t.title:"SAMA CLASSE"}
-document.getElementById("dtabs").innerHTML=TABS.filter(function(t){return t.label}).map(function(t){return '<button class="tb'+(t.id==="db"?" on":"")+'" data-t="'+t.id+'"'+(t.pane?' data-pane="'+t.pane+'"':"")+' type="button">'+t.label+"</button>"}).join("");
+document.getElementById("dtabs").innerHTML=TABS.filter(function(t){return t.label}).map(function(t){var cache=/^(fx|fi|da|dm|cz|lp|et)$/.test(t.id);return '<button class="tb'+(t.id==="db"?" on":"")+'" data-t="'+t.id+'"'+(t.pane?' data-pane="'+t.pane+'"':"")+(cache?' style="display:none"':"")+' type="button">'+t.label+"</button>"}).join("");
 const mb=document.getElementById("mb"),dr=document.getElementById("dr"),ov=document.getElementById("ov"),mt=document.getElementById("mt");
 const closeM=()=>{dr.classList.remove("o");ov.classList.remove("o");mb.setAttribute("aria-expanded","false");dr.setAttribute("aria-hidden","true")};
 mb.onclick=()=>{const o=!dr.classList.contains("o");dr.classList.toggle("o",o);ov.classList.toggle("o",o);mb.setAttribute("aria-expanded",String(o));dr.setAttribute("aria-hidden",String(!o))};
