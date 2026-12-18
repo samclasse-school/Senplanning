@@ -380,7 +380,7 @@ function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").c
 g("pw_1").textContent="Mensuel\n"+PAY.mensuel.prix;g("pw_m").textContent="Trimestriel\n"+PAY.trimestre.prix;g("pw_a").textContent="Annuel\n"+PAY.annuel.prix;
 g("pw_1").onclick=function(){setPlan("mensuel")};g("pw_m").onclick=function(){setPlan("trimestre")};g("pw_a").onclick=function(){setPlan("annuel")};
 g("pw_w").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();okWarn("Cochez d’abord la case « J’ai lu et approuvé » pour pouvoir payer.");return}if(PAY[plan].lien.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Lien de paiement non configuré.")}else msg("pw_e","")};
-g("pw_wa").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();okWarn("Cochez d’abord la case « J’ai lu et approuvé » pour envoyer la preuve.");return}if(PAY.contact.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Numéro WhatsApp non configuré.")}else msg("pw_e","")};
+g("pw_wa").onclick=function(e){if(PAY.contact.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Numéro WhatsApp non configuré.")}else msg("pw_e","")};
 var T={loading:["Vérification…","Un instant, nous vérifions votre abonnement."],
 new:["Abonnement requis","Choisissez une formule et payez en saisissant exactement le montant. Envoyez ensuite la preuve de paiement sur WhatsApp : vous recevrez un code d’activation."],
 expire:["Abonnement expiré","Renouvelez votre abonnement pour continuer à utiliser l’application."],
