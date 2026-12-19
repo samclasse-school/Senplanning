@@ -463,7 +463,7 @@ g("pw_x").onclick=fermer;
 g("pw_out").onclick=function(){if(window.__gt)window.__gt.auth.signOut()};
 /* ====== RUBRIQUES RÉSERVÉES AUX ABONNÉS ANNUELS (une page gratuite par rubrique) ====== */
 /* niveau : 0 aucun, 1 mensuel, 2 trimestriel, 3 annuel */
-function niveau(){if(!user)return 0;if(isAdmin())return 3;var f=parseInt(ck("sw_fin_"+user.uid),10)||0;if(f<=Date.now())return 0;var p=ck("sw_plan_"+user.uid);return p==="annuel"?3:p==="trimestre"?2:p==="mensuel"?1:0}
+function niveau(){if(!user)return 0;if(isAdmin())return 3;var f=parseInt(ck("sw_fin_"+user.uid),10)||0;if(f<=Date.now())return 0;var p=ck("sw_plan_"+user.uid);return p==="annuel"?3:p==="trimestre"?2:1}
 var RUB={da:{min:3,nom:"annuels",plan:"annuel"},dm:{min:2,nom:"trimestriels ou annuels",plan:"trimestre"}};
 /* Rubriques gratuites pour tous ; les autres selon la formule */
 var FREE_OK={db:1,gu:1,pr:1,gd:1,pm:1,rs:1,fx:1,et:1,lp:1,cz:1,ep:1,ex:1,deconnexion:1,fs:1,ax:1,da:1,au:1};
@@ -486,7 +486,7 @@ window.addEventListener("load",function(){var st=history.state&&history.state.pa
 window.addEventListener("load",function(){var J=window.jspdf;if(!J||!J.jsPDF||J.jsPDF.__sc)return;var O=J.jsPDF;
  function Wrap(){var d=Reflect.construct(O,arguments,Wrap);if(window.SC_DEMO&&window.SC_DEMO()){var oo=d.output;d.output=function(){try{var n=d.getNumberOfPages(),w=d.internal.pageSize.getWidth(),h=d.internal.pageSize.getHeight();for(var i=1;i<=n;i++){d.setPage(i);d.setFontSize(9);d.setTextColor(180,30,30);d.text(window.SC_MSG,w/2,h-6,{align:"center"})}}catch(x){}d.output=oo;return oo.apply(d,arguments)}}return d}
  Wrap.prototype=O.prototype;Wrap.__sc=1;J.jsPDF=Wrap;});
-window.SC_DEMO=function(){return !!user&&!isAdmin()&&niveau()===0&&!!(essai()||grace())};
+window.SC_DEMO=function(){return !!user&&!isAdmin()&&!window.__abonne&&niveau()===0&&!!(essai()||grace())};
 window.SC_MSG="Mode démo : document vierge. Abonnez-vous pour obtenir le document complet.";
 window.scBlank=function(x){if(typeof x==="string")return "";if(Array.isArray(x))return x.map(window.scBlank);if(x&&typeof x==="object"){var o={};for(var k in x)o[k]=window.scBlank(x[k]);return o}return x};
 window.scGate=function(rub){
