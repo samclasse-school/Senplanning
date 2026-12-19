@@ -29,7 +29,7 @@ var f=new File([b],o.filename,{type:b.type||"application/pdf"});
 if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
 navigator.share({files:[f],title:o.filename}).then(res).catch(function(e){if(e&&e.name==="AbortError"){var x=new Error("declined");x.code="declined";rej(x)}else{dlA(b,o.filename);res()}});return}
 dlA(b,o.filename);res()}catch(e){rej(e)}})}})}};
-function dlA(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;a.setAttribute("data-sc-ok","1");document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}}</script>
+function dlA(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;a.setAttribute("data-sc-ok","1");document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},60000)}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sama classe</title>
 <style id="sc-boot-css">html.sc-boot body{opacity:0}body{transition:opacity .12s}</style>
@@ -437,23 +437,24 @@ function check(){
 var id=++seq,b=g("adb");
 if(b&&!isAdmin())b.remove();
 manuel=false;g("pw_x").style.display="none";
+window.__abonne=false;window.__scFin=0;window.__scPlan="";window.__abPending=false;
 if(!user){var sb=g("subb");if(sb)sb.remove();show(false);pill(null);return}
 syncProfil();
 if(isAdmin()){window.__abonne=true;window.__veutCode=false;var s0=g("subb");if(s0)s0.remove();show(false);addAdminBtn();return}
-addSubBtn();
+addSubBtn();window.__abPending=true;
 var cf=parseInt(ck("sw_fin_"+user.uid),10)||0,rapide=(cf>Date.now())||!!essai()||!!grace();
 if(cf>Date.now())window.__abonne=true;
 if(!rapide){show(true);view("loading")}
 getDb().then(function(d){return d.collection("abonnements").doc(user.uid).get()}).then(function(sn){
 if(id!==seq)return;
-var ab=sn.exists?sn.data():null,fin=ab?td(ab.fin):null;window.__abonne=!!(fin&&fin.getTime()>Date.now());
+window.__abPending=false;var ab=sn.exists?sn.data():null,fin=ab?td(ab.fin):null;window.__abonne=!!(fin&&fin.getTime()>Date.now());window.__scFin=fin?fin.getTime():0;window.__scPlan=(ab&&ab.plan)||"";
 if(fin)ck("sw_fin_"+user.uid,String(fin.getTime()));if(fin&&ab&&ab.plan)ck("sw_plan_"+user.uid,String(ab.plan));
 if(fin&&fin.getTime()>Date.now()){try{sessionStorage.removeItem("sc_pw")}catch(x){}show(false);pill(fin);if(flash){pill(null,flash);flash=null}apres();return}
 if(libre()){show(false);apres();return}
 window.__veutCode=false;pill(null);var c0=new Date(user.metadata&&user.metadata.creationTime||0);
 show(false);if(sessionStorage.getItem("sc_pw")==="1")ouvrir();
 }).catch(function(){
-if(id!==seq)return;
+if(id!==seq)return;window.__abPending=false;
 var c=+ck("sw_fin_"+user.uid)||0;
 if(c>Date.now()){show(false);pill(new Date(c));return}
 if(libre()){show(false);apres();return}
@@ -463,7 +464,7 @@ g("pw_x").onclick=fermer;
 g("pw_out").onclick=function(){if(window.__gt)window.__gt.auth.signOut()};
 /* ====== RUBRIQUES RÉSERVÉES AUX ABONNÉS ANNUELS (une page gratuite par rubrique) ====== */
 /* niveau : 0 aucun, 1 mensuel, 2 trimestriel, 3 annuel */
-function niveau(){if(!user)return 0;if(isAdmin())return 3;var f=parseInt(ck("sw_fin_"+user.uid),10)||0;if(f<=Date.now())return 0;var p=ck("sw_plan_"+user.uid);return p==="annuel"?3:p==="trimestre"?2:1}
+function niveau(){if(!user)return 0;if(isAdmin())return 3;var f=Math.max(parseInt(ck("sw_fin_"+user.uid),10)||0,window.__scFin||0);if(f<=Date.now())return 0;var p=ck("sw_plan_"+user.uid)||window.__scPlan;return p==="annuel"?3:p==="trimestre"?2:1}
 var RUB={da:{min:3,nom:"annuels",plan:"annuel"},dm:{min:2,nom:"trimestriels ou annuels",plan:"trimestre"}};
 /* Rubriques gratuites pour tous ; les autres selon la formule */
 var FREE_OK={db:1,gu:1,pr:1,gd:1,pm:1,rs:1,fx:1,et:1,lp:1,cz:1,ep:1,ex:1,deconnexion:1,fs:1,ax:1,da:1,au:1};
@@ -483,9 +484,15 @@ document.addEventListener("click",function(e){
 },true);
 window.scNiveau=niveau;
 window.addEventListener("load",function(){var st=history.state&&history.state.pane;if(st&&st!=="db"){setTimeout(function(){var t=document.querySelector('.tb[data-t="'+st+'"]');if(t)t.click()},300)}});
-window.addEventListener("load",function(){var J=window.jspdf;if(!J||!J.jsPDF||J.jsPDF.__sc)return;var O=J.jsPDF;
+window.scWrapJsPDF=function(){var J=window.jspdf;if(!J||!J.jsPDF||J.jsPDF.__sc)return;var O=J.jsPDF;
  function Wrap(){var d=Reflect.construct(O,arguments,Wrap);if(window.SC_DEMO&&window.SC_DEMO()){var oo=d.output;d.output=function(){try{var n=d.getNumberOfPages(),w=d.internal.pageSize.getWidth(),h=d.internal.pageSize.getHeight();for(var i=1;i<=n;i++){d.setPage(i);d.setFontSize(9);d.setTextColor(180,30,30);d.text(window.SC_MSG,w/2,h-6,{align:"center"})}}catch(x){}d.output=oo;return oo.apply(d,arguments)}}return d}
- Wrap.prototype=O.prototype;Wrap.__sc=1;J.jsPDF=Wrap;});
+ Wrap.prototype=O.prototype;Wrap.__sc=1;J.jsPDF=Wrap};
+window.addEventListener("load",window.scWrapJsPDF);
+/* module PDF de secours si le CDN principal est bloqué ou lent */
+(function(){var tries=0;function ld(u){return new Promise(function(ok,ko){var x=document.createElement("script");x.src=u;x.crossOrigin="anonymous";x.onload=ok;x.onerror=function(){x.remove();ko()};document.head.appendChild(x)})}
+function fix(){if(window.jspdf&&window.jspdf.jsPDF)return;if(++tries>3)return;
+ld("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js").then(function(){return ld("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js").catch(function(){})}).then(function(){window.scWrapJsPDF()}).catch(function(){setTimeout(fix,5000)})}
+window.addEventListener("load",function(){setTimeout(fix,2500)})})();
 window.SC_DEMO=function(){return !!user&&!isAdmin()&&!window.__abonne&&niveau()===0&&!!(essai()||grace())};
 window.SC_MSG="Mode démo : document vierge. Abonnez-vous pour obtenir le document complet.";
 window.scBlank=function(x){if(typeof x==="string")return "";if(Array.isArray(x))return x.map(window.scBlank);if(x&&typeof x==="object"){var o={};for(var k in x)o[k]=window.scBlank(x[k]);return o}return x};
@@ -2359,7 +2366,7 @@ function downloadLetter(){
   var blob=new Blob(["\ufeff"+html],{type:"application/msword"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download=base+".doc";
+  a.download=base+".doc";a.setAttribute("data-sc-ok","1");
   document.body.appendChild(a);
   a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
@@ -2758,7 +2765,7 @@ if(/\.pdf$/.test(n)&&window.pdfjsLib)txt=f.arrayBuffer().then(function(b){return
 else if(/\.docx$/.test(n))txt=loadWord().then(function(){return f.arrayBuffer()}).then(function(b){return mammoth.extractRawText({arrayBuffer:b})}).then(function(r){return r.value.slice(0,8000)});
 return txt.then(find,function(){return null})}
 function loadWord(){return new Promise(function(ok,ko){if(window.mammoth)return ok();var s=el("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js";s.onload=ok;s.onerror=function(){s.remove();ko()};document.head.appendChild(s)})}
-function download(d){var u=URL.createObjectURL(d.blob),a=el("a");a.href=u;a.download=d.nom;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+function download(d){var u=URL.createObjectURL(d.blob),a=el("a");a.href=u;a.download=d.nom;a.setAttribute("data-sc-ok","1");document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
 function word(d){
 var v=el("div",null,"position:fixed;inset:0;z-index:2100;background:#fff;display:flex;flex-direction:column"),fr=el("iframe",null,"flex:1;border:0"),bar=el("div",null,"display:flex;justify-content:space-between;padding:8px");
 fr.setAttribute("sandbox","");fr.srcdoc="<p>Chargement…</p>";
@@ -3356,7 +3363,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     if(!t||!estTelechargement(t)) return;
     if(t.getAttribute&&t.getAttribute('data-sc-ok')) return; /* lien créé par l'appli après validation du premier clic */
     /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents), Autres */
-    var LIBRES={fx:1,gd:1,da:1,lp:1,rs:1,pm:1,et:1,cz:1,ep:1,ex:1};
+    var LIBRES={fx:1,gd:1,da:1,dm:1,lp:1,rs:1,pm:1,et:1,cz:1,ep:1,ex:1};
     var pane=t.closest?t.closest(".pane"):null;
     if(pane&&LIBRES[pane.id]) return;
     if(t.closest&&t.closest("#sc_ov")) return;
@@ -3387,6 +3394,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
       mp=cap===2?"Vous avez utilisé vos 2 domaines gratuits. Abonnez-vous à la formule annuelle pour télécharger tous les domaines.":"Votre téléchargement gratuit est utilisé pour un seul domaine. Abonnez-vous pour télécharger les autres domaines.";
     }
     e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+    if(!mp&&window.__abPending) mp='Vérification de votre abonnement en cours… Patientez quelques secondes, puis cliquez de nouveau sur Télécharger.';
     afficherAbonnement(mp);
   },true);
 })();
