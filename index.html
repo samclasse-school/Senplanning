@@ -29,7 +29,7 @@ var f=new File([b],o.filename,{type:b.type||"application/pdf"});
 if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
 navigator.share({files:[f],title:o.filename}).then(res).catch(function(e){if(e&&e.name==="AbortError"){var x=new Error("declined");x.code="declined";rej(x)}else{dlA(b,o.filename);res()}});return}
 dlA(b,o.filename);res()}catch(e){rej(e)}})}})}};
-function dlA(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}}</script>
+function dlA(b,n){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=n;a.setAttribute("data-sc-ok","1");document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sama classe</title>
 <style id="sc-boot-css">html.sc-boot body{opacity:0}body{transition:opacity .12s}</style>
@@ -3354,6 +3354,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
   document.addEventListener('click',function(e){
     var t=e.target&&e.target.closest?e.target.closest('a,button'):null;
     if(!t||!estTelechargement(t)) return;
+    if(t.getAttribute&&t.getAttribute('data-sc-ok')) return; /* lien créé par l'appli après validation du premier clic */
     /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents), Autres */
     var LIBRES={fx:1,gd:1,da:1,lp:1,rs:1,pm:1,et:1,cz:1,ep:1,ex:1};
     var pane=t.closest?t.closest(".pane"):null;
