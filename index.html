@@ -361,7 +361,7 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 <button id="ad_gen" class="pw-go" type="button">Générer les codes</button>
 <div id="ad_c" style="margin-top:10px"></div>
 <h2>Activation manuelle</h2>
-<input id="ad_u" autocomplete="off" placeholder="UID de l’utilisateur"><input placeholder="Nom et prénom (facultatif)" id="ad_nom" autocomplete="off" ><input placeholder="École (facultatif)" id="ad_ec" autocomplete="off" >
+<input id="ad_u" autocomplete="off" placeholder="UID de l’utilisateur">
 <select id="ad_pl"><option value="mensuel">Mensuel</option><option value="trimestre">Trimestriel</option><option value="annuel">Annuel</option></select>
 <button id="ad_go" class="pw-go" type="button">Activer</button>
 <div id="ad_e" class="pw-er"></div></div></div>
@@ -432,11 +432,13 @@ gerer:["S’abonner","Choisissez une formule, payez, envoyez la preuve sur Whats
 fini:["Essai terminé","Vos "+PAY.essai+" jours d’essai sont terminés. Payez une formule, envoyez la preuve sur WhatsApp, puis saisissez le code reçu."],
 offline:["Connexion requise","Impossible de vérifier votre abonnement. Vérifiez votre connexion internet puis réessayez."]};
 function view(k,fin){var pay=k!=="loading";g("pw_code").style.display=pay?"block":"none";g("pw_h").textContent=T[k][0];g("pw_p").textContent=T[k][1]+(k==="expire"&&fin?" (fin le "+fd(fin)+")":"");g("pw_pay").style.display=pay?"block":"none";g("pw_rf").style.display=k==="loading"?"none":"block";msg("pw_e","");if(pay)setPlan(plan)}
+function syncProfil(){try{var dn=user.displayName||"";if(!dn)return;var i=dn.indexOf(" – "),nom=i<0?dn:dn.slice(0,i),ecole=i<0?"":dn.slice(i+3);getDb().then(function(d){return d.collection("profils").doc(user.uid).set({nom:nom,ecole:ecole,email:user.email||"",maj:ts()},{merge:true})}).catch(function(){})}catch(x){}}
 function check(){
 var id=++seq,b=g("adb");
 if(b&&!isAdmin())b.remove();
 manuel=false;g("pw_x").style.display="none";
 if(!user){var sb=g("subb");if(sb)sb.remove();show(false);pill(null);return}
+syncProfil();
 if(isAdmin()){window.__abonne=true;window.__veutCode=false;var s0=g("subb");if(s0)s0.remove();show(false);addAdminBtn();return}
 addSubBtn();
 var cf=parseInt(ck("sw_fin_"+user.uid),10)||0,rapide=(cf>Date.now())||!!essai()||!!grace();
@@ -529,13 +531,13 @@ return b.commit().then(function(){return f})})}
 function btn(t,fn,o){var b=el("button",o?"o":null,t);b.type="button";b.onclick=function(){b.disabled=true;Promise.resolve(fn()).then(function(){loadAd()}).catch(function(e){msg("ad_e","Erreur ("+((e&&e.code)||"inconnue")+").")})};return b}
 function loadAd(){
 msg("ad_e","");
-getDb().then(function(d){return Promise.all([d.collection("abonnements").get(),d.collection("codes").get()])}).then(function(r){
+getDb().then(function(d){return Promise.all([d.collection("abonnements").get(),d.collection("codes").get(),d.collection("profils").get().catch(function(){return null})])}).then(function(r){var PROF={};if(r[2])r[2].forEach(function(x){PROF[x.id]=x.data()});
 var S=g("ad_s");S.textContent="";
 var A=[];r[0].forEach(function(x){A.push({id:x.id,v:x.data()})});
 A.sort(function(a,b){var x=td(a.v.fin),y=td(b.v.fin);return (x?x.getTime():0)-(y?y.getTime():0)});
 if(!A.length)S.appendChild(el("p","s","Aucun abonné."));
 A.forEach(function(x){var v=x.v,c=el("div","ad-c"),f=td(v.fin),ex=f&&f.getTime()<Date.now();
-c.appendChild(el("b",null,v.nom||"(sans nom)"));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")+" · UID "+x.id));
+c.appendChild(el("b",null,v.nom||(PROF[x.id]&&PROF[x.id].nom)||"(sans nom)"));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")+" · UID "+x.id));
 c.appendChild(el("div",null,(ex?"Expiré le ":"Actif jusqu’au ")+(f?fd(f):"?")));
 var bx=el("div","ad-b");
 bx.appendChild(btn("+1 mois",function(){return activate(x.id,"mensuel",null,false)}));bx.appendChild(btn("+3 mois",function(){return activate(x.id,"trimestre",null,false)}));
@@ -558,7 +560,7 @@ g("ad_gen").onclick=function(){var n=Math.min(20,Math.max(1,parseInt(g("ad_n").v
 getDb().then(function(d){return d.collection("codes").get().then(function(snap){var have={};snap.forEach(function(x){have[x.id]=1});var bt=d.batch(),made=0,tries=0;while(made<n&&tries<n*100){tries++;var c=genCode(pl);if(have[c])continue;have[c]=1;bt.set(d.collection("codes").doc(c),{plan:pl,utilise_par:null,cree:ts()});made++}if(made<n)throw new Error("codes");return bt.commit()})}).then(function(){loadAd();msg("ad_e",n+" code(s) généré(s).",true)}).catch(function(e){msg("ad_e","Erreur ("+((e&&e.code)||"inconnue")+").")}).then(function(){b.disabled=false})};
 g("ad_go").onclick=function(){var u=g("ad_u").value.replace(/[^A-Za-z0-9_-]/g,"");if(!u){msg("ad_e","Entrez l’UID de l’utilisateur.");return}if(u.length!==28){msg("ad_e","UID incomplet ou incorrect ("+u.length+" caractères, 28 attendus). Copiez l’UID depuis le profil de l’utilisateur.");return}
 var b=g("ad_go");b.disabled=true;
-getDb().then(function(){return activate(u,g("ad_pl").value,{nom:g("ad_nom").value.trim(),ecole:g("ad_ec").value.trim()},false)}).then(function(f){g("ad_u").value="";g("ad_nom").value="";g("ad_ec").value="";loadAd();msg("ad_e","Activé jusqu’au "+fd(f)+".",true)}).catch(function(e){msg("ad_e","Erreur ("+((e&&e.code)||"inconnue")+").")}).then(function(){b.disabled=false})};
+getDb().then(function(d){return d.collection("profils").doc(u).get().then(function(pr){var v=pr.exists?pr.data():{};return activate(u,g("ad_pl").value,{nom:v.nom||"",ecole:v.ecole||"",email:v.email||""},false)})}).then(function(f){g("ad_u").value="";loadAd();msg("ad_e","Activé jusqu’au "+fd(f)+".",true)}).catch(function(e){msg("ad_e","Erreur ("+((e&&e.code)||"inconnue")+").")}).then(function(){b.disabled=false})};
 window.addEventListener("gtauth",function(){user=window.__gtUser||null;check()});
 if(window.__gtUser){user=window.__gtUser;check()}
 })();</script>
