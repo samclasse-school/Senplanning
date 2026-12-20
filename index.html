@@ -1750,7 +1750,11 @@ function stats(){
  const apc=[0,0,0,0,0];R.forEach(r=>apc[r.ai]++);
  const D=[];L.forEach(([k,n])=>{const v=ST.e.map(e=>num(e.n[k])).filter(x=>x!=null);if(!v.length)return;const mx=mxOf(k),av=mean(v);const gs=g=>{const x=ST.e.filter(e=>e.g===g).map(e=>num(e.n[k])).filter(y=>y!=null);return{c:x.length,ok:x.filter(y=>y>=mx/2).length}};D.push({k,n:n.replace(" (facultatif)",""),n_:v.length,moy:av/mx*ech,pct:av/mx*100,rea:v.filter(x=>x>=mx/2).length/v.length*100,F:gs("F"),M:gs("M"),T:{c:v.length,ok:v.filter(x=>x>=mx/2).length}})});
  const ds=D.slice().sort((a,b)=>b.pct-a.pct);
- return{n:R.length,tot:ST.e.filter(e=>(e.nom||"").trim()).length,miss,ech,A,mean:mean(R.map(r=>r.m)),med,best:sorted[0],worst:sorted[sorted.length-1],ok:R.filter(r=>r.ok).length,F:grp("F"),M:grp("M"),apc,D,forts:D.length>=4?ds.slice(0,2):[],faibles:D.length>=4?ds.slice(-2).reverse():[],diff:sorted.filter(r=>!r.ok).reverse()}}
+ const pers=ST.e.filter(e=>(e.nom||"").trim()||calc(e).moy!=null),cn=a=>({M:a.filter(e=>e.g==="M").length,F:a.filter(e=>e.g==="F").length,T:a.length});
+ const sm=(e,p)=>{let a=0,b=0;[p+"R",p+"C"].forEach(k=>{const v=num(e.n[k]);if(v!=null){a+=v;b+=mxOf(k)}});return b?a/b:null};
+ const eff=cn(pers),cmp=cn(E),pp=(a,b)=>b?Math.round(a/b*100)+" %":"-";
+ const tab=[["Effectif",eff,"100 %"],["Nombre d’élèves ayant composé",cmp,pp(cmp.T,eff.T)]].concat([["lc","LC"],["ma","Maths"],["ed","EDD"],["dd","DDM"]].map(([p,n])=>{const x=cn(E.filter(e=>{const r=sm(e,p);return r!=null&&r>=.5}));return["Nombre d’élèves ayant la moyenne en "+n,x,pp(x.T,cmp.T)]}));
+ return{tab,n:R.length,tot:ST.e.filter(e=>(e.nom||"").trim()).length,miss,ech,A,mean:mean(R.map(r=>r.m)),med,best:sorted[0],worst:sorted[sorted.length-1],ok:R.filter(r=>r.ok).length,F:grp("F"),M:grp("M"),apc,D,forts:D.length>=4?ds.slice(0,2):[],faibles:D.length>=4?ds.slice(-2).reverse():[],diff:sorted.filter(r=>!r.ok).reverse()}}
 function synText(t){
  const H=ST.h,cl=(H.classe||"").trim(),L1=[];
  L1.push("La classe"+(cl?" de "+cl:"")+" compte "+t.n+" élève"+(t.n>1?"s évalués":" évalué")+". La moyenne générale est de "+f2(t.mean)+" / "+f2(t.ech)+" (médiane : "+f2(t.med)+"), avec des moyennes allant de "+f2(t.worst.m)+" à "+f2(t.best.m)+".");
@@ -1767,9 +1771,7 @@ function synth(){
  h+='</table></div>';
  h+='<p style="margin:12px 0 4px"><b>Répartition par appréciation</b></p><div class="scroll"><table>'+APP.map((a,k)=>t.apc[k]?cell(a,t.apc[k]+" ("+pc(t.apc[k]/t.n*100)+")"):"").join("")+'</table></div>';
  h+='<p style="margin:12px 0 4px"><b>Résultats par matière</b></p><div class="scroll"><table><tr><th>Matière</th><th>Moyenne</th><th>≥ 50 %</th></tr>'+t.D.map(d=>`<tr><td>${esc(d.n)}</td><td>${f2(d.moy)} / ${f2(t.ech)}</td><td>${pc(d.rea)}</td></tr>`).join("")+'</table></div>';
- const T2=(ti,f)=>'<p style="margin:12px 0 4px"><b>'+ti+'</b></p><div class="scroll"><table><tr><th>Matière</th><th>Filles</th><th>Garçons</th><th>Total</th></tr>'+f+'</table></div>';
- h+=T2("Élèves ayant composé",'<tr><td><b>Ensemble de la classe</b></td><td>'+t.F.n+'</td><td>'+t.M.n+'</td><td>'+t.n+'</td></tr>'+t.D.map(d=>`<tr><td>${esc(d.n)}</td><td>${d.F.c}</td><td>${d.M.c}</td><td>${d.T.c}</td></tr>`).join(""));
- h+=T2("Élèves ayant obtenu la moyenne",t.D.map(d=>`<tr><td>${esc(d.n)}</td><td>${d.F.ok}</td><td>${d.M.ok}</td><td>${d.T.ok}</td></tr>`).join(""));
+ h+='<p style="margin:12px 0 4px"><b>Tableau de synthèse : garçons et filles</b></p><div class="scroll"><table><tr><th></th><th>Garçons</th><th>Filles</th><th>Total</th><th>%</th></tr>'+t.tab.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1].M}</td><td>${r[1].F}</td><td>${r[1].T}</td><td>${r[2]}</td></tr>`).join("")+'</table></div><p class="mu" style="margin:4px 0 0">% = part du total par rapport aux élèves ayant composé (et, pour ceux-ci, par rapport à l’effectif).</p>';
  if(t.diff.length)h+='<p style="margin:12px 0 4px"><b>Élèves en difficulté (non admis)</b></p><p style="margin:0">'+t.diff.map(r=>esc(r.nom)+" ("+f2(r.m)+")").join(", ")+'</p>';
  if(t.miss)h+=`<p class="mu" style="margin:10px 0 0">⚠️ ${t.miss} élève${t.miss>1?"s ont":" a"} des notes manquantes : la moyenne est calculée sur les notes saisies.</p>`;
  b.innerHTML=h}
@@ -1794,9 +1796,8 @@ async function synPdf(){
   tb(["Indicateur","Valeur"],G.map(r=>r.map(S)),{0:{cellWidth:70,fontStyle:"bold"}});
   tb(["Appréciation","Effectif","%"],APP.map((a,k)=>[S(a),String(t.apc[k]),pc(t.apc[k]/t.n*100)]));
   tb(["Matière","Moyenne","Élèves ≥ 50 %"],t.D.map(x=>[S(x.n),f2(x.moy)+" / "+f2(t.ech),pc(x.rea)]));
-  const sec=(ti,rows)=>{if(y>230){doc.addPage();y=14}doc.setFont("helvetica","bold");doc.setFontSize(10);txt(ti,14,y);y+=3;doc.setFont("helvetica","normal");tb(["Matière","Filles","Garçons","Total"],rows,{0:{cellWidth:80}})};
-  sec("Élèves ayant composé",[[S("Ensemble de la classe"),String(t.F.n),String(t.M.n),String(t.n)]].concat(t.D.map(x=>[S(x.n),String(x.F.c),String(x.M.c),String(x.T.c)])));
-  sec("Élèves ayant obtenu la moyenne",t.D.map(x=>[S(x.n),String(x.F.ok),String(x.M.ok),String(x.T.ok)]));
+  if(y>230){doc.addPage();y=14}doc.setFont("helvetica","bold");doc.setFontSize(10);txt("Tableau de synthèse : garçons et filles",14,y);y+=3;doc.setFont("helvetica","normal");
+  tb(["","Garçons","Filles","Total","%"],t.tab.map(r=>[S(r[0]),String(r[1].M),String(r[1].F),String(r[1].T),r[2]]),{0:{cellWidth:78}});
   if(t.diff.length){doc.setFont("helvetica","bold");doc.setFontSize(10);if(y>270){doc.addPage();y=14}txt("Élèves en difficulté (non admis)",14,y);y+=5;doc.setFont("helvetica","normal");const q=doc.splitTextToSize(S(t.diff.map(r=>r.nom+" ("+f2(r.m)+")").join(", ")),182);doc.text(q,14,y)}
   const nm="synthese_"+slug(H.classe||"classe")+".pdf";
   await d.save({filename:nm,data:doc.output("blob")});m.textContent="PDF prêt : "+nm;
