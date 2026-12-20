@@ -1769,8 +1769,6 @@ function synth(){
  h+='<div class="scroll"><table>'+cell("Élèves évalués",t.n+(t.tot>t.n?" sur "+t.tot:""))+cell("Moyenne de la classe",f2(t.mean)+" / "+f2(t.ech))+cell("Meilleure moyenne",f2(t.best.m)+" — "+esc(t.best.nom))+cell("Moyenne la plus faible",f2(t.worst.m)+" — "+esc(t.worst.nom))+cell("Admis",t.ok+" / "+t.n+" ("+pc(t.ok/t.n*100)+")")+cell("Échecs",(t.n-t.ok)+" / "+t.n+" ("+pc((t.n-t.ok)/t.n*100)+")");
  if(t.F.n||t.M.n){[["Filles",t.F],["Garçons",t.M]].forEach(([n,g])=>{if(g.n)h+=cell(n,g.n+" élève"+(g.n>1?"s":"")+" · moyenne "+f2(g.moy)+" · admis "+g.ok+" / "+g.n)})}
  h+='</table></div>';
- h+='<p style="margin:12px 0 4px"><b>Répartition par appréciation</b></p><div class="scroll"><table>'+APP.map((a,k)=>t.apc[k]?cell(a,t.apc[k]+" ("+pc(t.apc[k]/t.n*100)+")"):"").join("")+'</table></div>';
- h+='<p style="margin:12px 0 4px"><b>Résultats par matière</b></p><div class="scroll"><table><tr><th>Matière</th><th>Moyenne</th><th>≥ 50 %</th></tr>'+t.D.map(d=>`<tr><td>${esc(d.n)}</td><td>${f2(d.moy)} / ${f2(t.ech)}</td><td>${pc(d.rea)}</td></tr>`).join("")+'</table></div>';
  h+='<p style="margin:12px 0 4px"><b>Tableau de synthèse : garçons et filles</b></p><div class="scroll"><table><tr><th></th><th>Garçons</th><th>Filles</th><th>Total</th><th>%</th></tr>'+t.tab.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1].M}</td><td>${r[1].F}</td><td>${r[1].T}</td><td>${r[2]}</td></tr>`).join("")+'</table></div><p class="mu" style="margin:4px 0 0">% = part du total par rapport aux élèves ayant composé (et, pour ceux-ci, par rapport à l’effectif).</p>';
  if(t.diff.length)h+='<p style="margin:12px 0 4px"><b>Élèves en difficulté (non admis)</b></p><p style="margin:0">'+t.diff.map(r=>esc(r.nom)+" ("+f2(r.m)+")").join(", ")+'</p>';
  if(t.miss)h+=`<p class="mu" style="margin:10px 0 0">⚠️ ${t.miss} élève${t.miss>1?"s ont":" a"} des notes manquantes : la moyenne est calculée sur les notes saisies.</p>`;
@@ -1794,8 +1792,6 @@ async function synPdf(){
   const G=[["Élèves évalués",t.n+(t.tot>t.n?" sur "+t.tot:"")],["Moyenne de la classe",f2(t.mean)+" / "+f2(t.ech)],["Médiane",f2(t.med)+" / "+f2(t.ech)],["Meilleure moyenne",f2(t.best.m)+" - "+t.best.nom],["Moyenne la plus faible",f2(t.worst.m)+" - "+t.worst.nom],["Admis",t.ok+" / "+t.n+" ("+pc(t.ok/t.n*100)+")"],["Échecs",(t.n-t.ok)+" / "+t.n+" ("+pc((t.n-t.ok)/t.n*100)+")"]];
   [["Filles",t.F],["Garçons",t.M]].forEach(([n,g])=>{if(g.n)G.push([n,g.n+" - moyenne "+f2(g.moy)+" - admis "+g.ok+" / "+g.n])});
   tb(["Indicateur","Valeur"],G.map(r=>r.map(S)),{0:{cellWidth:70,fontStyle:"bold"}});
-  tb(["Appréciation","Effectif","%"],APP.map((a,k)=>[S(a),String(t.apc[k]),pc(t.apc[k]/t.n*100)]));
-  tb(["Matière","Moyenne","Élèves ≥ 50 %"],t.D.map(x=>[S(x.n),f2(x.moy)+" / "+f2(t.ech),pc(x.rea)]));
   if(y>230){doc.addPage();y=14}doc.setFont("helvetica","bold");doc.setFontSize(10);txt("Tableau de synthèse : garçons et filles",14,y);y+=3;doc.setFont("helvetica","normal");
   tb(["","Garçons","Filles","Total","%"],t.tab.map(r=>[S(r[0]),String(r[1].M),String(r[1].F),String(r[1].T),r[2]]),{0:{cellWidth:78}});
   if(t.diff.length){doc.setFont("helvetica","bold");doc.setFontSize(10);if(y>270){doc.addPage();y=14}txt("Élèves en difficulté (non admis)",14,y);y+=5;doc.setFont("helvetica","normal");const q=doc.splitTextToSize(S(t.diff.map(r=>r.nom+" ("+f2(r.m)+")").join(", ")),182);doc.text(q,14,y)}
