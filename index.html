@@ -456,7 +456,7 @@ window.__abPending=false;var ab=sn.exists?sn.data():null,fin=ab?td(ab.fin):null;
 if(fin)ck("sw_fin_"+user.uid,String(fin.getTime()));if(fin&&ab&&ab.plan)ck("sw_plan_"+user.uid,String(ab.plan));
 if(fin&&fin.getTime()>Date.now()){try{sessionStorage.removeItem("sc_pw")}catch(x){}show(false);pill(fin);if(flash){pill(null,flash);flash=null}apres();return}
 if(libre()){show(false);apres();return}
-window.__veutCode=false;pill(null);var c0=new Date(user.metadata&&user.metadata.creationTime||0);
+window.__veutCode=false;pill(null,"Aperçu : abonnez-vous pour télécharger",true);var c0=new Date(user.metadata&&user.metadata.creationTime||0);
 show(false);if(sessionStorage.getItem("sc_pw")==="1")ouvrir();
 }).catch(function(){
 if(id!==seq)return;window.__abPending=false;
@@ -479,8 +479,8 @@ document.addEventListener("click",function(e){
  var id=el.getAttribute("data-t")||el.getAttribute("data-go");
  if(!id||FREE_OK[id])return;
  if(!user||isAdmin())return;
- if(essai()||grace())return;
  var n=niveau();
+ if(n===0)return; /* aperçu : sans abonnement on peut ouvrir la rubrique (documents vierges) */
  if(n>=2)return;
  if(n===1&&(id==="bu"||id==="ca"||id==="fi"))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
@@ -498,7 +498,7 @@ window.addEventListener("load",window.scWrapJsPDF);
 function fix(){if(window.jspdf&&window.jspdf.jsPDF)return;if(++tries>3)return;
 ld("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js").then(function(){return ld("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js").catch(function(){})}).then(function(){window.scWrapJsPDF()}).catch(function(){setTimeout(fix,5000)})}
 window.addEventListener("load",function(){setTimeout(fix,2500)})})();
-window.SC_DEMO=function(){return !!user&&!isAdmin()&&!window.__abonne&&niveau()===0&&!!(essai()||grace())};
+window.SC_DEMO=function(){if(!user||isAdmin()||window.__abonne||window.__abPending||niveau()!==0)return false;if(essai()||grace())return true;var p=document.querySelector(".pane.on");return !!(p&&({ca:1,fi:1,bu:1,pl:1})[p.id])};
 window.SC_MSG="Mode démo : document vierge. Abonnez-vous pour obtenir le document complet.";
 window.scBlank=function(x){if(typeof x==="string")return "";if(Array.isArray(x))return x.map(window.scBlank);if(x&&typeof x==="object"){var o={};for(var k in x)o[k]=window.scBlank(x[k]);return o}return x};
 window.scGate=function(rub){
