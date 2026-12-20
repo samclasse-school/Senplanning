@@ -44,7 +44,7 @@ function $(i){return document.getElementById(i)}
 if(typeof window.claude==="undefined"){window.claude={use:function(n){
 if(n!=="downloads")return Promise.resolve(null);
 return Promise.resolve({save:function(o){return new Promise(function(res,rej){try{
-var ty=/\.json$/i.test(o.filename)?"application/json":/\.html$/i.test(o.filename)?"text/html":"application/pdf";var b=o.data instanceof Blob?o.data:new Blob([o.data],{type:ty});
+var ty=/\.json$/i.test(o.filename)?"application/json":/\.html$/i.test(o.filename)?"text/html":/\.doc$/i.test(o.filename)?"application/msword":"application/pdf";var b=o.data instanceof Blob?o.data:new Blob([o.data],{type:ty});
 var f=new File([b],o.filename,{type:b.type||"application/pdf"});
 if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){
 navigator.share({files:[f],title:o.filename}).then(res).catch(function(e){if(e&&e.name==="AbortError"){var x=new Error("declined");x.code="declined";rej(x)}else{dlA(b,o.filename);res()}});return}
@@ -1443,7 +1443,7 @@ function wd(i){const s=S.start[S.trim];if(!s)return"";const[y,m,d]=s.split("-").
 function ref(t,p){t=(t||"").trim();p=(p||"").trim();return t+(t&&p?"\n":"")+(p?"Cf guide pédagogique page "+p:"")}
 function off(i){return(S.off[S.trim+"|"+i]||"").trim()}
 function calendar(){let h=`<div class="card"><b>Calendrier — ${TR[S.trim]} trimestre</b><p class="hint">Choisissez la date de début de la planification (n’importe quel jour : la semaine 1 commence le lundi de cette semaine) ; les semaines sont datées automatiquement. Pour une semaine sans leçon (congés, fête, examen…), indiquez le motif : elle sera signalée dans le tableau.</p>`;for(let i=0;i<S.nw;i++)h+=`<div class="row" style="margin:6px 0"><div style="flex:0 0 150px"><b>Semaine ${i+1}</b><br><span class="hint">${wd(i)||"date non définie"}</span></div><div class="f"><input data-off="${i}" placeholder="Motif si sans leçon" value="${esc(S.off[S.trim+"|"+i])}"></div></div>`;return h+`</div>`}
-function get(t,id){const k=t+"|"+id;if(!S.data[k])S.data[k]={p:"",w:Array.from({length:14},()=>({o:"",c:"",x:"",s:"",oa:"",oap:"",os:"",osp:""}))};return S.data[k]}
+function get(t,id){const k=t+"|"+id;if(!S.data[k])S.data[k]={cb:"",p:"",w:Array.from({length:14},()=>({o:"",c:"",x:"",s:"",oa:"",oap:"",os:"",osp:""}))};if(typeof S.data[k].cb!=="string")S.data[k].cb="";return S.data[k]}
 const discs=d=>D[d].s.flatMap(s=>s.d);
 function render(){
  const dm=D[S.dom];
@@ -1456,7 +1456,7 @@ function render(){
  <div class="f"><label>Type de planification</label><select data-g="per">${[["m","Mensuelle"],["b","Bimestrielle"],["t","Trimestrielle"]].map(x=>`<option value="${x[0]}" ${x[0]==S.per?"selected":""}>${x[1]}</option>`).join("")}</select></div></div>
  <div class="row" style="margin-top:8px"><div class="f"><label>IA</label><input data-g="ia" value="${esc(S.ia)}"></div><div class="f"><label>IEF</label><input data-g="ief" value="${esc(S.ief)}"></div><div class="f"><label>École</label><input data-g="ecole" value="${esc(S.ecole)}"></div><div class="f"><label>Maître / Maîtresse</label><input data-g="maitre" value="${esc(S.maitre)}"></div></div>
  <div class="row" style="margin-top:8px"><button class="${S.view=="in"?"on":""}" data-v="in">✏️ Saisie</button><button class="${S.view=="cal"?"on":""}" data-v="cal">📅 Calendrier</button><button class="${S.view=="out"?"on":""}" data-v="out">📊 Planification (tableau)</button></div>
- <div class="row" style="margin-top:8px"><button class="sm" data-act="pdf">⬇️ Télécharger en PDF</button><button class="sm" data-act="json">💾 Sauvegarde</button><button class="sm" data-act="imp">📂 Importer</button><input type="file" id="imp" accept=".json" hidden></div></div>
+ <div class="row" style="margin-top:8px"><button class="sm" data-act="pdf">⬇️ Télécharger en PDF</button><button class="sm" data-act="word">⬇️ Télécharger en Word</button><button class="sm" data-act="imp">📂 Reprendre un fichier (PDF / Word)</button><input type="file" id="imp" accept=".pdf,.doc,.docx,.html,.htm,.json" hidden></div></div>
  <div class="row noprint" style="margin-bottom:10px">${D.map((x,i)=>`<button class="${i==S.dom?"on":""}" data-dom="${i}">${esc(x.n.split(" (")[0])}</button>`).join("")}</div>`;
  h+=S.view=="in"?editor():S.view=="cal"?calendar():output();
  document.getElementById("app").innerHTML=h;
@@ -1468,11 +1468,13 @@ function editor(){
  h+=`</div>`;
  const name=all.find(d=>d[0]==S.disc)[1],d=get(S.trim,S.disc);
  h+=`<div class="card"><b>${esc(name)}</b> — ${TR[S.trim]} trimestre
- <label style="margin-top:8px">Palier (compétence de base)</label><textarea data-k="p">${esc(d.p)}</textarea>`;
+ <label style="margin-top:8px">CB (Compétences de base)</label><textarea data-k="cb">${esc(d.cb)}</textarea>
+ <label style="margin-top:8px">Palier</label><textarea data-k="p">${esc(d.p)}</textarea>
+ <div class="row noprint" style="margin-top:6px"><button class="sm" data-cbp="1">📋 Copier CB et Palier vers les autres trimestres</button></div>`;
  while(d.w.length<14)d.w.push({o:"",c:"",x:"",s:"",oa:"",oap:"",os:"",osp:""});for(let i=0;i<S.nw;i++){const w=d.w[i];
   if(false)h+=`<div class="wk ev"><h4>Semaine ${i+1} ${wd(i)} ${off(i)?"⛔ "+esc(off(i)):""} — Situation d’intégration</h4><label>Contexte</label><textarea data-k="${i}:x">${esc(w.x)}</textarea><label>Consigne</label><textarea data-k="${i}:s">${esc(w.s)}</textarea></div>`;
-  else h+=`<div class="wk"><h4>Semaine ${i+1} ${wd(i)} ${off(i)?"⛔ "+esc(off(i)):""} ${i?`<button class="sm" data-copy="${i}">↑ comme la précédente</button>`:""}</h4><div class="row"><div class="f"><label>OA (Objectif d’apprentissage)</label><textarea data-k="${i}:oa">${esc(w.oa)}</textarea></div></div><div class="row"><div class="f"><label>OS (Objectif spécifique)</label><textarea data-k="${i}:os">${esc(w.os)}</textarea></div></div><label>Contenu</label><textarea data-k="${i}:c">${esc(w.c)}</textarea></div>`}
- h+=`<p class="hint">Les données sont enregistrées automatiquement sur cet appareil. Si deux semaines voisines ont le même objectif ou contenu, les cellules sont fusionnées dans le tableau.</p></div>`;
+  else h+=`<div class="wk"><h4>Semaine ${i+1} ${wd(i)} ${off(i)?"⛔ "+esc(off(i)):""} ${i?`<button class="sm" data-copyos="${i}">↑ OA et OS de la précédente</button> <button class="sm" data-copy="${i}">↑ Tout comme la précédente</button>`:""}</h4><div class="row"><div class="f"><label>OA (Objectif d’apprentissage)</label><textarea data-k="${i}:oa">${esc(w.oa)}</textarea></div></div><div class="row"><div class="f"><label>OS (Objectif spécifique)</label><textarea data-k="${i}:os">${esc(w.os)}</textarea></div></div>${i<S.nw-1?`<div class="row noprint" style="margin:4px 0"><button class="sm" data-fwd="${i}">↓ Appliquer cet OA et cet OS aux semaines suivantes</button></div>`:""}<label>Contenu</label><textarea data-k="${i}:c">${esc(w.c)}</textarea></div>`}
+ h+=`<p class="hint">Les données sont enregistrées automatiquement sur cet appareil. Si deux semaines voisines ont le même objectif ou contenu, les cellules sont fusionnées dans le tableau.<br>Hors connexion ? Téléchargez le PDF ou le Word, puis « Reprendre un fichier » pour continuer plus tard (même sur un autre appareil).</p></div>`;
  return h;
 }
 function merge(a){let o="",i=0,n=a.length;while(i<n){const v=(a[i]||"").trim();let j=i+1;if(v)while(j<n&&(a[j]||"").trim()===v)j++;o+=`<td colspan="${j-i}">${esc(v).replace(/\n/g,"<br>")}</td>`;i=j}return o}
@@ -1492,7 +1494,7 @@ function tbl(di,W){
   if(dm.s.length>1)h+=`<tr class="band"><td colspan="${2+W.length}">${esc(sd.n)}</td></tr>`;
   sd.d.forEach(([id,nm])=>{
    const d=get(S.trim,id),X=i=>off(i)?"⛔ "+off(i):null;
-   h+=`<tr><th rowspan="4">${esc(nm)}</th><td>Palier</td>${cells(i=>d.p,true,d)}</tr>`;
+   h+=`<tr><th rowspan="5">${esc(nm)}</th><td>CB</td>${cells(i=>d.cb,true,d)}</tr><tr><td>Palier</td>${cells(i=>d.p,false,d)}</tr>`;
    h+=`<tr><td>OA</td>${cells(i=>X(i)||ref(d.w[i].oa,d.w[i].oap),false,d)}</tr><tr><td>OS</td>${cells(i=>X(i)||ref(d.w[i].os,d.w[i].osp),false,d)}</tr><tr><td>Contenu</td>${cells(i=>X(i)||d.w[i].c,false,d)}</tr>`;
   })});
  return h+`</table></div>`;
@@ -1502,7 +1504,20 @@ function output(){
 }
 function msg(t){const m=document.getElementById("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",4500)}
 async function saveF(name,data){try{const d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible ici. Utilisez Export → PDF dans le menu de l’artefact.");return}await d.save({filename:name,data})}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible ("+((e&&e.code)||"erreur")+").")}}
+function pack(o){try{return "SCPLAN1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}catch(e){return ""}}
+function unpack(txt){const m=/SCPLAN1:([A-Za-z0-9+\/=]+)/.exec(txt);if(!m)return null;try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return null}}
+function blankS(real){return {...real,ia:"",ief:"",ecole:"",maitre:"",year:"",cls:"",start:["","",""],data:{},off:{}}}
 function act(a){
+ if(a=="word"){
+  const demo=!!(window.SC_DEMO&&window.SC_DEMO()); const real=S;
+  if(demo)S=blankS(real);
+  try{
+   const t=blocks().map(W=>tbl(S.dom,W)).join('<br clear="all" style="page-break-before:always">').replace(/⛔ /g,"Sans leçon : ");
+   const pk=pack(S);
+   const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Planification</title><meta name="sc-plan" content="'+pk+'"><style>@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1cm}body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:8pt;text-align:center;vertical-align:top}.idn{margin:6px 0}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0;clear:both}tr.band td{background:#e3f1ea;text-align:left}</style></head><body>'+(demo?'<p style="color:#b00020;font-weight:bold">'+window.SC_MSG+'</p>':'')+t+'<p style="display:none;mso-hide:all;font-size:1px;color:#ffffff">'+pk+'</p></body></html>';
+   return saveF("planification.doc","\ufeff"+html);
+  }finally{S=real}
+ }
  if(a=="json")return saveF("planification-sauvegarde.json",JSON.stringify(S));
  if(a=="imp")return document.getElementById("imp").click();
  if(a=="html"){const t=blocks().map(W=>tbl(S.dom,W)).join("<br>");return saveF("planification.html","<!DOCTYPE html><html lang=\"fr\"><head><meta charset=\"utf-8\"><title>Planification</title><style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:10pt;text-align:center;vertical-align:top}.idn{overflow:hidden;margin:10px 0 4px}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0}tr.band td{background:#e3f1ea;font-weight:bold;text-align:left}</style></head><body>"+t+"")}
@@ -1518,28 +1533,31 @@ function act(a){
    const[IL,IR]=idL();doc.setFont("helvetica","bold");doc.setFontSize(9);IL.forEach((t,k)=>doc.text(t,8,8+k*4.5));IR.forEach((t,k)=>doc.text(t,289,8+k*4.5,{align:"right"}));doc.setFontSize(10);doc.text(doc.splitTextToSize(box.querySelector(".ttl").textContent,270),148.5,24,{align:"center"});
    doc.autoTable({html:box.querySelector("table"),startY:28,theme:"grid",styles:{fontStyle:"bold",fontSize:7,cellPadding:1,textColor:0,lineColor:0,lineWidth:.1,halign:"center",valign:"top"},margin:{left:8,right:8,top:12}});
   });
+  try{doc.setProperties({title:"Planification",subject:"Sama classe - planification",keywords:pack(S)})}catch(x){}
   const out=doc.output("arraybuffer");
   saveF("planification.pdf",out);
   }finally{S=real}
  }
 }
 const app=document.getElementById("app");
-app.addEventListener("change",e=>{if(e.target.id!="imp"||!e.target.files[0])return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.data){S=Object.assign(S,o);save();render();msg("Sauvegarde importée.")}else msg("Fichier non valide.")}catch(x){msg("Fichier non valide.")}};r.readAsText(e.target.files[0])});
+app.addEventListener("change",e=>{if(e.target.id!="imp"||!e.target.files[0])return;const inp=e.target,f=inp.files[0];const r=new FileReader();r.onload=()=>{try{const u8=new Uint8Array(r.result);let o=unpack(new TextDecoder("latin1").decode(u8));if(!o){try{const j=JSON.parse(new TextDecoder("utf-8").decode(u8).replace(/^\ufeff/,""));if(j&&j.data)o=j}catch(x){}}if(o&&o.data){S=Object.assign(S,o);save();render();msg("Planification reprise : vous pouvez continuer.")}else msg("Fichier non reconnu. Importez le PDF ou le Word téléchargé depuis cette application, sans l’avoir modifié.")}catch(x){msg("Fichier non valide.")}inp.value=""};r.readAsArrayBuffer(f)});
 app.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.off!==undefined){S.off[S.trim+"|"+t.dataset.off]=t.value;save();return}
  if(t.dataset.g=="nw")return;
  if(t.dataset.g=="start"){S.start[S.trim]=t.value;save();return}
  if(t.dataset.g){S[t.dataset.g]=t.value;save();return}
  if(t.dataset.k){const d=get(S.trim,S.disc),k=t.dataset.k;
-  if(k=="p")d.p=t.value;else{const[i,f]=k.split(":");d.w[+i][f]=t.value}save()}});
+  if(k=="p")d.p=t.value;else if(k=="cb")d.cb=t.value;else{const[i,f]=k.split(":");d.w[+i][f]=t.value}save()}});
 app.addEventListener("change",e=>{if(e.target.dataset.g=="trim"){S.trim=+e.target.value;save();render()}if(e.target.dataset.g=="nw"){S.nw=Math.max(1,Math.min(14,+e.target.value||10));save();render()}if(e.target.dataset.g=="per"){S.per=e.target.value;save();render()}if(e.target.dataset.g=="start"){S.start[S.trim]=e.target.value;save();render()}});
 app.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
- const ds=t.dataset;if(ds.act){act(ds.act);return}
+ const ds=t.dataset;const y0=window.scrollY;if(ds.act){act(ds.act);return}
  if(ds.v){S.view=ds.v}else if(ds.dom!==undefined){S.dom=+ds.dom;S.disc=discs(S.dom)[0][0]}
  else if(ds.disc){S.disc=ds.disc}
- else if(ds.copy){const d=get(S.trim,S.disc),i=+ds.copy;d.w[i].o=d.w[i-1].o;d.w[i].c=d.w[i-1].c}
+ else if(ds.copy||ds.copyos){const d=get(S.trim,S.disc),i=+(ds.copy||ds.copyos),a=d.w[i-1],b=d.w[i];(ds.copy?["oa","oap","os","osp","c"]:["oa","oap","os","osp"]).forEach(k=>{b[k]=a[k]||""})}
+  else if(ds.fwd!==undefined){const d=get(S.trim,S.disc),i=+ds.fwd,a=d.w[i],K=["oa","oap","os","osp"];let any=false;for(let j=i+1;j<S.nw;j++)if(K.some(k=>(d.w[j][k]||"").trim()))any=true;const over=any?confirm("Des semaines suivantes contiennent déjà un OA ou un OS.\nOK = tout remplacer · Annuler = remplir seulement les cases vides"):true;let n=0;for(let j=i+1;j<S.nw;j++){const b=d.w[j];K.forEach(k=>{if(over||!(b[k]||"").trim())b[k]=a[k]||""});n++}msg("OA et OS appliqués à "+n+" semaine(s) suivante(s).")}
+  else if(ds.cbp){const d=get(S.trim,S.disc);let n=0;[0,1,2].forEach(tr=>{if(tr==S.trim)return;const x=get(tr,S.disc);let ch=false;if(!(x.cb||"").trim()&&(d.cb||"").trim()){x.cb=d.cb;ch=true}if(!(x.p||"").trim()&&(d.p||"").trim()){x.p=d.p;ch=true}if(ch)n++});msg(n?"CB et palier copiés vers "+n+" autre(s) trimestre(s) (cases vides uniquement).":"Rien à copier : les autres trimestres sont déjà remplis, ou CB et palier sont vides ici.")}
  else return;
- save();render();window.scrollTo(0,0)});
+ save();render();window.scrollTo(0,(ds.copy||ds.copyos||ds.fwd!==undefined)?y0:0)});
 render();
 
 window.PLAN={s:()=>S,d:D};})();</script>
@@ -3400,7 +3418,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
       var vide=true;
       try{var st=window.PLAN&&window.PLAN.s();if(st){
         for(var dk in (st.data||{})){var dd=st.data[dk];if(!dd)continue;
-          if(String(dd.p||"").trim()){vide=false;break}
+          if(String(dd.p||"").trim()||String(dd.cb||"").trim()){vide=false;break}
           for(var wi=0;wi<(dd.w||[]).length&&vide;wi++){var ww=dd.w[wi]||{};for(var wf in ww){if(String(ww[wf]||"").trim()){vide=false;break}}}
           if(!vide)break}
         if(vide)for(var ok in (st.off||{})){if(String(st.off[ok]||"").trim()){vide=false;break}}
