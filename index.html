@@ -300,7 +300,7 @@ load(B+"firebase-app-compat.js").then(function(){spl(40);return load(B+"firebase
 })();</script>
 <style>
 #pw,#ad{display:none;position:fixed;inset:0;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
-#pw{z-index:3000}#ad{z-index:3001}
+#pw{z-index:3000}#ad{z-index:3001}#pw,#ad{overscroll-behavior:contain}html:has(#pw[style*="block"]),html:has(#ad[style*="block"]),html:has(#pw[style*="block"]) body,html:has(#ad[style*="block"]) body{overflow:hidden!important}
 body.gtw #pw,body.gtw #ad{visibility:hidden}
 #pw .bx,#ad .bx{max-width:420px;margin:4vh auto 0;background:#fff;border:1px solid #b9c4d4;border-radius:16px;padding:20px}
 #ad .bx{max-width:640px}
@@ -479,6 +479,7 @@ document.addEventListener("click",function(e){
  var id=el.getAttribute("data-t")||el.getAttribute("data-go");
  if(!id||FREE_OK[id])return;
  if(!user||isAdmin())return;
+ return; /* aperçu pour toutes les formules : les rubriques s'ouvrent ; démo, limites par rubrique et téléchargements sont contrôlés plus loin */
  var n=niveau();
  if(n===0)return; /* aperçu : sans abonnement on peut ouvrir la rubrique (documents vierges) */
  if(n>=2)return;
