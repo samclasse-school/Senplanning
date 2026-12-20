@@ -1,48 +1,13 @@
-// Service worker « Sama classe » : toujours vérifier le réseau d'abord,
-// garder une copie hors ligne en secours, et activer la nouvelle version tout de suite.
-const CACHE = 'samaclasse-reseau-v1';
-
-self.addEventListener('install', (event) => {
-  // La nouvelle version prend le relais dès qu'elle est installée.
-  // La page recharge elle-même au moment où aucune saisie n'est en cours.
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil((async () => {
-    const noms = await caches.keys();
-    await Promise.all(noms.filter((n) => n !== CACHE).map((n) => caches.delete(n)));
-    await self.clients.claim();
-  })());
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
-});
-
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; // on ne touche pas aux sites externes
-
-  event.respondWith((async () => {
-    try {
-      // réseau d'abord, sans passer par le cache HTTP du navigateur
-      const requete = req.mode === 'navigate' || req.headers.has('range') ? req : new Request(req, { cache: 'no-cache' });
-      const reponse = await fetch(requete);
-      if (reponse && reponse.ok && reponse.status === 200 && !req.headers.has('range')) {
-        try {
-          const c = await caches.open(CACHE);
-          await c.put(req, reponse.clone());
-        } catch (e) { /* stockage plein : on continue sans copie */ }
-      }
-      return reponse;
-    } catch (erreur) {
-      // hors ligne : on sert la dernière copie connue
-      const copie = await caches.match(req);
-      if (copie) return copie;
-      throw erreur;
-    }
-  })());
+const CACHE="sama-classe-v13";
+const SHELL=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>c.add(new Request(u,{cache:"reload"})).catch(()=>{})))).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener("message",e=>{if(e.data&&e.data.type==="SKIP_WAITING")self.skipWaiting()});
+self.addEventListener("fetch",e=>{
+  const r=e.request;
+  if(r.method!=="GET"||!r.url.startsWith(self.location.origin))return;
+  if(/\.pdf($|\?)/i.test(r.url)||r.headers.has("range"))return;
+  /* Réseau d'abord, sans jamais réutiliser le cache HTTP du navigateur ; le cache ne sert que hors connexion */
+  const net=fetch(r.mode==="navigate"?r.url:r,{cache:"reload"});
+  e.respondWith(net.then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp)).catch(()=>{})}return res}).catch(()=>caches.match(r).then(m=>m||caches.match("./index.html"))));
 });
