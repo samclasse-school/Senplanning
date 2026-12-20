@@ -774,7 +774,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div id="app"></div>
 <footer style="text-align:center;margin:18px 0 8px;font-size:13px;color:var(--mu)">Application élaborée par <b>Daouda Ndiaye</b><br>Contact : <a href="mailto:devemi40@gmail.com" style="color:var(--ac)">devemi40@gmail.com</a> · <a href="tel:+221782313627" style="color:var(--ac)">+221 78 231 36 27</a></footer>
 </main>
-<div id="msg" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;padding:10px 12px;border-radius:10px;z-index:20;text-align:center"></div>
+<div id="msg" style="display:none;position:fixed;left:12px;right:12px;bottom:calc(62px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;padding:10px 12px;border-radius:10px;z-index:3500;text-align:center"></div>
 </div>
 <div id="ca" class="pane"><main>
 <h1>🧑‍🏫 Cellules d’animation pédagogique<small style="display:block;font-size:11px;font-weight:400;color:var(--mu)">Planning des activités – année scolaire</small></h1><div id="ca_home" style="margin:10px 0"><p style="margin:4px 0 12px;color:#5d6b82;font-size:14px">Choisissez une option :</p><button type="button" id="ca_t1" style="display:block;width:100%;text-align:left;padding:16px;margin:0 0 12px;border-radius:14px;border:1px solid #b9c4d4;background:#fff;color:#14213d;font:inherit;cursor:pointer"><b style="font-size:16px">📅 Planification des cellules</b><br><small style="color:#5d6b82">Le planning des activités de l’année</small></button><button type="button" id="ca_t2" style="display:block;width:100%;text-align:left;padding:16px;margin:0 0 12px;border-radius:14px;border:1px solid #b9c4d4;background:#fff;color:#14213d;font:inherit;cursor:pointer"><b style="font-size:16px">📝 Enregistrer une cellule assistée</b><br><small style="color:#5d6b82">Une cellule à laquelle vous avez participé</small></button></div><div id="ca_back_wrap" style="display:none;margin:8px 0"><button type="button" id="ca_back" style="padding:8px 14px;border-radius:10px;border:1px solid #b9c4d4;background:#fff;color:#14213d;font:inherit;font-weight:700;cursor:pointer">‹ Retour aux options</button></div>
@@ -1502,10 +1502,11 @@ function tbl(di,W){
 function output(){
  return `<p class="hint noprint">Pour imprimer ou enregistrer en PDF : menu de l’artefact → Export → PDF.</p>`+blocks().map(W=>tbl(S.dom,W)).join("");
 }
-function msg(t){const m=document.getElementById("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",4500)}
+function msg(t){const m=document.getElementById("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",7000)}
 async function saveF(name,data){try{const d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible ici. Utilisez Export → PDF dans le menu de l’artefact.");return}await d.save({filename:name,data})}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible ("+((e&&e.code)||"erreur")+").")}}
 function pack(o){try{return "SCPLAN1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}catch(e){return ""}}
 function unpack(txt){const m=/SCPLAN1:([A-Za-z0-9+\/=]+)/.exec(txt);if(!m)return null;try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return null}}
+function findPlan(u8){const t=new TextDecoder("latin1").decode(u8);let o=unpack(t);if(o)return o;const re=/<([0-9A-Fa-f\s]{40,})>/g;let m,n=0;while((m=re.exec(t))&&n++<3000){const h=m[1].replace(/\s+/g,"");if(h.length%2)continue;let b="";for(let i=0;i<h.length;i+=2)b+=String.fromCharCode(parseInt(h.substr(i,2),16));o=unpack(b)||unpack(b.replace(/\u0000/g,""));if(o)return o}return null}
 function blankS(real){return {...real,ia:"",ief:"",ecole:"",maitre:"",year:"",cls:"",start:["","",""],data:{},off:{}}}
 function act(a){
  if(a=="word"){
@@ -1513,7 +1514,7 @@ function act(a){
   if(demo)S=blankS(real);
   try{
    const t=blocks().map(W=>tbl(S.dom,W)).join('<br clear="all" style="page-break-before:always">').replace(/⛔ /g,"Sans leçon : ");
-   const pk=pack(S);
+   const pk=pack(real);
    const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Planification</title><meta name="sc-plan" content="'+pk+'"><style>@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1cm}body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:8pt;text-align:center;vertical-align:top}.idn{margin:6px 0}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0;clear:both}tr.band td{background:#e3f1ea;text-align:left}</style></head><body>'+(demo?'<p style="color:#b00020;font-weight:bold">'+window.SC_MSG+'</p>':'')+t+'<p style="display:none;mso-hide:all;font-size:1px;color:#ffffff">'+pk+'</p></body></html>';
    return saveF("planification.doc","\ufeff"+html);
   }finally{S=real}
@@ -1533,14 +1534,14 @@ function act(a){
    const[IL,IR]=idL();doc.setFont("helvetica","bold");doc.setFontSize(9);IL.forEach((t,k)=>doc.text(t,8,8+k*4.5));IR.forEach((t,k)=>doc.text(t,289,8+k*4.5,{align:"right"}));doc.setFontSize(10);doc.text(doc.splitTextToSize(box.querySelector(".ttl").textContent,270),148.5,24,{align:"center"});
    doc.autoTable({html:box.querySelector("table"),startY:28,theme:"grid",styles:{fontStyle:"bold",fontSize:7,cellPadding:1,textColor:0,lineColor:0,lineWidth:.1,halign:"center",valign:"top"},margin:{left:8,right:8,top:12}});
   });
-  try{doc.setProperties({title:"Planification",subject:"Sama classe - planification",keywords:pack(S)})}catch(x){}
+  const pk=pack(real);try{doc.setProperties({title:"Planification",subject:"Sama classe - planification",keywords:pk})}catch(x){}try{doc.addMetadata(pk,"https://sama-classe/plan")}catch(x){}
   const out=doc.output("arraybuffer");
   saveF("planification.pdf",out);
   }finally{S=real}
  }
 }
 const app=document.getElementById("app");
-app.addEventListener("change",e=>{if(e.target.id!="imp"||!e.target.files[0])return;const inp=e.target,f=inp.files[0];const r=new FileReader();r.onload=()=>{try{const u8=new Uint8Array(r.result);let o=unpack(new TextDecoder("latin1").decode(u8));if(!o){try{const j=JSON.parse(new TextDecoder("utf-8").decode(u8).replace(/^\ufeff/,""));if(j&&j.data)o=j}catch(x){}}if(o&&o.data){S=Object.assign(S,o);save();render();msg("Planification reprise : vous pouvez continuer.")}else msg("Fichier non reconnu. Importez le PDF ou le Word téléchargé depuis cette application, sans l’avoir modifié.")}catch(x){msg("Fichier non valide.")}inp.value=""};r.readAsArrayBuffer(f)});
+app.addEventListener("change",e=>{if(e.target.id!="imp"||!e.target.files[0])return;const inp=e.target,f=inp.files[0];const r=new FileReader();r.onload=()=>{try{const u8=new Uint8Array(r.result);let o=findPlan(u8);if(!o){try{const j=JSON.parse(new TextDecoder("utf-8").decode(u8).replace(/^\ufeff/,""));if(j&&j.data)o=j}catch(x){}}if(o&&o.data){S=Object.assign(S,o);save();render();msg("Planification reprise : vous pouvez continuer.")}else{const ex=(f.name.split(".").pop()||"").toLowerCase();msg(ex=="pdf"?"Ce PDF ne contient pas de données de reprise : il a été créé avant la mise à jour ou modifié. Téléchargez de nouveau le PDF depuis Planification, puis importez-le.":ex=="docx"?"Un Word enregistré en .docx ne peut pas être repris. Importez le fichier .doc tel qu’il a été téléchargé.":"Fichier non reconnu. Importez le PDF ou le Word téléchargé depuis cette application, sans l’avoir modifié.")}}catch(x){msg("Fichier non valide.")}inp.value=""};r.readAsArrayBuffer(f)});
 app.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.off!==undefined){S.off[S.trim+"|"+t.dataset.off]=t.value;save();return}
  if(t.dataset.g=="nw")return;
