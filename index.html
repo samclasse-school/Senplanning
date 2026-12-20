@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
+<script>/* Vue « téléphone » sur ordinateur : l'application s'affiche dans une colonne de la largeur d'un téléphone (ajouter ?pc=1 à l'adresse pour désactiver) */
+(function(){try{if(window.top!==window.self||window.innerWidth<700||/[?&]pc=1(&|$)/.test(location.search)||!(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches))return;
+var src=location.href.split("#")[0];
+document.write('<title>Sama classe</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d2747"><link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" href="icon-192-v2.png"><style>html,body{margin:0;height:100%;background:#0c1f3a;overflow:hidden}iframe{display:block;margin:0 auto;border:0;width:100%;max-width:480px;height:100vh;height:100dvh;background:#fff;box-shadow:0 0 40px rgba(0,0,0,.5)}plaintext{display:none}</style><body><iframe id="pcframe" title="Sama classe" allow="clipboard-write; fullscreen" src="'+src.replace(/"/g,"&quot;")+'" onload="try{this.contentWindow.focus()}catch(e){}"></iframe><plaintext>')}catch(e){}})();
+</script>
 <script>var SLS=(function(){var mem={},ok=null,warned=false;
 function test(){if(ok!==null)return ok;try{window.localStorage.setItem("__t","1");window.localStorage.removeItem("__t");ok=true}catch(e){ok=false}return ok}
 function warn(){if(warned)return;warned=true;var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:100;background:#7a1f1f;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:10px 12px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.3)";d.textContent="Stockage du navigateur indisponible : vos données restent ouvertes tant que cette page n’est pas fermée. Évitez de la quitter sans avoir enregistré.";function add(){document.body.appendChild(d)}if(document.body)add();else document.addEventListener("DOMContentLoaded",add)}
