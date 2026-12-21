@@ -903,6 +903,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 </details>
 <details class="card np"><summary><b>Barème et appréciation</b></summary>
 <p style="color:#c62828;font-weight:700;margin:6px 0">⚠️ Barème par défaut : sur 10 (modifiable). Note maximale de chaque ligne ci-dessous.</p><div id="bu_max"></div>
+<label>Ajouter une rubrique (3 maximum)</label><input id="bu_rn" maxlength="40" placeholder="Ex. : Anglais"><div class="bar"><button id="bu_ra" type="button">+ Ajouter la rubrique</button></div><div id="bu_rl"></div>
 <label>Moyenne sur (échelle de l’école)</label><input inputmode="decimal" data-h="echelle" placeholder="10"><p class="mu">Seuils des appréciations (Très satisfaisant, Satisfaisant, Assez satisfaisant, Peu satisfaisant) et seuil d’admission.</p>
 <div class="row r4"><div><label>Très satisf.</label><input inputmode="decimal" data-th="0"></div><div><label>Satisf.</label><input inputmode="decimal" data-th="1"></div><div><label>Assez satisf.</label><input inputmode="decimal" data-th="2"></div><div><label>Peu satisf.</label><input inputmode="decimal" data-th="3"></div></div>
 <label>Admis à partir de</label><input inputmode="decimal" data-adm="1">
@@ -916,7 +917,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <label>Décision de délibération</label><select data-s="dec"><option value="">Automatique (selon la moyenne)</option><option value="A">Admis(e)</option><option value="E">Échec (non admis)</option></select>
 <p class="mu" style="margin:12px 0 0"><b>Notes</b> (virgule ou point accepté ; une ligne vide n’est pas comptée)</p><div id="bu_notes"></div>
 </div>
-<div class="card np"><b>Bulletin</b><div class="bar"><button id="bu_p1">Télécharger le PDF de l’élève</button><button class="sec" id="bu_pa">Télécharger tous les bulletins (PDF)</button><button class="sec" id="bu_nq">Nouveau trimestre (garder les élèves)</button></div><p class="mu" id="bu_m" style="margin:8px 0 0">Le bulletin se met à jour à chaque saisie. Les données restent enregistrées sur cet appareil.</p></div>
+<div class="card np"><b>Bulletin</b><div class="bar"><label style="width:100%">Format du téléchargement<select data-h="fmt"><option value="2">2 bulletins par feuille A4</option><option value="1">1 bulletin par feuille A4</option></select></label><button id="bu_p1">Télécharger le PDF de l’élève</button><button class="sec" id="bu_pa">Télécharger tous les bulletins (PDF)</button><button class="sec" id="bu_nq">Nouveau trimestre (garder les élèves)</button></div><p class="mu" id="bu_m" style="margin:8px 0 0">Le bulletin se met à jour à chaque saisie. Les données restent enregistrées sur cet appareil.</p></div>
 <div class="card np"><b>Classement de la classe</b><p class="mu" style="margin:4px 0 8px">Touche une ligne pour ouvrir le bulletin de l’élève.</p><div id="bu_rk" class="scroll"></div></div>
 <div class="card np" id="bu_sy"><b>📈 Synthèse de l’évaluation de la classe</b><p class="mu" style="margin:4px 0 8px">Calculée automatiquement à chaque saisie.</p><div id="bu_sy_b"></div><div class="bar" style="margin-top:8px"><button id="bu_syp">Télécharger la synthèse (PDF)</button></div><p class="mu" id="bu_sym" style="margin:8px 0 0"></p></div>
 <div class="card np"><b>💾 Sauvegarde et reprise des saisies</b><p class="mu" style="margin:4px 0 8px">Pour retrouver vos notes sur un autre appareil ou après une mise à jour : téléchargez la sauvegarde, puis reprenez-la ici. Vous pouvez aussi reprendre un PDF de bulletins déjà téléchargé : la synthèse se calcule aussitôt.</p><div class="bar"><button class="sec" id="bu_ex">Sauvegarde (.json)</button><button class="sec" id="bu_im">📂 Reprendre un fichier (JSON / PDF)</button><input type="file" id="bu_if" accept=".json,.pdf,application/pdf,application/json" hidden></div><p class="mu" id="bu_imm" style="margin:8px 0 0"></p></div>
@@ -1654,6 +1655,8 @@ const f2=n=>String(Math.round(n*100)/100).replace(".",",");
 const newEl=()=>({no:"",nt:"",nom:"",dn:"",ln:"",g:"",n:{}});
 if(!ST.e.length)ST.e.push(newEl());
 if(ST.cur>=ST.e.length||ST.cur<0)ST.cur=0;
+const NB=L.length;
+function syncL(){L.length=NB;(ST.h.rub||[]).forEach(x=>L.push([x.k,esc(x.n)]))}
 const mxOf=k=>{const m=num(ST.h.max&&ST.h.max[k]);return m==null||m<=0?10:m};
 const echOf=()=>{const v=num(ST.h.echelle);return v==null||v<=0?10:v};
 function calc(el){let s=0,m=0,miss=0;L.forEach(([k])=>{const v=num(el.n[k]);if(v==null){if(k!=="ar")miss++}else{s+=v;m+=mxOf(k)}});return{sum:s,max:m,moy:m?s/m*echOf():null,miss}}
@@ -1685,7 +1688,8 @@ A(10,157,50,24,"ÉDUCATION PHYSIQUE, SPORTIVE ET ARTISTIQUE",{fs:8.5,b:1});
 A(60,157,70,8,"Éducation physique et sportive",{fs:8.5,b:1});A(130,157,70,8,nt("eps"));
 A(60,165,36,16,"Éducation artistique",{fs:8.5,b:1});A(96,165,34,8,"Arts plastiques",{fs:8,b:1});A(130,165,70,8,nt("ap"));A(96,173,34,8,"Éducation musicale",{fs:8,b:1});A(130,173,70,8,nt("em"));
 A(10,181,120,8,"Arabe / LC Comp",{fs:8.5,b:1});A(130,181,70,8,nt("ar"));
-A(10,189,120,8,"Total",{b:1});A(130,189,70,8,c.max?f2(c.sum)+" / "+f2(c.max):"",{b:1});
+const R=ST.h.rub||[],d=8*R.length;R.forEach((x,j)=>{A(10,189+8*j,120,8,x.n,{fs:8.5,b:1});A(130,189+8*j,70,8,nt(x.k))});
+const i0=I.length;A(10,189,120,8,"Total",{b:1});A(130,189,70,8,c.max?f2(c.sum)+" / "+f2(c.max):"",{b:1});
 A(10,197,120,8,"Moyenne",{b:1});A(130,197,70,8,c.moy==null?"":f2(c.moy)+" / "+f2(echOf()),{b:1});
 A(10,205,120,8,"Rang",{b:1});A(130,205,70,8,RK?RK[0]+(RK[0]===1?"er":"e")+" / "+RK[1]:"",{b:1});
 const th=ST.h.seuil.map(num),m=c.moy;
@@ -1697,6 +1701,7 @@ const adm=num(ST.h.adm),dec=el.dec,ok=dec==="A"?true:dec==="E"?false:(m!=null&&m
 A(10,245.5,190,8,"",{});
 A(12,246.5,40,6,"Délibération",{box:0,al:"l",fs:9});A(52,246.5,22,6,"Admis (e)",{box:0,al:"l",fs:9});A(74,247,8,5,shw&&ok?"X":"",{b:1});A(110,246.5,16,6,"échec",{box:0,al:"l",fs:9});A(126,247,8,5,shw&&!ok?"X":"",{b:1});
 A(12,262,50,7,"LE MAÎTRE",{box:0,al:"l",fs:9,u:1,b:1});A(78,262,50,7,"LE DIRECTEUR",{box:0,fs:9,u:1,b:1});A(145,262,50,7,"Parent (e)",{box:0,fs:9,u:1,b:1});
+I.slice(i0).forEach(o=>{o.y=Math.min(o.y+d,278)});
 return I}
 function html(o){const j=o.al==="l"?"flex-start":o.al==="r"?"flex-end":"center";return `<div style="position:absolute;left:${o.x}mm;top:${o.y}mm;width:${o.w}mm;height:${o.h}mm;${o.box?"border:.28mm solid #222;":""}${o.f?"background:"+o.f+";":""}display:flex;align-items:center;justify-content:${j};padding:0 1.2mm;overflow:hidden;font-size:${o.fs}pt;text-align:${o.al==="l"?"left":o.al==="r"?"right":"center"};${o.b?"font-weight:700;":""}${o.it?"font-style:italic;":""}${o.u?"text-decoration:underline;":""}">${esc(o.t)}</div>`}
 const S=t=>String(t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—−]/g,"-").replace(/œ/g,"oe").replace(/Œ/g,"Oe").replace(/…/g,"...").replace(/·/g,"-").replace(/\u00a0/g," ");
@@ -1717,7 +1722,7 @@ doc.setDrawColor(150);doc.setLineWidth(.2);doc.setLineDashPattern([2,2],0);doc.l
 function drawSel(){var cur=ST.cur;var h=ST.e.map(function(e,i){return {e:e,i:i}}).filter(function(o){return (o.e.nom||"").trim()||o.i===cur}).map(function(o){return `<option value="${o.i}">${o.i+1}. ${esc((o.e.nom||"").trim()||"Nouvel élève (nom à saisir)")}</option>`}).join("");$("bu_sel").innerHTML=h;$("bu_sel").value=String(cur)}
 function drawNotes(){const e=ST.e[ST.cur];$("bu_notes").innerHTML=L.map(([k,n])=>`<div class="ln"><label>${n}</label><input inputmode="decimal" data-k="${k}" value="${esc(e.n[k]||"")}"><span class="mu">/ ${f2(mxOf(k))}</span></div>`).join("")}
 function drawForm(){const e=ST.e[ST.cur];document.querySelectorAll("#bu [data-s]").forEach(t=>{t.value=e[t.dataset.s]||""});drawNotes()}
-function drawHead(){document.querySelectorAll("#bu [data-h]").forEach(t=>{const v=ST.h[t.dataset.h];t.value=v==null?"":v});
+function drawHead(){syncL();if(!ST.h.fmt)ST.h.fmt="2";$("bu_rl").innerHTML=(ST.h.rub||[]).map((x,i)=>`<div class="bar"><span>${esc(x.n)}</span><button type="button" class="sec" data-rd="${i}">Retirer</button></div>`).join("");document.querySelectorAll("#bu [data-h]").forEach(t=>{const v=ST.h[t.dataset.h];t.value=v==null?"":v});
 $("bu_max").innerHTML=L.map(([k,n])=>`<div class="ln"><label>${n}</label><input inputmode="decimal" data-max="${k}" value="${esc((ST.h.max||{})[k]||"")}" placeholder="10"><span></span></div>`).join("");
 document.querySelectorAll("#bu [data-th]").forEach(t=>{t.value=ST.h.seuil[+t.dataset.th]});document.querySelector("#bu [data-adm]").value=ST.h.adm;$("bu_dh").open=!ST.h.ecole}
 function fit(){const w=$("bu_pw").clientWidth;if(!w)return;const s=Math.min(1,w/(210*3.7795));$("bu_pv").style.transform="scale("+s+")";$("bu_pw").style.height=(285*3.7795*s)+"px"}
@@ -1725,6 +1730,8 @@ function rankList(){const R=ST.e.map((e,i)=>({i,nom:e.nom||"(sans nom)",m:calc(e
 $("bu_rk").innerHTML="<table><tr><th>Rang</th><th>Élève</th><th>Moyenne</th></tr>"+R.map(x=>`<tr data-i="${x.i}"><td>${x.r?x.r[0]+(x.r[0]===1?"er":"e"):"–"}</td><td>${esc(x.nom)}</td><td>${x.m==null?"–":f2(x.m)+" / "+f2(echOf())}</td></tr>`).join("")+"</table>"}
 $("bu_rk").addEventListener("click",e=>{const tr=e.target.closest("tr[data-i]");if(tr){ST.cur=+tr.dataset.i;drawSel();drawForm();prev();save()}});
 function prev(){$("bu_pv").innerHTML=lay(ST.cur).map(html).join("");fit();rankList();try{synth()}catch(x){}}
+$("bu_ra").onclick=()=>{const n=$("bu_rn").value.trim(),R=ST.h.rub||[];if(!n)return;if(R.length>=3){alert("3 rubriques ajoutées au maximum.");return}ST.h.rub=R.concat({k:"x"+Date.now(),n});$("bu_rn").value="";drawHead();drawNotes();prev();save()};
+$("bu_rl").onclick=e=>{const b=e.target.closest("[data-rd]");if(!b||!confirm("Retirer cette rubrique et ses notes ?"))return;const x=ST.h.rub.splice(+b.dataset.rd,1)[0];ST.e.forEach(el=>{delete el.n[x.k]});if(ST.h.max)delete ST.h.max[x.k];drawHead();drawNotes();prev();save()};
 $("bu").addEventListener("input",e=>{const t=e.target,d=t.dataset;
 if(d.h!==undefined)ST.h[d.h]=t.value;
 else if(d.max!==undefined){ST.h.max=ST.h.max||{};ST.h.max[d.max]=t.value;drawNotes()}
@@ -1746,8 +1753,8 @@ const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/
 async function dl(all,ST){if(window.SC_DEMO&&window.SC_DEMO()){ST={h:Object.assign({},ST.h,{ecole:"",maitre:"",classe:"",annee:"",ing:"",inf:"",pg:"",pf:""}),e:(ST.e||[]).map(window.scBlank),cur:0}}const m=$("bu_m");const d=await claude.use("downloads");
 if(!d){m.textContent="Le téléchargement n’est pas disponible dans cette vue.";return}
 try{const J=window.jspdf;if(!(J&&J.jsPDF)){m.textContent="Le module PDF n’a pas pu se charger (connexion ?).";return}
-m.textContent="Préparation du PDF…";const doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
-const idx=all?ST.e.map((_,i)=>i):[ST.cur];for(let k=0;k<idx.length;k+=2){if(k)doc.addPage();drawSheet(doc,idx.slice(k,k+2))}
+m.textContent="Préparation du PDF…";const doc=new J.jsPDF({orientation:ST.h.fmt==="1"?"portrait":"landscape",unit:"mm",format:"a4"});syncL();
+const idx=all?ST.e.map((_,i)=>i):[ST.cur];const p=ST.h.fmt==="1"?1:2;for(let k=0;k<idx.length;k+=p){if(k)doc.addPage();if(p===1)drawPage(doc,lay(idx[k]),0,6);else drawSheet(doc,idx.slice(k,k+2))}
 const nom=all?"bulletins_"+(ST.h.classe||"classe"):"bulletin_"+(ST.e[ST.cur].nom||"eleve");
 try{doc.setProperties({title:"Bulletins de notes",subject:"Sama classe - bulletins",keywords:packB(ST)})}catch(x){}
 await d.save({filename:slug(nom)+".pdf",data:doc.output("blob")});m.textContent="PDF prêt : "+slug(nom)+".pdf (2 bulletins par feuille A4)"}
