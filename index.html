@@ -3160,7 +3160,7 @@ $("fi_rst").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";
 b.dataset.c="";b.textContent="🗑️ Tout effacer";S=blank();save();form();prev();msg("")};
 /* Génération automatique (Firebase AI Logic, niveau gratuit) */
 var IA=["gemini-3.1-flash-lite","gemini-4-hydrogen"];
-function iaModele(){var u="https://www.gstatic.com/firebasejs/12.4.0/firebase-";return Promise.all([import(u+"app.js"),import(u+"ai.js")]).then(function(m){var A=m[0],I=m[1],app=A.getApps().filter(function(a){return a.name==="ia"})[0]||A.initializeApp(firebase.app().options,"ia"),ai=I.getAI(app,{backend:new I.GoogleAIBackend()});return function(n){return I.getGenerativeModel(ai,{model:n,generationConfig:{responseMimeType:"application/json"}})}})}
+function iaModele(){var u="https://www.gstatic.com/firebasejs/12.4.0/firebase-";var key=window.SC_APPCHECK_KEY||"";return Promise.all([import(u+"app.js"),import(u+"ai.js"),key?import(u+"app-check.js"):null]).then(function(m){var A=m[0],I=m[1],C=m[2],app=A.getApps().filter(function(a){return a.name==="ia"})[0]||A.initializeApp(firebase.app().options,"ia");if(C){try{C.initializeAppCheck(app,{provider:new C.ReCaptchaEnterpriseProvider(key),isTokenAutoRefreshEnabled:true})}catch(e){}}var ai=I.getAI(app,{backend:new I.GoogleAIBackend()});return function(n){return I.getGenerativeModel(ai,{model:n,generationConfig:{responseMimeType:"application/json"}})}})}
 window.scFicheApi={blank:function(){return blank()},html:function(d){return html(d)},pdf:function(d){return pdf(d)},NIV:function(){return NIV},DISC:function(){return DISC},PH:function(){return PH},ia:function(q){return iaModele().then(function(mk){var essai=function(i){return mk(IA[i]).generateContent(q).catch(function(e){if(i+1<IA.length)return essai(i+1);throw e})};return essai(0)}).then(function(res){return res.response.text()})}};
 $("fi_ia").onclick=function(){var b=$("fi_ia"),m=$("fi_iam"),jour="sc_ia_"+new Date().toISOString().slice(0,10),n=0;
 if(!String(S.titre||"").trim()){m.textContent="Saisissez d’abord le titre de la leçon.";return}
@@ -4807,6 +4807,7 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
 function check(){if(!/^http/.test(location.protocol))return Promise.resolve();return fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var v=r.ok&&(r.headers.get("etag")||r.headers.get("last-modified"));if(!v)return;if(!first)first=v;else if(v!==first)neuf=true}).catch(function(){})}
 check();setInterval(check,5*60*1000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){cache=Date.now();return}var long=cache&&Date.now()-cache>60000;check().then(function(){var a=document.activeElement;if(neuf&&long&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))location.reload()})})})();</script>
+<script>window.SC_APPCHECK_KEY="6Ldto00uAAAAAM8TPP6-_rJ7MNQmqEAP4Xy-yAVT";</script>
 <script id="fg-js">
 (function(){
  var A=window.scFicheApi; if(!A)return;
