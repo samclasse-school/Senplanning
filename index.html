@@ -843,6 +843,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div id="fi" class="pane"><main>
 <h1>✍️ Rédiger une fiche</h1>
 <p class="sub">Remplis les champs : la fiche se construit en dessous. Ton travail est enregistré automatiquement sur cet appareil.</p>
+<div class="card noprint"><button id="fi_ia" type="button">✨ Générer la fiche automatiquement</button><p class="note" id="fi_iam">Choisissez la classe, la discipline et le titre, puis générez. Relisez toujours la fiche.</p></div>
 <div id="fi_form"></div>
 <h2>Aperçu de la fiche</h2>
 <div class="scroll"><div class="fiche" id="fi_prev"></div></div>
@@ -3120,6 +3121,21 @@ $("fi_pdf").onclick=function(){pdf(S)};
 $("fi_keep").onclick=function(){HS.unshift({t:Date.now(),d:JSON.parse(JSON.stringify(S))});HS=HS.slice(0,30);hsave();hdraw();msg("Fiche gardée dans l’historique.")};
 $("fi_rst").onclick=function(){var b=this;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer l’effacement";setTimeout(function(){b.dataset.c="";b.textContent="🗑️ Tout effacer"},3500);return}
 b.dataset.c="";b.textContent="🗑️ Tout effacer";S=blank();save();form();prev();msg("")};
+/* Génération automatique (Firebase AI Logic, niveau gratuit) */
+var IA=["gemini-3.1-flash-lite","gemini-4-hydrogen"];
+function iaModele(){var u="https://www.gstatic.com/firebasejs/12.4.0/firebase-";return Promise.all([import(u+"app.js"),import(u+"ai.js")]).then(function(m){var A=m[0],I=m[1],app=A.getApps().filter(function(a){return a.name==="ia"})[0]||A.initializeApp(firebase.app().options,"ia"),ai=I.getAI(app,{backend:new I.GoogleAIBackend()});return function(n){return I.getGenerativeModel(ai,{model:n,generationConfig:{responseMimeType:"application/json"}})}})}
+$("fi_ia").onclick=function(){var b=$("fi_ia"),m=$("fi_iam"),jour="sc_ia_"+new Date().toISOString().slice(0,10),n=0;
+if(!String(S.titre||"").trim()){m.textContent="Saisissez d’abord le titre de la leçon.";return}
+try{n=+localStorage.getItem(jour)||0}catch(x){}
+if(n>=3){m.textContent="Limite de 3 générations par jour atteinte.";return}
+if((S.comp||S.obj||S.ph.some(function(p){return p.m||p.e}))&&!confirm("Remplacer les compétences, objectifs et activités déjà saisis ?"))return;
+var q="Tu es un instituteur au Sénégal. Rédige en français une fiche de leçon (approche par compétences). Classe : "+S.niv+". Discipline : "+[S.disc,S.sd].join(" ")+". Titre : "+S.titre+". Réponds uniquement en JSON : {comp,obj,pre,mat,ev,ph:[{m,e}]}, toutes les valeurs en texte. comp = compétence de base, obj = objectif spécifique, pre = prérequis, mat = matériel, ev = évaluation, m = activités du maître, e = activités des élèves. ph contient exactement une entrée par étape, dans cet ordre : "+S.ph.map(function(p){return p.n}).join(", ")+".";
+b.disabled=true;m.textContent="Génération en cours…";
+iaModele().then(function(mk){var essai=function(i){return mk(IA[i]).generateContent(q).catch(function(e){if(i+1<IA.length)return essai(i+1);throw e})};return essai(0)}).then(function(res){
+var o=JSON.parse(res.response.text());["comp","obj","pre","mat","ev"].forEach(function(k){if(o[k])S[k]=String(o[k])});
+(o.ph||[]).forEach(function(x,i){if(S.ph[i]){S.ph[i].m=String(x.m||"");S.ph[i].e=String(x.e||"")}});
+try{localStorage.setItem(jour,String(n+1))}catch(x){}save();form();prev();m.textContent="Fiche générée. Relisez-la et corrigez-la avant de l’utiliser."
+}).catch(function(e){console.error(e);m.textContent="Génération impossible : "+String((e&&e.message)||e).slice(0,200)}).then(function(){b.disabled=false})};
 $("fi_hist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
 if(d.o!=null){S=Object.assign(blank(),JSON.parse(JSON.stringify(HS[+d.o].d)));save();form();prev();msg("Fiche rouverte : tu peux la modifier.");window.scrollTo(0,0)}
 else if(d.p!=null)pdf(HS[+d.p].d);
