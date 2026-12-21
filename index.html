@@ -375,6 +375,7 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 </style>
 <div id="ad"><div class="bx"><h1>Administration</h1><p class="s">Abonnements Sama classe</p>
 <button id="ad_x" class="pw-lk" type="button">← Retour à l’application</button>
+<h2>Derniers clics sur « Payer »</h2><div id="ad_p"></div>
 <h2>Abonnés</h2><div id="ad_s"></div>
 <h2>Codes d’activation</h2>
 <div style="display:flex;gap:6px"><select id="ad_cp" style="flex:1"><option value="mensuel">Mensuel</option><option value="trimestre">Trimestriel</option><option value="annuel">Annuel</option></select><input id="ad_n" type="number" min="1" max="20" value="5" style="width:80px"></div>
@@ -443,8 +444,9 @@ g("pw_ok").onchange=function(){if(this.checked){g("pw_okm").style.display="none"
 function setPlan(p){plan=p;g("pw_1").className=p==="mensuel"?"on":"";g("pw_m").className=p==="trimestre"?"on":"";g("pw_a").className=p==="annuel"?"on":"";g("pw_n").textContent="Montant à saisir : "+PAY[p].prix;g("pw_feat").innerHTML=featHtml(p);g("pw_ok").checked=false;var l=PAY[p].lien;g("pw_w").href=l.indexOf("REMPLACER")===0?"#":l;var w=PAY.contact,dn=(user&&user.displayName)||"",i=dn.indexOf(" – "),nm=i<0?dn:dn.slice(0,i);g("pw_wa").href=w.indexOf("REMPLACER")===0?"#":"https://wa.me/"+w+"?text="+encodeURIComponent("Bonjour, j’ai payé l’abonnement Sama classe ("+lb(p)+", "+PAY[p].prix+").\nNom : "+nm+"\nE-mail : "+((user&&user.email)||"")+"\nUID : "+((user&&user.uid)||"")+"\nJe joins la preuve de paiement.")}
 g("pw_1").textContent="Mensuel\n"+PAY.mensuel.prix;g("pw_m").textContent="Trimestriel\n"+PAY.trimestre.prix;g("pw_a").textContent="Annuel\n"+PAY.annuel.prix;
 g("pw_1").onclick=function(){setPlan("mensuel")};g("pw_m").onclick=function(){setPlan("trimestre")};g("pw_a").onclick=function(){setPlan("annuel")};
-g("pw_w").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();okWarn("Cochez d’abord la case « J’ai lu et approuvé » pour pouvoir payer.");return}if(PAY[plan].lien.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Lien de paiement non configuré.")}else{msg("pw_e","");payToast();payPend=true}};
+g("pw_w").onclick=function(e){if(!g("pw_ok").checked){e.preventDefault();okWarn("Cochez d’abord la case « J’ai lu et approuvé » pour pouvoir payer.");return}if(PAY[plan].lien.indexOf("REMPLACER")===0){e.preventDefault();msg("pw_e","Lien de paiement non configuré.")}else{msg("pw_e","");payToast();payPend=true;logPay()}};
 var payPend=false,payTm=0;
+function logPay(){try{if(!user||isAdmin())return;var dn=user.displayName||"",i=dn.indexOf(" – ");getDb().then(function(d){return d.collection("clics_paiement").doc(user.uid).set({nom:i<0?dn:dn.slice(0,i),ecole:i<0?"":dn.slice(i+3),email:user.email||"",plan:plan,date:ts()},{merge:true})}).catch(function(){})}catch(x){}}
 function payToast(){var t=document.getElementById("pay_toast");if(!t){t=document.createElement("div");t.id="pay_toast";t.setAttribute("role","status");t.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:#0d2747;color:#fff;padding:14px 16px;border-radius:12px;font:700 15px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.35);opacity:0;transition:opacity .25s;pointer-events:none";t.textContent="✅ Après votre paiement, envoyez la preuve de paiement sur WhatsApp pour recevoir votre code.";document.body.appendChild(t)}
 t.style.opacity="1";clearTimeout(payTm);payTm=setTimeout(function(){t.style.opacity="0"},7000)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&payPend){payPend=false;payToast()}});
@@ -561,7 +563,10 @@ if(info){if(info.nom)data.nom=info.nom;if(info.email)data.email=info.email;if(in
 var b=DB().batch();b.set(DB().collection("abonnements").doc(uid),data,{merge:true});
 return b.commit().then(function(){return f})})}
 function btn(t,fn,o){var b=el("button",o?"o":null,t);b.type="button";b.onclick=function(){b.disabled=true;Promise.resolve(fn()).then(function(){loadAd()}).catch(function(e){msg("ad_e","Erreur ("+((e&&e.code)||"inconnue")+").")})};return b}
+function dh(d){return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}
+function loadPay(){var P=g("ad_p");if(!P)return;getDb().then(function(d){return d.collection("clics_paiement").orderBy("date","desc").limit(2).get()}).then(function(sn){P.textContent="";if(sn.empty){P.appendChild(el("p","s","Aucun clic enregistré pour le moment."));return}sn.forEach(function(x){var v=x.data(),c=el("div","ad-c"),d=td(v.date);c.appendChild(el("b",null,v.nom||"(sans nom)"));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")+" · UID "+x.id));c.appendChild(el("div",null,(v.plan?lb(v.plan)+" · ":"")+(d?dh(d):"")));P.appendChild(c)})}).catch(function(e){P.textContent="Lecture impossible ("+((e&&e.code)||"erreur")+"). Ajoutez la règle Firestore pour clics_paiement."})}
 function loadAd(){
+loadPay();
 msg("ad_e","");
 getDb().then(function(d){return Promise.all([d.collection("abonnements").get(),d.collection("codes").get(),d.collection("profils").get().catch(function(){return null})])}).then(function(r){var PROF={};if(r[2])r[2].forEach(function(x){PROF[x.id]=x.data()});
 var S=g("ad_s");S.textContent="";
