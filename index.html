@@ -376,6 +376,7 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 <div id="ad"><div class="bx"><h1>Administration</h1><p class="s">Abonnements Sama classe</p>
 <button id="ad_x" class="pw-lk" type="button">← Retour à l’application</button>
 <h2>Derniers clics sur « Payer »</h2><div id="ad_p"></div>
+<h2>Tous les inscrits</h2><div id="ad_u"></div>
 <h2>Abonnés</h2><div id="ad_s"></div>
 <h2>Codes d’activation</h2>
 <div style="display:flex;gap:6px"><select id="ad_cp" style="flex:1"><option value="mensuel">Mensuel</option><option value="trimestre">Trimestriel</option><option value="annuel">Annuel</option></select><input id="ad_n" type="number" min="1" max="20" value="5" style="width:80px"></div>
@@ -581,6 +582,12 @@ bx.appendChild(btn("+1 mois",function(){return activate(x.id,"mensuel",null,fals
 bx.appendChild(btn("+1 an",function(){return activate(x.id,"annuel",null,false)}));
 bx.appendChild(btn("Retirer",function(){if(!confirm("Retirer cet abonnement ?"))return;return DB().collection("abonnements").doc(x.id).delete()},1));
 c.appendChild(bx);S.appendChild(c)});
+var U=g("ad_u");U.textContent="";var AB={},PL=[];A.forEach(function(x){AB[x.id]=1});if(r[2])r[2].forEach(function(x){PL.push({id:x.id,v:x.data()})});A.forEach(function(x){if(!PROF[x.id])PL.push({id:x.id,v:x.v})});
+PL.sort(function(a,b){var x=td(a.v.maj),y=td(b.v.maj);return (y?y.getTime():0)-(x?x.getTime():0)});
+var qi=el("input");qi.type="search";qi.placeholder="Rechercher (nom, école, e-mail)";qi.style.cssText="width:100%;box-sizing:border-box;margin:6px 0;padding:8px;font:inherit";
+var ct=el("p","s"),ls=el("div");
+function dr(){var t=qi.value.trim().toLowerCase(),n=0;ls.textContent="";PL.forEach(function(x){var v=x.v,h=((v.nom||"")+" "+(v.ecole||"")+" "+(v.email||"")).toLowerCase();if(t&&h.indexOf(t)<0)return;n++;var c=el("div","ad-c");c.appendChild(el("b",null,(v.nom||"(sans nom)")+(AB[x.id]?" ✅ abonné":"")));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")));ls.appendChild(c)});ct.textContent=n+" inscrit(s) affiché(s) sur "+PL.length}
+qi.oninput=dr;U.appendChild(qi);U.appendChild(ct);U.appendChild(ls);dr();
 var C=g("ad_c");C.textContent="";var K=[],NM={};r[1].forEach(function(x){K.push({id:x.id,v:x.data()})});A.forEach(function(x){NM[x.id]=x.v.nom||x.id});
 function tc(x){var d=td(x.v.utilise_le)||td(x.v.cree);return d?d.getTime():0}
 K.sort(function(a,b){return tc(b)-tc(a)});
