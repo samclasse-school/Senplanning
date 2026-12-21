@@ -512,7 +512,7 @@ document.addEventListener("click",function(e){
  var n=niveau();
  if(n===0)return; /* aperçu : sans abonnement on peut ouvrir la rubrique (documents vierges) */
  if(n>=2)return;
- if(n===1&&(id==="bu"||id==="ca"||id==="fi"))return;
+ if(n===1&&(id==="bu"||id==="ca"||id==="fi"||id==="fg"))return;
  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
  setPlan(n===1?"trimestre":"mensuel");try{sessionStorage.setItem("sc_pw","1")}catch(x){}ouvrir();
  g("pw_p").textContent=n===1?"Votre formule mensuelle donne accès aux bulletins. Pour cette rubrique, choisissez la formule trimestrielle ou annuelle.":"Cette rubrique est réservée aux abonnés. Les guides, présences, ressources, exemplaires de fiche, documentation, emplois du temps, liens précieux, compresseur, épreuves et examens restent gratuits.";
@@ -843,7 +843,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div id="fi" class="pane"><main>
 <h1>✍️ Rédiger une fiche</h1>
 <p class="sub">Remplis les champs : la fiche se construit en dessous. Ton travail est enregistré automatiquement sur cet appareil.</p>
-<div class="card noprint"><button id="fi_ia" type="button">✨ Générer la fiche automatiquement</button><p class="note" id="fi_iam">Choisissez la classe, la discipline et le titre, puis générez. Relisez toujours la fiche.</p></div>
+<div class="card noprint" style="display:none"><button id="fi_ia" type="button">✨ Générer la fiche automatiquement</button><p class="note" id="fi_iam">Choisissez la classe, la discipline et le titre, puis générez. Relisez toujours la fiche.</p></div>
 <div id="fi_form"></div>
 <h2>Aperçu de la fiche</h2>
 <div class="scroll"><div class="fiche" id="fi_prev"></div></div>
@@ -852,6 +852,22 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div class="card noprint"><h2 style="margin-top:0">📚 Historique des fiches</h2><div id="fi_hist"></div></div>
 </main></div>
 
+<div id="fg" class="pane"><main>
+<h1>✨ Fiche automatique</h1>
+<p class="sub">Remplis les trois champs obligatoires. La fiche est construite à partir des guides, des exemplaires de fiche, des ressources et des documents de l’application. Relis toujours la fiche avant de l’utiliser.</p>
+<div class="card noprint">
+<div class="row"><div><label>Classe</label><select id="fg_niv"></select></div><div><label>Discipline</label><select id="fg_disc"></select></div></div>
+<div><label>Guide *</label><select id="fg_guide"></select></div><div><label>Leçon ou semaine du guide *</label><select id="fg_lec"></select></div>
+<div><label>Activité *</label><textarea id="fg_sd" rows="2"></textarea></div>
+<div><label>Contenu *</label><textarea id="fg_contenu" rows="3"></textarea></div>
+<div><label>Objectif de séance *</label><textarea id="fg_objs" rows="2"></textarea></div>
+<button id="fg_go" type="button">✨ Générer la fiche</button>
+<p class="note" id="fg_m"></p>
+</div>
+<h2>Aperçu de la fiche</h2>
+<div class="scroll"><div class="fiche" id="fg_prev"></div></div>
+<div class="bar noprint"><button id="fg_pdf" type="button">📄 Télécharger le PDF</button></div>
+</main></div>
 <div id="pr" class="pane"><main>
 <h1>👤 Mon profil</h1>
 <div id="pr_off" class="card" style="display:none">La connexion n’est pas activée sur cette version : aucun profil à afficher.</div>
@@ -954,7 +970,7 @@ if(x.t.indexOf("pdf")>=0&&window.__pdfV){URL.revokeObjectURL(url);window.__pdfV(
 if(x.t.indexOf("pdf")<0)l.download=n;else l.target="_blank";
 document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000)}catch(err){alert("Impossible d’ouvrir ce document.")}});
 })();</script></div></main></div>
-<div id="fs" class="pane"><main><h1>📄 Fiches</h1><p class="cap">Exemplaires de fiche et rédaction de fiche.</p><details class="au_v" data-go2="fx"><summary>📄 Exemplaires de fiche</summary><div class="ix" data-go2="fx" style="cursor:pointer"><span>Ouvrir les exemplaires de fiche</span><b>›</b></div></details><details class="au_v" data-go2="fi"><summary>✍️ Rédiger une fiche</summary><div class="ix" data-go2="fi" style="cursor:pointer"><span>Ouvrir la rédaction de fiche</span><b>›</b></div></details></main></div>
+<div id="fs" class="pane"><main><h1>📄 Fiches</h1><p class="cap">Exemplaires de fiche et rédaction de fiche.</p><details class="au_v" data-go2="fx"><summary>📄 Exemplaires de fiche</summary><div class="ix" data-go2="fx" style="cursor:pointer"><span>Ouvrir les exemplaires de fiche</span><b>›</b></div></details><details class="au_v" data-go2="fi"><summary>✍️ Rédiger une fiche</summary><div class="ix" data-go2="fi" style="cursor:pointer"><span>Ouvrir la rédaction de fiche</span><b>›</b></div></details><details class="au_v" data-go2="fg"><summary>✨ Fiche automatique</summary></details></main></div>
 <div id="fx" class="pane"><main>
 <h1>📄 Exemplaires de fiche</h1>
 <p class="cap">Choisis l’étape pour afficher les exemplaires de fiche correspondants.</p>
@@ -1232,6 +1248,7 @@ box.addEventListener("click",function(e){var b=e.target.closest(".lp_cp");if(!b)
 </div>
 <script>
 (function(){
+window.SC_RES=function(){return R};
 var R=[
 ["Album de lecture CE1 – CE2","Textes de lecture pour les classes de CE1 et de CE2.","Album_de_lecture_CE1_CE2.pdf","94 pages · 3,2 Mo"],
 ["Album de lecture CM1 – CM2","Textes de lecture pour les classes de CM1 et de CM2.","Album_de_lecture_CM1_CM2.pdf","192 pages · 5,6 Mo"]
@@ -1932,6 +1949,7 @@ $("gd_sub").innerHTML=GUIDES.map(function(x,k){if(x.grp!==SCOPE)return"";return 
 $("gd_desc").textContent=g.desc;
 $("gd_toc").innerHTML=gdTocHtml(g.toc);if(!g.toc.length)gdAutoToc(g);
 $("gd_n").value="";var gj=document.querySelector("#gd .gjump");if(gj)gj.style.display="";showRes()}
+window.SC_GUIDES=function(){return GUIDES};
 var GUIDES=[
 {grp:"ep",name:"Guide 2ème étape",file:"guide.pdf",N:368,key:"guide_last",toc:T,desc:"2ème étape CE1 – CE2. Touche un titre du sommaire pour ouvrir la page."},
 {grp:"ep",name:"Guide 3ème étape",file:"guide2.pdf",N:400,key:"guide2_last",toc:[[0,"Préface",5],[0,"Sommaire",7],[0,"Introduction",9],[1,"Les éléments de base de l’APC",16],[1,"L’évaluation et la remédiation",27],[1,"De la remédiation",42],[0,"Domaine : Langue et communication",49],[1,"Schéma intégrateur",51],[1,"Planification des apprentissages au CM1",54],[1,"Sous-domaine 1 : Communication orale",65],[1,"Sous-domaine 2 : Communication écrite – Lecture",86],[1,"Sous-domaine 2 : Production d’écrits",123],[0,"Domaine : Mathématiques",169],[1,"A. Activités numériques",178],[1,"B. Activités géométriques",195],[1,"C. Activités de mesure",206],[1,"D. Résolution de problèmes",223],[0,"Domaine : Éducation à la science et à la vie sociale",237],[1,"Schéma intégrateur",239],[1,"Tableau de compétences",240],[1,"Sous-domaine 1 : Découverte du monde",249],[2,"Histoire",251],[2,"Géographie",265],[2,"Initiation scientifique et technologique",277],[1,"Sous-domaine 2 : Éducation au développement durable",296],[2,"Vivre dans son milieu",298],[2,"Vivre ensemble",312],[0,"Domaine : Éducation physique, sportive et artistique",333],[1,"Schéma intégrateur",334],[1,"Tableau de planification annuelle",341],[1,"Sous-domaine 1 : Éducation physique et sportive",345],[1,"Sous-domaine 2 : Éducation artistique",358],[2,"Arts plastiques",358],[2,"Éducation musicale",368],[2,"Arts scéniques",380],[0,"Modèle de planification des apprentissages",392]],desc:"3ème étape CM1 – CM2. Touche un titre du sommaire pour ouvrir la page."},
@@ -2238,7 +2256,9 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
    Les fichiers sont à placer dans le dépôt GitHub, à côté de index.html.
    Exemple fiches : FICHES.e2 = [{t:"Fiche de lecture – CE1",f:"fiches/lecture-ce1.pdf"}]
    Exemple documents : DOCS = [{c:"Rentrée",t:"Liste de classe",f:"docs/liste.pdf"}]  (c = catégorie, facultatif) */
+window.SC_FICHES=function(){return FICHES};
 var FICHES={e1:[{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"EPS – Hébertisme, CP (1re étape) : fiche de séance",f:"Fiche_hebertisme_CP.pdf"},{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Fiches de lecture – 2e et 3e étapes",f:"Fiches_lecture_2e_et_3e_etape.docx"},{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"Fiche de lecture innovante – CE1 à CM2",f:"Fiche_Lecture_Inovante_CE1_CE2_CM1_CM2.docx"},{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"},{t:"Conjugaison (CE2) : fiches de conjugaison",f:"conjugaison_CE2.pdf"},{t:"Vocabulaire (CE2) : fiches de vocabulaire",f:"vocabulaire_CE2.pdf"},{t:"Grammaire (CE2) : fiches de grammaire",f:"grammaire_CE2.pdf"},{t:"Orthographe (CE1) : homophones ou/où et a/à, accord sujet-verbe",f:"orthographe_CE1.pdf"},{t:"Production d’écrits (CE2) : texte poétique",f:"production_ecrits_CE2.pdf"}],e3:[{t:"Fiches de lecture – 2e et 3e étapes",f:"Fiches_lecture_2e_et_3e_etape.docx"},{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"Fiche de lecture innovante – CE1 à CM2",f:"Fiche_Lecture_Inovante_CE1_CE2_CM1_CM2.docx"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Français : Conjugaison (CM1 – CM2)",f:"conjugaison_CM1_CM2.pdf"},{t:"Français : Grammaire (CM1 – CM2)",f:"grammaire_CM1_CM2.pdf"},{t:"Français : Orthographe (CM1 – CM2)",f:"orthographe_CM1_CM2.pdf"},{t:"Français : Vocabulaire (CM1 – CM2)",f:"vocabulaire_CM1_CM2.pdf"},{t:"Français : Production d’écrits (CM1 – CM2)",f:"production_ecrits_CM1_CM2.pdf"},{t:"Mathématiques : Activités de mesure (CM1 – CM2)",f:"mesure_CM1_CM2.pdf"},{t:"Mathématiques : Géométrie (CM1 – CM2)",f:"geometrie_CM1_CM2.pdf"},{t:"Mathématiques : Résolution de problèmes (CM1 – CM2)",f:"resolution_problemes_CM1_CM2.pdf"},{t:"Histoire (CM2)",f:"histoire_CM2.docx"},{t:"Géographie (CM1 – CM2)",f:"geographie_CM1_CM2.pdf"},{t:"IST (document 1) (CM1 – CM2)",f:"ist_1_CM1_CM2.pdf"},{t:"IST (document 2) (CM1 – CM2)",f:"ist_2_CM1_CM2.pdf"},{t:"Vivre dans son milieu (CM1 – CM2)",f:"vivre_dans_son_milieu_CM1_CM2.pdf"},{t:"Vivre ensemble (CM1 – CM2)",f:"vivre_ensemble_CM1_CM2.pdf"}]};
+window.SC_DOCS=function(){return DOCS};
 var DOCS=[{c:"Affichage réglementaire",t:"Affichage réglementaire : liste nominative, emploi du temps, règlement intérieur, tableaux",f:"Affichage_reglementaire.pdf"}];
 /* =============================== */
 var ET=[["e1","1ère étape","CI – CP"],["e2","2ème étape","CE1 – CE2"],["e3","3ème étape","CM1 – CM2"]];
@@ -2274,10 +2294,10 @@ drawFx();drawDa();
 {id:"lp",label:"🔗 Liens précieux",title:"Liens précieux"},
 {id:"rs",label:"📚 Ressources",title:"Ressources"},
 {id:"dm",label:"✉️ Demandes administratives",title:"Demandes administratives"},
-{id:"au",label:"📂 Autres",title:"Autres"},{id:"fs",label:"📄 Fiches",title:"Fiches"},{id:"ax",label:"🗂️ Administratif",title:"Administratif"},{id:"pr",label:null,title:"Mon profil"}
+{id:"au",label:"📂 Autres",title:"Autres"},{id:"fg",label:"✨ Fiche automatique",title:"Fiche automatique"},{id:"fs",label:"📄 Fiches",title:"Fiches"},{id:"ax",label:"🗂️ Administratif",title:"Administratif"},{id:"pr",label:null,title:"Mon profil"}
 ];
 function titleOf(id){var t=TABS.find(function(x){return x.id===id});return t?t.title:"SAMA CLASSE"}
-document.getElementById("dtabs").innerHTML=TABS.filter(function(t){return t.label}).map(function(t){var cache=/^(fx|fi|da|dm|cz|lp|et|au)$/.test(t.id);return '<button class="tb'+(t.id==="db"?" on":"")+'" data-t="'+t.id+'"'+(t.pane?' data-pane="'+t.pane+'"':"")+(cache?' style="display:none"':"")+' type="button">'+t.label+"</button>"}).join("");
+document.getElementById("dtabs").innerHTML=TABS.filter(function(t){return t.label}).map(function(t){var cache=/^(fx|fi|da|dm|cz|lp|et|au|fg)$/.test(t.id);return '<button class="tb'+(t.id==="db"?" on":"")+'" data-t="'+t.id+'"'+(t.pane?' data-pane="'+t.pane+'"':"")+(cache?' style="display:none"':"")+' type="button">'+t.label+"</button>"}).join("");
 const mb=document.getElementById("mb"),dr=document.getElementById("dr"),ov=document.getElementById("ov"),mt=document.getElementById("mt");
 const closeM=()=>{dr.classList.remove("o");ov.classList.remove("o");mb.setAttribute("aria-expanded","false");dr.setAttribute("aria-hidden","true")};
 mb.onclick=()=>{const o=!dr.classList.contains("o");dr.classList.toggle("o",o);ov.classList.toggle("o",o);mb.setAttribute("aria-expanded",String(o));dr.setAttribute("aria-hidden",String(!o))};
@@ -3124,6 +3144,7 @@ b.dataset.c="";b.textContent="🗑️ Tout effacer";S=blank();save();form();prev
 /* Génération automatique (Firebase AI Logic, niveau gratuit) */
 var IA=["gemini-3.1-flash-lite","gemini-4-hydrogen"];
 function iaModele(){var u="https://www.gstatic.com/firebasejs/12.4.0/firebase-";return Promise.all([import(u+"app.js"),import(u+"ai.js")]).then(function(m){var A=m[0],I=m[1],app=A.getApps().filter(function(a){return a.name==="ia"})[0]||A.initializeApp(firebase.app().options,"ia"),ai=I.getAI(app,{backend:new I.GoogleAIBackend()});return function(n){return I.getGenerativeModel(ai,{model:n,generationConfig:{responseMimeType:"application/json"}})}})}
+window.scFicheApi={blank:function(){return blank()},html:function(d){return html(d)},pdf:function(d){return pdf(d)},NIV:function(){return NIV},DISC:function(){return DISC},PH:function(){return PH},ia:function(q){return iaModele().then(function(mk){var essai=function(i){return mk(IA[i]).generateContent(q).catch(function(e){if(i+1<IA.length)return essai(i+1);throw e})};return essai(0)}).then(function(res){return res.response.text()})}};
 $("fi_ia").onclick=function(){var b=$("fi_ia"),m=$("fi_iam"),jour="sc_ia_"+new Date().toISOString().slice(0,10),n=0;
 if(!String(S.titre||"").trim()){m.textContent="Saisissez d’abord le titre de la leçon.";return}
 try{n=+localStorage.getItem(jour)||0}catch(x){}
@@ -4769,4 +4790,94 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
 function check(){if(!/^http/.test(location.protocol))return Promise.resolve();return fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var v=r.ok&&(r.headers.get("etag")||r.headers.get("last-modified"));if(!v)return;if(!first)first=v;else if(v!==first)neuf=true}).catch(function(){})}
 check();setInterval(check,5*60*1000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){cache=Date.now();return}var long=cache&&Date.now()-cache>60000;check().then(function(){var a=document.activeElement;if(neuf&&long&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))location.reload()})})})();</script>
+<script id="fg-js">
+(function(){
+ var A=window.scFicheApi; if(!A)return;
+ function g(i){return document.getElementById(i)}
+ function opts(list,sel){return list.map(function(x){var v=Array.isArray(x)?x[0]:x,l=Array.isArray(x)?x[1]:x;return '<option value="'+String(v).replace(/"/g,"&quot;")+'"'+(v===sel?" selected":"")+'>'+l+'</option>'}).join("")}
+ g("fg_niv").innerHTML=opts(A.NIV());
+ g("fg_disc").innerHTML=opts(A.DISC());
+ var G=window.SC_GUIDES?window.SC_GUIDES():[];
+ g("fg_guide").innerHTML='<option value="">Choisissez le guide</option>'+G.map(function(x,i){return '<option value="'+i+'">'+x.name+'</option>'}).join("");
+ function lecons(){
+  var i=g("fg_guide").value,sel=g("fg_lec");
+  if(i===""||!G[+i]){sel.innerHTML='<option value="">Choisissez d’abord un guide</option>';return}
+  var T=(G[+i].toc||[]).filter(function(t){return t[2]>=6});
+  sel.innerHTML=T.map(function(t,k){var nx=T[k+1]?T[k+1][2]-1:t[2]+5;return '<option value="'+k+'" data-p="'+t[2]+'" data-e="'+nx+'">'+t[1]+' (pages '+t[2]+' à '+nx+')</option>'}).join("");
+ }
+ g("fg_guide").addEventListener("change",lecons);
+ lecons();
+ function pad(n){return ("000"+n).slice(-3)}
+ function pages(){
+  var o=g("fg_lec").options[g("fg_lec").selectedIndex];
+  if(!o||!o.dataset.p)return [];
+  var a=+o.dataset.p,b=Math.min(+o.dataset.e,a+5),out=[];
+  for(var p=a;p<=b;p++)out.push(p);
+  return out;
+ }
+ function imgB64(url){
+  return fetch(url).then(function(r){if(!r.ok)throw new Error("page");return r.blob()}).then(function(bl){
+   return new Promise(function(res,rej){var fr=new FileReader();fr.onload=function(){res(String(fr.result).split(",")[1])};fr.onerror=rej;fr.readAsDataURL(bl)});
+  });
+ }
+ function sources(){
+  var out=[],i=g("fg_guide").value;
+  if(i!==""&&G[+i]){out.push("Guide : "+G[+i].name);(G[+i].toc||[]).forEach(function(t){out.push("- "+t[1]+" (page "+t[2]+")")})}
+  var F=window.SC_FICHES?window.SC_FICHES():{};
+  Object.keys(F).forEach(function(k){(F[k]||[]).forEach(function(x){out.push("Exemplaire de fiche : "+x.t)})});
+  (window.SC_RES?window.SC_RES():[]).forEach(function(x){out.push("Ressource : "+x[0]+" – "+x[1])});
+  (window.SC_DOCS?window.SC_DOCS():[]).forEach(function(x){out.push("Document : "+x.t)});
+  return out.join("\n");
+ }
+ /* pages de la leçon, en images : fichiers déjà en images, ou pages extraites du PDF dans le navigateur */
+ function pageImgs(i,P){
+  var gd=G[+i];
+  if(gd.imgs)return Promise.all(P.map(function(p){return imgB64(gd.imgs+pad(p)+".jpg")}));
+  if(!window.pdfjsLib)return Promise.reject(new Error("lib"));
+  pdfjsLib.GlobalWorkerOptions.workerSrc=window.PDF_WORKER;
+  var url=new URL(gd.file,location.href).href;
+  return pdfjsLib.getDocument({url:url,disableAutoFetch:true,disableStream:false,rangeChunkSize:262144,isEvalSupported:false}).promise.then(function(doc){
+   return P.reduce(function(acc,p){return acc.then(function(out){
+    return doc.getPage(p).then(function(pg){
+     var vp=pg.getViewport({scale:1.4}),c=document.createElement("canvas");
+     c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+     return pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise.then(function(){
+      out.push(c.toDataURL("image/jpeg",0.7).split(",")[1]);return out;
+     });
+    });
+   })},Promise.resolve([]));
+  });
+ }
+ var last=null;
+ g("fg_go").onclick=function(){
+  var sd=g("fg_sd").value.trim(),ct=g("fg_contenu").value.trim(),ob=g("fg_objs").value.trim(),m=g("fg_m"),b=g("fg_go");
+  if(!sd||!ct||!ob){m.textContent="Remplissez les trois champs obligatoires : Activité, Contenu et Objectif de séance.";return}
+  var i=g("fg_guide").value;
+  if(i===""||!G[+i]){m.textContent="Choisissez le guide.";return}
+  if(!G[+i].imgs&&!(window.pdfjsLib&&G[+i].file)){m.textContent="La lecture de ce guide n’est pas disponible pour le moment (bibliothèque PDF non chargée). Réessayez dans un instant.";return}
+  var P=pages();
+  if(!P.length){m.textContent="Choisissez la leçon ou la semaine du guide.";return}
+  var jour="sc_ia_"+new Date().toISOString().slice(0,10),n=0;
+  try{n=+localStorage.getItem(jour)||0}catch(x){}
+  if(n>=3){m.textContent="Limite de 3 générations par jour atteinte.";return}
+  var niv=g("fg_niv").value,disc=g("fg_disc").value;
+  var q="Tu es un instituteur au Sénégal. Rédige en français une fiche de leçon (approche par compétences). Les images jointes sont les pages du guide de l’enseignant pour cette leçon : lis-les et reprends pour chaque étape les démarches décrites dans le guide (activités du maître, activités des élèves, consignes, supports), en respectant la démarche de chaque activité. Ne rien inventer en dehors des pages et des données saisies. Classe : "+niv+". Discipline : "+disc+". Activité : "+sd+". Contenu : "+ct+". Objectif de séance : "+ob+".\nAutres sources de l’application :\n"+sources()+"\nRéponds uniquement en JSON : {comp,obj,pre,mat,ev,ph:[{m,e}]}, toutes les valeurs en texte. comp = compétence de base, obj = objectif d’apprentissage, pre = prérequis, mat = matériel, ev = évaluation. ph contient exactement une entrée par étape, dans cet ordre : "+A.PH().join(", ")+". m = activités du maître pour l’étape, e = activités des élèves pour l’étape.";
+  b.disabled=true;m.textContent="Lecture des pages du guide…";
+  pageImgs(i,P).then(function(imgs){
+   m.textContent="Génération en cours…";
+   var parts=[{text:q}].concat(imgs.map(function(x){return {inlineData:{mimeType:"image/jpeg",data:x}}}));
+   return A.ia(parts);
+  }).then(function(txt){
+   var o=JSON.parse(String(txt).replace(/```json|```/g,"").trim());
+   try{localStorage.setItem(jour,String(n+1))}catch(x){}
+   var d=A.blank();
+   d.niv=niv;d.disc=disc;d.sd=sd;d.contenu=ct;d.objs=ob;
+   ["comp","obj","pre","mat","ev"].forEach(function(k){if(o[k])d[k]=String(o[k])});
+   (o.ph||[]).forEach(function(x,k){if(d.ph[k]){d.ph[k].m=String(x.m||"");d.ph[k].e=String(x.e||"")}});
+   last=d;g("fg_prev").innerHTML=A.html(d);m.textContent="Fiche générée à partir du guide. Relisez-la avant de l’utiliser.";
+  }).catch(function(){m.textContent="Génération impossible : vérifiez la connexion, puis réessayez.";}).then(function(){b.disabled=false});
+ };
+ g("fg_pdf").onclick=function(){if(last)A.pdf(last);else g("fg_m").textContent="Générez d’abord la fiche."};
+})();
+</script>
 </body></html>
