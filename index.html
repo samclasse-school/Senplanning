@@ -903,7 +903,6 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 </details>
 <details class="card np"><summary><b>Barème et appréciation</b></summary>
 <p style="color:#c62828;font-weight:700;margin:6px 0">⚠️ Barème par défaut : sur 10 (modifiable). Note maximale de chaque ligne ci-dessous.</p><div id="bu_max"></div>
-<label>Ajouter une rubrique (3 maximum)</label><input id="bu_rn" maxlength="40" placeholder="Ex. : Anglais"><div class="bar"><button id="bu_ra" type="button">+ Ajouter la rubrique</button></div><div id="bu_rl"></div>
 <label>Moyenne sur (échelle de l’école)</label><input inputmode="decimal" data-h="echelle" placeholder="10"><p class="mu">Seuils des appréciations (Très satisfaisant, Satisfaisant, Assez satisfaisant, Peu satisfaisant) et seuil d’admission.</p>
 <div class="row r4"><div><label>Très satisf.</label><input inputmode="decimal" data-th="0"></div><div><label>Satisf.</label><input inputmode="decimal" data-th="1"></div><div><label>Assez satisf.</label><input inputmode="decimal" data-th="2"></div><div><label>Peu satisf.</label><input inputmode="decimal" data-th="3"></div></div>
 <label>Admis à partir de</label><input inputmode="decimal" data-adm="1">
@@ -916,6 +915,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div class="row r3"><div><label>Né(e) le</label><input data-s="dn" placeholder="jj/mm/aaaa"></div><div><label>à</label><input data-s="ln"></div><div><label>Genre</label><select data-s="g"><option value="">—</option><option value="F">Fille</option><option value="M">Garçon</option></select></div></div>
 <label>Décision de délibération</label><select data-s="dec"><option value="">Automatique (selon la moyenne)</option><option value="A">Admis(e)</option><option value="E">Échec (non admis)</option></select>
 <p class="mu" style="margin:12px 0 0"><b>Notes</b> (virgule ou point accepté ; une ligne vide n’est pas comptée)</p><div id="bu_notes"></div>
+<label style="font-weight:700;margin-top:12px">➕ Ajouter une rubrique au bulletin (3 maximum)</label><input id="bu_rn" maxlength="40" placeholder="Ex. : Anglais"><div class="bar"><button id="bu_ra" type="button">+ Ajouter la rubrique</button></div><div id="bu_rl"></div>
 </div>
 <div class="card np"><b>Bulletin</b><div class="bar"><label style="width:100%">Format du téléchargement<select data-h="fmt"><option value="2">2 bulletins par feuille A4</option><option value="1">1 bulletin par feuille A4</option></select></label><button id="bu_p1">Télécharger le PDF de l’élève</button><button class="sec" id="bu_pa">Télécharger tous les bulletins (PDF)</button><button class="sec" id="bu_nq">Nouveau trimestre (garder les élèves)</button></div><p class="mu" id="bu_m" style="margin:8px 0 0">Le bulletin se met à jour à chaque saisie. Les données restent enregistrées sur cet appareil.</p></div>
 <div class="card np"><b>Classement de la classe</b><p class="mu" style="margin:4px 0 8px">Touche une ligne pour ouvrir le bulletin de l’élève.</p><div id="bu_rk" class="scroll"></div></div>
@@ -4748,4 +4748,9 @@ body:has(#db.on) .sc2-top .sc2-brand strong{white-space:nowrap}
 })();
 </script>
 <script>document.addEventListener("click",function(e){var sm=e.target.closest&&e.target.closest("summary");if(!sm)return;var d=sm.parentElement;if(!d||!d.hasAttribute("data-go2"))return;e.preventDefault();var t=document.querySelector('.tb[data-t="'+d.getAttribute("data-go2")+'"]');if(t)t.click()},true);</script>
+<script>/* Détecte une nouvelle version d'index.html, même si sw.js n'a pas changé */
+(function(){var first=null,neuf=false,cache=0;
+function check(){if(!/^http/.test(location.protocol))return Promise.resolve();return fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var v=r.ok&&(r.headers.get("etag")||r.headers.get("last-modified"));if(!v)return;if(!first)first=v;else if(v!==first)neuf=true}).catch(function(){})}
+check();setInterval(check,5*60*1000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){cache=Date.now();return}var long=cache&&Date.now()-cache>60000;check().then(function(){var a=document.activeElement;if(neuf&&long&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))location.reload()})})})();</script>
 </body></html>
