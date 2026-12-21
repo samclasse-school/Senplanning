@@ -1656,10 +1656,10 @@ const newEl=()=>({no:"",nt:"",nom:"",dn:"",ln:"",g:"",n:{}});
 if(!ST.e.length)ST.e.push(newEl());
 if(ST.cur>=ST.e.length||ST.cur<0)ST.cur=0;
 const NB=L.length;
-function syncL(){L.length=NB;(ST.h.rub||[]).forEach(x=>L.push([x.k,esc(x.n)]))}
+function syncL(){L.length=NB;(ST.h.rub||[]).forEach(x=>L.push([x.k,esc(x.n)+" (facultatif)"]))}
 const mxOf=k=>{const m=num(ST.h.max&&ST.h.max[k]);return m==null||m<=0?10:m};
 const echOf=()=>{const v=num(ST.h.echelle);return v==null||v<=0?10:v};
-function calc(el){let s=0,m=0,miss=0;L.forEach(([k])=>{const v=num(el.n[k]);if(v==null){if(k!=="ar")miss++}else{s+=v;m+=mxOf(k)}});return{sum:s,max:m,moy:m?s/m*echOf():null,miss}}
+function calc(el){let s=0,m=0,miss=0;L.forEach(([k])=>{const v=num(el.n[k]);if(v==null){if(k!=="ar"&&!/^x\d/.test(k))miss++}else{s+=v;m+=mxOf(k)}});return{sum:s,max:m,moy:m?s/m*echOf():null,miss}}
 function rk(i){const me=calc(ST.e[i]).moy;if(me==null)return null;let r=1,n=0;ST.e.forEach((x,j)=>{const q=calc(x).moy;if(q!=null){n++;if(j!==i&&q>me)r++}});return[r,n]}
 const APP=["Très satisfaisant","Satisfaisant","Assez satisfaisant","Peu satisfaisant","Pas du tout satisfaisant"];
 function lay(i){const H=ST.h,el=ST.e[i],c=calc(el),I=[],RK=rk(i);
@@ -1730,7 +1730,7 @@ function rankList(){const R=ST.e.map((e,i)=>({i,nom:e.nom||"(sans nom)",m:calc(e
 $("bu_rk").innerHTML="<table><tr><th>Rang</th><th>Élève</th><th>Moyenne</th></tr>"+R.map(x=>`<tr data-i="${x.i}"><td>${x.r?x.r[0]+(x.r[0]===1?"er":"e"):"–"}</td><td>${esc(x.nom)}</td><td>${x.m==null?"–":f2(x.m)+" / "+f2(echOf())}</td></tr>`).join("")+"</table>"}
 $("bu_rk").addEventListener("click",e=>{const tr=e.target.closest("tr[data-i]");if(tr){ST.cur=+tr.dataset.i;drawSel();drawForm();prev();save()}});
 function prev(){$("bu_pv").innerHTML=lay(ST.cur).map(html).join("");fit();rankList();try{synth()}catch(x){}}
-$("bu_ra").onclick=()=>{const n=$("bu_rn").value.trim(),R=ST.h.rub||[];if(!n)return;if(R.length>=3){alert("3 rubriques ajoutées au maximum.");return}ST.h.rub=R.concat({k:"x"+Date.now(),n});$("bu_rn").value="";drawHead();drawNotes();prev();save()};
+$("bu_ra").onclick=()=>{const n=$("bu_rn").value.trim(),R=ST.h.rub||[];if(!n)return;if(R.length>=3){alert("3 rubriques ajoutées au maximum.");return}ST.h.rub=R.concat({k:"x"+Date.now(),n});$("bu_rn").value="";try{localStorage.removeItem("sc_draft:bu_rn")}catch(x){}drawHead();drawNotes();prev();save()};
 $("bu_rl").onclick=e=>{const b=e.target.closest("[data-rd]");if(!b||!confirm("Retirer cette rubrique et ses notes ?"))return;const x=ST.h.rub.splice(+b.dataset.rd,1)[0];ST.e.forEach(el=>{delete el.n[x.k]});if(ST.h.max)delete ST.h.max[x.k];drawHead();drawNotes();prev();save()};
 $("bu").addEventListener("input",e=>{const t=e.target,d=t.dataset;
 if(d.h!==undefined)ST.h[d.h]=t.value;
