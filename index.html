@@ -262,7 +262,7 @@ body.gtw .tabs,body.gtw .pane,body.gtw #gt{visibility:hidden}
 </style>
 <div id="gt"><div class="bx"><div class="lgo">🎓</div><h1>Sama classe</h1><p class="s">Connectez-vous ou créez un compte pour accéder à l’application</p>
 <div class="sw"><button id="gt_a" class="on" type="button">Connexion</button><button id="gt_b" type="button">Inscription</button></div>
-<div id="gt_nw" style="display:none"><label for="gt_n">Nom et prénom</label><input id="gt_n" autocomplete="name"><label for="gt_s">École</label><input id="gt_s" autocomplete="organization"><label for="gt_t">Téléphone / WhatsApp (facultatif)</label><input id="gt_t" type="tel" autocomplete="tel" inputmode="tel" placeholder="77 123 45 67"></div>
+<div id="gt_nw" style="display:none"><label for="gt_n">Nom et prénom</label><input id="gt_n" autocomplete="name"><label for="gt_s">École</label><input id="gt_s" autocomplete="organization"><label for="gt_t">Téléphone / WhatsApp</label><input id="gt_t" type="tel" autocomplete="tel" inputmode="tel" placeholder="77 123 45 67"></div>
 <label for="gt_e">Adresse e-mail</label><input id="gt_e" type="email" autocomplete="email" inputmode="email">
 <label for="gt_p">Mot de passe</label><input id="gt_p" type="password" autocomplete="current-password">
 <label style="display:flex;gap:8px;align-items:center;margin:6px 0 10px;font-size:14px"><input type="checkbox" id="gt_rm" checked style="width:auto"><span>Se souvenir de moi</span></label>
@@ -298,7 +298,7 @@ var nm=$("gt_n").value.trim(),ec=$("gt_s").value.trim();
 if(mode=="up"&&(!nm||!ec)){msg("Entrez votre nom et prénom et votre école.");return}
 if(mode=="up"&&nm.split(/\s+/).length<2){msg("Entrez votre prénom ET votre nom.");return}
 if(mode=="up"&&p!==$("gt_c").value){msg("Les mots de passe ne correspondent pas.");return}
-if(mode=="up"){var tl=$("gt_t")?$("gt_t").value.trim():"",td_=tl.replace(/\D/g,"");if(tl&&(td_.length<8||td_.length>15)){msg("Numéro de téléphone invalide.");return}try{tl?localStorage.setItem("sc_tel_new",tl):localStorage.removeItem("sc_tel_new")}catch(x){}}
+if(mode=="up"){var tl=$("gt_t")?$("gt_t").value.trim():"",td_=tl.replace(/\D/g,"");if(td_.length<8||td_.length>15){msg("Saisissez un numéro de téléphone valide.");return}try{tl?localStorage.setItem("sc_tel_new",tl):localStorage.removeItem("sc_tel_new")}catch(x){}}
 msg("Veuillez patienter…",true);$("gt_go").disabled=true;
 (mode=="up"?auth.createUserWithEmailAndPassword(e,p).then(function(c){var nmx=nm+" – "+ec;return c.user.updateProfile({displayName:nmx}).catch(function(){}).then(function(){who(c.user)})}):auth.setPersistence(($("gt_rm")&&!$("gt_rm").checked)?firebase.auth.Auth.Persistence.SESSION:firebase.auth.Auth.Persistence.LOCAL).then(function(){return auth.signInWithEmailAndPassword(e,p)})).then(function(){msg("")}).catch(function(x){msg(fr(x))}).then(function(){$("gt_go").disabled=false})};
 $("gt_fp").onclick=function(){var e=$("gt_e").value.trim();if(!e){msg("Entrez d’abord votre adresse e-mail.");return}
@@ -377,7 +377,7 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 <div id="ad"><div class="bx"><h1>Administration</h1><p class="s">Abonnements Sama classe</p>
 <button id="ad_x" class="pw-lk" type="button">← Retour à l’application</button>
 <h2>Derniers clics sur « Payer »</h2><div id="ad_p"></div>
-<h2>Tous les inscrits</h2><div id="ad_u"></div>
+<details id="ad_ud"><summary style="cursor:pointer;padding:6px 0"><h2 style="display:inline">Tous les inscrits <span id="ad_un"></span></h2></summary><div id="ad_u"></div></details>
 <h2>Abonnés</h2><div id="ad_s"></div>
 <h2>Codes d’activation</h2>
 <div style="display:flex;gap:6px"><select id="ad_cp" style="flex:1"><option value="mensuel">Mensuel</option><option value="trimestre">Trimestriel</option><option value="annuel">Annuel</option></select><input id="ad_n" type="number" min="1" max="20" value="5" style="width:80px"></div>
@@ -593,8 +593,8 @@ var U=g("ad_u");U.textContent="";var AB={},PL=[];A.forEach(function(x){AB[x.id]=
 PL.sort(function(a,b){var x=td(a.v.maj),y=td(b.v.maj);return (y?y.getTime():0)-(x?x.getTime():0)});
 var qi=el("input");qi.type="search";qi.placeholder="Rechercher (nom, école, e-mail, téléphone, UID)";qi.style.cssText="width:100%;box-sizing:border-box;margin:6px 0;padding:8px;font:inherit";
 var ct=el("p","s"),ls=el("div");
-function dr(){var t=qi.value.trim().toLowerCase(),n=0;ls.textContent="";PL.forEach(function(x){var v=x.v,h=((v.nom||"")+" "+(v.ecole||"")+" "+(v.email||"")+" "+(v.tel||"")+" "+x.id).toLowerCase();if(t&&h.indexOf(t)<0)return;n++;var c=el("div","ad-c");c.appendChild(el("b",null,(v.nom||"(sans nom)")+(AB[x.id]?" ✅ abonné":"")));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")));if(v.tel){var wd=String(v.tel).replace(/\D/g,"");if(wd.length===9)wd="221"+wd;var ta=el("a",null,"📞 "+v.tel);ta.href="https://wa.me/"+wd;ta.target="_blank";ta.rel="noopener";ta.style.cssText="display:block;font-size:13px;font-weight:600";c.appendChild(ta)}var ui=el("small",null,"UID : "+x.id);ui.style.cssText="display:block;word-break:break-all;user-select:all;-webkit-user-select:all";c.appendChild(ui);ls.appendChild(c)});ct.textContent=n+" inscrit(s) affiché(s) sur "+PL.length}
-qi.oninput=dr;U.appendChild(qi);U.appendChild(ct);U.appendChild(ls);dr();
+function dr(){var t=qi.value.trim().toLowerCase(),n=0;ls.textContent="";PL.forEach(function(x){var v=x.v,h=((v.nom||"")+" "+(v.ecole||"")+" "+(v.email||"")+" "+(v.tel||"")+" "+x.id).toLowerCase();if(t&&h.indexOf(t)<0)return;n++;var c=el("div","ad-c");c.appendChild(el("b",null,(v.nom||"(sans nom)")+(AB[x.id]?" ✅ abonné":"")));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")));if(v.tel){var wd=String(v.tel).replace(/\D/g,"");if(wd.length===9)wd="221"+wd;var ta=el("a",null,"📞 "+v.tel);ta.href="https://wa.me/"+wd;ta.target="_blank";ta.rel="noopener";ta.style.cssText="display:block;font-size:13px;font-weight:600";c.appendChild(ta)}else{var nt=el("small",null,"📞 Numéro non renseigné");nt.style.display="block";c.appendChild(nt)}var ui=el("small",null,"UID : "+x.id);ui.style.cssText="display:block;word-break:break-all;user-select:all;-webkit-user-select:all";c.appendChild(ui);ls.appendChild(c)});ct.textContent=n+" inscrit(s) affiché(s) sur "+PL.length}
+g("ad_un").textContent="("+PL.length+")";qi.oninput=dr;U.appendChild(qi);U.appendChild(ct);U.appendChild(ls);dr();
 var C=g("ad_c");C.textContent="";var K=[],NM={};r[1].forEach(function(x){K.push({id:x.id,v:x.data()})});A.forEach(function(x){NM[x.id]=x.v.nom||x.id});
 function tc(x){var d=td(x.v.utilise_le)||td(x.v.cree);return d?d.getTime():0}
 K.sort(function(a,b){return tc(b)-tc(a)});
