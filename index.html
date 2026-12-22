@@ -859,7 +859,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 
 <div id="fg" class="pane"><main>
 <h1>✨ Fiche automatique</h1>
-<p class="note">Version du 22 décembre (nouveaux inscrits)</p>
+<p class="note">Version du 22 décembre (bulletins)</p>
 <p class="sub">Remplis les trois champs obligatoires. L’IA lit les pages du guide choisi pour cette leçon et rédige la fiche en suivant les démarches du guide. Relis toujours la fiche avant de l’utiliser.</p>
 <div class="fgcard">
 <div class="fgrow">
@@ -953,18 +953,18 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 </details>
 <div class="card np"><b>Élèves</b>
 <label>Élève à saisir</label><select id="bu_sel"></select>
-<div class="bar"><button id="bu_add">+ Nouvel élève</button><button class="sec" id="bu_del">Supprimer cet élève</button><button class="sec" id="bu_clear">Vider la liste des élèves</button></div>
-<label>N° d’ordre</label><input data-s="no" inputmode="numeric">
+<div class="bar cpt"><button class="sec" id="bu_del">Supprimer cet élève</button><button class="sec" id="bu_clear">Vider la liste des élèves</button></div>
 <label>Prénoms et Nom</label><input data-s="nom">
 <div class="row r3"><div><label>Né(e) le</label><input data-s="dn" placeholder="jj/mm/aaaa"></div><div><label>à</label><input data-s="ln"></div><div><label>Genre</label><select data-s="g"><option value="">—</option><option value="F">Fille</option><option value="M">Garçon</option></select></div></div>
 <label>Décision de délibération</label><select data-s="dec"><option value="">Automatique (selon la moyenne)</option><option value="A">Admis(e)</option><option value="E">Échec (non admis)</option></select>
 <p class="mu" style="margin:12px 0 0"><b>Notes</b> (virgule ou point accepté ; une ligne vide n’est pas comptée)</p><div id="bu_notes"></div>
+<div class="bar cpt"><button id="bu_add" type="button" class="large">+ Nouvel élève</button></div>
 <label style="font-weight:700;margin-top:12px">➕ Ajouter une rubrique au bulletin (3 maximum)</label><input id="bu_rn" maxlength="40" placeholder="Ex. : Anglais"><div class="bar"><button id="bu_ra" type="button">+ Ajouter la rubrique</button></div><div id="bu_rl"></div>
 </div>
-<div class="card np"><b>Bulletin</b><div class="bar"><label style="width:100%">Format du téléchargement<select data-h="fmt"><option value="2">2 bulletins par feuille A4</option><option value="1">1 bulletin par feuille A4</option></select></label><button id="bu_p1">Télécharger le PDF de l’élève</button><button class="sec" id="bu_pa">Télécharger tous les bulletins (PDF)</button><button class="sec" id="bu_nq">Nouveau trimestre (garder les élèves)</button></div><p class="mu" id="bu_m" style="margin:8px 0 0">Le bulletin se met à jour à chaque saisie. Les données restent enregistrées sur cet appareil.</p></div>
+<div class="card np"><b>Bulletin</b><div class="bar cpt"><label style="width:100%">Format du téléchargement<select data-h="fmt"><option value="2">2 bulletins par feuille A4</option><option value="1">1 bulletin par feuille A4</option></select></label><button id="bu_p1">Télécharger le PDF de l’élève</button><button class="sec" id="bu_pa">Télécharger tous les bulletins (PDF)</button><button class="sec" id="bu_nq" data-large>Nouveau trimestre (garder les élèves)</button></div><p class="mu" id="bu_m" style="margin:8px 0 0">Le bulletin se met à jour à chaque saisie. Les données restent enregistrées sur cet appareil.</p></div>
 <div class="card np"><b>Classement de la classe</b><p class="mu" style="margin:4px 0 8px">Touche une ligne pour ouvrir le bulletin de l’élève.</p><div id="bu_rk" class="scroll"></div></div>
 <div class="card np" id="bu_sy"><b>📈 Synthèse de l’évaluation de la classe</b><p class="mu" style="margin:4px 0 8px">Calculée automatiquement à chaque saisie.</p><div id="bu_sy_b"></div><div class="bar" style="margin-top:8px"><button id="bu_syp">Télécharger la synthèse (PDF)</button></div><p class="mu" id="bu_sym" style="margin:8px 0 0"></p></div>
-<div class="card np"><b>💾 Sauvegarde et reprise des saisies</b><p class="mu" style="margin:4px 0 8px">Pour retrouver vos notes sur un autre appareil ou après une mise à jour : téléchargez la sauvegarde, puis reprenez-la ici. Vous pouvez aussi reprendre un PDF de bulletins déjà téléchargé : la synthèse se calcule aussitôt.</p><div class="bar"><button class="sec" id="bu_ex">Sauvegarde (.json)</button><button class="sec" id="bu_im">📂 Reprendre un fichier (JSON / PDF)</button><input type="file" id="bu_if" accept=".json,.pdf,application/pdf,application/json" hidden></div><p class="mu" id="bu_imm" style="margin:8px 0 0"></p></div>
+<div class="card np"><b>💾 Sauvegarde et reprise des saisies</b><p class="mu" style="margin:4px 0 8px">Pour retrouver vos notes sur un autre appareil ou après une mise à jour : téléchargez la sauvegarde, puis reprenez-la ici. Vous pouvez aussi reprendre un PDF de bulletins déjà téléchargé : la synthèse se calcule aussitôt.</p><div class="bar cpt"><button class="sec" id="bu_ex">Sauvegarde (.json)</button><button class="sec" id="bu_im">📂 Reprendre (JSON / PDF)</button><input type="file" id="bu_if" accept=".json,.pdf,application/pdf,application/json" hidden></div><p class="mu" id="bu_imm" style="margin:8px 0 0"></p></div>
 <div id="bu_pw"><div id="bu_pv" class="pp"></div></div>
 </div>
 
@@ -1718,7 +1718,7 @@ const F="#e8eef6";
 A(12,8,26,12,"École",{box:0,b:1,fs:13,al:"l"});A(40,8,160,12,H.ecole,{b:1,fs:11}); A(12,3,186,4,"IA : "+(H.ia||"……………")+"        IEF : "+(H.ief||"……………"),{box:0,al:"l",fs:8});
 A(12,24,110,5,"M/MME : "+(H.maitre||"……………………"),{box:0,al:"l",fs:8});
 A(12,29,110,5,"CLASSE : "+(H.classe||"……………"),{box:0,al:"l",fs:8});
-A(12,38,50,6,"N° d’ordre de l’élève :",{box:0,al:"l",fs:8});A(62,38,38,6,el.no||String(i+1));
+A(12,38,50,6,"N° d’ordre de l’élève :",{box:0,al:"l",fs:8});A(62,38,38,6,String(i+1));
 A(10,54,190,8,"BULLETIN DE NOTES   "+(H.trim||"........")+"   ÉVALUATION TRIMESTRIELLE"+(H.annee?"   ("+H.annee+")":""),{box:0,b:1,fs:12});
 A(12,66,186,6,"Prénoms et Nom de l’élève : "+(el.nom||"……………………………………………"),{box:0,al:"l",fs:10});
 A(12,72,186,6,"né(e) le "+(el.dn||"…… / …… / ……")+"   à "+(el.ln||"……………………"),{box:0,al:"l",fs:10});
@@ -1787,7 +1787,7 @@ else if(d.k!==undefined)ST.e[ST.cur].n[d.k]=t.value;
 else return;
 save();prev()});
 $("bu_sel").onchange=()=>{const old=ST.cur,ne=+$("bu_sel").value;if(!(ST.e[old].nom||"").trim()&&ST.e.length>1){ST.e.splice(old,1);ST.cur=ne>old?ne-1:ne}else{ST.cur=ne}drawSel();drawForm();prev();save()};
-$("bu_add").onclick=()=>{if(!(ST.e[ST.cur].nom||"").trim()&&ST.e.length>1){ST.e.splice(ST.cur,1)}ST.e.push(newEl());ST.cur=ST.e.length-1;drawSel();drawForm();prev();save();$("bu").querySelector('[data-s="nom"]').focus()};
+$("bu_add").onclick=()=>{if(!(ST.e[ST.cur].nom||"").trim()&&ST.e.length>1){ST.e.splice(ST.cur,1)}ST.e.push(newEl());ST.cur=ST.e.length-1;drawSel();drawForm();prev();save();const ch=$("bu").querySelector('[data-s="nom"]');ch.scrollIntoView({behavior:"smooth",block:"center"});ch.focus({preventScroll:true})};
 let dt=null;
 let dtc=null;
 $("bu_clear").onclick=()=>{const b=$("bu_clear");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer : tout effacer";clearTimeout(dtc);dtc=setTimeout(()=>{b.dataset.c="";b.textContent="Vider la liste des élèves"},4000);return}
@@ -4830,6 +4830,11 @@ function check(){if(!/^http/.test(location.protocol))return Promise.resolve();re
 check();setInterval(check,5*60*1000);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){cache=Date.now();return}var long=cache&&Date.now()-cache>60000;check().then(function(){var a=document.activeElement;if(neuf&&long&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))location.reload()})})})();</script>
 <script>window.SC_APPCHECK_KEY="6Ldto00uAAAAAM8TPP6-_rJ7MNQmqEAP4Xy-yAVT";</script>
+<style id="bu-compact-css">
+#bu .bar.cpt{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0!important}
+#bu .bar.cpt>button{width:100%!important;margin:0!important;padding:10px 6px!important;font-size:13px!important;line-height:1.25;min-height:44px}
+#bu .bar.cpt>label,#bu .bar.cpt>button.large,#bu .bar.cpt>button[data-large]{grid-column:1/-1}
+</style>
 <style id="fg-coches-css">
 #fg .fgcoches{max-height:300px;overflow-y:auto;border:1px solid #b9c4d4;border-radius:12px;background:#fff;color:#14213d}
 #fg .fgcoches label{display:flex;align-items:center;gap:10px;margin:0;padding:11px 12px;border-bottom:1px solid #dbe3ef;font-size:14px;font-weight:400;color:#14213d;min-height:44px;box-sizing:border-box}
