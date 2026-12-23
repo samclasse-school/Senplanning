@@ -282,7 +282,7 @@ var __realP=20;function spl(p){if(p>=100)return;__realP=p}function showPct(p){va
 function msg(t,ok){var m=$("gt_m");m.textContent=t||"";m.className="er"+(ok?" ok":"")}
 function setMode(m){mode=m;$("gt_a").classList.toggle("on",m=="in");$("gt_b").classList.toggle("on",m=="up");$("gt_cw").style.display=m=="up"?"block":"none";$("gt_nw").style.display=m=="up"?"block":"none";$("gt_go").textContent=m=="up"?"Créer mon compte":"Se connecter";$("gt_p").autocomplete=m=="up"?"new-password":"current-password";$("gt_fp").style.display=m=="in"?"block":"none";msg("")}
 $("gt_a").onclick=function(){setMode("in")};$("gt_b").onclick=function(){setMode("up")};
-var ERR={"auth/invalid-email":"Adresse e-mail invalide.","auth/missing-password":"Entrez votre mot de passe.","auth/weak-password":"Mot de passe trop court (6 caractères minimum).","auth/email-already-in-use":"Un compte existe déjà avec cet e-mail.","auth/invalid-credential":"E-mail ou mot de passe incorrect.","auth/wrong-password":"E-mail ou mot de passe incorrect.","auth/user-not-found":"E-mail ou mot de passe incorrect.","auth/user-disabled":"Ce compte a été désactivé.","auth/too-many-requests":"Trop de tentatives. Réessayez plus tard.","auth/network-request-failed":"Pas de connexion internet.","auth/operation-not-allowed":"Inscription non activée dans Firebase."};
+var ERR={"auth/invalid-email":"Adresse e-mail invalide.","auth/missing-password":"Entrez votre mot de passe.","auth/weak-password":"Mot de passe trop court (6 caractères minimum).","auth/email-already-in-use":"Un compte existe déjà avec cet e-mail.","auth/invalid-credential":"E-mail ou mot de passe incorrect.","auth/wrong-password":"E-mail ou mot de passe incorrect.","auth/user-not-found":"E-mail ou mot de passe incorrect.","auth/user-disabled":"Ce compte a été désactivé.","auth/too-many-requests":"Trop de tentatives. Réessayez plus tard.","auth/network-request-failed":"Pas de connexion internet.","auth/operation-not-allowed":"Inscription non activée dans Firebase.","auth/invalid-login-credentials":"E-mail ou mot de passe incorrect.","auth/missing-email":"Entrez votre adresse e-mail."};
 function fr(e){return ERR[e&&e.code]||"Erreur ("+((e&&e.code)||"inconnue")+")."}
 function load(u){return new Promise(function(res,rej){var x=document.createElement("script");x.src=u;x.crossOrigin="anonymous";x.onload=res;x.onerror=function(){rej(new Error("load"))};document.head.appendChild(x)})}
 function who(u){var l=$("lu"),sc=$("lus"),h=$("uh");if(h)h.style.display=u?"flex":"none";if(!l)return;var n=u?(u.displayName||u.email||""):"",i=n.indexOf(" – ");l.textContent=i<0?n:n.slice(0,i);if(sc)sc.textContent=i<0?"":n.slice(i+3)}
@@ -300,7 +300,7 @@ if(mode=="up"&&nm.split(/\s+/).length<2){msg("Entrez votre prénom ET votre nom.
 if(mode=="up"&&p!==$("gt_c").value){msg("Les mots de passe ne correspondent pas.");return}
 if(mode=="up"){var tl=$("gt_t")?$("gt_t").value.trim():"",td_=tl.replace(/\D/g,"");if(td_.length<8||td_.length>15){msg("Saisissez un numéro de téléphone valide.");return}try{tl?localStorage.setItem("sc_tel_new",tl):localStorage.removeItem("sc_tel_new")}catch(x){}}
 msg("Veuillez patienter…",true);$("gt_go").disabled=true;
-(mode=="up"?auth.createUserWithEmailAndPassword(e,p).then(function(c){var nmx=nm+" – "+ec;return c.user.updateProfile({displayName:nmx}).catch(function(){}).then(function(){who(c.user);window.__gtUser=c.user;window.dispatchEvent(new Event("gtauth"))})}):auth.setPersistence(($("gt_rm")&&!$("gt_rm").checked)?firebase.auth.Auth.Persistence.SESSION:firebase.auth.Auth.Persistence.LOCAL).then(function(){return auth.signInWithEmailAndPassword(e,p)})).then(function(){msg("")}).catch(function(x){msg(fr(x))}).then(function(){$("gt_go").disabled=false})};
+(mode=="up"?auth.setPersistence(($("gt_rm")&&!$("gt_rm").checked)?firebase.auth.Auth.Persistence.SESSION:firebase.auth.Auth.Persistence.LOCAL).then(function(){return auth.createUserWithEmailAndPassword(e,p)}).then(function(c){var nmx=nm+" – "+ec;return c.user.updateProfile({displayName:nmx}).catch(function(){}).then(function(){who(c.user);window.__gtUser=c.user;window.dispatchEvent(new Event("gtauth"))})}):auth.setPersistence(($("gt_rm")&&!$("gt_rm").checked)?firebase.auth.Auth.Persistence.SESSION:firebase.auth.Auth.Persistence.LOCAL).then(function(){return auth.signInWithEmailAndPassword(e,p)})).then(function(){msg("")}).catch(function(x){msg(fr(x))}).then(function(){$("gt_go").disabled=false})};
 $("gt_fp").onclick=function(){var e=$("gt_e").value.trim();if(!e){msg("Entrez d’abord votre adresse e-mail.");return}
 auth.sendPasswordResetEmail(e).then(function(){msg("Si ce compte existe, un e-mail de réinitialisation a été envoyé.",true)}).catch(function(x){msg(fr(x))})};
 ["gt_e","gt_p","gt_c"].forEach(function(i){$(i).addEventListener("keydown",function(ev){if(ev.key==="Enter")$("gt_go").click()})});
@@ -312,7 +312,7 @@ msg("Chargement…",true);
 var V="10.12.2",B="https://www.gstatic.com/firebasejs/"+V+"/";
 function hideSpl(){spl(100);window.__unlockSpl();if(!(auth&&auth.currentUser))gt.style.display="block"}
 setTimeout(function(){if(document.body.classList.contains("gtw"))hideSpl()},12000);
-load(B+"firebase-app-compat.js").then(function(){spl(40);return load(B+"firebase-auth-compat.js")}).then(function(){spl(70);msg("");try{boot()}catch(e){hideSpl()}}).catch(function(){msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet.");hideSpl()});
+load(B+"firebase-app-compat.js").then(function(){spl(40);return load(B+"firebase-auth-compat.js")}).then(function(){spl(70);msg("");try{boot()}catch(e){hideSpl()}}).catch(function(){msg("Impossible de charger le service de connexion. Vérifiez votre connexion internet puis touchez « Réessayer ».");hideSpl();var g=$("gt_go");g.textContent="Réessayer";g.onclick=function(){location.reload()}});
 })();</script>
 <style>
 #pw,#ad{display:none;position:fixed;inset:0;overflow:auto;background:#eef2f8;color:#14213d;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
@@ -835,7 +835,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div class="f"><label>E-mail</label><input id="ca_em" placeholder="iefdiofior@education.sn"></div>
 <div class="f"><label>Responsable (signature)</label><input id="ca_resp" placeholder="Nom du responsable"></div>
 </div></div>
-<div class="tabs2"><button id="ca_t1" class="on">1ère étape</button><button id="ca_t2">2ème et 3ème étapes</button></div>
+<div class="tabs2"><button id="ca_e1" class="on">1ère étape</button><button id="ca_e2">2ème et 3ème étapes</button></div>
 <div class="card"><h2 id="ca_ttl"></h2><div id="ca_rows"></div>
 <div class="row"><button id="ca_add" class="sm">➕ Ajouter une ligne</button></div></div>
 <div class="card"><h2>Aperçu</h2><div class="wrap" id="ca_prev"></div></div>
@@ -859,7 +859,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 
 <div id="fg" class="pane"><main>
 <h1>✨ Fiche automatique</h1>
-<p class="note">Version du 22 décembre (bulletins)</p>
+
 <p class="sub">Remplis les trois champs obligatoires. L’IA lit les pages du guide choisi pour cette leçon et rédige la fiche en suivant les démarches du guide. Relis toujours la fiche avant de l’utiliser.</p>
 <div class="fgcard">
 <div class="fgrow">
@@ -987,7 +987,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 </div>
 
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-go2]");if(!b)return;var t=document.querySelector('.tb[data-t="'+b.getAttribute("data-go2")+'"]');if(t)t.click()});</script>
-<div id="au" class="pane"><main><h1>📂 Autres</h1><p class="cap">Outils et documents complémentaires.</p><div class="card" id="au_lib" style="margin-top:12px"><details class="au_v" data-go2="et"><summary>🗓️ Emplois du temps</summary><div class="ix" data-go2="et" style="cursor:pointer"><span>Ouvrir les emplois du temps</span><b>›</b></div></details><details class="au_v" data-go2="lp"><summary>🔗 Liens précieux</summary><div class="ix" data-go2="lp" style="cursor:pointer"><span>Ouvrir les liens précieux</span><b>›</b></div></details><details class="au_v" data-go2="cz"><summary>🗜️ Compresseur</summary><div class="ix" data-go2="cz" style="cursor:pointer"><span>Ouvrir le compresseur</span><b>›</b></div></details><details class="au_v"><summary>🌱 Génies en herbe</summary><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></details><details class="au_v"><summary>📝 Essais</summary><a class="ix" href="1er_ESSAI_AL_MAKHTOUM.pdf" target="_blank" rel="noopener" data-f="1er_ESSAI_AL_MAKHTOUM.pdf"><span>📄 1er essai Al’Makhtoum 2024-2025</span><b>›</b></a><a class="ix" href="1er_ESSAI_DEPARTEMENTAL_20-21.docx" target="_blank" rel="noopener" data-f="1er_ESSAI_DEPARTEMENTAL_20-21.docx"><span>📝 1er essai départemental 2020-2021</span><b>›</b></a><a class="ix" href="ESSAI_INTERNE_PERLE_N_1_NOVEMBRE_2023_S_A_A_B-5.docx" target="_blank" rel="noopener" data-f="ESSAI_INTERNE_PERLE_N_1_NOVEMBRE_2023_S_A_A_B-5.docx"><span>📝 Essai interne Perle n° 1, novembre 2023</span><b>›</b></a><a class="ix" href="Essai_N_1_Dya_2022-2023.docx" target="_blank" rel="noopener" data-f="Essai_N_1_Dya_2022-2023.docx"><span>📝 Essai n° 1 Dya, 2022-2023</span><b>›</b></a><a class="ix" href="ESSAI_N_1_18_19_DEC_2025_SA.docx" target="_blank" rel="noopener" data-f="ESSAI_N_1_18_19_DEC_2025_SA.docx"><span>📝 Essai n° 1, 18-19 décembre 2025</span><b>›</b></a><a class="ix" href="Essai_n__1_decembre_2026.pdf" target="_blank" rel="noopener" data-f="Essai_n__1_decembre_2026.pdf"><span>📄 Essai n° 1, décembre 2026 (IEF Louga, école Yamane Seck)</span><b>›</b></a></details><details class="au_v"><summary>📚 Évaluations 1er trimestre</summary><a class="ix" href="CP_1er_trimestre.docx" target="_blank" rel="noopener" data-f="CP_1er_trimestre.docx"><span>📝 CP : évaluations du 1er trimestre</span><b>›</b></a><a class="ix" href="CE1_CE2_EPREUVES_CORRIGES.docx" target="_blank" rel="noopener" data-f="CE1_CE2_EPREUVES_CORRIGES.docx"><span>📝 CE1 – CE2 : épreuves corrigées</span><b>›</b></a><a class="ix" href="CE2--EVALUATION_DU_PREMIER_TRIMESTRE_2018-2019.pdf" target="_blank" rel="noopener" data-f="CE2--EVALUATION_DU_PREMIER_TRIMESTRE_2018-2019.pdf"><span>📄 CE2 : évaluation du 1er trimestre 2018-2019 (IEF Louga)</span><b>›</b></a><a class="ix" href="Evaluations_CE2_1_er__trimestre_2022-_2023.doc" target="_blank" rel="noopener" data-f="Evaluations_CE2_1_er__trimestre_2022-_2023.doc"><span>📝 CE2 : évaluations du 1er trimestre 2022-2023</span><b>›</b></a><a class="ix" href="CE2_Evaluations_standardis%C3%A9es_du_1er_trimestre_d%C3%A9cembre_2022-1.docx" target="_blank" rel="noopener" data-f="CE2_Evaluations_standardisées_du_1er_trimestre_décembre_2022-1.docx"><span>📝 CE2 : évaluations standardisées, décembre 2022</span><b>›</b></a><a class="ix" href="EPREUVES_CE2.docx" target="_blank" rel="noopener" data-f="EPREUVES_CE2.docx"><span>📝 CE2 : épreuves du 1er trimestre</span><b>›</b></a><a class="ix" href="EPREUVES_CE2_1__trimestre_2025_2026_Ief_Keur_Massar.pdf" target="_blank" rel="noopener" data-f="EPREUVES_CE2_1__trimestre_2025_2026_Ief_Keur_Massar.pdf"><span>📄 CE2 : épreuves du 1er trimestre 2025-2026 (IEF Keur Massar)</span><b>›</b></a><a class="ix" href="CM1_-_Evaluations_du_1re_trimestre_20-21.pdf" target="_blank" rel="noopener" data-f="CM1_-_Evaluations_du_1re_trimestre_20-21.pdf"><span>📄 CM1 : évaluations du 1er trimestre 2020-2021</span><b>›</b></a><a class="ix" href="5_CM1_2025_composition_1er_trimestre.pdf" target="_blank" rel="noopener" data-f="5_CM1_2025_composition_1er_trimestre.pdf"><span>📄 CM1 : composition du 1er trimestre 2024-2025 (IEF Bignona 2)</span><b>›</b></a><a class="ix" href="EPREUVES_CM2_1er_TRIM_2016_bonne_version.pdf" target="_blank" rel="noopener" data-f="EPREUVES_CM2_1er_TRIM_2016_bonne_version.pdf"><span>📄 CM2 : épreuves du 1er trimestre 2016</span><b>›</b></a><a class="ix" href="7_-_EPREUVES_CM2_1er_TRIMESTRE___2019-2020__VERSION_FINALE.pdf" target="_blank" rel="noopener" data-f="7_-_EPREUVES_CM2_1er_TRIMESTRE___2019-2020__VERSION_FINALE.pdf"><span>📄 CM2 : évaluations standardisées 2019-2020 (IEF Grand Dakar)</span><b>›</b></a><a class="ix" href="6_EPREUVES_CM2_1er_TRIM__2021-2022_VF-1.pdf" target="_blank" rel="noopener" data-f="6_EPREUVES_CM2_1er_TRIM__2021-2022_VF-1.pdf"><span>📄 CM2 : épreuves du 1er trimestre 2021-2022</span><b>›</b></a><a class="ix" href="EVALUATION_1ER_TRIMESTRE_CM2_2024_2025.pdf" target="_blank" rel="noopener" data-f="EVALUATION_1ER_TRIMESTRE_CM2_2024_2025.pdf"><span>📄 CM2 : évaluation du 1er trimestre 2024-2025</span><b>›</b></a><a class="ix" href="Evaluation_trim_1_CM2_ok.pdf" target="_blank" rel="noopener" data-f="Evaluation_trim_1_CM2_ok.pdf"><span>📄 CM2 : évaluation du 1er trimestre</span><b>›</b></a></details><style>#au_lib .au_o>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;padding:2px 2px;color:var(--tx,#0f2a4d)}#au_lib .au_o>summary::-webkit-details-marker{display:none}#au_lib .au_o>summary::after{content:"▾";transition:transform .2s}#au_lib .au_o[open]>summary{margin-bottom:12px}#au_lib .au_o[open]>summary::after{transform:rotate(180deg)}#au_lib .au_v{margin:0 0 10px;border:1px solid var(--bd,#b9c4d4);border-radius:12px;padding:0 10px 4px}#au_lib .au_v summary{cursor:pointer;font-weight:700;padding:12px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center}#au_lib .au_v summary::-webkit-details-marker{display:none}#au_lib .au_v summary::after{content:"▾";transition:transform .2s}#au_lib .au_v[open] summary::after{transform:rotate(180deg)}#au_lib .ix{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}</style><script>(function(){var D=window.DOCS_D;
+<div id="au" class="pane"><main><h1>📂 Autres</h1><p class="cap">Outils et documents complémentaires.</p><div class="card" id="au_lib" style="margin-top:12px"><details class="au_v" data-go2="et"><summary>🗓️ Emplois du temps</summary><div class="ix" data-go2="et" style="cursor:pointer"><span>Ouvrir les emplois du temps</span><b>›</b></div></details><details class="au_v" data-go2="lp"><summary>🔗 Liens précieux</summary><div class="ix" data-go2="lp" style="cursor:pointer"><span>Ouvrir les liens précieux</span><b>›</b></div></details><details class="au_v" data-go2="cz"><summary>🗜️ Compresseur</summary><div class="ix" data-go2="cz" style="cursor:pointer"><span>Ouvrir le compresseur</span><b>›</b></div></details><details class="au_v"><summary>🌱 Génies en herbe</summary><a class="ix" href="Genie_en_herbe.pdf" target="_blank" rel="noopener"><span>📄 GENIE S EN HERBE : fiches 1 à 31 (20 fiches en un seul PDF)</span><b>›</b></a></details><details class="au_v"><summary>📝 Essais</summary><a class="ix" href="1er_ESSAI_AL_MAKHTOUM.pdf" target="_blank" rel="noopener" data-f="1er_ESSAI_AL_MAKHTOUM.pdf"><span>📄 1er essai Al’Makhtoum 2024-2025</span><b>›</b></a><a class="ix" href="1er_ESSAI_DEPARTEMENTAL_20-21.docx" target="_blank" rel="noopener" data-f="1er_ESSAI_DEPARTEMENTAL_20-21.docx"><span>📝 1er essai départemental 2020-2021</span><b>›</b></a><a class="ix" href="ESSAI_INTERNE_PERLE_N_1_NOVEMBRE_2023_S_A_A_B-5.docx" target="_blank" rel="noopener" data-f="ESSAI_INTERNE_PERLE_N_1_NOVEMBRE_2023_S_A_A_B-5.docx"><span>📝 Essai interne Perle n° 1, novembre 2023</span><b>›</b></a><a class="ix" href="Essai_N_1_Dya_2022-2023.docx" target="_blank" rel="noopener" data-f="Essai_N_1_Dya_2022-2023.docx"><span>📝 Essai n° 1 Dya, 2022-2023</span><b>›</b></a><a class="ix" href="ESSAI_N_1_18_19_DEC_2025_SA.docx" target="_blank" rel="noopener" data-f="ESSAI_N_1_18_19_DEC_2025_SA.docx"><span>📝 Essai n° 1, 18-19 décembre 2025</span><b>›</b></a><a class="ix" href="Essai_n__1_decembre_2026.pdf" target="_blank" rel="noopener" data-f="Essai_n__1_decembre_2026.pdf"><span>📄 Essai n° 1, décembre 2026 (IEF Louga, école Yamane Seck)</span><b>›</b></a></details><details class="au_v"><summary>📚 Évaluations 1er trimestre</summary><a class="ix" href="CP_1er_trimestre.docx" target="_blank" rel="noopener" data-f="CP_1er_trimestre.docx"><span>📝 CP : évaluations du 1er trimestre</span><b>›</b></a><a class="ix" href="CE1_CE2_EPREUVES_CORRIGES.docx" target="_blank" rel="noopener" data-f="CE1_CE2_EPREUVES_CORRIGES.docx"><span>📝 CE1 – CE2 : épreuves corrigées</span><b>›</b></a><a class="ix" href="CE2--EVALUATION_DU_PREMIER_TRIMESTRE_2018-2019.pdf" target="_blank" rel="noopener" data-f="CE2--EVALUATION_DU_PREMIER_TRIMESTRE_2018-2019.pdf"><span>📄 CE2 : évaluation du 1er trimestre 2018-2019 (IEF Louga)</span><b>›</b></a><a class="ix" href="Evaluations_CE2_1_er__trimestre_2022-_2023.doc" target="_blank" rel="noopener" data-f="Evaluations_CE2_1_er__trimestre_2022-_2023.doc"><span>📝 CE2 : évaluations du 1er trimestre 2022-2023</span><b>›</b></a><a class="ix" href="CE2_Evaluations_standardisees_du_1er_trimestre_decembre_2022-1.docx" target="_blank" rel="noopener" data-f="CE2_Evaluations_standardisees_du_1er_trimestre_decembre_2022-1.docx"><span>📝 CE2 : évaluations standardisées, décembre 2022</span><b>›</b></a><a class="ix" href="EPREUVES_CE2.docx" target="_blank" rel="noopener" data-f="EPREUVES_CE2.docx"><span>📝 CE2 : épreuves du 1er trimestre</span><b>›</b></a><a class="ix" href="EPREUVES_CE2_1__trimestre_2025_2026_Ief_Keur_Massar.pdf" target="_blank" rel="noopener" data-f="EPREUVES_CE2_1__trimestre_2025_2026_Ief_Keur_Massar.pdf"><span>📄 CE2 : épreuves du 1er trimestre 2025-2026 (IEF Keur Massar)</span><b>›</b></a><a class="ix" href="CM1_-_Evaluations_du_1re_trimestre_20-21.pdf" target="_blank" rel="noopener" data-f="CM1_-_Evaluations_du_1re_trimestre_20-21.pdf"><span>📄 CM1 : évaluations du 1er trimestre 2020-2021</span><b>›</b></a><a class="ix" href="5_CM1_2025_composition_1er_trimestre.pdf" target="_blank" rel="noopener" data-f="5_CM1_2025_composition_1er_trimestre.pdf"><span>📄 CM1 : composition du 1er trimestre 2024-2025 (IEF Bignona 2)</span><b>›</b></a><a class="ix" href="EPREUVES_CM2_1er_TRIM_2016_bonne_version.pdf" target="_blank" rel="noopener" data-f="EPREUVES_CM2_1er_TRIM_2016_bonne_version.pdf"><span>📄 CM2 : épreuves du 1er trimestre 2016</span><b>›</b></a><a class="ix" href="7_-_EPREUVES_CM2_1er_TRIMESTRE___2019-2020__VERSION_FINALE.pdf" target="_blank" rel="noopener" data-f="7_-_EPREUVES_CM2_1er_TRIMESTRE___2019-2020__VERSION_FINALE.pdf"><span>📄 CM2 : évaluations standardisées 2019-2020 (IEF Grand Dakar)</span><b>›</b></a><a class="ix" href="6_EPREUVES_CM2_1er_TRIM__2021-2022_VF-1.pdf" target="_blank" rel="noopener" data-f="6_EPREUVES_CM2_1er_TRIM__2021-2022_VF-1.pdf"><span>📄 CM2 : épreuves du 1er trimestre 2021-2022</span><b>›</b></a><a class="ix" href="EVALUATION_1ER_TRIMESTRE_CM2_2024_2025.pdf" target="_blank" rel="noopener" data-f="EVALUATION_1ER_TRIMESTRE_CM2_2024_2025.pdf"><span>📄 CM2 : évaluation du 1er trimestre 2024-2025</span><b>›</b></a><a class="ix" href="Evaluation_trim_1_CM2_ok.pdf" target="_blank" rel="noopener" data-f="Evaluation_trim_1_CM2_ok.pdf"><span>📄 CM2 : évaluation du 1er trimestre</span><b>›</b></a></details><style>#au_lib .au_o>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;padding:2px 2px;color:var(--tx,#0f2a4d)}#au_lib .au_o>summary::-webkit-details-marker{display:none}#au_lib .au_o>summary::after{content:"▾";transition:transform .2s}#au_lib .au_o[open]>summary{margin-bottom:12px}#au_lib .au_o[open]>summary::after{transform:rotate(180deg)}#au_lib .au_v{margin:0 0 10px;border:1px solid var(--bd,#b9c4d4);border-radius:12px;padding:0 10px 4px}#au_lib .au_v summary{cursor:pointer;font-weight:700;padding:12px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center}#au_lib .au_v summary::-webkit-details-marker{display:none}#au_lib .au_v summary::after{content:"▾";transition:transform .2s}#au_lib .au_v[open] summary::after{transform:rotate(180deg)}#au_lib .ix{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--bd,#b9c4d4);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}</style><script>(function(){var D=window.DOCS_D;
 var box=document.getElementById("au_lib");if(!box)return;
 box.addEventListener("click",function(e){var a=e.target.closest("a[data-f]");if(!a||a.getAttribute("href")!="#")return;e.preventDefault();
 var n=a.getAttribute("data-f"),x=D[n];if(!x)return;
@@ -1557,24 +1557,24 @@ function idL(){const v=x=>(x||"").trim()||"……………………";return[["IA
 function idn(){const[l,r]=idL();return`<div class="idn"><span class="il">${l.map(esc).join("<br>")}</span><span class="ir">${r.map(esc).join("<br>")}</span></div>`}
 function tbl(di,W){
  const dm=D[di];
- let h=`${idn()}<div class="ttl">${esc(S.cls)} — PLANIFICATION DES APPRENTISSAGES EN ${esc(dm.n.toUpperCase())} : ${lab(W)}${S.per=="t"?"":" — "+TR[S.trim]+" trimestre"}</div><div class="wrap"><table style="min-width:${300+W.length*130}px"><tr><th colspan="2">Apprentissages</th>`;
+ let h=`${idn()}<div class="ttl">${esc(S.cls)} — PLANIFICATION DES APPRENTISSAGES EN <span style="color:#d00000">${esc(dm.n.toUpperCase())}</span> : ${lab(W)}${S.per=="t"?"":" — "+TR[S.trim]+" trimestre"}</div><div class="wrap"><table style="min-width:${300+W.length*130}px"><tr><th colspan="2">Apprentissages</th>`;
  W.forEach(i=>{h+=`<th>${i+1}${i?"e":"ère"} semaine<br><small>${wd(i)}</small>${off(i)?"<br><small>⛔ "+esc(off(i))+"</small>":""}</th>`});
  h+=`</tr>`;
  const cells=(fn,first,d)=>{let o="",k=0;while(k<W.length){const i=W[k];if(isE(i)){if(first){const e=d.w[i];o+=`<td rowspan="4" class="l"><b><u>Contexte :</u></b> ${esc(e.x).replace(/\n/g,"<br>")}<br><b><u>Consigne :</u></b> ${esc(e.s).replace(/\n/g,"<br>")}</td>`}k++;continue}let j=k;const v=[];while(j<W.length&&!isE(W[j])){v.push(fn(W[j]));j++}o+=merge(v);k=j}return o};
  dm.s.forEach(sd=>{
-  if(dm.s.length>1)h+=`<tr class="band"><td colspan="${2+W.length}">${esc(sd.n)}</td></tr>`;
+  if(dm.s.length>1)h+=`<tr class="band"><td data-r="1" style="color:#d00000" colspan="${2+W.length}">${esc(sd.n)}</td></tr>`;
   sd.d.forEach(([id,nm])=>{
    const d=get(S.trim,id),X=i=>off(i)?"⛔ "+off(i):null;
    h+=`<tr><th rowspan="5">${esc(nm)}</th><td>CB</td>${cells(i=>d.cb,true,d)}</tr><tr><td>Palier</td>${cells(i=>d.p,false,d)}</tr>`;
-   h+=`<tr><td>OA</td>${cells(i=>X(i)||ref(d.w[i].oa,d.w[i].oap),false,d)}</tr><tr><td>OS</td>${cells(i=>X(i)||ref(d.w[i].os,d.w[i].osp),false,d)}</tr><tr><td>Contenu</td>${cells(i=>X(i)||d.w[i].c,false,d)}</tr>`;
+   h+=`<tr><td>OA</td>${cells(i=>X(i)||ref(d.w[i].oa,d.w[i].oap),false,d)}</tr><tr><td>OS</td>${cells(i=>X(i)||ref(d.w[i].os,d.w[i].osp),false,d)}</tr><tr><td>Contenu</td>${cells(i=>X(i)||d.w[i].c,false,d).replace(/<td /g,'<td data-r="1" style="color:#d00000" ')}</tr>`;
   })});
  return h+`</table></div>`;
 }
 function output(){
- return `<p class="hint noprint">Pour imprimer ou enregistrer en PDF : menu de l’artefact → Export → PDF.</p>`+blocks().map(W=>tbl(S.dom,W)).join("");
+ return `<p class="hint noprint">Pour enregistrer en PDF : bouton « Télécharger en PDF ».</p>`+blocks().map(W=>tbl(S.dom,W)).join("");
 }
 function msg(t){const m=document.getElementById("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",7000)}
-async function saveF(name,data){try{const d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible ici. Utilisez Export → PDF dans le menu de l’artefact.");return}await d.save({filename:name,data})}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible ("+((e&&e.code)||"erreur")+").")}}
+async function saveF(name,data){try{const d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible sur ce navigateur.");return}await d.save({filename:name,data})}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible ("+((e&&e.code)||"erreur")+").")}}
 function pack(o){try{return "SCPLAN1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}catch(e){return ""}}
 function unpack(txt){const m=/SCPLAN1:([A-Za-z0-9+\/=]+)/.exec(txt);if(!m)return null;try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return null}}
 function findPlan(u8){const t=new TextDecoder("latin1").decode(u8);let o=unpack(t);if(o)return o;const re=/<([0-9A-Fa-f\s]{40,})>/g;let m,n=0;while((m=re.exec(t))&&n++<3000){const h=m[1].replace(/\s+/g,"");if(h.length%2)continue;let b="";for(let i=0;i<h.length;i+=2)b+=String.fromCharCode(parseInt(h.substr(i,2),16));o=unpack(b)||unpack(b.replace(/\u0000/g,""));if(o)return o}return null}
@@ -1602,8 +1602,8 @@ function act(a){
   blocks().forEach(W=>{
    const box=document.createElement("div");box.innerHTML=tbl(S.dom,W).replace(/⛔ /g,"Sans leçon : ");
    if(!first)doc.addPage();first=false;
-   const[IL,IR]=idL();doc.setFont("helvetica","bold");doc.setFontSize(9);IL.forEach((t,k)=>doc.text(t,8,8+k*4.5));IR.forEach((t,k)=>doc.text(t,289,8+k*4.5,{align:"right"}));doc.setFontSize(10);doc.text(doc.splitTextToSize(box.querySelector(".ttl").textContent,270),148.5,24,{align:"center"});
-   doc.autoTable({html:box.querySelector("table"),startY:28,theme:"grid",styles:{fontStyle:"bold",fontSize:8,cellPadding:1.2,textColor:0,lineColor:0,lineWidth:.1,halign:"center",valign:"top"},margin:{left:8,right:8,top:12}});
+   const[IL,IR]=idL();doc.setFont("helvetica","bold");doc.setFontSize(9);IL.forEach((t,k)=>doc.text(t,8,8+k*4.5));IR.forEach((t,k)=>doc.text(t,289,8+k*4.5,{align:"right"}));doc.setFontSize(10);{const te=box.querySelector(".ttl"),nm=te.querySelector("span").textContent,pt=te.textContent.split(nm),seg=[pt[0],nm,pt[1]||""];let tw=seg.reduce((a,t)=>a+doc.getTextWidth(t),0);if(tw>281){doc.setFontSize(10*281/tw);tw=281}let x=148.5-tw/2;seg.forEach((t,k)=>{doc.setTextColor(k==1?208:0,0,0);doc.text(t,x,24);x+=doc.getTextWidth(t)});doc.setTextColor(0,0,0)}
+   doc.autoTable({html:box.querySelector("table"),didParseCell:c=>{const e=c.cell.raw;if(e&&e.getAttribute&&e.getAttribute("data-r"))c.cell.styles.textColor=[208,0,0]},startY:28,theme:"grid",styles:{fontStyle:"bold",fontSize:8,cellPadding:1.2,textColor:0,lineColor:0,lineWidth:.1,halign:"center",valign:"top"},margin:{left:8,right:8,top:12}});
   });
   const pk=pack(real);try{doc.setProperties({title:"Planification",subject:"Sama classe - planification",keywords:pk})}catch(x){}try{doc.addMetadata(pk,"https://sama-classe/plan")}catch(x){}
   const out=doc.output("arraybuffer");
@@ -1802,7 +1802,7 @@ m.textContent="Préparation du PDF…";const doc=new J.jsPDF({orientation:ST.h.f
 const idx=all?ST.e.map((_,i)=>i):[ST.cur];const p=ST.h.fmt==="1"?1:2;for(let k=0;k<idx.length;k+=p){if(k)doc.addPage();if(p===1)drawPage(doc,lay(idx[k]),0,6);else drawSheet(doc,idx.slice(k,k+2))}
 const nom=all?"bulletins_"+(ST.h.classe||"classe"):"bulletin_"+(ST.e[ST.cur].nom||"eleve");
 try{doc.setProperties({title:"Bulletins de notes",subject:"Sama classe - bulletins",keywords:packB(ST)})}catch(x){}
-await d.save({filename:slug(nom)+".pdf",data:doc.output("blob")});m.textContent="PDF prêt : "+slug(nom)+".pdf (2 bulletins par feuille A4)"}
+await d.save({filename:slug(nom)+".pdf",data:doc.output("blob")});m.textContent="PDF prêt : "+slug(nom)+".pdf ("+(p===1?"1 bulletin":"2 bulletins")+" par feuille A4)"}
 catch(x){m.textContent=(x&&x.code==="declined")?"Téléchargement annulé.":"Échec du téléchargement ("+((x&&x.message)||"erreur")+")."}}
 let nq=null;
 $("bu_nq").onclick=()=>{const b=$("bu_nq");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer : effacer toutes les notes";clearTimeout(nq);nq=setTimeout(()=>{b.dataset.c="";b.textContent="Nouveau trimestre (garder les élèves)"},4000);return}
@@ -2103,7 +2103,7 @@ function head(){["ia","ief","an","cap","resp","qt","tel","em"].forEach(function(
 ["ia","ief","an","cap","resp","qt","tel","em"].forEach(function(k){$("ca_"+k).addEventListener("input",function(){S[k]=this.value;save();prev()})});
 function rows(){
 $("ca_ttl").textContent=TT[cur];
-$("ca_t1").classList.toggle("on",cur==0);$("ca_t2").classList.toggle("on",cur==1);
+$("ca_e1").classList.toggle("on",cur==0);$("ca_e2").classList.toggle("on",cur==1);
 var h="";
 S.e[cur].forEach(function(r,i){
 h+='<div class="ln"><div class="lh"><span>N° '+(i+1)+'</span><button class="sm" data-del="'+i+'">Supprimer</button></div><div class="row">';
@@ -2122,7 +2122,7 @@ $("ca_rows").addEventListener("click",function(e){var b=e.target.closest("[data-
 if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer";setTimeout(function(){b.dataset.c="";b.textContent="Supprimer"},3000);return}
 S.e[cur].splice(+b.dataset.del,1);save();rows();prev()});
 $("ca_add").onclick=function(){S.e[cur].push(blank());save();rows();prev();window.scrollTo(0,document.body.scrollHeight)};
-$("ca_t1").onclick=function(){cur=0;rows();prev()};$("ca_t2").onclick=function(){cur=1;rows();prev()};
+$("ca_e1").onclick=function(){cur=0;rows();prev()};$("ca_e2").onclick=function(){cur=1;rows();prev()};
 function prev(){
 var h='<div class="flag"><i style="background:#00853f"></i><i style="background:#fdef42"></i><i style="background:#e31b23"></i><b>★</b></div><div style="text-align:center;font-weight:700;font-size:13px">République du Sénégal</div><div style="text-align:center;font-size:11px;margin-bottom:6px">Un Peuple – Un But – Une Foi</div><table><tr><th>N°</th>'+COLS.map(function(c){return"<th>"+c[1]+"</th>"}).join("")+'</tr>';
 S.e[cur].forEach(function(r,i){h+="<tr><td>"+(i+1)+"</td>"+COLS.map(function(c){return"<td>"+esc(c[0]=="date"?fmtD(r[c[0]]):r[c[0]])+"</td>"}).join("")+"</tr>"});
@@ -2284,7 +2284,7 @@ setInterval(function(){reg.update().catch(function(){})},60*60*1000);
    Exemple fiches : FICHES.e2 = [{t:"Fiche de lecture – CE1",f:"fiches/lecture-ce1.pdf"}]
    Exemple documents : DOCS = [{c:"Rentrée",t:"Liste de classe",f:"docs/liste.pdf"}]  (c = catégorie, facultatif) */
 window.SC_FICHES=function(){return FICHES};
-var FICHES={e1:[{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"EPS – Hébertisme, CP (1re étape) : fiche de séance",f:"Fiche_hebertisme_CP.pdf"},{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Fiches de lecture – 2e et 3e étapes",f:"Fiches_lecture_2e_et_3e_etape.docx"},{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"Fiche de lecture innovante – CE1 à CM2",f:"Fiche_Lecture_Inovante_CE1_CE2_CM1_CM2.docx"},{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"},{t:"Conjugaison (CE2) : fiches de conjugaison",f:"conjugaison_CE2.pdf"},{t:"Vocabulaire (CE2) : fiches de vocabulaire",f:"vocabulaire_CE2.pdf"},{t:"Grammaire (CE2) : fiches de grammaire",f:"grammaire_CE2.pdf"},{t:"Orthographe (CE1) : homophones ou/où et a/à, accord sujet-verbe",f:"orthographe_CE1.pdf"},{t:"Production d’écrits (CE2) : texte poétique",f:"production_ecrits_CE2.pdf"}],e3:[{t:"Fiches de lecture – 2e et 3e étapes",f:"Fiches_lecture_2e_et_3e_etape.docx"},{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"Fiche de lecture innovante – CE1 à CM2",f:"Fiche_Lecture_Inovante_CE1_CE2_CM1_CM2.docx"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Français : Conjugaison (CM1 – CM2)",f:"conjugaison_CM1_CM2.pdf"},{t:"Français : Grammaire (CM1 – CM2)",f:"grammaire_CM1_CM2.pdf"},{t:"Français : Orthographe (CM1 – CM2)",f:"orthographe_CM1_CM2.pdf"},{t:"Français : Vocabulaire (CM1 – CM2)",f:"vocabulaire_CM1_CM2.pdf"},{t:"Français : Production d’écrits (CM1 – CM2)",f:"production_ecrits_CM1_CM2.pdf"},{t:"Mathématiques : Activités de mesure (CM1 – CM2)",f:"mesure_CM1_CM2.pdf"},{t:"Mathématiques : Géométrie (CM1 – CM2)",f:"geometrie_CM1_CM2.pdf"},{t:"Mathématiques : Résolution de problèmes (CM1 – CM2)",f:"resolution_problemes_CM1_CM2.pdf"},{t:"Histoire (CM2)",f:"histoire_CM2.docx"},{t:"Géographie (CM1 – CM2)",f:"geographie_CM1_CM2.pdf"},{t:"IST (document 1) (CM1 – CM2)",f:"ist_1_CM1_CM2.pdf"},{t:"IST (document 2) (CM1 – CM2)",f:"ist_2_CM1_CM2.pdf"},{t:"Vivre dans son milieu (CM1 – CM2)",f:"vivre_dans_son_milieu_CM1_CM2.pdf"},{t:"Vivre ensemble (CM1 – CM2)",f:"vivre_ensemble_CM1_CM2.pdf"}]};
+var FICHES={e1:[{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"EPS – Hébertisme, CP (1re étape) : fiche de séance",f:"Fiche_hebertisme_CP.pdf"},{t:"CI – Compréhension à l’audition L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition_L2__français_.pdf"},{t:"CI – Compréhension à l’audition L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Compréhension_à_l_audition.pdf"},{t:"CI – Langage L2 (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L2.pdf"},{t:"CI – Langage L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Langage_L1.pdf"},{t:"CI – Lecture L1 seereer (semaines 5 à 8)",f:"CI_Serer_-_Semaines_5_à_8_-_Lecture_L1.pdf"}],e2:[{t:"Fiches de lecture – 2e et 3e étapes",f:"Fiches_lecture_2e_et_3e_etape.docx"},{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"Fiche de lecture innovante – CE1 à CM2",f:"Fiche_Lecture_Inovante_CE1_CE2_CM1_CM2.docx"},{t:"Intégration – Mathématiques : Activités de mesure (CE2)",f:"integration_mesure_ce2.pdf"},{t:"Intégration – Français : Orthographe (CE2)",f:"integration_orthographe_ce2.pdf"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Mathématiques (2e étape) : fiches complètes – modèle de décomposition, écriture multiplicative, sens de l’addition, addition avec et sans retenue, notion d’ordre",f:"fiches_mathematiques_complet.pdf"},{t:"Conjugaison (CE2) : fiches de conjugaison",f:"conjugaison_ce2.docx"},{t:"Vocabulaire (CE2) : fiches de vocabulaire",f:"vocabulaire_ce2.docx"},{t:"Grammaire (CE2) : fiches de grammaire",f:"grammaire_CE2.pdf"},{t:"Orthographe (CE2) : homophones ou/où et a/à, accord sujet-verbe",f:"orthographe_ce2.pdf"},{t:"Production d’écrits (CE2) : texte poétique",f:"production_ecrits_CE2.pdf"}],e3:[{t:"Fiches de lecture – 2e et 3e étapes",f:"Fiches_lecture_2e_et_3e_etape.docx"},{t:"Plan de remédiation",f:"Plan_de_remediation.docx"},{t:"Fiche de lecture innovante – CE1 à CM2",f:"Fiche_Lecture_Inovante_CE1_CE2_CM1_CM2.docx"},{t:"Écriture – Lettres A à Z (2e et 3e étape)",f:"ECRITURE_2e_3e_etape_A_a_Z.pdf"},{t:"Français : Conjugaison (CM1 – CM2)",f:"conjugaison_CM1_CM2.pdf"},{t:"Français : Grammaire (CM1 – CM2)",f:"grammaire_CM1_CM2.pdf"},{t:"Français : Orthographe (CM1 – CM2)",f:"orthographe_CM1_CM2.pdf"},{t:"Français : Vocabulaire (CM1 – CM2)",f:"vocabulaire_CM1_CM2.pdf"},{t:"Français : Production d’écrits (CM1 – CM2)",f:"production_ecrits_CM1_CM2.pdf"},{t:"Mathématiques : Activités de mesure (CM1 – CM2)",f:"mesure_CM1_CM2.pdf"},{t:"Mathématiques : Géométrie (CM1 – CM2)",f:"geometrie_CM1_CM2.pdf"},{t:"Mathématiques : Résolution de problèmes (CM1 – CM2)",f:"resolution_problemes_CM1_CM2.pdf"},{t:"Histoire (CM2)",f:"histoire_CM2.docx"},{t:"Géographie (CM1 – CM2)",f:"geographie_CM1_CM2.pdf"},{t:"IST (CM1 – CM2)",f:"ist_1_CM1_CM2.pdf"},{t:"Vivre dans son milieu (CM1 – CM2)",f:"vivre_dans_son_milieu_CM1_CM2.pdf"},{t:"Vivre ensemble (CM1 – CM2)",f:"vivre_ensemble_CM1_CM2.pdf"}]};
 window.SC_DOCS=function(){return DOCS};
 var DOCS=[{c:"Affichage réglementaire",t:"Affichage réglementaire : liste nominative, emploi du temps, règlement intérieur, tableaux",f:"Affichage_reglementaire.pdf"}];
 /* =============================== */
@@ -3350,6 +3350,7 @@ function fix(){
   if(bg&&bg.a>0.3&&lum(bg)>0.8)el.style.setProperty("background-color","#1e2530","important");
   var fg=rgb(cs.color);
   if(fg&&lum(fg)<0.4&&sat(fg)<60)el.style.setProperty("color","#e8edf5","important");
+  else if(fg&&lum(fg)<0.4&&el.closest("#fi_prev"))el.style.setProperty("color","#7fd6ab","important");
   var bd=rgb(cs.borderTopColor);
   if(bd&&lum(bd)>0.7&&sat(bd)<40&&cs.borderTopWidth!=="0px")el.style.setProperty("border-color","#3a4657","important");
  });
@@ -5212,5 +5213,79 @@ function tout(){trier(document.getElementById("dtabs"),".tb");document.querySele
 tout();window.addEventListener("load",tout);
 ["dtabs","db"].forEach(function(id){var e=document.getElementById(id);if(e)new MutationObserver(tout).observe(e,{childList:true,subtree:true})});
 })();
+</script>
+<style id="sc-pl-rouge-css">
+#pl textarea[data-k$=":c"],#pl #app .sub,#pl button[data-dom]{color:#d00000!important}
+#pl button[data-dom].on{background:#fff!important;border:2px solid #d00000!important}
+</style>
+<style id="sc-harmonie-css">
+/* Présentation commune à tous les sous-volets, présents et futurs : <div class="pane"><main>… */
+.pane:not(#db)>main{box-sizing:border-box!important;width:100%!important;max-width:980px!important;margin:0 auto!important;padding:14px 14px 90px!important;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pane:not(#db)>main>h1{font-size:22px!important;line-height:1.3!important;margin:0 0 6px!important}
+.pane:not(#db)>main>.cap,.pane:not(#db)>main>.sub{font-size:14px!important;margin:0 0 12px!important}
+.pane:not(#db)>main .trim{font-size:14px;margin:14px 0 6px}
+/* Volets et liens : la même carte partout */
+.pane:not(#db) .au_v,.pane:not(#db) .ix,#ax .hm-tile{box-sizing:border-box!important;width:100%!important;margin:0 0 10px!important;border:1px solid var(--bd,#dfe6f1)!important;border-radius:16px!important;box-shadow:0 2px 8px rgba(15,42,77,.07)!important}
+.pane:not(#db) .ix{display:flex!important;align-items:center;justify-content:space-between;gap:10px;padding:14px!important;text-decoration:none;font-weight:600;font-size:15px}
+.pane:not(#db) .au_v .ix{box-shadow:none!important;border-radius:12px!important;margin:8px 0 0!important}
+.pane:not(#db)>main>.cap{color:var(--mu,#5b6878)!important}
+.pane .au_v>summary{list-style:none!important;display:flex!important;align-items:center;padding:14px 16px!important;font-size:15px!important}
+.pane .au_v>summary::after{content:"›"!important;float:none!important;margin-left:auto!important;font-size:24px!important;line-height:1!important;color:#8aa0bd!important;transform:rotate(90deg)}
+.pane .au_v[open]>summary::after{transform:rotate(-90deg)}
+.pane .au_v>summary::before{content:none!important}
+/* « Autres » : plus de cadre autour des volets */
+#au #au_lib{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+</style>
+<style id="sc-diagnostic-css">
+/* Titres identiques dans tous les onglets */
+.pane:not(#db) h1{font-size:22px!important;line-height:1.3!important;font-weight:700!important}
+/* Contenu des volets ouverts : retrait régulier à l’intérieur de la carte */
+.pane:not(#db) .au_v>p{padding:0 14px!important;margin:8px 0 4px!important}
+.pane:not(#db) .au_v>p.trim{display:table!important;margin-left:14px!important;padding:2px 8px!important}
+.pane:not(#db) .au_v>.ix{width:calc(100% - 28px)!important;margin:8px 14px 0!important}
+.pane:not(#db) .au_v>.ix:last-child{margin-bottom:14px!important}
+/* Téléphone, thème clair : un seul fond et une seule couleur d'accent */
+@media (max-width:899px) and (prefers-color-scheme:light){
+.pane:not(#db){--bg:#eef3fb!important;--ac:#0f2a4d!important;--ac2:#e8eef8!important;--acc:#0f2a4d!important;--acc2:#e8eef8!important;--bd:#dfe6f1!important;--line:#dfe6f1!important;--g2:#0f2a4d!important;--g2b:#e8eef8!important;background:#eef3fb!important}
+.pane:not(#db)>main{background:transparent!important}
+}
+</style>
+<style id="sc-sombre-lisible-css">
+@media (prefers-color-scheme:dark){
+/* Textes restés foncés sur fond foncé */
+html body #db button.hm-kp b,html body #db button.hm-kp small,html body #db button.hm-tile span,
+html body .pane details.au_v>summary,html body .pane .au_v .ix span,html body .pane:not(#db) .au_v>p,
+html body #ax button.hm-tile span,html body #fg .fgf label,html body #fg summary,html body #fg .fgcoches span,
+html body #fg button:not(.on),html body #fi .doc_chips button,
+html body #dm .dm_notice,html body #dm .dm_notice b{color:#e8edf5!important}
+html body #fi .doc_chips button,html body #dm .dm_notice{background:#17202f!important}
+/* Boutons actifs et principaux : texte blanc sur bleu soutenu */
+html body #pl button.on:not([data-dom]),html body #pr button.p,html body #bu .bar button,
+html body #gd button.on,html body #gd #gd_go,html body #gd .gi b,html body #fx button.on,html body #fx button.on small,
+html body #lp .lp_b a:last-child,html body #rs .rs_rd{background:#1e5aa8!important;color:#ffffff!important;border-color:#3b7fd4!important}
+html body #pl button[data-dom]{color:#ff6b6b!important;background:#17202f!important}
+html body #pl button[data-dom].on{border-color:#ff6b6b!important}
+html body #pl textarea[data-k$=":c"],html body #pl #app .sub{color:#ff6b6b!important}
+html body:has(#db.on) #db button.hm-kp b,html body:has(#db.on) #db button.hm-kp small,html body:has(#db.on) #db button.hm-tile span{color:#e8edf5!important}
+/* Menu et bouton d'information visibles */
+html body .tabs #mb#mb#mb span{background:#ffffff!important}
+}
+</style>
+<style id="sc-fix-sombre-css">
+@media (prefers-color-scheme:dark){
+html body:has(#db.on) #db#db#db button.hm-kp,html body:has(#db.on) #db#db#db button.hm-tile,
+html body #ax button.hm-tile,
+html body .pane details.au_v,html body .pane .au_v .ix{background:#17202f!important;border-color:#2a3648!important;color:#e8edf5!important}
+html body #bu p[style*="color"]{color:#ff8a8a!important}
+html body #ca small{color:#aab6c8!important}
+html body:has(#db.on) #db#db#db #db_av{color:#e8edf5!important}
+html body #fi #fi_pdf{background:#1e5aa8!important;color:#fff!important}
+}
+</style>
+<script id="sc-fix-pdf-js">/* Les polices PDF standard ne gèrent pas certains caractères : on les remplace avant écriture */
+document.addEventListener("DOMContentLoaded",function(){var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return;
+var M={"’":"'","‘":"'","“":'"',"”":'"',"–":"-","—":"-","−":"-","…":"...","œ":"oe","Œ":"OE","•":"·","→":"->","≥":">=","≤":"<=","€":"EUR","\u202f":" ","ɓ":"b","Ɓ":"B","ɗ":"d","Ɗ":"D","ŋ":"ng","Ŋ":"Ng","ƴ":"y","Ƴ":"Y"};
+function net(t){return typeof t!=="string"?t:t.replace(/[^\x00-\xff]/g,function(c){return Object.prototype.hasOwnProperty.call(M,c)?M[c]:""})}
+J.API.events.push(["preProcessText",function(d){d.text=Array.isArray(d.text)?d.text.map(net):net(d.text)}])});
 </script>
 </body></html>
