@@ -529,7 +529,7 @@ function fix(){if(window.jspdf&&window.jspdf.jsPDF)return;if(++tries>3)return;
 ld("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js").then(function(){return ld("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js").catch(function(){})}).then(function(){window.scWrapJsPDF()}).catch(function(){setTimeout(fix,5000)})}
 window.addEventListener("load",function(){setTimeout(fix,2500)})})();
 window.SC_DEMO=function(){if(!user||isAdmin()||window.__abonne||window.__abPending||niveau()!==0)return false;if(essai()||grace())return true;var p=document.querySelector(".pane.on");return !!(p&&({ca:1,fi:1,bu:1,pl:1})[p.id])};
-window.SC_MSG="Mode démo : document vierge. Abonnez-vous pour obtenir le document complet.";
+window.SC_MSG="";
 window.scBlank=function(x){if(typeof x==="string")return "";if(Array.isArray(x))return x.map(window.scBlank);if(x&&typeof x==="object"){var o={};for(var k in x)o[k]=window.scBlank(x[k]);return o}return x};
 window.scGate=function(rub){
  if(!user)return false;
@@ -2441,7 +2441,49 @@ champs:[{k:"matiere",l:"Matière",t:"text",v:"histoire-géographie (H.G)"},{k:"d
 sign:["L’{interesse}","Le Directeur","L’Inspecteur"],
 champs:[{k:"fonction",l:"Fonction",t:"text",v:"Enseignant"},{k:"cours",l:"Cours tenu (ex. CE2)",t:"text"},
 {k:"du",l:"Absence du",t:"date"},{k:"au",l:"Absence au",t:"date"},
-{k:"nb",l:"Nombre de jours (calculé si vide)",t:"text",opt:1},{k:"motif",l:"Motif",t:"text"}]}
+{k:"nb",l:"Nombre de jours (calculé si vide)",t:"text",opt:1},{k:"motif",l:"Motif",t:"text"}]},
+{id:"services",titre:"État des services effectués",dest:"Monsieur L’Inspecteur de l’Éducation et de la Formation de {ief}",salut:"Monsieur L’Inspecteur,",objet:"État des services effectués",
+ corps:["Je viens, par cette lettre, solliciter un état des services effectués.","Voici les écoles où j’ai servi :","{periode1}","{periode2}","{periode3}",
+ "Veuillez agréer, Monsieur L’Inspecteur, l’expression de ma parfaite considération."],
+ pieces:[],sign:["L’{interesse}"],
+ champs:[{k:"periode1",l:"1re école (ex. De 2014 à 2017 : EE …)",t:"text"},{k:"periode2",l:"2e école (facultatif)",t:"text",opt:1},{k:"periode3",l:"Autres écoles (facultatif)",t:"text",opt:1}]},
+{id:"crem",candidat:1,titre:"Inscription au CREM",dest:"Monsieur Le Ministre de l’Éducation nationale",salut:"Monsieur Le Ministre,",objet:"Inscription au CREM (Option : {option})",
+ corps:["Je viens, par cette lettre, solliciter une autorisation d’inscription au concours de recrutement des élèves-maîtres (CREM), option : {option}.",
+ "En effet, l’enseignement a toujours été une passion pour moi et ce concours est une occasion de pouvoir servir mon pays en travaillant dans l’éducation.",
+ "Veuillez agréer, Monsieur Le Ministre, l’expression de ma parfaite considération."],
+ pieces:[],sign:["L’{interesse}"],
+ champs:[{k:"statut",l:"Situation (ex. Étudiante en 2e année à la FSJP de l’UCAD)",t:"text"},{k:"dossier",l:"Numéro de dossier",t:"text"},{k:"option",l:"Option",t:"text",v:"Français"}]},
+{id:"alignement",titre:"Régularisation d’alignement",dest:"Madame La Directrice de la Solde",salut:"Madame La Directrice,",objet:"Régularisation alignement",
+ corps:["Je viens auprès de votre autorité solliciter la régularisation de mon alignement conformément à mon nouveau grade figurant sur l’acte ci-joint.",
+ "En effet, cela fait {delai} que mon acte est sorti et je n’ai jusque-là pas été {aligne} à mon nouveau grade, d’où la raison de cette demande.",
+ "Espérant une suite favorable à ma demande, je vous prie d’agréer, Madame La Directrice, l’expression de mon profond respect."],
+ pieces:["Dernier acte comportant le nouveau grade"],sign:["L’{interesse}"],
+ champs:[{k:"delai",l:"Délai depuis la sortie de l’acte",t:"text",v:"3 mois"}]},
+{id:"rappel",titre:"Omission de rappel",dest:"Madame La Directrice de la Solde",salut:"Madame La Directrice,",objet:"Régularisation rappel {rappel}",
+ corps:["Je viens auprès de votre autorité solliciter la régularisation de mon rappel {rappel}.",
+ "En effet, je devais recevoir mon rappel mais j’ai été {omis} de la liste des matricules payés ce mois-ci, d’où la raison de cette demande à laquelle je joins l’acte en question.",
+ "Espérant une suite favorable à ma demande, je vous prie d’agréer, Madame La Directrice, l’expression de mon profond respect."],
+ pieces:["Acte qui donne droit au rappel"],sign:["L’{interesse}"],
+ champs:[{k:"rappel",l:"Rappel (d’avancement, d’intégration, de validation, d’indemnité de sujétion…)",t:"text",v:"d’avancement"}]},
+{id:"disponibilite",titre:"Disponibilité",dest:"Madame Le Ministre de la Fonction Publique et du Renouveau du service public",salut:"Madame Le Ministre,",objet:"Disponibilité",
+ corps:["Je viens solliciter auprès de vous une disponibilité (durée : {duree}).","En effet, je voudrais {motif}.",
+ "Par conséquent, je souhaiterais être {mis} en disponibilité pendant {duree} à compter du {debut}.",
+ "Espérant une suite favorable à ma demande, je vous prie d’agréer, Madame Le Ministre, l’expression de ma parfaite considération."],
+ pieces:[],sign:["L’{interesse}"],
+ champs:[{k:"duree",l:"Durée",t:"text",v:"un an"},{k:"motif",l:"Motif (complète « je voudrais… »)",t:"text"},{k:"debut",l:"À compter du",t:"date"}]},
+{id:"enseigner",candidat:1,titre:"Autorisation d’enseigner (privé)",dest:"Monsieur l’Inspecteur d’Académie de {ia}",salut:"Monsieur l’Inspecteur,",objet:"Demande d’autorisation d’enseigner dans les écoles privées",
+ corps:["Je viens auprès de votre haute personnalité solliciter une autorisation d’enseigner dans les écoles privées du Sénégal.",
+ "En effet, je suis {passionne} de l’enseignement et je veux embrasser une carrière {d_enseignant} et contribuer au développement du pays à travers l’éducation, d’où la raison de cette demande.",
+ "Espérant une suite favorable à ma demande, je vous prie d’agréer, Monsieur l’Inspecteur d’Académie, l’expression de mon profond respect."],
+ pieces:["Extrait de naissance ou CNI légalisée","Certificat de bonne vie et mœurs de moins de 3 mois","Casier judiciaire de moins de 3 mois","Certificat de nationalité","Copie légalisée des diplômes","CV","Enveloppe timbrée portant l’adresse du postulant","Attestation de non-appartenance à la fonction publique"],
+ sign:["L’{interesse}","L’IEF","L’IA"],
+ champs:[{k:"statut",l:"Situation (ex. Étudiante en Master 1 d’anglais à l’UCAD)",t:"text"},{k:"adresse",l:"Adresse",t:"text"}]},
+{id:"css",titre:"Certificat de non-inscription à la CSS",dest:"Monsieur Le Chef d’Agence de la Caisse de Sécurité sociale de {agence}",salut:"Monsieur Le Chef d’Agence,",objet:"Demande d’un certificat de non-inscription à la CSS",
+ corps:["Je viens auprès de vous solliciter un certificat de non-inscription à la Caisse de Sécurité sociale.",
+ "En effet, je souhaiterais avoir ce certificat pour les besoins de la prise en charge de mon enfant par la Direction de la Solde.",
+ "Espérant une suite favorable à ma demande, je vous prie d’agréer, Monsieur Le Chef d’Agence, l’expression de mon profond respect."],
+ pieces:["Acte de nomination","Copie de la CNI","État des services effectués ou certificat d’exercice","Bulletin de salaire"],sign:["L’{interesse}"],
+ champs:[{k:"agence",l:"Ville de l’agence CSS",t:"text"}]}
 ];
 
 var prof=load(PROF_KEY,{});
@@ -2456,6 +2498,10 @@ function computed(){return {
   nomme:pick("nommée","nommé","nommé(e)"),
   titularise:pick("titularisée","titularisé","titularisé(e)"),
   mis:pick("mise","mis","mis(e)"),
+  aligne:pick("alignée","aligné","aligné(e)"),
+  omis:pick("omise","omis","omis(e)"),
+  passionne:pick("une passionnée","un passionné","un(e) passionné(e)"),
+  d_enseignant:pick("d’enseignante","d’enseignant","d’enseignant(e)"),
   instituteur:pick("institutrice","instituteur","instituteur(trice)"),
   un_instituteur:pick("une institutrice","un instituteur","un instituteur(trice)")
 }}
@@ -2481,7 +2527,7 @@ function vals(t){
 function fill(s,V){return String(s).replace(/\{([^{}]+)\}/g,function(m,k){var v=V[k.trim()];return (v===undefined||v==="")?"……":v})}
 function missing(t,V){
   var out=[];
-  PROFIL.forEach(function(p){if(OBLIG.indexOf(p[0])>=0&&!prof[p[0]])out.push(p[1])});
+  PROFIL.forEach(function(p){if(OBLIG.indexOf(p[0])>=0&&!(t.candidat&&(p[0]==="ecole"||p[0]==="matricule"))&&!prof[p[0]])out.push(p[1])});
   (t.champs||[]).forEach(function(c){if(!c.opt&&!V[c.k])out.push(c.l)});
   return out;
 }
@@ -2508,9 +2554,11 @@ function absPlain(t,V){
   h.push("",f("lieu")+", le "+V.date,"",t.sign.map(function(x){return fill(x,V)}).join("     "));
   return h.join("\n");
 }
+function optVide(t,p,V){return (t.champs||[]).some(function(c){return c.opt&&p==="{"+c.k+"}"&&!V[c.k]})}
 function letter(t,V){
   if(t.fmt==="absence")return absHtml(t,V);
   var L=[];
+  if(t.candidat)V=Object.assign({},V,{ecole:"",grade:"",matricule:"",ief:"",ia_entete:1});
   if(V.nom_complet)L.push("<b>"+eh(V.nom_complet)+"</b>");
   if(V.ecole)L.push(eh(V.enseignant)+" en service à l’école "+eh(V.ecole));
   var g=[];if(V.grade)g.push("Grade : "+eh(V.grade));if(V.matricule)g.push("Matricule : "+eh(V.matricule));
@@ -2518,19 +2566,22 @@ function letter(t,V){
   if(V.tel)L.push("Tél : "+eh(V.tel));
   if(V.email)L.push("E-mail : "+eh(V.email));
   if(V.ief)L.push("I.E.F. : "+eh(V.ief));
-  if(V.ia)L.push("I.A. : "+eh(V.ia));
+  if(V.ia&&!V.ia_entete)L.push("I.A. : "+eh(V.ia));
+  if(t.candidat){if(V.statut)L.push(eh(V.statut));if(V.dossier)L.push("Numéro de dossier : "+eh(V.dossier));if(V.adresse)L.push("Adresse : "+eh(V.adresse))}
   return '<div class="dm_top"><div>'+L.join("<br>")+'</div><div class="dm_lieu">'+eh(fill("{lieu}",V))+', le '+eh(V.date)+'</div></div>'
    +'<div class="dm_dest">À<br><b>'+eh(fill(t.dest,V))+'</b></div>'
    +'<p><b>Objet :</b> '+eh(fill(t.objet,V))+'</p>'
    +'<p>'+eh(fill(t.salut,V))+'</p>'
-   +t.corps.map(function(p){return '<p>'+eh(fill(p,V))+'</p>'}).join("")
+   +t.corps.filter(function(p){return !optVide(t,p,V)}).map(function(p){return '<p>'+eh(fill(p,V))+'</p>'}).join("")
    +'<div class="dm_sign">'+t.sign.map(function(s){return '<span>'+eh(fill(s,V))+'</span>'}).join("")+'</div>'
-   +'<div class="dm_pj"><b>PIÈCES JOINTES :</b><ol>'+t.pieces.map(function(p){return '<li>'+eh(p)+'</li>'}).join("")+'</ol></div>';
+   +(t.pieces.length?'<div class="dm_pj"><b>PIÈCES JOINTES :</b><ol>'+t.pieces.map(function(p){return '<li>'+eh(p)+'</li>'}).join("")+'</ol></div>':'');
 }
 function plain(t,V){
   if(t.fmt==="absence")return absPlain(t,V);
   var h=[];
+  if(t.candidat)V=Object.assign({},V,{ecole:"",grade:"",matricule:""});
   if(V.nom_complet)h.push(V.nom_complet);
+  if(t.candidat){if(V.statut)h.push(V.statut);if(V.dossier)h.push("Numéro de dossier : "+V.dossier);if(V.adresse)h.push("Adresse : "+V.adresse)}
   if(V.ecole)h.push(V.enseignant+" en service à l’école "+V.ecole);
   if(V.grade)h.push("Grade : "+V.grade);
   if(V.matricule)h.push("Matricule : "+V.matricule);
@@ -2539,9 +2590,9 @@ function plain(t,V){
   h.push(fill("{lieu}",V)+", le "+V.date,"");
   h.push("À\n"+fill(t.dest,V),"");
   h.push("Objet : "+fill(t.objet,V),"",fill(t.salut,V),"");
-  t.corps.forEach(function(p){h.push(fill(p,V),"")});
+  t.corps.forEach(function(p){if(!optVide(t,p,V))h.push(fill(p,V),"")});
   h.push(t.sign.map(function(s){return fill(s,V)}).join("     "),"");
-  h.push("PIÈCES JOINTES :");
+  if(t.pieces.length)h.push("PIÈCES JOINTES :");
   t.pieces.forEach(function(p,i){h.push((i+1)+". "+p)});
   return h.join("\n");
 }
@@ -2664,6 +2715,7 @@ function renderEditor(){
    +'<p class="dm_tokens">Pour insérer la réponse d’un champ, écrivez son libellé entre accolades, par exemple {Nombre de jours}. Ajoutez (date) à la fin d’un champ pour choisir une date. Informations automatiques : '+eh(TOKENS)+'</p>'
    +'<div class="dm_actions"><button class="dm_btn main" id="dm_save">Enregistrer</button><button class="dm_btn" id="dm_cancel">Annuler</button></div>';
 }
+function t0(id){var t=getType(id);return t&&t.candidat}
 function saveEditor(){
   var titre=document.getElementById("ed_titre").value.trim();
   if(!titre){alert("Donnez un titre à la demande.");return}
@@ -2671,7 +2723,7 @@ function saveEditor(){
   lines(document.getElementById("ed_champs").value).forEach(function(l){
     var isDate=/\(date\)\s*$/i.test(l);var k=l.replace(/\s*\(date\)\s*$/i,"").trim();if(!k||used[k])return;used[k]=1;champs.push({k:k,l:k,t:isDate?"date":"text",v:""});
   });
-  var obj={id:editId||("c"+Date.now()),custom:true,titre:titre,
+  var obj={id:editId||("c"+Date.now()),custom:true,candidat:editId&&t0(editId),titre:titre,
     dest:document.getElementById("ed_dest").value.trim(),
     salut:document.getElementById("ed_salut").value.trim(),
     objet:document.getElementById("ed_objet").value.trim(),
