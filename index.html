@@ -5201,4 +5201,16 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
  g("fg_pdf").onclick=function(){if(last)A.pdf(last);else g("fg_m").textContent="Générez d’abord la fiche."};
 })();
 </script>
+<style id="sc-bloc-vide-css">#db .hm-grid:not(:has(button)){display:none!important}</style>
+<script id="sc-tri-alpha-js">
+(function(){
+function nom(e){return e.textContent.replace(/^[^A-Za-zÀ-ÿ]+/,"").trim()}
+function trier(box,sel){if(!box)return;var a=Array.prototype.filter.call(box.children,function(e){return e.matches(sel)});
+var b=a.slice().sort(function(x,y){var dx=x.dataset.t==="db",dy=y.dataset.t==="db";if(dx!==dy)return dx?-1:1;return nom(x).localeCompare(nom(y),"fr")});
+if(b.some(function(e,i){return e!==a[i]})){var fin=a[a.length-1].nextSibling;b.forEach(function(e){box.insertBefore(e,fin)})}}
+function tout(){trier(document.getElementById("dtabs"),".tb");document.querySelectorAll("#db .hm-grid.sp_g").forEach(function(g){trier(g,"button")})}
+tout();window.addEventListener("load",tout);
+["dtabs","db"].forEach(function(id){var e=document.getElementById(id);if(e)new MutationObserver(tout).observe(e,{childList:true,subtree:true})});
+})();
+</script>
 </body></html>
