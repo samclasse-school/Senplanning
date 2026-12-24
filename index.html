@@ -860,7 +860,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div id="fg" class="pane"><main>
 <h1>✨ Fiche automatique</h1>
 
-<p class="sub">Remplis les trois champs obligatoires. L’IA lit les pages du guide choisi pour cette leçon et rédige la fiche en suivant les démarches du guide. Relis toujours la fiche avant de l’utiliser.</p>
+<p class="sub">Remplis les champs obligatoires (*). L’IA lit les pages du guide choisi pour cette leçon et rédige la fiche en suivant les démarches du guide. Relis toujours la fiche avant de l’utiliser.</p>
 <div class="fgcard">
 <div class="fgrow">
 <div class="fgf"><label for="fg_niv">Classe</label><select id="fg_niv"></select></div>
@@ -870,8 +870,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){las
 <div class="fgf"><label for="fg_lec">Leçon ou semaine du guide *</label><select id="fg_lec"></select></div>
 <div class="fgf"><label for="fg_pages">Pages de la leçon dans le guide (conseillé)</label><input id="fg_pages" type="text" placeholder="Exemple : 95-97"></div>
 <div class="fgf"><label for="fg_palier">Palier (recopié du guide)</label><textarea id="fg_palier" rows="2" placeholder="Laissez vide pour que l’IA le cherche"></textarea></div>
-<div class="fgf"><label for="fg_oa">OA (recopié du guide)</label><textarea id="fg_oa" rows="2" placeholder="Laissez vide pour que l’IA le cherche"></textarea></div>
-<div class="fgf"><label for="fg_os">OS (recopié du guide)</label><textarea id="fg_os" rows="2" placeholder="Laissez vide pour que l’IA le cherche"></textarea></div>
+<div class="fgf"><label for="fg_oa">OA (recopié du guide) *</label><textarea id="fg_oa" rows="2" placeholder="Obligatoire : recopiez-le du guide"></textarea></div>
+<div class="fgf"><label for="fg_os">OS (recopié du guide) *</label><textarea id="fg_os" rows="2" placeholder="Obligatoire : recopiez-le du guide"></textarea></div>
 <div class="fgf"><label for="fg_sd">Activité *</label><textarea id="fg_sd" rows="2"></textarea></div>
 <div class="fgf"><label for="fg_contenu">Contenu *</label><textarea id="fg_contenu" rows="3"></textarea></div>
 <div class="fgf"><label for="fg_objs">Objectif de séance *</label><textarea id="fg_objs" rows="2"></textarea></div>
@@ -3012,9 +3012,9 @@ function title(t,ref){var h=document.createElement("h2");h.className="sp_t";h.te
 title("1. Accueil",prof);
 var bar=document.querySelector("#db .hm-bar");if(bar)bar.style.display="none";
 function tile(icon,text,f){var b=document.createElement("button");b.type="button";b.className="hm-tile";b.innerHTML="<i>"+icon+"</i><span>"+text+"</span>";b.onclick=f;return b}
-var doc=tile("📚","Documentation",function(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:2000;background:#fff;color:#12294a;overflow:auto;padding:16px;font:15px sans-serif";
+var doc=tile("📚","Documentation",function(){var o=document.createElement("div");o.className="sc-ecran";o.style.cssText="position:fixed;inset:0;z-index:2000;background:#fff;color:#12294a;overflow:auto;padding:16px;font:15px sans-serif";
 function l(f,t){return '<a href="'+f+'" target="_blank" rel="noopener" style="display:block;padding:12px;margin:6px 0;border:1px solid #d8dfea;border-radius:10px;color:inherit;text-decoration:none">📄 '+t+'</a>'}
-o.innerHTML='<button type="button" style="padding:8px 14px">‹ Retour</button><h2>📚 Documentation</h2><h3>2e étape : CE1</h3>'+l("lecons_ddm_ce1.pdf","Cahier de leçons : Découverte du monde")+l("paame2_ce1.pdf","PAAME 2 CE1")+'<h3>2e étape : CE2</h3>'+l("lecons_edd_ce2.pdf","Cahier de leçons : Éducation au développement durable")+l("paame2_ce2.pdf","PAAME 2 CE2")+'<p>📘 Découverte du monde CE2 : manuel à se procurer.</p><h3>3e étape : CM1 et CM2</h3>';
+o.innerHTML='<button type="button" style="padding:8px 14px">‹ Documentation</button><h2>📚 Documentation</h2><h3>2e étape : CE1</h3>'+l("lecons_ddm_ce1.pdf","Cahier de leçons : Découverte du monde")+l("paame2_ce1.pdf","PAAME 2 CE1")+'<h3>2e étape : CE2</h3>'+l("lecons_edd_ce2.pdf","Cahier de leçons : Éducation au développement durable")+l("paame2_ce2.pdf","PAAME 2 CE2")+'<p>📘 Découverte du monde CE2 : manuel à se procurer.</p><h3>3e étape : CM1 et CM2</h3>';
 o.querySelector("button").onclick=function(){o.remove()};var hs=o.querySelectorAll("h3"),a=document.createElement("h3"),d1=document.createElement("div"),d2=document.createElement("div"),d3=document.createElement("div");
 a.textContent="1re étape : CI et CP";o.insertBefore(a,hs[0]);o.insertBefore(d1,hs[0]);o.insertBefore(d2,hs[2]);o.appendChild(d3);
 mesDocs(d1,"doc",["CI–CP"]);mesDocs(d2,"doc",["CE1","CE2"]);mesDocs(d3,"doc",["CM1","CM2"]);document.body.appendChild(o)});
@@ -3103,7 +3103,7 @@ var b0=document.querySelector('.tb[data-t="'+r+'"]');if(!b0)return;
 var pane=document.getElementById(b0.dataset.pane||r);if(!pane)return;
 var b=document.createElement("button");b.type="button";b.textContent="📥 Mes documents";
 b.style.cssText="display:block;margin:8px auto;padding:10px 16px;border:1px solid #b9c4d4;border-radius:10px;background:#fff;color:#12294a;font-weight:600";
-b.onclick=function(){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:2000;background:#fff;color:#12294a;overflow:auto;padding:16px;font:15px sans-serif";
+b.onclick=function(){var o=document.createElement("div");o.className="sc-ecran";o.style.cssText="position:fixed;inset:0;z-index:2000;background:#fff;color:#12294a;overflow:auto;padding:16px;font:15px sans-serif";
 var x=document.createElement("button");x.type="button";x.textContent="‹ Retour";x.style.padding="8px 14px";x.onclick=function(){o.remove()};o.appendChild(x);document.body.appendChild(o);mesDocs(o,r)};
 pane.insertBefore(b,pane.firstChild)});
 </script>
@@ -5153,7 +5153,8 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
  }
  g("fg_go").onclick=function(){
   var sd=g("fg_sd").value.trim(),ct=g("fg_contenu").value.trim(),ob=g("fg_objs").value.trim(),m=g("fg_m"),b=g("fg_go");
-  if(!sd||!ct||!ob){m.textContent="Remplissez les trois champs obligatoires : Activité, Contenu et Objectif de séance.";return}
+  var vides=[["fg_oa","OA"],["fg_os","OS"],["fg_sd","Activité"],["fg_contenu","Contenu"],["fg_objs","Objectif de séance"]].filter(function(c){return !g(c[0]).value.trim()});
+  if(vides.length){m.textContent="Champs obligatoires à remplir : "+vides.map(function(c){return c[1]}).join(", ")+".";g(vides[0][0]).focus();return}
   var i=g("fg_guide").value;
   if(i===""||!G[+i]){m.textContent="Choisissez le guide.";return}
   var P=pages(),saisies=[];
@@ -5170,6 +5171,8 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
   if(ST[0]==="Appropriation (leçon du jour)")q+="\nACTIVITÉ DE COMMUNICATION ORALE : cette démarche remplace les parties Analyse, Consolidation et Synthèse (pas de trace écrite).\n- Appropriation : le maître met les élèves en contact avec le point de départ, raconte en entier une situation orale tirée de la vie de l’élève, puis pose des questions de compréhension écrites une à une ; les élèves s’approprient le contenu et répondent.\n- Production libre : le maître laisse les élèves s’exprimer librement sur la situation.\n- Production dirigée : le maître analyse les productions, développe les éléments de contenu avec des phrases modèles tirées de la situation, puis fait remplacer des mots ou des compléments dans chaque phrase.\n- Production autonome : le maître fait produire aux élèves leurs propres phrases dans une situation nouvelle.\n- Évaluation : le maître propose un exercice oral précis avec tous ses éléments (gestes, images ou actions).\nVérifie que chaque phrase modèle est bien du type grammatical demandé par le contenu.";
   if(ST[2]==="Mise en commun")q+="\nACTIVITÉ DE PRODUCTION D’ÉCRIT : cette démarche remplace les parties précédentes (pas de Consolidation).\n- Imprégnation : dans d, annonce le support ; dans m, propose en entier un texte du type demandé (exemple pour un texte injonctif : une recette) ; les élèves se l’approprient.\n- Analyse : le maître fait lire le texte et remplir un tableau. Écris dans m les rubriques vides, une par ligne : Titre, Auteur, Forme, Ponctuation, Type de phrases, Temps ou mode employé, Lexique, Mots-liens, Type de texte ; adapte-les au type de texte. Les élèves lisent silencieusement puis à haute voix et prennent connaissance du tableau.\n- Mise en commun : travail individuel (le maître circule et vérifie), puis en groupe, échanges, deux productions portées au tableau, appréciation, validation par le groupe-classe, point sur l’essentiel.\n- Synthèse : le maître remplit le tableau avec les élèves. Écris dans m chaque rubrique avec sa réponse exacte : c’est la trace écrite.\n- Évaluation : exercice portant sur l’objectif (exemple : répondre par vrai ou faux à quatre affirmations), sans les réponses.\nVérifie l’exactitude grammaticale de chaque réponse du tableau (temps et mode des verbes).";
   q+="\nADAPTATION AU CONTENU (règle prioritaire) : garde les noms et l’ordre des étapes, mais construis tout le reste à partir du contenu « "+ct+" » et de l’objectif de séance : situation, support, exemples, questions, tableau d’analyse, synthèse, matériels et exercices. Les exemples donnés ci-dessus (recette, tableau, vrai ou faux) illustrent la forme : ne les reprends que si le contenu s’y prête. Choisis les rubriques du tableau selon la notion ou le type de texte (récit : personnages, lieu, moment, enchaînement des actions ; description : ce qui est décrit, adjectifs, compléments ; lettre : expéditeur, destinataire, date, formules ; texte injonctif : matériel, étapes, mode des verbes ; texte explicatif : question posée, causes, connecteurs). Choisis aussi le type d’exercice qui mesure le verbe de l’objectif (identifier, employer, produire, calculer, tracer…).";
+  var oaS=g("fg_oa").value.trim(),osS=g("fg_os").value.trim(),palS=g("fg_palier").value.trim();
+  q+="\nVÉRIFICATION DES INFORMATIONS DE L’ENSEIGNANT (règle prioritaire) : voici ce qu’il a saisi. OA : « "+oaS+" ». OS : « "+osS+" ». Contenu : « "+ct+" ». Objectif de séance : « "+ob+" »."+(palS?" Palier : « "+palS+" ».":"")+"\n1. Sers-toi de ces informations pour aller directement au passage correspondant des pages jointes (ligne du tableau et leçon).\n2. Compare chaque information avec le guide. Si elle est inexacte (faute, mot manquant, mauvaise ligne), corrige-la avec le texte exact du guide. Si le guide ne permet pas de la vérifier, garde la saisie de l’enseignant telle quelle. L’objectif de séance n’est corrigé que s’il contient une faute ou s’il contredit le contenu ou l’OS.\n3. Rédige ensuite la fiche à partir des informations vérifiées, en respectant la démarche et toutes les autres consignes.\nAjoute au JSON les clés contenu et objs (versions vérifiées), en plus de obj et os.";
   var sp=window.scDocs?window.scDocs.sansPage():[];
   if(sp.length){m.textContent="Indiquez la page dans l’onglet Documentation : "+sp.join(", ")+".";return}
   b.disabled=true;m.textContent="Lecture des pages du guide…";
@@ -5189,14 +5192,16 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
    d.ph=ST.map(function(n){return{n:n,dem:"",d:"",m:"",e:"",t:""}});d.niv=niv;d.disc=disc;d.sd=sd;d.contenu=ct;d.objs=ob;d.date=new Date().toISOString().slice(0,10);var dn=(window.__gtUser&&window.__gtUser.displayName)||"";var k=dn.indexOf(" – ");d.ens=k<0?dn:dn.slice(0,k);d.ecole=k<0?"":dn.slice(k+3);
    ["comp","obj","pre","mat","ev","palier","os","ped","doc"].forEach(function(k){if(o[k])d[k]=String(o[k])});
    (o.ph||[]).forEach(function(x,k){if(d.ph[k]){d.ph[k].d=String(x.d||"");d.ph[k].m=String(x.m||"");d.ph[k].e=String(x.e||"")}});
-   [["fg_palier","palier"],["fg_oa","obj"],["fg_os","os"]].forEach(function(x){var v=g(x[0]).value.trim();if(v)d[x[1]]=v});
+   var corr=[],net=function(t){return String(t||"").toLowerCase().replace(/[’']/g,"'").replace(/[\s.;:«»"]+/g," ").trim()};
+   if(o.contenu)d.contenu=String(o.contenu);if(o.objs)d.objs=String(o.objs);
+   [["palier",palS,"Palier"],["obj",oaS,"OA"],["os",osS,"OS"],["contenu",ct,"Contenu"],["objs",ob,"Objectif de séance"]].forEach(function(x){if(!d[x[0]])d[x[0]]=x[1];else if(x[1]&&net(d[x[0]])!==net(x[1]))corr.push(x[2]+" (votre saisie : « "+x[1]+" »)")});
     if(modele&&(o.ph||[]).length)d.ph=o.ph.map(function(x){return{n:String(x.n||""),dem:"",d:String(x.d||""),m:String(x.m||""),e:String(x.e||""),t:""}});
     var cit=["Guide pédagogique : "+G[+i].name+", "+(saisies.length?"pages "+g("fg_pages").value.trim():"pages "+plages(pages()))].concat(window.scDocs?window.scDocs.citations():[]);
     d.doc=cit.join(" ; ");
     var osAuto=!d.os;if(osAuto)d.os=ob;
     if(!d.ped)d.ped="Observation, interrogation, explication, répétition, correction";
     (d.ph||[]).forEach(function(x){["d","m"].forEach(function(k){x[k]=String(x[k]||"").replace(/\bconsignes?\s*(?:\d+\s*)?:\s*/gi,"")})});
-    last=d;g("fg_prev").innerHTML=A.html(d);var vide=["palier","obj","os"].filter(function(k){return !d[k]}).concat(manquants(txt));m.textContent=vide.length?"Fiche générée, mais ces parties sont à compléter : "+vide.join(", ")+". Complétez-les dans Rédiger une fiche.":"Fiche générée à partir du guide. Vérifiez que les exercices correspondent à votre objectif avant de l’utiliser.";if(modele)m.textContent+=" Modèle suivi : "+modele.t+".";if(osAuto)m.textContent+=" L’OS n’a pas été trouvé dans le guide : l’objectif de séance a été repris, à vérifier.";
+    last=d;g("fg_prev").innerHTML=A.html(d);var vide=["palier","obj","os"].filter(function(k){return !d[k]}).concat(manquants(txt));m.textContent=vide.length?"Fiche générée, mais ces parties sont à compléter : "+vide.join(", ")+". Complétez-les dans Rédiger une fiche.":"Fiche générée à partir du guide. Vérifiez que les exercices correspondent à votre objectif avant de l’utiliser.";if(modele)m.textContent+=" Modèle suivi : "+modele.t+".";if(corr.length)m.textContent+=" Corrigé par l’IA, à vérifier : "+corr.join(" ; ")+".";if(osAuto)m.textContent+=" L’OS n’a pas été trouvé dans le guide : l’objectif de séance a été repris, à vérifier.";
   }).catch(function(e){m.textContent="Génération impossible : "+((e&&e.message)||"erreur inconnue")+". Vérifiez la connexion, puis réessayez."}).then(function(){b.disabled=false});
  };
  g("fg_pdf").onclick=function(){if(last)A.pdf(last);else g("fg_m").textContent="Générez d’abord la fiche."};
@@ -5288,4 +5293,11 @@ var M={"’":"'","‘":"'","“":'"',"”":'"',"–":"-","—":"-","−":"-","�
 function net(t){return typeof t!=="string"?t:t.replace(/[^\x00-\xff]/g,function(c){return Object.prototype.hasOwnProperty.call(M,c)?M[c]:""})}
 J.API.events.push(["preProcessText",function(d){d.text=Array.isArray(d.text)?d.text.map(net):net(d.text)}])});
 </script>
+<style id="sc-ecrans-harmonises">
+body>.sc-ecran,body .sc-ecran{background:#f3f6fb!important;font-family:inherit!important;padding-top:0!important}
+.sc-ecran>button:first-child{position:sticky;top:0;z-index:2;display:block;width:calc(100% + 32px);margin:0 -16px 14px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px!important;background:#0f2a4d!important;color:#fff!important;border:0!important;border-radius:0 0 18px 18px;text-align:left;font:700 17px system-ui,sans-serif}
+.sc-ecran h2{font-size:20px;margin:8px 0}.sc-ecran h3{font-size:16px;margin:18px 0 8px}.sc-ecran h4{font-size:15px}
+.sc-ecran a{background:#fff}
+@media (prefers-color-scheme:dark){body .sc-ecran{background:#0b1220!important;color:#e8edf5!important}.sc-ecran a,.sc-ecran select{background:#17202f!important;color:#e8edf5!important;border-color:#2a3648!important}}
+</style>
 </body></html>
