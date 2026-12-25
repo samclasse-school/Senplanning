@@ -3268,7 +3268,7 @@ function html(d){var o=info(d);
  return h+'</table></div>'}
 function prev(){$("fi_prev").innerHTML=html(S)}
 async function dl(name,data){try{var d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible dans cette vue.");return}await d.save({filename:name,data:data});msg("")}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible.")}}
-async function pdf(d){if(window.SC_DEMO&&window.SC_DEMO()){d=window.scBlank(d)}
+async function pdf(d){
 var J=window.jspdf;if(!(J&&J.jsPDF)){msg("Le module PDF n’a pas pu se charger (connexion ?).");return}
 var X=function(t){return String(t==null?"":t).replace(/[–—−]/g,"-").replace(/[’‘]/g,"'").replace(/œ/g,"oe")};
 var o=info(d),doc=new J.jsPDF({orientation:"portrait",unit:"mm",format:"a4"}),W=doc.internal.pageSize.getWidth();
@@ -3756,7 +3756,7 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     if(!t||!estTelechargement(t)) return;
     if(t.getAttribute&&t.getAttribute('data-sc-ok')) return; /* lien créé par l'appli après validation du premier clic */
     /* téléchargements libres : Exemplaires de fiche, Rédiger une fiche, Guide pédagogique, Documents administratifs (et leurs documents), Autres */
-    var LIBRES={fx:1,gd:1,da:1,dm:1,lp:1,rs:1,pm:1,et:1,cz:1,ep:1,ex:1};
+    var LIBRES={fi:1,fx:1,gd:1,da:1,dm:1,lp:1,rs:1,pm:1,et:1,cz:1,ep:1,ex:1};
     var pane=t.closest?t.closest(".pane"):null;
     if(pane&&LIBRES[pane.id]) return;
     if(t.closest&&t.closest("#sc_ov")) return;
@@ -3764,6 +3764,19 @@ body:not(:has(#db.on)) #upd{top:calc(64px + env(safe-area-inset-top,0px)) !impor
     if(window.SC_DEMO&&window.SC_DEMO()&&pane&&({ca:1,fi:1,bu:1,pl:1})[pane.id]) return; /* démo : ces rubriques produisent un modèle vierge */
     if(abonne() && !(pane&&pane.id==="pl")) return;
     var mp=null;
+    /* Fiche automatique : 1 seule fiche téléchargeable par compte pour les non-abonnés */
+    if(pane&&pane.id==="fg"){
+      /* aucune fiche générée ou module PDF absent : on ne consomme pas le téléchargement gratuit */
+      var ap=document.getElementById("fg_prev");
+      if(!ap||!ap.innerHTML.trim()||!(window.jspdf&&window.jspdf.jsPDF)) return;
+      var uid=window.__gtUser&&window.__gtUser.uid;
+      if(uid&&!window.__abPending){
+        var kg="sc_fg_free_"+uid,pris=false;
+        try{pris=!!localStorage.getItem(kg)}catch(x){}
+        if(!pris){try{localStorage.setItem(kg,"1")}catch(x){} return}
+        mp="Votre fiche automatique gratuite a déjà été téléchargée. Abonnez-vous pour en télécharger d’autres.";
+      }
+    }
     /* Planification : 1 seul téléchargement gratuit par compte pour les non-abonnés */
     if(pane&&pane.id==="pl"){
       if(window.scNiveau&&window.scNiveau()>=3) return;
