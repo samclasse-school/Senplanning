@@ -1575,6 +1575,13 @@ function output(){
 }
 function msg(t){const m=document.getElementById("msg");m.textContent=t;m.style.display="block";clearTimeout(window._mt);window._mt=setTimeout(()=>m.style.display="none",7000)}
 async function saveF(name,data){try{const d=await claude.use("downloads");if(!d){msg("Téléchargement indisponible sur ce navigateur.");return}await d.save({filename:name,data})}catch(e){if(!e||e.code!="declined")msg("Téléchargement impossible ("+((e&&e.code)||"erreur")+").")}}
+const PL_AVIS="Votre saisie n’apparaît pas sur ce document car vous n’êtes pas abonné : le téléchargement produit un modèle vierge.";
+function avisVierge(){
+ if(document.getElementById("pl_avis"))return;
+ const o=document.createElement("div");o.id="pl_avis";o.style.cssText="position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,20,40,.6)";
+ o.innerHTML='<div style="max-width:360px;background:#fff;color:#14213d;border-radius:18px;padding:20px;font:15px/1.45 system-ui,sans-serif;text-align:center"><b style="font-size:17px">Pourquoi le document est vierge ?</b><p>'+PL_AVIS+'</p><p>Votre saisie reste enregistrée sur cet appareil. Abonnez-vous, puis téléchargez de nouveau.</p><button type="button" data-a="s" style="width:100%;margin:4px 0;padding:12px;border:0;border-radius:12px;background:#1f3a5f;color:#fff;font-weight:700">S’abonner</button><button type="button" data-a="f" style="width:100%;margin:4px 0;padding:11px;border:1px solid #b9c4d4;border-radius:12px;background:#e8eef7;color:#0f2a4d">J’ai compris</button></div>';
+ o.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a&&e.target!==o)return;o.remove();if(a=="s"){const b=document.getElementById("subb");if(b)b.click();else window.open("https://wa.me/221782313627","_blank")}};
+ document.body.appendChild(o)}
 function pack(o){try{return "SCPLAN1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}catch(e){return ""}}
 function unpack(txt){const m=/SCPLAN1:([A-Za-z0-9+\/=]+)/.exec(txt);if(!m)return null;try{return JSON.parse(decodeURIComponent(escape(atob(m[1]))))}catch(e){return null}}
 function findPlan(u8){const t=new TextDecoder("latin1").decode(u8);let o=unpack(t);if(o)return o;const re=/<([0-9A-Fa-f\s]{40,})>/g;let m,n=0;while((m=re.exec(t))&&n++<3000){const h=m[1].replace(/\s+/g,"");if(h.length%2)continue;let b="";for(let i=0;i<h.length;i+=2)b+=String.fromCharCode(parseInt(h.substr(i,2),16));o=unpack(b)||unpack(b.replace(/\u0000/g,""));if(o)return o}return null}
@@ -1586,7 +1593,8 @@ function act(a){
   try{
    const t=blocks().map(W=>tbl(S.dom,W)).join('<br clear="all" style="page-break-before:always">').replace(/⛔ /g,"Sans leçon : ");
    const pk=pack(real);
-   const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Planification</title><meta name="sc-plan" content="'+pk+'"><style>@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1cm}body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:8pt;text-align:center;vertical-align:top}.idn{margin:6px 0}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0;clear:both}tr.band td{background:#e3f1ea;text-align:left}</style></head><body>'+(demo?'<p style="color:#b00020;font-weight:bold">'+window.SC_MSG+'</p>':'')+t+'<p style="display:none;mso-hide:all;font-size:1px;color:#ffffff">'+pk+'</p></body></html>';
+   const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Planification</title><meta name="sc-plan" content="'+pk+'"><style>@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1cm}body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{font-weight:bold;border:1px solid #000;padding:3px;font-size:8pt;text-align:center;vertical-align:top}.idn{margin:6px 0}.il{float:left;text-align:left}.ir{float:right;text-align:right}.ttl{text-align:center;font-weight:bold;margin:10px 0;clear:both}tr.band td{background:#e3f1ea;text-align:left}</style></head><body>'+(demo?'<p style="color:#b00020;font-weight:bold">'+PL_AVIS+'</p>':'')+t+'<p style="display:none;mso-hide:all;font-size:1px;color:#ffffff">'+pk+'</p></body></html>';
+   if(demo)avisVierge();
    return saveF("planification.doc","\ufeff"+html);
   }finally{S=real}
  }
@@ -1606,7 +1614,9 @@ function act(a){
    doc.autoTable({html:box.querySelector("table"),didParseCell:c=>{const e=c.cell.raw;if(e&&e.getAttribute&&e.getAttribute("data-r"))c.cell.styles.textColor=[208,0,0]},startY:28,theme:"grid",styles:{fontStyle:"bold",fontSize:8,cellPadding:1.2,textColor:0,lineColor:0,lineWidth:.1,halign:"center",valign:"top"},margin:{left:8,right:8,top:12}});
   });
   const pk=pack(real);try{doc.setProperties({title:"Planification",subject:"Sama classe - planification",keywords:pk})}catch(x){}try{doc.addMetadata(pk,"https://sama-classe/plan")}catch(x){}
+  if(demo){const n=doc.getNumberOfPages(),h=doc.internal.pageSize.getHeight();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(180,30,30);doc.text(PL_AVIS.replace(/’/g,"'"),148.5,h-5,{align:"center"})}doc.setTextColor(0,0,0)}
   const out=doc.output("arraybuffer");
+  if(demo)avisVierge();
   saveF("planification.pdf",out);
   }finally{S=real}
  }
