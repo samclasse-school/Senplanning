@@ -1611,8 +1611,77 @@ function act(a){
   }finally{S=real}
  }
 }
+/* ===== Reprise d’un ancien PDF / Word (sans données de reprise) : lecture du tableau ===== */
+const nz=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function joinL(a){let o="";a.forEach(l=>{l=l.trim();if(!l)return;o+=(o?(/^([-•*–]|\d+[.)]|Cf guide)/i.test(l)?"\n":" "):"")+l});return o}
+function lignes(it){const a=[];it.slice().sort((p,q)=>p.y-q.y||p.x-q.x).forEach(t=>{const l=a[a.length-1];if(l&&Math.abs(l.y-t.y)<2)l.i.push(t);else a.push({y:t.y,i:[t]})});return a.map(l=>l.i.sort((p,q)=>p.x-q.x).map(t=>t.s).join(" ").replace(/\s+/g," ").trim()).filter(Boolean)}
+/* pages : [{head:[lignes au-dessus du tableau],cells:[{x,y,w,h,l:[lignes]}]}] */
+function lirePlan(pages){
+ const R={trim:-1,dom:-1,id:{},d:{},off:{},date:""},all=D.flatMap(x=>x.s.flatMap(s=>s.d));
+ let disc=null,last=null;
+ pages.forEach(pg=>{
+  const head=pg.head.join(" ");
+  const m=/(1er|2i[eè]me|3i[eè]me)\s+trimestre/i.exec(head);if(m)R.trim=+m[1][0]-1;
+  const dm=D.findIndex(x=>nz(head).includes(nz(x.n)));if(dm>=0)R.dom=dm;
+  [["ia","IA"],["ief","IEF"],["ecole","École"],["year","Année scolaire"],["cls","Cours"],["maitre","Maître/sse"]].forEach(([k,n])=>{
+   pg.head.forEach(l=>{const r=new RegExp("(?:^|\\s)"+n+"\\s*:\\s*(.*?)(?=\\s+(?:IA|IEF|École|Année scolaire|Cours|Maître/sse)\\s*:|$)").exec(l);if(r){const v=r[1].replace(/[…]+|\.{3,}/g,"").trim();if(v)R.id[k]=v}})});
+  const weeks=[];
+  pg.cells.forEach(c=>{const t=c.l.join(" "),r=/^(\d+)\s*(?:ère|ere|e)\s*semaine/i.exec(t);if(!r)return;const i=+r[1]-1;weeks.push({i,m:c.x+c.w/2});
+   const o=/Sans leçon\s*:\s*(.+)$/i.exec(t);if(o)R.off[i]=o[1].trim();
+   const d=/\(\s*(\d+)\s+([a-zéû]+)/i.exec(t);if(i==0&&d)R.date=d[1]+" "+d[2]});
+  const rows=[];pg.cells.slice().sort((p,q)=>p.y-q.y||p.x-q.x).forEach(c=>{const t=nz(c.l.join(" "));
+   const k={cb:"cb",palier:"p",oa:"oa",os:"os",contenu:"c"}[t];if(k&&c.x<(weeks.length?Math.min(...weeks.map(w=>w.m)):1e9))rows.push({k,c})});
+  const noms=pg.cells.map(c=>({c,d:all.find(d=>nz(c.l.join(" "))==nz(d[1]))})).filter(n=>n.d&&rows.some(r=>n.c.x<r.c.x));
+  const lab=new Set(rows.map(r=>r.c));
+  const prendre=(k,y,h,apres)=>pg.cells.forEach(c=>{if(lab.has(c)||Math.abs(c.y-y)>1||!c.l.length)return;
+   const W=weeks.filter(w=>w.m>c.x&&w.m<c.x+c.w);if(!W.length||!disc)return;const v=joinL(c.l);if(/^Sans leçon\s*:/i.test(v))return;
+   const d=R.d[disc]||(R.d[disc]={cb:"",p:"",w:{}});
+   W.forEach(w=>{if(k=="cb"||k=="p"){if(!d[k])d[k]=v;else if(apres&&!d[k].includes(v))d[k]+=" "+v}else{const s=d.w[w.i]||(d.w[w.i]={});s[k]=apres&&s[k]&&s[k]!=v?s[k]+" "+v:v}})});
+  /* suite d’une ligne coupée par un saut de page */
+  if(last&&rows.length){const y0=rows[0].c.y;pg.cells.filter(c=>c.y<y0-1&&weeks.some(w=>w.m>c.x&&w.m<c.x+c.w)&&!/semaine/i.test(c.l.join(" "))).forEach(c=>prendre(last,c.y,c.h,true))}
+  rows.forEach(r=>{const cy=r.c.y+r.c.h/2,n=noms.find(n=>cy>n.c.y&&cy<n.c.y+n.c.h);if(n)disc=n.d[0];else if(r.k=="cb")disc=null;prendre(r.k,r.c.y,r.c.h);last=r.k});
+ });
+ return Object.keys(R.d).length&&R.trim>=0?R:null}
+async function pagesPDF(buf){const lib=window.pdfjsLib;if(!lib)throw{code:"lib"};
+ if(!lib.GlobalWorkerOptions.workerSrc)lib.GlobalWorkerOptions.workerSrc=window.PDF_WORKER;
+ const pdf=await lib.getDocument({data:buf.slice(0),isEvalSupported:false}).promise,out=[];
+ for(let n=1;n<=pdf.numPages;n++){const pg=await pdf.getPage(n),H=pg.getViewport({scale:1}).height,ol=await pg.getOperatorList(),tc=await pg.getTextContent(),cells=[],vu=new Set();
+  ol.fnArray.forEach((fn,i)=>{if(fn!==lib.OPS.constructPath)return;const[ops,a]=ol.argsArray[i];let j=0;
+   ops.forEach(o=>{if(o===lib.OPS.rectangle){const[x,y,w,h]=[a[j],a[j+1],a[j+2],a[j+3]];j+=4;const c={x:Math.min(x,x+w),y:H-Math.max(y,y+h),w:Math.abs(w),h:Math.abs(h),it:[]},k=[c.x,c.y,c.w,c.h].map(Math.round).join();if(c.w>5&&c.h>5&&!vu.has(k)){vu.add(k);cells.push(c)}}
+    else j+=o===lib.OPS.curveTo?6:o===lib.OPS.curveTo2||o===lib.OPS.curveTo3?4:o===lib.OPS.closePath?0:2})});
+  const hors=[],top=Math.min(...cells.map(c=>c.y));
+  tc.items.filter(t=>t.str.trim()).forEach(t=>{const p={s:t.str,x:t.transform[4],y:H-t.transform[5]},cx=p.x+(t.width||0)/2,c=cells.find(c=>cx>c.x&&cx<c.x+c.w&&p.y-2>c.y&&p.y-2<c.y+c.h);if(c)c.it.push(p);else if(p.y<top+1)hors.push(p)});
+  cells.forEach(c=>c.l=lignes(c.it));out.push({head:lignes(hors),cells})}
+ return out}
+function pagesHTML(txt){const doc=new DOMParser().parseFromString(txt.replace(/<br\s*\/?>/gi,"\n"),"text/html");
+ return[...doc.querySelectorAll("table")].map(tb=>{const occ=[],cells=[];
+  [...tb.rows].forEach((tr,y)=>{let x=0;[...tr.cells].forEach(td=>{while(occ[y+","+x])x++;const w=td.colSpan,h=td.rowSpan;for(let a=0;a<h;a++)for(let b=0;b<w;b++)occ[(y+a)+","+(x+b)]=1;
+    cells.push({x:x*10,y:y*10,w:w*10,h:h*10,l:td.textContent.split("\n").map(s=>s.trim()).filter(Boolean)});x+=w})});
+  const head=[];let e=tb.closest(".wrap")||tb;while((e=e.previousElementSibling)&&!e.querySelector("table")&&!e.matches(".wrap,table")){if(e.matches(".ttl"))head.unshift(e.textContent);if(e.matches(".idn")){head.unshift(...e.textContent.split("\n").map(s=>s.trim()))}}
+  return{head,cells}})}
+function appliquer(R){
+ const t=R.trim,champs=[];
+ Object.entries(R.d).forEach(([id,n])=>{const d=get(t,id);["cb","p"].forEach(k=>{if(n[k])champs.push([d,k,n[k]])});
+  Object.entries(n.w).forEach(([i,s])=>Object.entries(s).forEach(([k,v])=>{const w=d.w[i];if(!w)return;
+   if(k=="oa"||k=="os"){const r=/^([\s\S]*?)\s*Cf guide pédagogique page\s*([\s\S]+)$/i.exec(v);champs.push([w,k,r?r[1].trim():v]);champs.push([w,k+"p",r?r[2].trim():""])}else champs.push([w,k,v])}))});
+ const conflit=champs.some(([o,k,v])=>v&&(o[k]||"").trim()&&o[k].trim()!==v);
+ const remplacer=conflit&&confirm("Des cases sont déjà remplies.\nOK = les remplacer par le document · Annuler = remplir seulement les cases vides");
+ champs.forEach(([o,k,v])=>{if(v&&(remplacer||!(o[k]||"").trim()))o[k]=v});
+ Object.entries(R.off).forEach(([i,v])=>{if(!S.off[t+"|"+i])S.off[t+"|"+i]=v});
+ Object.entries(R.id).forEach(([k,v])=>{if(k=="cls"||!(S[k]||"").trim())S[k]=v});
+ const M={janv:0,"févr":1,mars:2,avr:3,mai:4,juin:5,juil:6,"août":7,sept:8,oct:9,nov:10,"déc":11},[j,mo]=R.date.split(" "),an=/(\d{4})\D+(\d{4})/.exec(S.year||"");
+ if(!S.start[t]&&an&&M[mo]!==undefined)S.start[t]=(M[mo]>=8?an[1]:an[2])+"-"+String(M[mo]+1).padStart(2,"0")+"-"+j.padStart(2,"0");
+ const nw=Math.max(0,...Object.values(R.d).flatMap(d=>Object.keys(d.w).map(i=>+i+1)));if(nw>S.nw)S.nw=Math.min(14,nw);
+ S.trim=t;if(R.dom>=0){S.dom=R.dom;S.disc=Object.keys(R.d)[0]}S.view="in";save();render();
+ msg("Ancien document repris ("+TR[t]+" trimestre, "+Object.keys(R.d).length+" discipline(s)). Vérifiez les cases avant de continuer.")}
+async function reprendreAncien(buf,ex){
+ try{const R=lirePlan(ex=="pdf"?await pagesPDF(buf):pagesHTML(new TextDecoder("utf-8").decode(buf)));
+  if(R)return appliquer(R);
+  msg("Aucun tableau de planification n’a été reconnu dans ce fichier. Utilisez le PDF ou le Word (.doc) téléchargé depuis l’application.")}
+ catch(e){msg(e&&e.code=="lib"?"Le lecteur PDF n’est pas encore chargé. Réessayez avec Internet.":"Ce fichier n’a pas pu être lu.")}}
+
 const app=document.getElementById("app");
-app.addEventListener("change",e=>{if(e.target.id!="imp"||!e.target.files[0])return;const inp=e.target,f=inp.files[0];const r=new FileReader();r.onload=()=>{try{const u8=new Uint8Array(r.result);let o=findPlan(u8);if(!o){try{const j=JSON.parse(new TextDecoder("utf-8").decode(u8).replace(/^\ufeff/,""));if(j&&j.data)o=j}catch(x){}}if(o&&o.data){S=Object.assign(S,o);save();render();msg("Planification reprise : vous pouvez continuer.")}else{const ex=(f.name.split(".").pop()||"").toLowerCase();msg(ex=="pdf"?"Ce PDF ne contient pas de données de reprise : il a été créé avant la mise à jour ou modifié. Téléchargez de nouveau le PDF depuis Planification, puis importez-le.":ex=="docx"?"Un Word enregistré en .docx ne peut pas être repris. Importez le fichier .doc tel qu’il a été téléchargé.":"Fichier non reconnu. Importez le PDF ou le Word téléchargé depuis cette application, sans l’avoir modifié.")}}catch(x){msg("Fichier non valide.")}inp.value=""};r.readAsArrayBuffer(f)});
+app.addEventListener("change",e=>{if(e.target.id!="imp"||!e.target.files[0])return;const inp=e.target,f=inp.files[0];const r=new FileReader();r.onload=()=>{try{const u8=new Uint8Array(r.result);let o=findPlan(u8);if(!o){try{const j=JSON.parse(new TextDecoder("utf-8").decode(u8).replace(/^\ufeff/,""));if(j&&j.data)o=j}catch(x){}}if(o&&o.data){S=Object.assign(S,o);save();render();msg("Planification reprise : vous pouvez continuer.")}else{const ex=(f.name.split(".").pop()||"").toLowerCase();if(["pdf","doc","html","htm"].includes(ex))reprendreAncien(u8,ex);else msg(ex=="docx"?"Un Word enregistré en .docx ne peut pas être repris. Importez le fichier .doc ou le PDF.":"Fichier non reconnu. Importez le PDF ou le Word téléchargé depuis cette application.")}}catch(x){msg("Fichier non valide.")}inp.value=""};r.readAsArrayBuffer(f)});
 app.addEventListener("input",e=>{const t=e.target;
  if(t.dataset.off!==undefined){S.off[S.trim+"|"+t.dataset.off]=t.value;save();return}
  if(t.dataset.g=="nw")return;
