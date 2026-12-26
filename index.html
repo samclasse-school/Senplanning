@@ -1331,9 +1331,16 @@ function open(i){openCfg(R[i])}
 window.__pdfOpen=function(title,file){openCfg([title,"",file,""])};
 /* sommaire : celui du PDF, sinon les titres repérés page par page */
 var TO=g("rs_toc"),sm=[],smFini=false,smPage=1;
+/* sommaires saisis à la main : [activité, page de la 1re leçon, leçons (une page chacune)] */
+var FIXE={"paame2_ce1.pdf":[["Activités géométriques",57,["Lignes droites / lignes brisées","Lignes courbes","Droite horizontale / verticale / oblique","Droites sécantes","Angle droit","Droites perpendiculaires","Droites parallèles","Révision","Révision","Activités d’intégration","Carré (1)","Carré (2)","Carré : diagonales","Carré : médianes","Rectangle (1)","Rectangle (2)","Rectangle : diagonales","Rectangle : médianes","Révision","Révision","Activités d’intégration"]],["Activités de mesure",78,["Mètre","Mètre / décimètre","Mètre / décimètre / centimètre","Mètre / décimètre / centimètre / millimètre","Litre","Litre / décilitre","Litre / décilitre / centilitre","Litre / décilitre / centilitre / millilitre","Révision","Activités d’intégration","Kilogramme","Kilogramme / gramme","Kilogramme / 500 g / 250 g","Jour / semaine / mois","Jour / semaine / mois / année","Heure / minute (1)","Heure / minute (2)","Révision","Activités d’intégration","Périmètre du carré","Périmètre du rectangle (1)","Périmètre du rectangle (2)","Pièces de monnaie","Pièces de monnaie, billets de banque","Prix d’achat, prix de revient, frais (1)","Prix d’achat, prix de revient, frais (2)","Prix d’achat, prix de revient, frais, prix de vente","Révision","Activités d’intégration"]]]};
 function voirSom(on){TO.hidden=!on;SC.style.display=on?"none":""}
 function peindreSom(){
  var B="display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px;margin:5px 0;border:1px solid #d8dfea;border-radius:10px;background:#fff;color:#12294a;font:600 14px system-ui,sans-serif";
+ var F=cfg&&!cfg[4]&&FIXE[cfg[2]];
+ if(F){var x='<h3 style="margin:4px 0 10px">Sommaire</h3>';
+  if(smPage>1)x+='<button type="button" data-p="'+smPage+'" style="'+B+';background:#e8f4ec">Reprendre à la page '+smPage+'</button>';
+  x+=F.map(function(a){return '<details style="margin:8px 0"><summary style="padding:13px;border-radius:10px;background:#1f3a5f;color:#fff;font-weight:700">'+a[0]+' (pages '+a[1]+' à '+(a[1]+a[2].length-1)+')</summary>'+a[2].map(function(t,i){return '<button type="button" data-p="'+(a[1]+i)+'" style="'+B+'"><span style="min-width:0">'+(i+1)+'. '+esc(t)+'</span><b style="white-space:nowrap">p. '+(a[1]+i)+'</b></button>'}).join("")+'</details>'}).join("");
+  TO.innerHTML=x;return}
  var h='<h3 style="margin:4px 0 10px">Sommaire</h3>';
  if(smPage>1)h+='<button type="button" data-p="'+smPage+'" style="'+B+';background:#e8f4ec">Reprendre à la page '+smPage+'</button>';
  h+=sm.map(function(x){return '<button type="button" data-p="'+x[2]+'" style="'+B+';padding-left:'+(12+x[0]*16)+'px"><span style="min-width:0;overflow-wrap:anywhere">'+esc(x[1])+'</span><b style="white-space:nowrap">p. '+x[2]+'</b></button>'}).join("");
@@ -1361,6 +1368,7 @@ function sommaire(d){
  var me=cfg,cle="sc_som2_"+me[2],c=null;sm=[];smFini=false;smPage=cur;
  if(!me[4])try{c=JSON.parse(localStorage.getItem(cle))}catch(e){}
  voirSom(true);
+ if(FIXE[me[2]]&&!me[4]){smFini=true;peindreSom();return}
  if(c&&c.n===d.numPages){sm=c.s;smFini=true;peindreSom();return}
  peindreSom();
  titres(d,me).catch(function(){}).then(function(){if(cfg!==me)return;smFini=true;peindreSom();if(!me[4])try{localStorage.setItem(cle,JSON.stringify({n:d.numPages,s:sm}))}catch(e){}})}
