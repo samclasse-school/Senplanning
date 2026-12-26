@@ -1336,13 +1336,15 @@ function peindreSom(){
  var B="display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px;margin:5px 0;border:1px solid #d8dfea;border-radius:10px;background:#fff;color:#12294a;font:600 14px system-ui,sans-serif";
  var h='<h3 style="margin:4px 0 10px">Sommaire</h3>';
  if(smPage>1)h+='<button type="button" data-p="'+smPage+'" style="'+B+';background:#e8f4ec">Reprendre à la page '+smPage+'</button>';
- h+=sm.map(function(x){return '<button type="button" data-p="'+x[2]+'" style="'+B+';padding-left:'+(12+x[0]*16)+'px"><span>'+esc(x[1])+'</span><b>p. '+x[2]+'</b></button>'}).join("");
+ h+=sm.map(function(x){return '<button type="button" data-p="'+x[2]+'" style="'+B+';padding-left:'+(12+x[0]*16)+'px"><span style="min-width:0;overflow-wrap:anywhere">'+esc(x[1])+'</span><b style="white-space:nowrap">p. '+x[2]+'</b></button>'}).join("");
  if(!smFini)h+='<p>Préparation du sommaire…</p>';
  else if(!sm.length){h+='<p>Aucun titre lisible dans ce document. Choisissez une page :</p><div style="display:flex;flex-wrap:wrap;gap:6px">';for(var i=1;i<=N;i++)h+='<button type="button" data-p="'+i+'" style="min-width:48px;padding:10px;border:1px solid #d8dfea;border-radius:8px;background:#fff">'+i+'</button>';h+='</div>'}
  TO.innerHTML=h}
+/* signets parasites : empreintes (suites de chiffres et de lettres), noms de fichiers */
+function parasite(t){t=String(t||"").trim();return !t||/[0-9a-f]{16,}/i.test(t)||/\.(pdf|indd|ai|docx?|jpe?g|png)\b|illustrator|_\d{6,}|_corrig/i.test(t)}
 async function titres(d,me){
  var o=await d.getOutline();
- if(o&&o.length){var walk=async function(items,lv){for(var it of items){var dest=typeof it.dest==="string"?await d.getDestination(it.dest):it.dest;if(dest&&dest[0])sm.push([Math.min(lv,2),it.title,await d.getPageIndex(dest[0])+1]);if(it.items&&it.items.length)await walk(it.items,lv+1)}};await walk(o,0);if(sm.length)return}
+ if(o&&o.length){var walk=async function(items,lv){for(var it of items){var dest=typeof it.dest==="string"?await d.getDestination(it.dest):it.dest;if(dest&&dest[0]&&!parasite(it.title))sm.push([Math.min(lv,2),it.title,await d.getPageIndex(dest[0])+1]);if(it.items&&it.items.length)await walk(it.items,lv+1)}};await walk(o,0);if(sm.length>=3)return;sm.length=0}
  var mot=/^(le[çc]on|chapitre|unit[ée]|s[ée]quence|semaine|module|partie|texte|palier|th[èe]me|dossier|domaine|sous-domaine|sommaire)(?![a-zà-ÿ])/i,dernier="";
  for(var n=1;n<=d.numPages&&cfg===me;n++){
   var tc=await (await d.getPage(n)).getTextContent(),L=[];
@@ -1350,13 +1352,13 @@ async function titres(d,me){
   L.forEach(function(l){l.s=l.i.sort(function(a,b){return a.transform[4]-b.transform[4]}).map(function(t){return t.str}).join("").replace(/\s+/g," ").trim()});
   L.sort(function(a,b){return b.y-a.y});
   var H=L.map(function(l){return l.h}).sort(function(a,b){return a-b}),corps=H[H.length>>1]||0;
-  var bon=function(l){return l.s.length>3&&l.s.length<90&&/[A-Za-zÀ-ÿ]{3}/.test(l.s)};
+  var bon=function(l){return !parasite(l.s)&&l.s.length>3&&l.s.length<90&&/[A-Za-zÀ-ÿ]{3}/.test(l.s)};
   var t=L.find(function(l){return bon(l)&&mot.test(l.s)})||L.filter(function(l){return bon(l)&&l.h>corps*1.25}).sort(function(a,b){return b.h-a.h})[0];
   if(t&&t.s!==dernier){sm.push([0,t.s,n]);dernier=t.s}
   if(n%10===0&&cfg===me)peindreSom()
  }}
 function sommaire(d){
- var me=cfg,cle="sc_som_"+me[2],c=null;sm=[];smFini=false;smPage=cur;
+ var me=cfg,cle="sc_som2_"+me[2],c=null;sm=[];smFini=false;smPage=cur;
  if(!me[4])try{c=JSON.parse(localStorage.getItem(cle))}catch(e){}
  voirSom(true);
  if(c&&c.n===d.numPages){sm=c.s;smFini=true;peindreSom();return}
@@ -3138,12 +3140,12 @@ function etapes(c){return ET.map(function(t,i){return '<h3>'+t+'</h3>'+(c[i]||'<
 var R=[["PAAME",etapes(["",l("paame2_ce1.pdf","PAAME 2 CE1")+l("paame2_ce2.pdf","PAAME 2 CE2")])],
 ["EDD",etapes(["",l("lecons_edd_ce2.pdf","Cahier de leçons CE2 : Éducation au développement durable")])],
 ["DDM",etapes(["",l("lecons_ddm_ce1.pdf","Cahier de leçons CE1 : Découverte du monde")+'<p>📘 Découverte du monde CE2 : manuel à se procurer.</p>'])],
-["Albums de lecture",etapes(["",alb(0,"Album_de_lecture_CE1_CE2.pdf","Album de lecture CE1 – CE2"),alb(1,"Album_de_lecture_CM1_CM2.pdf","Album de lecture CM1 – CM2")])],
-["Mes documents",ET.map(function(t){return '<h3>'+t+'</h3><div class="md"></div>'}).join("")]];
+["Albums de lecture",etapes(["",alb(0,"Album_de_lecture_CE1_CE2.pdf","Album de lecture CE1 – CE2"),alb(1,"Album_de_lecture_CM1_CM2.pdf","Album de lecture CM1 – CM2")])]
+];
 o.innerHTML='<button type="button" class="ret" style="padding:8px 14px">‹ Retour</button><h2>📚 Documentation</h2><div style="display:flex;flex-wrap:wrap;gap:8px">'+R.map(function(r,i){return '<button type="button" data-og="'+i+'" style="padding:10px 16px;border-radius:999px;border:1px solid #1f3a5f;font-weight:700">'+r[0]+'</button>'}).join("")+'</div>'+R.map(function(r,i){return '<section data-s="'+i+'">'+r[1]+'</section>'}).join("");
 function voir(n){o.querySelectorAll("section").forEach(function(x){x.hidden=x.dataset.s!=n});o.querySelectorAll("[data-og]").forEach(function(x){var on=x.dataset.og==n;x.style.background=on?"#1f3a5f":"#fff";x.style.color=on?"#fff":"#1f3a5f"})}
 o.onclick=function(e){var d=e.target.closest("a[data-doc]");if(d&&window.__pdfOpen){e.preventDefault();window.__pdfOpen(d.dataset.doc,d.getAttribute("href"));return}var x=e.target.closest("button");if(!x)return;if(x.classList.contains("ret"))o.remove();else if(x.dataset.og)voir(x.dataset.og);else if(x.dataset.alb){var v=document.querySelector('#rs_list .rs_rd[data-i="'+x.dataset.alb+'"]');if(v)v.click()}};
-voir(0);var md=o.querySelectorAll(".md");[["CI–CP"],["CE1","CE2"],["CM1","CM2"]].forEach(function(c,i){mesDocs(md[i],"doc",c)});document.body.appendChild(o)}
+voir(0);document.body.appendChild(o)}
 window.scDocumentation=ouvrirDoc;
 var doc=tile("📚","Documentation",ouvrirDoc);
 var me=tile("👤","Mon profil",function(){var p=document.querySelector('.tb[data-t="pr"]');if(p)p.click()});
