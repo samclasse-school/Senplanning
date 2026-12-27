@@ -376,6 +376,7 @@ body.gtw #pw,body.gtw #ad{visibility:hidden}
 </style>
 <div id="ad"><div class="bx"><h1>Administration</h1><p class="s">Abonnements Sama classe</p>
 <button id="ad_x" class="pw-lk" type="button">← Retour à l’application</button>
+<details><summary style="cursor:pointer;padding:6px 0"><h2 style="display:inline">💰 Tableau des prix</h2></summary><div id="ad_tp" style="text-align:left"></div></details>
 <h2>Derniers clics sur « Payer »</h2><div id="ad_p"></div>
 <details id="ad_ud"><summary style="cursor:pointer;padding:6px 0"><h2 style="display:inline">Tous les inscrits <span id="ad_un"></span></h2></summary><div id="ad_u"></div></details>
 <h2>Abonnés</h2><div id="ad_s"></div>
@@ -576,6 +577,7 @@ function dh(d){return d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",y
 function loadPay(){var P=g("ad_p");if(!P)return;getDb().then(function(d){return d.collection("clics_paiement").orderBy("date","desc").limit(2).get()}).then(function(sn){P.textContent="";if(sn.empty){P.appendChild(el("p","s","Aucun clic enregistré pour le moment."));return}sn.forEach(function(x){var v=x.data(),c=el("div","ad-c"),d=td(v.date);c.appendChild(el("b",null,v.nom||"(sans nom)"));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")+" · UID "+x.id));c.appendChild(el("div",null,(v.plan?lb(v.plan)+" · ":"")+(d?dh(d):"")));P.appendChild(c)})}).catch(function(e){P.textContent="Lecture impossible ("+((e&&e.code)||"erreur")+"). Ajoutez la règle Firestore pour clics_paiement."})}
 var adStop=null,adMaj=null,adRech="";
 function loadAd(){
+g("ad_tp").innerHTML=["mensuel","trimestre","annuel"].map(featHtml).join("");
 loadPay();
 msg("ad_e","");
 getDb().then(function(d){return Promise.all([d.collection("abonnements").get(),d.collection("codes").get(),d.collection("profils").get().catch(function(){return null})])}).then(function(r){var PROF={};if(r[2])r[2].forEach(function(x){PROF[x.id]=x.data()});
@@ -583,19 +585,21 @@ var S=g("ad_s");S.textContent="";
 var A=[];r[0].forEach(function(x){A.push({id:x.id,v:x.data()})});
 A.sort(function(a,b){var x=td(a.v.fin),y=td(b.v.fin);return (x?x.getTime():0)-(y?y.getTime():0)});
 if(!A.length)S.appendChild(el("p","s","Aucun abonné."));
+else{var NB={mensuel:0,trimestre:0,annuel:0},nx=0;A.forEach(function(x){var f=td(x.v.fin);if(f&&f.getTime()>Date.now())NB[rk(x.v.plan)?x.v.plan:"trimestre"]++;else nx++});S.appendChild(el("p","s","Actifs : "+NB.mensuel+" mensuel(s) · "+NB.trimestre+" trimestriel(s) · "+NB.annuel+" annuel(s). Expirés : "+nx+"."))}
 A.forEach(function(x){var v=x.v,c=el("div","ad-c"),f=td(v.fin),ex=f&&f.getTime()<Date.now();
 c.appendChild(el("b",null,v.nom||(PROF[x.id]&&PROF[x.id].nom)||"(sans nom)"));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")+" · UID "+x.id));
+c.appendChild(el("div",null,"Formule : "+lb(v.plan)));
 c.appendChild(el("div",null,(ex?"Expiré le ":"Actif jusqu’au ")+(f?fd(f):"?")));
 var bx=el("div","ad-b");
 bx.appendChild(btn("+1 mois",function(){return activate(x.id,"mensuel",null,false)}));bx.appendChild(btn("+3 mois",function(){return activate(x.id,"trimestre",null,false)}));
 bx.appendChild(btn("+1 an",function(){return activate(x.id,"annuel",null,false)}));
 bx.appendChild(btn("Retirer",function(){if(!confirm("Retirer cet abonnement ?"))return;return DB().collection("abonnements").doc(x.id).delete()},1));
 c.appendChild(bx);S.appendChild(c)});
-var U=g("ad_u");U.textContent="";var AB={},PL=[];A.forEach(function(x){AB[x.id]=1});if(r[2])r[2].forEach(function(x){PL.push({id:x.id,v:x.data()})});A.forEach(function(x){if(!PROF[x.id])PL.push({id:x.id,v:x.v})});
+var U=g("ad_u");U.textContent="";var AB={},PL=[];A.forEach(function(x){var f=td(x.v.fin);AB[x.id]=f&&f.getTime()<Date.now()?" ⌛ expiré ("+lb(x.v.plan)+")":" ✅ "+lb(x.v.plan)});if(r[2])r[2].forEach(function(x){PL.push({id:x.id,v:x.data()})});A.forEach(function(x){if(!PROF[x.id])PL.push({id:x.id,v:x.v})});
 PL.sort(function(a,b){var x=td(a.v.cree||a.v.maj),y=td(b.v.cree||b.v.maj);return (y?y.getTime():0)-(x?x.getTime():0)});
 var qi=el("input");qi.type="search";qi.placeholder="Rechercher (nom, école, e-mail, téléphone, UID)";qi.style.cssText="width:100%;box-sizing:border-box;margin:6px 0;padding:8px;font:inherit";
 var ct=el("p","s"),ls=el("div");ls.id="ad_ul";
-function dr(){var t=qi.value.trim().toLowerCase(),n=0;ls.textContent="";PL.forEach(function(x){var v=x.v,h=((v.nom||"")+" "+(v.ecole||"")+" "+(v.email||"")+" "+(v.tel||"")+" "+x.id).toLowerCase();if(t&&h.indexOf(t)<0)return;n++;var c=el("div","ad-c");c.appendChild(el("b",null,(v.nom||"(sans nom)")+(AB[x.id]?" ✅ abonné":"")));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")));if(v.tel){var wd=String(v.tel).replace(/\D/g,"");if(wd.length===9)wd="221"+wd;var ta=el("a",null,"📞 "+v.tel);ta.href="https://wa.me/"+wd;ta.target="_blank";ta.rel="noopener";ta.style.cssText="display:block;font-size:13px;font-weight:600";c.appendChild(ta)}else{var nt=el("small",null,"📞 Numéro non renseigné");nt.style.display="block";c.appendChild(nt)}var dc=td(v.cree);if(dc){var si=el("small",null,"Inscrit le "+fd(dc));si.style.display="block";c.appendChild(si)}var ui=el("small",null,"UID : "+x.id);ui.style.cssText="display:block;word-break:break-all;user-select:all;-webkit-user-select:all";c.appendChild(ui);ls.appendChild(c)});ct.textContent=n+" inscrit(s) affiché(s) sur "+PL.length}
+function dr(){var t=qi.value.trim().toLowerCase(),n=0;ls.textContent="";PL.forEach(function(x){var v=x.v,h=((v.nom||"")+" "+(v.ecole||"")+" "+(v.email||"")+" "+(v.tel||"")+" "+x.id).toLowerCase();if(t&&h.indexOf(t)<0)return;n++;var c=el("div","ad-c");c.appendChild(el("b",null,(v.nom||"(sans nom)")+(AB[x.id]||"")));c.appendChild(el("small",null,(v.email||"")+(v.ecole?" · "+v.ecole:"")));if(v.tel){var wd=String(v.tel).replace(/\D/g,"");if(wd.length===9)wd="221"+wd;var ta=el("a",null,"📞 "+v.tel);ta.href="https://wa.me/"+wd;ta.target="_blank";ta.rel="noopener";ta.style.cssText="display:block;font-size:13px;font-weight:600";c.appendChild(ta)}else{var nt=el("small",null,"📞 Numéro non renseigné");nt.style.display="block";c.appendChild(nt)}var dc=td(v.cree);if(dc){var si=el("small",null,"Inscrit le "+fd(dc));si.style.display="block";c.appendChild(si)}var ui=el("small",null,"UID : "+x.id);ui.style.cssText="display:block;word-break:break-all;user-select:all;-webkit-user-select:all";c.appendChild(ui);ls.appendChild(c)});ct.textContent=n+" inscrit(s) affiché(s) sur "+PL.length}
 g("ad_un").textContent="("+PL.length+")";qi.value=adRech;qi.oninput=function(){adRech=qi.value;dr()};U.appendChild(qi);U.appendChild(ct);U.appendChild(ls);dr();
 /* les nouveaux inscrits apparaissent sans recharger la page */
 adMaj=function(q){var P={};q.forEach(function(x){P[x.id]=1});var haut=ls.scrollTop;PL=[];q.forEach(function(x){PL.push({id:x.id,v:x.data()})});A.forEach(function(x){if(!P[x.id])PL.push({id:x.id,v:x.v})});
