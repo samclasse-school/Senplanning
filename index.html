@@ -1596,7 +1596,7 @@ function editor(){
  <div class="row noprint" style="margin-top:6px"><button class="sm" data-cbp="1">📋 Copier CB et Palier vers les autres trimestres</button></div>`;
  while(d.w.length<14)d.w.push({o:"",c:"",x:"",s:"",oa:"",oap:"",os:"",osp:""});for(let i=0;i<S.nw;i++){const w=d.w[i];
   if(false)h+=`<div class="wk ev"><h4>Semaine ${i+1} ${wd(i)} ${off(i)?"⛔ "+esc(off(i)):""} — Situation d’intégration</h4><label>Contexte</label><textarea data-k="${i}:x">${esc(w.x)}</textarea><label>Consigne</label><textarea data-k="${i}:s">${esc(w.s)}</textarea></div>`;
-  else h+=`<div class="wk"><h4>Semaine ${i+1} ${wd(i)} ${off(i)?"⛔ "+esc(off(i)):""} ${i?`<button class="sm" data-copyos="${i}">↑ OA et OS de la précédente</button> <button class="sm" data-copy="${i}">↑ Tout comme la précédente</button>`:""}</h4><div class="row"><div class="f"><label>OA (Objectif d’apprentissage)</label><textarea data-k="${i}:oa">${esc(w.oa)}</textarea></div></div><div class="row"><div class="f"><label>OS (Objectif spécifique)</label><textarea data-k="${i}:os">${esc(w.os)}</textarea></div></div>${i<S.nw-1?`<div class="row noprint" style="margin:4px 0"><button class="sm" data-fwd="${i}">↓ Appliquer cet OA et cet OS aux semaines suivantes</button></div>`:""}<label>Contenu</label><textarea data-k="${i}:c">${esc(w.c)}</textarea></div>`}
+  else h+=`<div class="wk"><h4>Semaine ${i+1} ${wd(i)} ${off(i)?"⛔ "+esc(off(i)):""} ${i?`<button class="sm" data-copyos="${i}">↑ OA et OS de la précédente</button> <button class="sm" data-copy="${i}">↑ Tout comme la précédente</button>`:""}</h4>${i?`<div class="row"><div class="f"><label>Nouveau palier à partir de cette semaine (laisser vide s’il continue)</label><input data-k="${i}:pal" placeholder="ex. 5" value="${esc(w.pal)}"></div></div>`:""}<div class="row"><div class="f"><label>OA (Objectif d’apprentissage)</label><textarea data-k="${i}:oa">${esc(w.oa)}</textarea></div></div><div class="row"><div class="f"><label>OS (Objectif spécifique)</label><textarea data-k="${i}:os">${esc(w.os)}</textarea></div></div>${i<S.nw-1?`<div class="row noprint" style="margin:4px 0"><button class="sm" data-fwd="${i}">↓ Appliquer cet OA et cet OS aux semaines suivantes</button></div>`:""}<label>Contenu</label><textarea data-k="${i}:c">${esc(w.c)}</textarea></div>`}
  h+=`<p class="hint">Les données sont enregistrées automatiquement sur cet appareil. Si deux semaines voisines ont le même objectif ou contenu, les cellules sont fusionnées dans le tableau.<br>Hors connexion ? Téléchargez la sauvegarde (.json), le PDF ou le Word, puis « Reprendre un fichier » pour continuer plus tard (même sur un autre appareil).</p></div>`;
  return h;
 }
@@ -1612,12 +1612,13 @@ function tbl(di,W){
  let h=`${idn()}<div class="ttl">${esc(S.cls)} — PLANIFICATION DES APPRENTISSAGES EN <span style="color:#d00000">${esc(dm.n.toUpperCase())}</span> : ${lab(W)}${S.per=="t"?"":" — "+TR[S.trim]+" trimestre"}</div><div class="wrap"><table style="min-width:${300+W.length*130}px"><tr><th colspan="2">Apprentissages</th>`;
  W.forEach(i=>{h+=`<th>${i+1}${i?"e":"ère"} semaine<br><small>${wd(i)}</small>${off(i)?"<br><small>⛔ "+esc(off(i))+"</small>":""}</th>`});
  h+=`</tr>`;
- const cells=(fn,first,d)=>{let o="",k=0;while(k<W.length){const i=W[k];if(isE(i)){if(first){const e=d.w[i];o+=`<td rowspan="4" class="l"><b><u>Contexte :</u></b> ${esc(e.x).replace(/\n/g,"<br>")}<br><b><u>Consigne :</u></b> ${esc(e.s).replace(/\n/g,"<br>")}</td>`}k++;continue}let j=k;const v=[];while(j<W.length&&!isE(W[j])){v.push(fn(W[j]));j++}o+=merge(v);k=j}return o};
+ const pal=(d,i)=>{for(let j=i;j>=0;j--){const v=((d.w[j]||{}).pal||"").trim();if(v)return v}return d.p};
+  const cells=(fn,first,d)=>{let o="",k=0;while(k<W.length){const i=W[k];if(isE(i)){if(first){const e=d.w[i];o+=`<td rowspan="4" class="l"><b><u>Contexte :</u></b> ${esc(e.x).replace(/\n/g,"<br>")}<br><b><u>Consigne :</u></b> ${esc(e.s).replace(/\n/g,"<br>")}</td>`}k++;continue}let j=k;const v=[];while(j<W.length&&!isE(W[j])){v.push(fn(W[j]));j++}o+=merge(v);k=j}return o};
  dm.s.forEach(sd=>{
   if(dm.s.length>1)h+=`<tr class="band"><td data-r="1" style="color:#d00000" colspan="${2+W.length}">${esc(sd.n)}</td></tr>`;
   sd.d.forEach(([id,nm])=>{
    const d=get(S.trim,id),X=i=>off(i)?"⛔ "+off(i):null;
-   h+=`<tr><th rowspan="5">${esc(nm)}</th><td>CB</td>${cells(i=>d.cb,true,d)}</tr><tr><td>Palier</td>${cells(i=>d.p,false,d)}</tr>`;
+   h+=`<tr><th rowspan="5">${esc(nm)}</th><td>CB</td>${cells(i=>d.cb,true,d)}</tr><tr><td>Palier</td>${cells(i=>pal(d,i),false,d)}</tr>`;
    h+=`<tr><td>OA</td>${cells(i=>X(i)||ref(d.w[i].oa,d.w[i].oap),false,d)}</tr><tr><td>OS</td>${cells(i=>X(i)||ref(d.w[i].os,d.w[i].osp),false,d)}</tr><tr><td>Contenu</td>${cells(i=>X(i)||d.w[i].c,false,d).replace(/<td /g,'<td data-r="1" style="color:#d00000" ')}</tr>`;
   })});
  return h+`</table></div>`;
@@ -1698,7 +1699,8 @@ function lirePlan(pages){
   const prendre=(k,y,h,apres)=>pg.cells.forEach(c=>{if(lab.has(c)||Math.abs(c.y-y)>1||!c.l.length)return;
    const W=weeks.filter(w=>w.m>c.x&&w.m<c.x+c.w);if(!W.length||!disc)return;const v=joinL(c.l);if(/^Sans leçon\s*:/i.test(v))return;
    const d=R.d[disc]||(R.d[disc]={cb:"",p:"",w:{}});
-   W.forEach(w=>{if(k=="cb"||k=="p"){if(!d[k])d[k]=v;else if(apres&&!d[k].includes(v))d[k]+=" "+v}else{const s=d.w[w.i]||(d.w[w.i]={});s[k]=apres&&s[k]&&s[k]!=v?s[k]+" "+v:v}})});
+   if(k=="p"&&!apres&&d.p&&d.p!==v){const s=d.w[W[0].i]||(d.w[W[0].i]={});s.pal=v;return}
+    W.forEach(w=>{if(k=="cb"||k=="p"){if(!d[k])d[k]=v;else if(apres&&!d[k].includes(v))d[k]+=" "+v}else{const s=d.w[w.i]||(d.w[w.i]={});s[k]=apres&&s[k]&&s[k]!=v?s[k]+" "+v:v}})});
   /* suite d’une ligne coupée par un saut de page */
   if(last&&rows.length){const y0=rows[0].c.y;pg.cells.filter(c=>c.y<y0-1&&weeks.some(w=>w.m>c.x&&w.m<c.x+c.w)&&!/semaine/i.test(c.l.join(" "))).forEach(c=>prendre(last,c.y,c.h,true))}
   rows.forEach(r=>{const cy=r.c.y+r.c.h/2,n=noms.find(n=>cy>n.c.y&&cy<n.c.y+n.c.h);if(n)disc=n.d[0];else if(r.k=="cb")disc=null;prendre(r.k,r.c.y,r.c.h);last=r.k});
