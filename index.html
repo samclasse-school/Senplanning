@@ -5068,11 +5068,10 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
  var bar=document.createElement("div");bar.style.cssText="display:flex;gap:8px;margin:8px 0";
  bar.innerHTML='<button type="button" data-v="f">✨ Fiche</button><button type="button" data-v="d">📚 Documentation</button>';
  var box=document.createElement("div");box.className="fgcard";box.style.display="none";
- box.innerHTML='<p class="note">Importez vos manuels (PDF, photos, Word, Excel, PowerPoint, texte), indiquez les pages de la leçon et cochez ceux à utiliser. Ils sont cités dans la rubrique Documentation de la fiche.</p>'
-  +'<details class="fgliste"><summary>Fiches, manuels et documents de l’application</summary><div id="dc_app" class="fgcoches"></div></details>'
+ box.innerHTML=''
   +'<button id="dc_cam" type="button">📷 Prendre une page en photo</button><input id="dc_photo" type="file" accept="image/*" capture="environment" style="display:none">'
   +'<div class="fgf"><label for="dc_file">Importer des documents</label><input id="dc_file" type="file" multiple ></div>'
-  +'<button id="dc_ref" type="button">➕ Ajouter une référence sans fichier</button><div id="dc_list"></div><p class="note" id="dc_m"></p>';
+  +'<div id="dc_list"></div><p class="note" id="dc_m"></p>';
  main.insertBefore(bar,form);main.insertBefore(box,form);
  var B=bar.querySelectorAll("button");
  function vue(v){
@@ -5093,7 +5092,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
   cocher();
  }
  function cocher(){
-  var z=document.getElementById("dc_app");z.textContent="";var groupe="";
+  var z=document.getElementById("dc_app");if(!z)return;z.textContent="";var groupe="";
   appli.forEach(function(a){
    if(a.g!==groupe){groupe=a.g;var h=document.createElement("strong");h.textContent=a.g;z.appendChild(h)}
    var deja=docs.filter(function(x){return !x.blob&&x.titre===a.titre&&(x.url||"")===a.url})[0];
@@ -5147,7 +5146,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
    if(x.photo&&x.blob){var im=document.createElement("img");im.alt="Photo de la page";im.style.cssText="display:block;max-width:100%;max-height:180px;margin-bottom:6px";im.onload=function(){URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(x.blob);c.appendChild(im)}
    var u=document.createElement("label");var k=document.createElement("input");k.type="checkbox";k.checked=!!x.use;k.onchange=function(){x.use=k.checked;garder(x)};u.appendChild(k);u.appendChild(document.createTextNode(" Utiliser dans la fiche"+(x.blob?"":x.url||x.imgs?" (dans l’application)":" (référence sans fichier)")));c.appendChild(u);
    c.appendChild(champ(x,"titre","Titre du document","Exemple : Manuel Didactikos CE2"));
-   c.dataset.id=x.id;c.appendChild(champ(x,"pages","Page(s) du manuel",x.photo?"Lue sur la photo (modifiable)":"Exemple : 23 ou 23-25"));
+   c.dataset.id=x.id;c.appendChild(champ(x,"pages","Page(s) du manuel",x.photo?"Lue sur la photo (modifiable)":ext(x)==="pdf"?"Obligatoire, exemple : 23 ou 23-25":"Exemple : 23 ou 23-25"));
    if(ext(x)==="pdf")c.appendChild(champ(x,"pdf","Page(s) dans le PDF, si la numérotation diffère","Exemple : 27"));
    var s=document.createElement("button");s.type="button";s.textContent="Retirer";s.style.marginTop="6px";
    s.onclick=function(){if(!confirm("Retirer ce document ?"))return;docs=docs.filter(function(y){return y!==x});ecrire(function(st){st.delete(x.id)});dessiner();cocher()};
@@ -5183,8 +5182,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
    var c=document.getElementById("dc_list").lastChild;if(c){c.scrollIntoView({block:"center"});if(!prec){var i=c.querySelector('input[type="text"]');if(i)i.focus()}}
   });
  };
- document.getElementById("dc_ref").onclick=function(){ajouter("");dessiner()};
- db().then(function(d){var r=d.transaction("d").objectStore("d").getAll();r.onsuccess=function(){var ids={};docs.forEach(function(x){ids[x.id]=1});docs=r.result.filter(function(x){return !ids[x.id]}).concat(docs);dessiner()}}).catch(function(){});
+ db().then(function(d){var r=d.transaction("d").objectStore("d").getAll();r.onsuccess=function(){var ids={};docs.forEach(function(x){ids[x.id]=1});docs=r.result.filter(function(x){return !ids[x.id]&&x.blob}).concat(docs);dessiner()}}).catch(function(){});
 
  function choisis(){return docs.filter(function(x){return x.use&&String(x.titre||"").trim()})}
  function nums(t){var out=[];String(t||"").replace(/(\d+)(?:\s*(?:-|–|à)\s*(\d+))?/g,function(m,a,z){a=+a;z=Math.min(+(z||a),a+5);for(var p=a;p<=z;p++)out.push(p)});return out}
@@ -5391,7 +5389,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
   withTimeout(pageImgs(i,P,function(p){m.textContent="Lecture de la page "+p+" du guide…"}),120000,"la lecture des pages a dépassé le délai (fichier trop lourd ou connexion lente)")
   .then(function(imgs){
    m.textContent="Génération de la fiche en cours…";
-   return extraImgs(disc).then(function(ex){return (window.scDocs?window.scDocs.parties():Promise.resolve([])).then(function(dp){return pagesModele(modele).then(function(pm){var parts=[{text:q}].concat(imgs.concat(ex).map(function(x){return {inlineData:{mimeType:"image/jpeg",data:x}}}),dp.length?[{text:"DOCUMENTS FOURNIS PAR L’ENSEIGNANT (photos ou fichiers ci-après) : lis-les et utilise leur contenu (textes, exemples, exercices) pour préparer cette fiche, en gardant la démarche du guide."}]:[],dp,pm);
+   return extraImgs(disc).then(function(ex){return (window.scDocs?window.scDocs.parties():Promise.resolve([])).then(function(dp){return pagesModele(modele).then(function(pm){var parts=[{text:q}].concat(imgs.concat(ex).map(function(x){return {inlineData:{mimeType:"image/jpeg",data:x}}}),dp.length?[{text:"DOCUMENTS FOURNIS PAR L’ENSEIGNANT (photos ou fichiers ci-après) : lis-les et utilise leur contenu (textes, exemples, exercices) pour préparer cette fiche, en gardant la démarche du guide. N’utilise QUE les données en rapport avec le contenu « "+ct+" » et l’objectif « "+ob+" » ; ignore tout le reste de ces documents (autres leçons, autres disciplines). Si un document ne traite pas ce contenu, ne t’en sers pas."}]:[],dp,pm);
      function demander(p){return withTimeout(A.ia(p),120000,"l’IA n’a pas répondu à temps")}
      return demander(parts).then(function(t1){var manque=manquants(t1);if(!manque.length)return t1;
       m.textContent="Fiche incomplète, nouvelle rédaction…";
