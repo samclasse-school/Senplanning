@@ -5070,6 +5070,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
  var box=document.createElement("div");box.className="fgcard";box.style.display="none";
  box.innerHTML='<p class="note">Importez vos manuels (PDF, photos, Word, Excel, PowerPoint, texte), indiquez les pages de la leçon et cochez ceux à utiliser. Ils sont cités dans la rubrique Documentation de la fiche.</p>'
   +'<details class="fgliste"><summary>Fiches, manuels et documents de l’application</summary><div id="dc_app" class="fgcoches"></div></details>'
+  +'<button id="dc_cam" type="button">📷 Prendre une page en photo</button><input id="dc_photo" type="file" accept="image/*" capture="environment" style="display:none">'
   +'<div class="fgf"><label for="dc_file">Importer des documents</label><input id="dc_file" type="file" multiple ></div>'
   +'<button id="dc_ref" type="button">➕ Ajouter une référence sans fichier</button><div id="dc_list"></div><p class="note" id="dc_m"></p>';
  main.insertBefore(bar,form);main.insertBefore(box,form);
@@ -5143,9 +5144,10 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
   var l=document.getElementById("dc_list");l.textContent="";
   docs.forEach(function(x){
    var c=document.createElement("div");c.style.cssText="border:1px solid #6b7a90;border-radius:8px;padding:8px;margin-top:8px";
+   if(x.photo&&x.blob){var im=document.createElement("img");im.alt="Photo de la page";im.style.cssText="display:block;max-width:100%;max-height:180px;margin-bottom:6px";im.onload=function(){URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(x.blob);c.appendChild(im)}
    var u=document.createElement("label");var k=document.createElement("input");k.type="checkbox";k.checked=!!x.use;k.onchange=function(){x.use=k.checked;garder(x)};u.appendChild(k);u.appendChild(document.createTextNode(" Utiliser dans la fiche"+(x.blob?"":x.url||x.imgs?" (dans l’application)":" (référence sans fichier)")));c.appendChild(u);
    c.appendChild(champ(x,"titre","Titre du document","Exemple : Manuel Didactikos CE2"));
-   c.appendChild(champ(x,"pages","Page(s) du manuel","Exemple : 23 ou 23-25"));
+   c.dataset.id=x.id;c.appendChild(champ(x,"pages","Page(s) du manuel",x.photo?"Lue sur la photo (modifiable)":"Exemple : 23 ou 23-25"));
    if(ext(x)==="pdf")c.appendChild(champ(x,"pdf","Page(s) dans le PDF, si la numérotation diffère","Exemple : 27"));
    var s=document.createElement("button");s.type="button";s.textContent="Retirer";s.style.marginTop="6px";
    s.onclick=function(){if(!confirm("Retirer ce document ?"))return;docs=docs.filter(function(y){return y!==x});ecrire(function(st){st.delete(x.id)});dessiner();cocher()};
@@ -5154,6 +5156,33 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
  }
  function ajouter(titre,file){var x={id:Date.now()+"-"+Math.random().toString(36).slice(2),titre:titre,pages:"",pdf:"",use:true,blob:file||null,type:file?file.type:"",nom:file?file.name:""};docs.push(x);garder(x)}
  document.getElementById("dc_file").onchange=function(){var self=this;Array.prototype.forEach.call(self.files,function(f){ajouter(f.name.replace(/\.[^.]+$/,""),f)});self.value="";dessiner()};
+ /* photo d'une page : réduite avant d'être gardée, puis nom et page à préciser */
+ /* l'IA lit le numéro imprimé sur la page photographiée ; une saisie de l'utilisateur reste prioritaire */
+ function lirePage(x){
+  var A=window.scFicheApi;if(!A||!A.ia){msg("Précisez le nom du document.");return}
+  msg("Lecture du numéro de page…");
+  var delai=new Promise(function(r,rej){setTimeout(rej,45000)});
+  Promise.race([b64(x.blob).then(function(d){return A.ia([{text:'Cette photo montre une page d’un manuel. Lis le numéro de page imprimé sur la page (pas un numéro de leçon, d’exercice ou de chapitre). Réponds en JSON : {"page":"23"}, ou {"page":"24-25"} si deux pages sont visibles, ou {"page":""} si aucun numéro de page n’est lisible. Ne devine jamais.'},{inlineData:{mimeType:x.type,data:d}}])}),delai])
+  .then(function(t){
+   var p=String(JSON.parse(String(t).replace(/```json|```/g,"").trim()).page||"").trim();
+   if(!/^\d{1,4}(\s*-\s*\d{1,4})?$/.test(p))throw 0;
+   if(docs.indexOf(x)<0)return;
+   if(!x.pages){x.pages=p;garder(x);var c=document.querySelector('#dc_list [data-id="'+x.id+'"]');if(c)c.querySelectorAll('input[type="text"]')[1].value=p}
+   msg("Page "+x.pages+" enregistrée. Vérifiez le nom du document.");
+  }).catch(function(){msg("Numéro de page non lu : vous pouvez le saisir, ou le laisser vide.")});
+ }
+ function reduire(f){return new Promise(function(res){var u=URL.createObjectURL(f),im=new Image();
+   im.onload=function(){var r=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){res(b||f)},"image/jpeg",0.8)};
+   im.onerror=function(){URL.revokeObjectURL(u);res(f)};im.src=u})}
+ document.getElementById("dc_cam").onclick=function(){document.getElementById("dc_photo").click()};
+ document.getElementById("dc_photo").onchange=function(){var self=this,f=self.files[0];if(!f)return;msg("Préparation de la photo…");
+  reduire(f).then(function(bl){
+   var prec=docs.filter(function(y){return y.photo}).pop();
+   var x={id:Date.now()+"-"+Math.random().toString(36).slice(2),titre:prec?prec.titre:"",pages:"",pdf:"",use:true,photo:true,blob:bl,type:bl.type||"image/jpeg",nom:"photo.jpg"};
+   docs.push(x);garder(x);self.value="";dessiner();lirePage(x);
+   var c=document.getElementById("dc_list").lastChild;if(c){c.scrollIntoView({block:"center"});if(!prec){var i=c.querySelector('input[type="text"]');if(i)i.focus()}}
+  });
+ };
  document.getElementById("dc_ref").onclick=function(){ajouter("");dessiner()};
  db().then(function(d){var r=d.transaction("d").objectStore("d").getAll();r.onsuccess=function(){var ids={};docs.forEach(function(x){ids[x.id]=1});docs=r.result.filter(function(x){return !ids[x.id]}).concat(docs);dessiner()}}).catch(function(){});
 
@@ -5162,7 +5191,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
  function b64(blob){return new Promise(function(res,rej){var f=new FileReader();f.onload=function(){res(String(f.result).split(",")[1])};f.onerror=rej;f.readAsDataURL(blob)})}
  window.scDocs={
   citations:function(){return choisis().map(function(x){var p=String(x.pages||"").trim();return x.titre.trim()+(p?", page"+(nums(p).length>1?"s":"")+" "+p:"")})},
-  sansPage:function(){return choisis().filter(function(x){return !String(x.pages||"").trim()&&pagine(x)}).map(function(x){return x.titre.trim()})},
+  sansPage:function(){return docs.filter(function(x){var t=String(x.titre||"").trim(),p=String(x.pages||"").trim();return x.use&&(x.photo?!t:t&&!p&&pagine(x))}).map(function(x){return String(x.titre||"").trim()||"photo sans nom"})},
   /* parties à joindre à la demande envoyée à l'IA (8 pages au plus) */
   parties:function(){
    var out=[],n=0;
@@ -5176,7 +5205,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
     if(n>=8)return;
     if(x.imgs)return nums(x.pages).reduce(function(a,p){return a.then(function(){if(n>=8)return;return charger(x.imgs+("000"+p).slice(-3)+".jpg").then(b64).then(function(d){image(nom+", page "+p,"image/jpeg",d)})})},Promise.resolve());
     if(!x.blob&&/\.(jpe?g|png)$/i.test(x.url))return charger(x.url).then(function(bl){return b64(bl).then(function(d){image(nom,bl.type||"image/jpeg",d)})});
-    if(x.blob&&e!=="pdf")return b64(x.blob).then(function(d){image(nom+", page "+(x.pages||"?"),x.type||"image/jpeg",d)});
+    if(x.blob&&e!=="pdf")return b64(x.blob).then(function(d){image(nom+(x.pages?", page "+x.pages:""),x.type||"image/jpeg",d)});
     var P=nums(x.pdf||x.pages);if(!P.length||!window.pdfjsLib)throw new Error("indiquez les pages de « "+x.titre.trim()+" »");
     pdfjsLib.GlobalWorkerOptions.workerSrc=window.PDF_WORKER;
     return (x.blob?x.blob.arrayBuffer().then(function(buf){return {data:buf,isEvalSupported:false}}):Promise.resolve({url:new URL(x.url,location.href).href,disableAutoFetch:true,rangeChunkSize:262144,isEvalSupported:false})).then(function(o){return pdfjsLib.getDocument(o).promise}).then(function(doc){
@@ -5357,12 +5386,12 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
   q+="\nOBJECTIF DE SÉANCE (règle prioritaire) : la valeur objs commence toujours par « Au terme de la séance, les élèves devront être capables de », suivi d’un verbe d’action observable (citer, nommer, identifier, classer, comparer, relever, expliquer, compléter, relier, écrire, tracer, calculer…).\nVERBES MENTALISTES INTERDITS dans objs et dans les consignes (règle prioritaire) : comprendre, savoir, connaître, découvrir, apprendre, réfléchir, penser, mémoriser, maîtriser, prendre conscience, s’approprier, apprécier. Remplace-les par un verbe d’action observable. Cette règle ne modifie pas l’OA ni l’OS recopiés du guide.\nd ne répète jamais le nom de l’étape.";
   if(ddm)q+="\nHISTOIRE, GÉOGRAPHIE, VIVRE ENSEMBLE, VIVRE DANS SON MILIEU, IST (règle prioritaire sur les autres consignes de démarche) :\n- Imprégnation : présente la situation, sans exercice à compléter.\n- Analyse : moment d’interaction entre l’enseignant et les élèves. Dans m, le maître pose une à une des questions numérotées portant sur la situation d’imprégnation ; dans e, les réponses attendues des élèves, avec les mêmes numéros. Pas de texte à trous ni d’exposé du maître.\n- Synthèse : construite ensuite avec les élèves à partir de leurs réponses. Dans m, les questions de récapitulation puis la trace écrite complète ; dans e, les élèves formulent les phrases, les lisent et les copient.";
   var sp=window.scDocs?window.scDocs.sansPage():[];
-  if(sp.length){m.textContent="Indiquez la page dans l’onglet Documentation : "+sp.join(", ")+".";return}
+  if(sp.length){m.textContent="Complétez dans l’onglet Documentation (nom ou page) : "+sp.join(", ")+".";return}
   b.disabled=true;m.textContent="Lecture des pages du guide…";
   withTimeout(pageImgs(i,P,function(p){m.textContent="Lecture de la page "+p+" du guide…"}),120000,"la lecture des pages a dépassé le délai (fichier trop lourd ou connexion lente)")
   .then(function(imgs){
    m.textContent="Génération de la fiche en cours…";
-   return extraImgs(disc).then(function(ex){return (window.scDocs?window.scDocs.parties():Promise.resolve([])).then(function(dp){return pagesModele(modele).then(function(pm){var parts=[{text:q}].concat(imgs.concat(ex).map(function(x){return {inlineData:{mimeType:"image/jpeg",data:x}}}),dp,pm);
+   return extraImgs(disc).then(function(ex){return (window.scDocs?window.scDocs.parties():Promise.resolve([])).then(function(dp){return pagesModele(modele).then(function(pm){var parts=[{text:q}].concat(imgs.concat(ex).map(function(x){return {inlineData:{mimeType:"image/jpeg",data:x}}}),dp.length?[{text:"DOCUMENTS FOURNIS PAR L’ENSEIGNANT (photos ou fichiers ci-après) : lis-les et utilise leur contenu (textes, exemples, exercices) pour préparer cette fiche, en gardant la démarche du guide."}]:[],dp,pm);
      function demander(p){return withTimeout(A.ia(p),120000,"l’IA n’a pas répondu à temps")}
      return demander(parts).then(function(t1){var manque=manquants(t1);if(!manque.length)return t1;
       m.textContent="Fiche incomplète, nouvelle rédaction…";
