@@ -3320,7 +3320,7 @@ h+='<div class="bar"><button type="button" class="sec" id="fi_add">➕ Ajouter u
 +'<div class="card"><h2 style="margin-top:0">Évaluation</h2>'+ta("ev","Évaluation",0,3)+'</div>';
 $("fi_form").innerHTML=h}
 function hz(x){return String(x||"").split(/\n+/).map(function(t){return t.trim()}).filter(Boolean).join(", ")}
-function pm(p){var c=(p.crit||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean);return (p.m||"")+(c.length?"\n\nFiche de critères :\n"+c.map(function(x){return "• "+x+"   oui [  ]   non [  ]"}).join("\n"):"")}
+function pm(p){var c=(p.crit||"").split(/\n/).map(function(x){return x.trim()}).filter(Boolean);return (p.m||"").replace(/\?(\s*[»”"])?[ \t\u00a0]+(?![»”"(.,;:!?\s])/g,function(x,f){return "?"+(f||"")+"\n"})+(c.length?"\n\nFiche de critères :\n"+c.map(function(x){return "• "+x+"   oui [  ]   non [  ]"}).join("\n"):"")}
 function info(d){return{
 pairs:[["Cours",d.niv+(function(x){x=String(x||"");return /CM/.test(x)?" (3ème étape)":/CE/.test(x)?" (2ème étape)":/CI|CP/.test(x)?" (1ère étape)":""})(d.niv),"Fiche n°",d.num],["Date",fd(d.date),"Durée",d.duree],["École",d.ecole,"Enseignant(e)",d.ens],["Domaine",d.disc,"Activité",d.sd]],
 wide:[["Titre de la leçon",d.titre],["CB (compétence de base)",d.comp],["Palier",d.palier],["OA (objectif d’apprentissage)",d.obj],["OS (objectif spécifique)",d.os],["Contenu",d.contenu],["Objectif de séance",d.objs],["Matériels",hz(d.mat)],["Moyens pédagogiques",hz(d.ped)],["Documentation",d.doc]]}}
@@ -5214,7 +5214,16 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
   sel.innerHTML=L.join("");
  }
  g("fg_guide").addEventListener("change",lecons);
- lecons();
+ /* le guide suit la classe : CE1-CE2 et CM1-CM2 sans choix ; CI-CP gardent le choix de la langue */
+ function guider(){
+  var c=g("fg_niv").value,f=/^CE/.test(c)?"guide.pdf":/^CM/.test(c)?"guide2.pdf":"",sel=g("fg_guide");
+  sel.innerHTML='<option value="">Choisissez le guide</option>'+G.map(function(x,i){return (f?x.file===f:x.grp==="ci")?'<option value="'+i+'">'+x.name+'</option>':""}).join("");
+  if(f&&sel.options[1])sel.selectedIndex=1;
+  sel.parentNode.style.display=f&&sel.value!==""?"none":"";
+  lecons();
+ }
+ g("fg_niv").addEventListener("change",guider);
+ guider();
  function pad(n){return ("000"+n).slice(-3)}
  function pages(){
    var O=Array.prototype.filter.call(g("fg_lec").options,function(o){return o.selected&&o.dataset.p}),out=[],max=Math.max(2,Math.floor(18/(O.length||1)));
